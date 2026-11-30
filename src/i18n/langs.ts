@@ -1,4 +1,5 @@
-// The site speaks the same 24 official EU languages as the app (FR-1.36). German lives at the
+// The site speaks the same languages as the app: the 24 official EU languages (FR-1.36) and
+// Simplified Chinese. German lives at the
 // root and English under /en, as before; the other languages get a /<code> prefix with the
 // English page slugs.
 
@@ -27,6 +28,7 @@ export const LANGS = [
   "sk",
   "sl",
   "sv",
+  "zh",
 ] as const;
 
 export type Lang = (typeof LANGS)[number];
@@ -42,6 +44,8 @@ interface LangInfo {
   intl: string;
   /** Open Graph locale. */
   og: string;
+  /** BCP 47 tag for `<html lang>` and hreflang when it differs from the code. */
+  tag?: string;
 }
 
 export const LANG_INFO: Record<Lang, LangInfo> = {
@@ -69,4 +73,8 @@ export const LANG_INFO: Record<Lang, LangInfo> = {
   sk: { name: "Slovenčina", intl: "sk-SK", og: "sk_SK" },
   sl: { name: "Slovenščina", intl: "sl-SI", og: "sl_SI" },
   sv: { name: "Svenska", intl: "sv-SE", og: "sv_SE" },
+  zh: { name: "简体中文", intl: "zh-CN", og: "zh_CN", tag: "zh-Hans" },
 };
+
+/** The tag for `<html lang>` and hreflang. */
+export const langTag = (l: Lang): string => LANG_INFO[l].tag ?? l;

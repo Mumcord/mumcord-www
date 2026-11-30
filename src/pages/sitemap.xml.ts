@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { routes, pageLangs, LANGS, type PageId } from "../i18n";
+import { routes, pageLangs, LANGS, langTag, type PageId } from "../i18n";
 import { roadmapPage } from "../lib/roadmap";
 import { getLatestRelease } from "../lib/release";
 
@@ -16,7 +16,7 @@ export const GET: APIRoute = async ({ site }) => {
   const urls = (Object.keys(routes) as PageId[]).flatMap((page) =>
     pageLangs(page).map((lang) => {
       const alts = pageLangs(page)
-        .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${abs(routes[page][l])}"/>`)
+        .map((l) => `    <xhtml:link rel="alternate" hreflang="${langTag(l)}" href="${abs(routes[page][l])}"/>`)
         .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(routes[page].de)}"/>`)
         .join("\n");
       return `  <url>\n    <loc>${abs(routes[page][lang])}</loc>\n${alts}\n${mod(RELEASE_PAGES.includes(page))}    <priority>${priority[page]}</priority>\n  </url>`;
