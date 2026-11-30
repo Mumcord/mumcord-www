@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord körs på FreeBSD 15 (amd64) som ett .pkg som installeras med pkg add och uppdateras med pkg upgrade, med röst, chatt, filer, plugin, push-to-talk och skärmdelning under X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Servrar via sin domän",
+            "body": "När en server publicerar sin adress som en DNS SRV-post räcker domänen, som i den officiella klienten. Mumcord provar de angivna målen i tur och ordning."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Åtkomsttoken per server",
+            "body": "Lägg till de token en serverägare ger dig, till exempel för en moderatorroll eller en privat kanal. De sparas i systemets säkra lagring, skickas vid varje anslutning och visas därefter bara maskerade."
+          },
+          {
+            "id": "package-repository",
+            "title": "Paketförråd för Linux och FreeBSD",
+            "body": "Ett signerat förråd för APT, DNF, zypper, pacman och FreeBSD:s pkg: lägg till det en gång, så kommer varje stabil version med den vanliga systemuppdateringen. Installationsskriptet kan ställa in det, och uppdateringsdialogen visar sedan rätt kommando."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Dra kanaler för att flytta dem",
             "body": "Släpp en kanal på en annan för att flytta den dit med underkanaler och personer, eller mellan två kanaler för att ändra ordningen. En ny överordnad kanal frågar först och visar sökvägen före och efter. Fungerar med alla vanliga Mumble-servrar."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Glöm lokala tystningar vid start",
+            "body": "Om du vill börjar varje start utan lokala tystningar: Mumcord rensar dem på alla servrar, medan volymer, blockerade användare och vänner finns kvar. Av som standard."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Tillbaka till föregående kanal",
+            "body": "Hoppa tillbaka till kanalen du var i förut, med snabbtangent eller från servermenyn, även när någon flyttade dig."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera i användarpanelen",
             "body": "En kameraknapp bredvid mikrofon- och ljudavstängning öppnar förhandsvisningen. När kameran är på blir den röd och stänger av den direkt, ”Kamera på” visas under ditt namn och ett rött märke visar det i systemfältet."
+          },
+          {
+            "id": "always-on",
+            "title": "Pratläget ”Alltid på”",
+            "body": "Vid sidan av röstaktivering och Push-to-talk skickar ”Alltid på” din mikrofon hela tiden, som Mumbles ”Continuous”. Att stänga av dig själv stoppar fortfarande sändningen."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 språk, byts utan omstart",
-            "body": "Alla 24 officiella EU-språk, från bulgariska till svenska, gäller direkt, systemfältsmenyn inräknad. Varje språk listas med sitt eget namn. Översatt av teamet utan granskning av modersmålstalare: rättelser tas gärna emot som ett issue. Full användning med tangentbord och skärmläsare ingår.",
+            "title": "25 språk, byts utan omstart",
+            "body": "Alla 24 officiella EU-språk, från bulgariska till svenska, och sedan 0.10.0 förenklad kinesiska gäller direkt, systemfältsmenyn inräknad. Varje språk listas med sitt eget namn. Italienska och kinesiska gjordes eller granskades av modersmålstalare, resten är översatt av teamet: rättelser tas gärna emot som ett issue. Full användning med tangentbord och skärmläsare ingår.",
             "alt": "Inställningar, sektionen gränssnittsspråk"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Ett signerat paketförråd för Linux och FreeBSD, pratläget ”Alltid på”, åtkomsttoken, tillbaka till föregående kanal, kinesiska och smidigare skärmdelning.",
+      "summary": "0.10.0 för in Mumcord i din pakethanterare: på Linux och FreeBSD kommer varje ny version via ett signerat förråd med den vanliga systemuppdateringen. Dessutom kommer sådant som den officiella klienten länge haft: ”Alltid på” som pratläge, åtkomsttoken per server och en väg tillbaka till föregående kanal. Mumcord talar nu förenklad kinesiska, skärmdelning kräver mycket mindre CPU och servrar med en SRV-post går att ansluta till med bara domänen.",
+      "groups": [
+        {
+          "title": "Nytt",
+          "items": [
+            "Paketförråd för Linux och FreeBSD (#620): Debian, Ubuntu och Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) och FreeBSD 15.x (pkg) lägger till det en gång och får sedan varje stabil version med den vanliga systemuppdateringen. Paket och metadata är signerade med en egen Mumcord-nyckel, så ett ändrat paket avvisas.",
+            "Installationsskriptet frågar hur Mumcord ska installeras: från paketförrådet (standard där systemet stöder det), som ett nedladdat paket eller som AppImage. --method repo|package|appimage väljer utan att fråga, och --uninstall tar också bort förrådsinställningen.",
+            "När Mumcord kom från paketförrådet visar uppdateringsdialogen pakethanterarens kommando i stället för att hänvisa till releasesidan.",
+            "Tillbaka till föregående kanal (#871): med snabbtangent eller från den nya posten i servermenyn, oavsett om du flyttade dig själv eller någon flyttade dig. När det inte finns någon föregående kanal längre eller du inte får gå in i den säger en notis det.",
+            "”Alltid på” som tredje pratläge vid sidan av röstaktivering och Push-to-talk (#862), som Mumbles ”Continuous”. Att stänga av mikrofonen eller ljudet stoppar fortfarande sändningen, och import från Mumble behåller nu det här läget.",
+            "Åtkomsttoken per server (#870): i dialogen för att redigera servern lägger du till de token en serverägare ger dig, till exempel för en moderatorroll eller en privat kanal. De sparas i systemets säkra lagring, skickas vid varje anslutning och visas därefter bara maskerade.",
+            "Glöm lokala tystningar vid start (#872): med den nya omkopplaren rensar Mumcord alla lokala tystningar på alla servrar vid varje start. Volymer, blockerade användare och vänner finns kvar. Av som standard.",
+            "När någon blir utsparkad eller bannad anger aktivitetsloggen och notiserna nu av vem, i stället för bara ”frånkopplad”.",
+            "Förenklad kinesiska (简体中文) som gränssnittsspråk, i språkväljaren och i systemfältsmenyn. Mumcord väljer det automatiskt när systemspråket är kinesiska (Kina, Singapore eller förenklad skrift). Tack till zenggetothere för översättningen (#933).",
+            "”Skicka till din telefon…” under Konto och identitet, för den kommande Android-appen: Mumcord visar de identiteter du väljer, och om du vill din serverlista, som QR-koder med en 8-siffrig kod som gäller i 2 minuter. Inget går över nätverket, och sparade lösenord och kanaltoken ingår aldrig."
+          ]
+        },
+        {
+          "title": "Förbättrat",
+          "items": [
+            "Skärmdelningen håller sin bildfrekvens även på långsammare datorer: bilden konverteras för kodaren i ett enda steg i stället för via en kopia i full storlek. Ett skrivbord på 6144×3456 som delas i 1080p tar cirka 8 ms per bildruta i stället för 19 ms, och bilden är densamma, byte för byte.",
+            "Wayland: att dela en stor skärm kostar mycket mindre CPU, eftersom kompositörens bildrutor inte längre kopieras i sin helhet varje gång.",
+            "FreeBSD: skärmdelningen skickar cirka 19 % fler bildrutor per sekund, och spelsökningen för tillägg behöver cirka 77 % färre uppslag.",
+            "Kamerans bakgrundseffekter (oskärpa och bakgrundsbilder) kommer nu från biblioteket bgmatte med öppen källkod, som Mumcord-teamet underhåller i ett eget repository (#454). De ser ut och fungerar likadant.",
+            "Den italienska översättningen granskades av en modersmålstalare (#291): kvarvarande engelska strängar är översatta och termerna är konsekventa."
+          ]
+        },
+        {
+          "title": "Åtgärdat",
+          "items": [
+            "Servrar som publicerar sin adress som en DNS SRV-post går att ansluta till med bara domänen, som i den officiella klienten (#859). Utan post ansluter Mumcord på port 64738 som förut.",
+            "Rullningslister ritas inte längre ovanpå menyer, popovers och dialoger (#875): varje lista har nu en smal rullningslist i temats färger, bredvid innehållet i stället för över det.",
+            "Windows: skärmdelning kraschar inte längre Mumcord inom några sekunder (STATUS_HEAP_CORRUPTION, #931). Två troliga orsaker är åtgärdade.",
+            "FreeBSD: att titta på en skärmdelning slutar inte längre med att Mumcord dödas för att minnet tar slut. Mumcord avkodar nu delade skärmar och kameror själv där, inom en fast minnesbudget.",
+            "Raspberry Pi 4: fönstret renderas inte längre som förstörda ränder i Raspberry Pi OS med WebKitGTK 2.54.",
+            "Ett felaktigt lösenord vid import av en identitetsfil rapporteras nu som just det.",
+            "MUMCORD-texten högst upp i installationsskriptet ligger rätt igen."
+          ]
+        },
+        {
+          "title": "Säkerhet",
+          "items": [
+            "Brusreducering (RNNoise) avvisar en skadad eller manipulerad brusmodell när den laddas, i stället för att krascha senare under ett samtal.",
+            "Tilläggskörmiljön Wasmtime är uppdaterad till 50.0.2, med rättningar för åtta säkerhetsvarningar (RUSTSEC-2026-0566 till 0573) som ett tillägg kunde ha utlöst. Sandlådan och tilläggs-API:et förblir desamma.",
+            "Patchade versioner av url (RUSTSEC-2026-0592) och cookie (RUSTSEC-2026-0594). Mumcord påverkades inte i praktiken."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera och skärmdelning i ett nytt medieformat med direkt väg eller väg via relay för varje tittare, rapporter vid frysningar på Linux, FreeBSD i installationsskriptet och många fixar.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Allt som Mumble gör",
-        "summary": "Med 0.10.0 hinner Mumcord ikapp det som den officiella klienten länge har kunnat: lyssna på en kanal, spela in samtal, läsa upp meddelanden, tredjepartstillägg till Mumble och positionell ljudåtergivning utanför beta. Dessutom bekvämlighet för spelare och administratörer.",
+        "summary": "Mumcord kommer ikapp det den officiella klienten länge har kunnat. 0.10.0 ger starten: att alltid sända, åtkomsttoken per server, tillbaka till föregående kanal och att glömma lokala tystningar vid start. 0.11.0 följer med att lyssna på en kanal, spela in samtal, läsa upp meddelanden, Mumble-tillägg från tredje part och positionsljud utan beta.",
         "groups": [
           {
             "title": "Lyssna och prata",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Lyssna på en kanals röst utan att gå med",
-            "note": "Mumble har kanallyssnare. Mumcord visar redan lyssnare och kan lyssna själv med 0.10.0."
+            "note": "Mumble har kanallyssnare. Mumcord visar redan lyssnare och kan lyssna själv med 0.11.0."
           },
           {
             "id": "recording-conversations",
             "feature": "Spela in samtal",
-            "note": "Mumble har en inbyggd flerkanalsinspelare. Mumcord får inspelning med 0.10.0."
+            "note": "Mumble har en inbyggd flerkanalsinspelare. Mumcord får inspelning med 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Alltid sända",
+            "note": "Mumbles ”Continuous”-läge, kallas ”Alltid på” i Mumcord sedan 0.10.0."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Text-till-tal för meddelanden",
-            "note": "Mumcord får text-till-tal med 0.10.0."
+            "note": "Mumcord får text-till-tal med 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Admin-kommandon i chatten (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Åtkomsttoken per server",
+            "note": "Mumcord sparar dem i systemets säkra lagring, sedan 0.10.0."
           }
         ]
       },

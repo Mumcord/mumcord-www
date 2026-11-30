@@ -15,6 +15,7 @@ export const COMPARE_CELLS: Record<string, Record<string, Cells>> = {
     "noise-suppression-and-echo-cancellation": "yyy",
     "whisper-and-shout-to-people-or-channels": "yyy",
     "music-quality-and-low-latency-mode": "yyy",
+    "always-transmit": "yyy",
     "listen-to-a-channel-s-voice-without-join": "yss",
     "recording-conversations": "yss",
   },
@@ -56,6 +57,7 @@ export const COMPARE_CELLS: Record<string, Record<string, Cells>> = {
   admin: {
     "permissions-acl-and-groups-editor": "yyy",
     "kick-ban-and-ban-list": "yyy",
+    "access-tokens-per-server": "yyy",
     "registered-users": "yyy",
     "create-edit-link-and-move-channels": "yyy",
     "admin-commands-in-the-chat-kick-move": "nyy",
@@ -128,8 +130,9 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "noise-suppression-and-echo-cancellation", feature: "Rauschunterdrückung und Echounterdrückung", note: "Mumble: Speex oder RNNoise. Mumcord: Leicht, Standard und Erweitert (RNNoise-Modell von 2024, Beta)." },
         { id: "whisper-and-shout-to-people-or-channels", feature: "Flüstern und Rufen an Leute oder Kanäle" },
         { id: "music-quality-and-low-latency-mode", feature: "Musikqualität und Modus für niedrige Latenz", note: "Mumble: Bitrate und Paketgröße in den Audio-Einstellungen. Mumcord: ein Schalter, dazu Vorgaben je Kanal." },
-        { id: "listen-to-a-channel-s-voice-without-join", feature: "Einem Kanal zuhören, ohne ihn zu betreten", note: "Mumbles Channel Listener. Mumcord zeigt Zuhörer schon an und bekommt das Zuhören mit 0.10.0." },
-        { id: "recording-conversations", feature: "Gespräche aufnehmen", note: "Mumble hat einen eingebauten Mehrspur-Rekorder. Mumcord bekommt die Aufnahme mit 0.10.0." },
+        { id: "always-transmit", feature: "Dauerhaft senden", note: "Mumbles Modus „Kontinuierlich“, in Mumcord „Immer an“ seit 0.10.0." },
+        { id: "listen-to-a-channel-s-voice-without-join", feature: "Einem Kanal zuhören, ohne ihn zu betreten", note: "Mumbles Channel Listener. Mumcord zeigt Zuhörer schon an und bekommt das Zuhören mit 0.11.0." },
+        { id: "recording-conversations", feature: "Gespräche aufnehmen", note: "Mumble hat einen eingebauten Mehrspur-Rekorder. Mumcord bekommt die Aufnahme mit 0.11.0." },
       ] },
       { id: "chat", title: "Chat", rows: [
         { id: "text-chat-with-images", feature: "Text-Chat mit Bildern", note: "In Mumble müssen Bilder unter die Nachrichtengrenze des Servers passen." },
@@ -140,7 +143,7 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "read-and-write-in-channels-you-are-not-i", feature: "In Kanälen lesen und schreiben, in denen du nicht bist", note: "Kanal über das Augen-Symbol folgen." },
         { id: "chat-history-from-before-you-joined", feature: "Chatverlauf von vor deinem Beitritt", note: "Mumcord-Nutzer geben bis zu 7 Tage Kanalverlauf weiter. Den vollständigen Verlauf für Abwesende liefert Mumbots Verlaufs-Bot, unabhängig vom Relay." },
         { id: "private-conversations-kept-across-sessio", feature: "Private Unterhaltungen bleiben erhalten", note: "Nur auf deinem Computer gespeichert, je Server abschaltbar." },
-        { id: "text-to-speech-for-messages", feature: "Nachrichten vorlesen lassen", note: "Mumcord bekommt das Vorlesen mit 0.10.0." },
+        { id: "text-to-speech-for-messages", feature: "Nachrichten vorlesen lassen", note: "Mumcord bekommt das Vorlesen mit 0.11.0." },
       ] },
       { id: "media", title: "Medien und Teilen", rows: [
         { id: "full-size-images", feature: "Bilder in voller Größe", note: "Ohne Relay nur über eine direkte Verbindung, die dem Absender deine IP-Adresse zeigt. Offizielle Clients sehen die Vorschau." },
@@ -169,6 +172,7 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "admin", title: "Verwaltung", rows: [
         { id: "permissions-acl-and-groups-editor", feature: "Rechte (ACL) und Gruppen bearbeiten", note: "Mumcord erklärt jede Antwort und warnt, bevor du dich selbst aussperrst." },
         { id: "kick-ban-and-ban-list", feature: "Kicken, Bannen und Bannliste" },
+        { id: "access-tokens-per-server", feature: "Zugangstokens je Server", note: "Mumcord legt sie im sicheren Speicher deines Systems ab, seit 0.10.0." },
         { id: "registered-users", feature: "Registrierte Nutzer" },
         { id: "create-edit-link-and-move-channels", feature: "Kanäle anlegen, bearbeiten, verknüpfen und verschieben" },
         { id: "admin-commands-in-the-chat-kick-move", feature: "Admin-Befehle im Chat (/kick, /move …)" },
@@ -210,8 +214,9 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "noise-suppression-and-echo-cancellation", feature: "Noise suppression and echo cancellation", note: "Mumble: Speex or RNNoise. Mumcord: Light, Standard, Advanced (2024 RNNoise model, beta)." },
         { id: "whisper-and-shout-to-people-or-channels", feature: "Whisper and shout to people or channels" },
         { id: "music-quality-and-low-latency-mode", feature: "Music quality and low-latency mode", note: "Mumble: bitrate and frame size in the audio settings. Mumcord: one switch, plus per-channel presets." },
-        { id: "listen-to-a-channel-s-voice-without-join", feature: "Listen to a channel's voice without joining", note: "Mumble's channel listeners. Mumcord already shows listeners and gets listening with 0.10.0." },
-        { id: "recording-conversations", feature: "Recording conversations", note: "Mumble has a built-in multichannel recorder. Mumcord gets recording with 0.10.0." },
+        { id: "always-transmit", feature: "Always transmit", note: "Mumble's “Continuous” mode, called “Always on” in Mumcord since 0.10.0." },
+        { id: "listen-to-a-channel-s-voice-without-join", feature: "Listen to a channel's voice without joining", note: "Mumble's channel listeners. Mumcord already shows listeners and gets listening with 0.11.0." },
+        { id: "recording-conversations", feature: "Recording conversations", note: "Mumble has a built-in multichannel recorder. Mumcord gets recording with 0.11.0." },
       ] },
       { id: "chat", title: "Chat", rows: [
         { id: "text-chat-with-images", feature: "Text chat with images", note: "In Mumble, images must fit the server's message size limit." },
@@ -222,7 +227,7 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "read-and-write-in-channels-you-are-not-i", feature: "Read and write in channels you are not in", note: "Follow a channel with the eye icon." },
         { id: "chat-history-from-before-you-joined", feature: "Chat history from before you joined", note: "Mumcord users pass on up to 7 days of channel history. Full history for people who were away needs Mumbot's history bot, separate from the relay." },
         { id: "private-conversations-kept-across-sessio", feature: "Private conversations kept across sessions", note: "Stored only on your computer, can be switched off per server." },
-        { id: "text-to-speech-for-messages", feature: "Text-to-speech for messages", note: "Mumcord gets text-to-speech with 0.10.0." },
+        { id: "text-to-speech-for-messages", feature: "Text-to-speech for messages", note: "Mumcord gets text-to-speech with 0.11.0." },
       ] },
       { id: "media", title: "Media & sharing", rows: [
         { id: "full-size-images", feature: "Full-size images", note: "Without the relay, only over a direct connection, which shows your IP to the sender. Official clients see the preview." },
@@ -251,6 +256,7 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "admin", title: "Admin", rows: [
         { id: "permissions-acl-and-groups-editor", feature: "Permissions (ACL) and groups editor", note: "Mumcord explains every answer and warns before you lock yourself out." },
         { id: "kick-ban-and-ban-list", feature: "Kick, ban and ban list" },
+        { id: "access-tokens-per-server", feature: "Access tokens per server", note: "Mumcord keeps them in your system's secure storage, since 0.10.0." },
         { id: "registered-users", feature: "Registered users" },
         { id: "create-edit-link-and-move-channels", feature: "Create, edit, link and move channels" },
         { id: "admin-commands-in-the-chat-kick-move", feature: "Admin commands in the chat (/kick, /move …)" },

@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord fonctionne sous FreeBSD 15 (amd64) sous forme de .pkg qui s’installe avec pkg add et se met à jour avec pkg upgrade, avec voix, chat, fichiers, plugins, push-to-talk et partage d’écran sous X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Des serveurs par leur domaine",
+            "body": "Quand un serveur publie son adresse sous forme d’enregistrement DNS SRV, le domaine suffit, comme dans le client officiel. Mumcord essaie les cibles indiquées dans l’ordre."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Jetons d’accès par serveur",
+            "body": "Ajoute les jetons que te donne la personne qui gère le serveur, par exemple pour un rôle de modérateur ou un salon privé. Ils sont gardés dans le stockage sécurisé de ton système, envoyés à chaque connexion et ensuite seulement affichés masqués."
+          },
+          {
+            "id": "package-repository",
+            "title": "Dépôt de paquets pour Linux et FreeBSD",
+            "body": "Un dépôt signé pour APT, DNF, zypper, pacman et le pkg de FreeBSD : tu l’ajoutes une fois, et chaque version stable arrive avec la mise à jour normale du système. Le script d’installation peut le configurer, et la fenêtre de mise à jour affiche alors la commande correspondante."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Glisse les salons pour les déplacer",
             "body": "Dépose un salon sur un autre pour le déplacer là avec ses sous-salons et les personnes dedans, ou entre deux salons pour changer l’ordre. Un nouveau parent demande d’abord et montre le chemin avant et après. Fonctionne avec tous les serveurs Mumble standard."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Oublier les sourdines locales au démarrage",
+            "body": "Si tu veux, chaque démarrage commence sans sourdines locales : Mumcord les efface sur tous les serveurs, tandis que les volumes, les personnes bloquées et les amis restent. Désactivé par défaut."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Retour au salon précédent",
+            "body": "Reviens au salon où tu étais avant, par raccourci clavier ou depuis le menu du serveur, même si quelqu’un t’a déplacé."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Caméra dans le panneau utilisateur",
             "body": "Un bouton caméra à côté de muet et sourdine ouvre l’aperçu. Tant que la caméra est allumée, il devient rouge et l’éteint aussitôt, « Caméra allumée » s’affiche sous ton nom, et un badge rouge l’indique dans la zone de notification."
+          },
+          {
+            "id": "always-on",
+            "title": "Mode de parole « Toujours actif »",
+            "body": "À côté de la détection de la voix et de push-to-talk, « Toujours actif » envoie ton micro en permanence, comme le « Continu » de Mumble. Te mettre en sourdine arrête toujours l’envoi."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 langues, changées sans redémarrer",
-            "body": "Les 24 langues officielles de l’UE, du bulgare au suédois, s’appliquent tout de suite, menu de la zone de notification compris. Chacune apparaît sous son propre nom. Traduit par l’équipe sans relecture par des locuteurs natifs : les corrections sont les bienvenues sous forme d’issue. Utilisation complète au clavier et au lecteur d’écran incluse.",
+            "title": "25 langues, changées sans redémarrer",
+            "body": "Les 24 langues officielles de l’UE, du bulgare au suédois, et depuis la 0.10.0 le chinois simplifié s’appliquent tout de suite, menu de la zone de notification compris. Chacune apparaît sous son propre nom. L’italien et le chinois ont été faits ou relus par des personnes de langue maternelle, le reste est traduit par l’équipe : les corrections sont les bienvenues sous forme d’issue. L’usage complet au clavier et avec un lecteur d’écran est inclus.",
             "alt": "Paramètres, section langue de l’interface"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Un dépôt de paquets signé pour Linux et FreeBSD, le mode de parole « Toujours actif », les jetons d’accès, le retour au salon précédent, le chinois et un partage d’écran plus fluide.",
+      "summary": "La 0.10.0 amène Mumcord dans ton gestionnaire de paquets : sous Linux et FreeBSD, chaque nouvelle version arrive par un dépôt signé avec la mise à jour normale du système. Elle ajoute aussi des choses que le client officiel a depuis longtemps : « Toujours actif » comme mode de parole, des jetons d’accès par serveur et un moyen de revenir au salon précédent. Mumcord parle maintenant le chinois simplifié, le partage d’écran demande bien moins de CPU et les serveurs avec un enregistrement SRV se rejoignent par leur domaine.",
+      "groups": [
+        {
+          "title": "Nouveau",
+          "items": [
+            "Dépôt de paquets pour Linux et FreeBSD (#620) : Debian, Ubuntu et Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) et FreeBSD 15.x (pkg) l’ajoutent une fois, puis reçoivent chaque version stable avec la mise à jour normale du système. Les paquets et les métadonnées sont signés avec une clé Mumcord dédiée, donc un paquet modifié est rejeté.",
+            "Le script d’installation demande comment installer Mumcord : depuis le dépôt de paquets (par défaut là où le système le permet), en paquet téléchargé ou en AppImage. --method repo|package|appimage choisit sans demander, et --uninstall supprime aussi la configuration du dépôt.",
+            "Quand Mumcord vient du dépôt de paquets, la fenêtre de mise à jour affiche la commande du gestionnaire de paquets au lieu de renvoyer à la page de la version.",
+            "Retour au salon précédent (#871) : par raccourci clavier ou depuis la nouvelle entrée du menu du serveur, que tu aies changé de salon toi-même ou qu’on t’ait déplacé. Quand il n’y a plus de salon précédent ou que tu n’as pas le droit d’y entrer, un message l’indique.",
+            "« Toujours actif » comme troisième mode de parole à côté de la détection de la voix et de push-to-talk (#862), comme le « Continu » de Mumble. Te mettre en sourdine ou te rendre sourd arrête toujours l’envoi, et l’import depuis Mumble conserve maintenant ce mode.",
+            "Jetons d’accès par serveur (#870) : dans la fenêtre de modification du serveur, tu ajoutes les jetons que te donne la personne qui gère le serveur, par exemple pour un rôle de modérateur ou un salon privé. Ils sont gardés dans le stockage sécurisé de ton système, envoyés à chaque connexion et ensuite seulement affichés masqués.",
+            "Oublier les sourdines locales au démarrage (#872) : avec le nouvel interrupteur, Mumcord efface toutes les sourdines locales de tous les serveurs à chaque démarrage. Les volumes, les personnes bloquées et les amis restent. Désactivé par défaut.",
+            "Quand quelqu’un est expulsé ou banni, le journal d’activité et les messages indiquent maintenant par qui, au lieu de simplement « déconnecté ».",
+            "Chinois simplifié (简体中文) comme langue de l’interface, dans le sélecteur de langue et le menu de la zone de notification. Mumcord le choisit automatiquement quand la langue du système est le chinois (Chine, Singapour ou écriture simplifiée). Merci à zenggetothere pour la traduction (#933).",
+            "« Envoyer vers ton téléphone… » sous Compte et identité, pour la future appli Android : Mumcord affiche les identités que tu choisis, et en option ta liste de serveurs, sous forme de QR codes avec un code à 8 chiffres, valable 2 minutes. Rien ne passe par le réseau, et les mots de passe enregistrés et les jetons de salon ne sont jamais inclus."
+          ]
+        },
+        {
+          "title": "Amélioré",
+          "items": [
+            "Le partage d’écran garde sa fréquence d’images aussi sur les ordinateurs plus lents : l’image est convertie pour l’encodeur en une seule passe, au lieu de passer par une copie en taille réelle. Un bureau 6144×3456 partagé en 1080p prend environ 8 ms par image au lieu de 19 ms, et l’image est identique, octet pour octet.",
+            "Wayland : partager un grand écran coûte bien moins de CPU, car les images du compositeur ne sont plus copiées en entier à chaque fois.",
+            "FreeBSD : le partage d’écran envoie environ 19 % d’images par seconde en plus, et l’analyse des jeux pour les plugins demande environ 77 % de recherches en moins.",
+            "Les effets d’arrière-plan de la caméra (flou et images d’arrière-plan) viennent maintenant de la bibliothèque open source bgmatte, que l’équipe Mumcord maintient dans son propre dépôt (#454). Ils ont le même aspect et le même comportement.",
+            "La traduction italienne a été relue par une personne de langue maternelle (#291) : les textes restés en anglais sont traduits et les termes sont cohérents."
+          ]
+        },
+        {
+          "title": "Corrigé",
+          "items": [
+            "Les serveurs qui publient leur adresse sous forme d’enregistrement DNS SRV se rejoignent avec le seul domaine, comme dans le client officiel (#859). Sans enregistrement, Mumcord se connecte au port 64738 comme avant.",
+            "Les barres de défilement ne sont plus dessinées par-dessus les menus, popovers et fenêtres (#875) : chaque liste a maintenant une barre fine aux couleurs du thème, à côté du contenu et non dessus.",
+            "Windows : le partage d’écran ne fait plus planter Mumcord au bout de quelques secondes (STATUS_HEAP_CORRUPTION, #931). Deux causes probables sont corrigées.",
+            "FreeBSD : regarder un partage d’écran ne se termine plus par Mumcord tué faute de mémoire. Mumcord décode maintenant lui-même les écrans et caméras partagés, avec un budget de mémoire fixe.",
+            "Raspberry Pi 4 : la fenêtre ne s’affiche plus en bandes corrompues sur Raspberry Pi OS avec WebKitGTK 2.54.",
+            "Un mauvais mot de passe lors de l’import d’un fichier d’identité est maintenant signalé comme tel.",
+            "Le lettrage MUMCORD en haut du script d’installation est de nouveau bien aligné."
+          ]
+        },
+        {
+          "title": "Sécurité",
+          "items": [
+            "La suppression du bruit (RNNoise) rejette au chargement un modèle de bruit endommagé ou manipulé, au lieu de planter plus tard pendant un appel.",
+            "Le runtime de plugins Wasmtime passe à 50.0.2, avec les correctifs de huit avis de sécurité (RUSTSEC-2026-0566 à 0573) qu’un plugin aurait pu déclencher. Le bac à sable et l’API des plugins ne changent pas.",
+            "Versions corrigées de url (RUSTSEC-2026-0592) et de cookie (RUSTSEC-2026-0594). Mumcord n’était pas touché en pratique."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Caméra et partage d’écran dans un nouveau format média avec un chemin direct ou par le relay pour chaque spectateur, rapports de blocage sous Linux, FreeBSD dans le script d’installation et de nombreuses corrections.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Tout ce que fait Mumble",
-        "summary": "Avec la 0.10.0, Mumcord rattrape ce que le client officiel fait depuis longtemps : écouter un salon, enregistrer les appels, lire les messages à voix haute, plugins Mumble tiers et audio positionnel hors bêta. En plus, du confort pour les joueurs et les admins.",
+        "summary": "Mumcord rattrape ce que le client officiel fait depuis longtemps. La 0.10.0 apporte le début : transmettre en permanence, jetons d’accès par serveur, retour au salon précédent et oubli des sourdines locales au démarrage. La 0.11.0 suit avec l’écoute d’un salon, l’enregistrement des appels, la lecture des messages à voix haute, les plugins Mumble tiers et l’audio positionnel hors bêta.",
         "groups": [
           {
             "title": "Écouter et parler",
@@ -4448,12 +4530,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Écouter la voix d’un salon sans le rejoindre",
-            "note": "Les écouteurs de salon de Mumble. Mumcord affiche déjà les écouteurs et sait écouter avec la 0.10.0."
+            "note": "Les écouteurs de salon de Mumble. Mumcord affiche déjà les écouteurs et sait écouter avec la 0.11.0."
           },
           {
             "id": "recording-conversations",
             "feature": "Enregistrer les conversations",
-            "note": "Mumble a un enregistreur multicanal intégré. Mumcord gagne l’enregistrement avec la 0.10.0."
+            "note": "Mumble a un enregistreur multicanal intégré. Mumcord gagne l’enregistrement avec la 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Transmettre en permanence",
+            "note": "Le mode « Continu » de Mumble, appelé « Toujours actif » dans Mumcord depuis la 0.10.0."
           }
         ]
       },
@@ -4504,7 +4591,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Synthèse vocale des messages",
-            "note": "Mumcord gagne la synthèse vocale avec la 0.10.0."
+            "note": "Mumcord gagne la synthèse vocale avec la 0.11.0."
           }
         ]
       },
@@ -4639,6 +4726,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Commandes d’administration dans le chat (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Jetons d’accès par serveur",
+            "note": "Mumcord les garde dans le stockage sécurisé de ton système, depuis la 0.10.0."
           }
         ]
       },

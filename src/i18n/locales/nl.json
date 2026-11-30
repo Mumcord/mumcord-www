@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord draait op FreeBSD 15 (amd64) als .pkg die je installeert met pkg add en bijwerkt met pkg upgrade, met spraak, chat, bestanden, plugins, push-to-talk en scherm delen onder X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Servers met hun domein",
+            "body": "Als een server zijn adres als DNS SRV-record publiceert, is het domein genoeg, zoals in de officiële client. Mumcord probeert de genoemde doelen op volgorde."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Toegangstokens per server",
+            "body": "Voeg de tokens toe die een servereigenaar je geeft, bijvoorbeeld voor een moderatorrol of een privékanaal. Ze staan in de beveiligde opslag van je systeem, worden bij elke verbinding meegestuurd en daarna alleen gemaskeerd getoond."
+          },
+          {
+            "id": "package-repository",
+            "title": "Pakketrepository voor Linux en FreeBSD",
+            "body": "Een ondertekende repository voor APT, DNF, zypper, pacman en pkg van FreeBSD: voeg hem één keer toe en elke stabiele release komt binnen met de gewone systeemupdate. Het installatiescript kan hem instellen en het updatevenster toont dan de bijbehorende opdracht."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Kanalen slepen om ze te verplaatsen",
             "body": "Zet een kanaal op een ander kanaal om het met zijn subkanalen en mensen daarheen te verplaatsen, of tussen twee kanalen om de volgorde te wijzigen. Bij een nieuw bovenliggend kanaal wordt eerst gevraagd en het pad ervoor en erna getoond. Werkt met elke standaard Mumble-server."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Lokale dempingen vergeten bij het starten",
+            "body": "Als je wilt, begint elke start zonder lokale dempingen: Mumcord wist ze op alle servers, terwijl volumes, geblokkeerde gebruikers en vrienden blijven. Standaard uit."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Terug naar het vorige kanaal",
+            "body": "Spring terug naar het kanaal waar je eerst zat, met een sneltoets of via het servermenu, ook als iemand je heeft verplaatst."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Camera in het gebruikerspaneel",
             "body": "Een cameraknop naast dempen en doof zetten opent het voorbeeld. Zolang de camera aan is, wordt de knop rood en zet hij de camera meteen uit, staat „Camera aan” onder je naam en toont een rode badge dat in het systeemvak."
+          },
+          {
+            "id": "always-on",
+            "title": "Spreekmodus „Altijd aan”",
+            "body": "Naast spraakactivering en push-to-talk zendt „Altijd aan” je microfoon de hele tijd uit, zoals „Continuous” in Mumble. Jezelf dempen stopt het zenden nog steeds."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 talen, zonder herstart te wisselen",
-            "body": "Alle 24 officiële talen van de EU, van Bulgaars tot Zweeds, gelden meteen, het traymenu inbegrepen. Elke taal staat onder haar eigen naam. Vertaald door het team zonder controle door moedertaalsprekers: correcties zijn welkom als issue. Volledig toetsenbord- en schermlezergebruik zit erbij.",
+            "title": "25 talen, zonder herstart te wisselen",
+            "body": "Alle 24 officiële talen van de EU, van Bulgaars tot Zweeds, en sinds 0.10.0 ook Vereenvoudigd Chinees gelden meteen, het traymenu inbegrepen. Elke taal staat onder haar eigen naam. Italiaans en Chinees zijn door moedertaalsprekers gemaakt of nagekeken, de rest is vertaald door het team: correcties zijn welkom als issue. Volledig gebruik met toetsenbord en schermlezer hoort erbij.",
             "alt": "Instellingen, sectie interfacetaal"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Een ondertekende pakketrepository voor Linux en FreeBSD, „Altijd aan” als spreekmodus, toegangstokens, terug naar het vorige kanaal, Chinees en soepeler scherm delen.",
+      "summary": "0.10.0 brengt Mumcord in je pakketbeheerder: op Linux en FreeBSD komt elke nieuwe release binnen via een ondertekende repository, met de gewone systeemupdate. Ook nieuw zijn dingen die de officiële client al lang heeft: „Altijd aan” als spreekmodus, toegangstokens per server en een weg terug naar het vorige kanaal. Mumcord spreekt nu Vereenvoudigd Chinees, scherm delen heeft veel minder cpu nodig en servers met een SRV-record kun je betreden met hun domein.",
+      "groups": [
+        {
+          "title": "Nieuw",
+          "items": [
+            "Pakketrepository voor Linux en FreeBSD (#620): Debian, Ubuntu en Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) en FreeBSD 15.x (pkg) voegen hem één keer toe en krijgen daarna elke stabiele release met de gewone systeemupdate. Pakketten en metadata zijn ondertekend met een eigen Mumcord-sleutel, dus een gewijzigd pakket wordt geweigerd.",
+            "Het installatiescript vraagt hoe je Mumcord wilt installeren: uit de pakketrepository (de standaard waar het systeem dat ondersteunt), als gedownload pakket of als AppImage. --method repo|package|appimage kiest zonder te vragen en --uninstall verwijdert ook de repository-instelling.",
+            "Als Mumcord uit de pakketrepository komt, toont het updatevenster de opdracht van de pakketbeheerder in plaats van naar de releasepagina te verwijzen.",
+            "Terug naar het vorige kanaal (#871): met een sneltoets of via het nieuwe item in het servermenu, of je nu zelf bent overgestapt of verplaatst bent. Is er geen vorig kanaal meer of mag je er niet in, dan zegt een melding dat.",
+            "„Altijd aan” als derde spreekmodus naast spraakactivering en push-to-talk (#862), zoals „Continuous” in Mumble. Jezelf dempen of doofzetten stopt het zenden nog steeds, en importeren uit Mumble behoudt deze modus nu.",
+            "Toegangstokens per server (#870): in het venster om een server te bewerken voeg je de tokens toe die een servereigenaar je geeft, bijvoorbeeld voor een moderatorrol of een privékanaal. Ze staan in de beveiligde opslag van je systeem, worden bij elke verbinding meegestuurd en daarna alleen gemaskeerd getoond.",
+            "Lokale dempingen vergeten bij het starten (#872): met de nieuwe schakelaar wist Mumcord bij elke start alle lokale dempingen op alle servers. Volumes, geblokkeerde gebruikers en vrienden blijven. Standaard uit.",
+            "Als iemand wordt gekickt of verbannen, noemen het activiteitenlogboek en de meldingen nu door wie, in plaats van alleen „verbinding verbroken”.",
+            "Vereenvoudigd Chinees (简体中文) als interfacetaal, in de taalkeuze en het traymenu. Mumcord kiest het automatisch als de systeemtaal Chinees is (China, Singapore of Vereenvoudigd schrift). Dank aan zenggetothere voor de vertaling (#933).",
+            "„Naar je telefoon sturen…” onder Account en identiteit, voor de aankomende Android-app: Mumcord toont de identiteiten die je kiest, en desgewenst je serverlijst, als QR-codes met een code van 8 cijfers, 2 minuten geldig. Er gaat niets over het netwerk en opgeslagen wachtwoorden en kanaaltokens zitten er nooit bij."
+          ]
+        },
+        {
+          "title": "Verbeterd",
+          "items": [
+            "Scherm delen houdt zijn framerate ook op tragere computers vast: het beeld wordt in één keer voor de encoder omgezet in plaats van via een kopie op volledige grootte. Een bureaublad van 6144×3456 dat op 1080p wordt gedeeld kost ongeveer 8 ms per frame in plaats van 19 ms, en het beeld is byte voor byte hetzelfde.",
+            "Wayland: een groot scherm delen kost veel minder cpu, omdat de frames van de compositor niet meer elke keer helemaal worden gekopieerd.",
+            "FreeBSD: scherm delen verstuurt ongeveer 19 % meer frames per seconde en de game-scan voor plug-ins heeft ongeveer 77 % minder opzoekingen nodig.",
+            "De achtergrondeffecten van de camera (vervagen en achtergrondafbeeldingen) komen nu uit de opensourcebibliotheek bgmatte, die het Mumcord-team in een eigen repository onderhoudt (#454). Ze zien er hetzelfde uit en gedragen zich hetzelfde.",
+            "De Italiaanse vertaling is nagekeken door een moedertaalspreker (#291): resterende Engelse teksten zijn vertaald en de termen zijn consistent."
+          ]
+        },
+        {
+          "title": "Opgelost",
+          "items": [
+            "Servers die hun adres als DNS SRV-record publiceren kun je betreden met alleen het domein, zoals in de officiële client (#859). Zonder record verbindt Mumcord zoals eerder via poort 64738.",
+            "Schuifbalken worden niet meer bovenop menu's, pop-overs en vensters getekend (#875): elke lijst heeft nu een smalle schuifbalk in de kleuren van het thema, naast de inhoud in plaats van erover.",
+            "Windows: scherm delen laat Mumcord niet meer binnen enkele seconden crashen (STATUS_HEAP_CORRUPTION, #931). Twee waarschijnlijke oorzaken zijn verholpen.",
+            "FreeBSD: een scherm delen bekijken eindigt niet meer met een Mumcord dat wordt gedood door geheugentekort. Mumcord decodeert gedeelde schermen en camera's daar nu zelf, binnen een vast geheugenbudget.",
+            "Raspberry Pi 4: het venster wordt op Raspberry Pi OS met WebKitGTK 2.54 niet meer weergegeven als kapotte strepen.",
+            "Een verkeerd wachtwoord bij het importeren van een identiteitsbestand wordt nu ook als zodanig gemeld.",
+            "De MUMCORD-letters bovenaan het installatiescript staan weer netjes uitgelijnd."
+          ]
+        },
+        {
+          "title": "Beveiliging",
+          "items": [
+            "Ruisonderdrukking (RNNoise) weigert een beschadigd of gemanipuleerd ruismodel bij het laden, in plaats van later tijdens een gesprek te crashen.",
+            "De plug-inruntime Wasmtime is bijgewerkt naar 50.0.2, met de fixes voor acht advisories (RUSTSEC-2026-0566 tot 0573) die een plug-in had kunnen uitlokken. De sandbox en de plug-in-API blijven hetzelfde.",
+            "Gepatchte versies van url (RUSTSEC-2026-0592) en cookie (RUSTSEC-2026-0594). Mumcord werd in de praktijk niet getroffen."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Camera en scherm delen in een nieuw mediaformaat met per kijker een directe of relay-route, rapporten bij vastlopers op Linux, FreeBSD in het installatiescript en veel oplossingen.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Alles wat Mumble doet",
-        "summary": "Met 0.10.0 haalt Mumcord in wat de officiële client al lang kan: een kanaal beluisteren, gesprekken opnemen, berichten voorlezen, Mumble-plug-ins van derden en positionele audio uit de bèta. Plus gemak voor gamers en beheerders.",
+        "summary": "Mumcord haalt in wat de officiële client al lang doet. 0.10.0 brengt het begin: altijd zenden, toegangstokens per server, terug naar het vorige kanaal en lokale dempingen vergeten bij het starten. 0.11.0 volgt met naar een kanaal luisteren, gesprekken opnemen, berichten voorlezen, Mumble-plug-ins van derden en positionele audio uit de beta.",
         "groups": [
           {
             "title": "Luisteren en praten",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "De spraak van een kanaal beluisteren zonder erin te zitten",
-            "note": "Mumble heeft kanaalluisteraars. Mumcord toont luisteraars al en kan met 0.10.0 ook zelf luisteren."
+            "note": "Mumble heeft kanaalluisteraars. Mumcord toont luisteraars al en kan met 0.11.0 ook zelf luisteren."
           },
           {
             "id": "recording-conversations",
             "feature": "Gesprekken opnemen",
-            "note": "Mumble heeft een ingebouwde meerkanaals-recorder. Mumcord krijgt opnemen met 0.10.0."
+            "note": "Mumble heeft een ingebouwde meerkanaals-recorder. Mumcord krijgt opnemen met 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Altijd zenden",
+            "note": "De modus „Continuous” van Mumble, in Mumcord sinds 0.10.0 „Altijd aan” genoemd."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Tekst-naar-spraak voor berichten",
-            "note": "Mumcord krijgt tekst-naar-spraak met 0.10.0."
+            "note": "Mumcord krijgt tekst-naar-spraak met 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Beheercommando’s in de chat (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Toegangstokens per server",
+            "note": "Mumcord bewaart ze in de beveiligde opslag van je systeem, sinds 0.10.0."
           }
         ]
       },

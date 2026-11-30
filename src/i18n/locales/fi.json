@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord toimii FreeBSD 15:llä (amd64) .pkg-pakettina, joka asennetaan komennolla pkg add ja päivitetään komennolla pkg upgrade, ja jossa on puhe, chat, tiedostot, lisäosat, push-to-talk ja näytön jakaminen X11:ssä."
+          },
+          {
+            "id": "srv-records",
+            "title": "Palvelimet verkkotunnuksella",
+            "body": "Kun palvelin julkaisee osoitteensa DNS SRV -tietueena, verkkotunnus riittää, kuten virallisessa asiakkaassa. Mumcord kokeilee mainitut kohteet järjestyksessä."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Pääsytunnisteet palvelimittain",
+            "body": "Lisää tunnisteet, jotka palvelimen ylläpitäjä antaa, esimerkiksi moderaattorin roolia tai yksityistä kanavaa varten. Ne säilytetään järjestelmäsi suojatussa tallennustilassa, lähetetään jokaisessa yhdistämisessä ja näytetään sen jälkeen vain piilotettuina."
+          },
+          {
+            "id": "package-repository",
+            "title": "Pakettivarasto Linuxille ja FreeBSD:lle",
+            "body": "Allekirjoitettu varasto APT:lle, DNF:lle, zypperille, pacmanille ja FreeBSD:n pkg:lle: lisäät sen kerran, ja jokainen vakaa julkaisu tulee tavallisen järjestelmäpäivityksen mukana. Asennusskripti osaa määrittää sen, ja päivitysikkuna näyttää sitten vastaavan komennon."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Siirrä kanavia vetämällä",
             "body": "Pudota kanava toisen päälle siirtääksesi sen sinne alikanavineen ja ihmisineen, tai kahden kanavan väliin vaihtaaksesi järjestystä. Uusi yläkanava kysyy ensin ja näyttää polun ennen ja jälkeen. Toimii kaikkien tavallisten Mumble-palvelimien kanssa."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Paikallisten mykistysten unohtaminen käynnistyksessä",
+            "body": "Halutessasi jokainen käynnistys alkaa ilman paikallisia mykistyksiä: Mumcord tyhjentää ne kaikilta palvelimilta, mutta äänenvoimakkuudet, estetyt käyttäjät ja kaverit säilyvät. Oletuksena pois päältä."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Paluu edelliselle kanavalle",
+            "body": "Hyppää takaisin kanavalle, jolla olit ennen, pikanäppäimellä tai palvelinvalikosta, vaikka joku olisi siirtänyt sinut."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera käyttäjäpaneelissa",
             "body": "Kamerapainike mykistyksen ja kuulon mykistyksen vieressä avaa esikatselun. Kun kamera on päällä, painike muuttuu punaiseksi ja sammuttaa sen heti, nimesi alla näkyy ”Kamera päällä” ja punainen merkki näyttää sen ilmaisinalueella."
+          },
+          {
+            "id": "always-on",
+            "title": "Puhetila ”Aina päällä”",
+            "body": "Puheaktivoinnin ja push-to-talkin rinnalla ”Aina päällä” lähettää mikrofoniasi koko ajan, kuten Mumblen ”Jatkuva”. Itsesi mykistäminen lopettaa edelleen lähetyksen."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 kieltä, vaihdettavissa ilman uudelleenkäynnistystä",
-            "body": "Kaikki 24 EU:n virallista kieltä, bulgariasta ruotsiin, tulevat voimaan heti, ilmoitusalueen valikko mukaan lukien. Jokainen on listattu omalla nimellään. Tiimin kääntämä ilman äidinkielisten tarkistusta: korjaukset ovat tervetulleita issueina. Täysi näppäimistö- ja ruudunlukijatuki tulee mukana.",
+            "title": "25 kieltä, vaihdettavissa ilman uudelleenkäynnistystä",
+            "body": "Kaikki 24 EU:n virallista kieltä, bulgariasta ruotsiin, ja 0.10.0:sta lähtien yksinkertaistettu kiina tulevat voimaan heti, ilmoitusalueen valikko mukaan lukien. Jokainen on listattu omalla nimellään. Italian ja kiinan tekivät tai tarkistivat äidinkieliset puhujat, loput on tiimin kääntämiä: korjaukset ovat tervetulleita issueina. Täysi näppäimistö- ja ruudunlukijatuki tulee mukana.",
             "alt": "Asetukset, käyttöliittymän kieli -osio"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Allekirjoitettu pakettivarasto Linuxille ja FreeBSD:lle, puhetila ”Aina päällä”, pääsytunnisteet palvelimittain, paluu edelliselle kanavalle, kiina ja sujuvampi näytönjako.",
+      "summary": "0.10.0 tuo Mumcordin pakettienhallintaasi: Linuxissa ja FreeBSD:ssä jokainen uusi julkaisu tulee allekirjoitetusta varastosta tavallisen järjestelmäpäivityksen mukana. Mukana on myös asioita, jotka virallisessa asiakkaassa on ollut jo pitkään: ”Aina päällä” puhetilana, pääsytunnisteet palvelimittain ja tapa palata edelliselle kanavalle. Mumcord puhuu nyt yksinkertaistettua kiinaa, näytönjako vie paljon vähemmän prosessoritehoa ja SRV-tietueella varustettuihin palvelimiin pääsee verkkotunnuksella.",
+      "groups": [
+        {
+          "title": "Uutta",
+          "items": [
+            "Pakettivarasto Linuxille ja FreeBSD:lle (#620): Debian, Ubuntu ja Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) ja FreeBSD 15.x (pkg) lisäävät sen kerran ja saavat sitten jokaisen vakaan julkaisun tavallisen järjestelmäpäivityksen mukana. Paketit ja metatiedot allekirjoitetaan Mumcordin omalla avaimella, joten muutettu paketti hylätään.",
+            "Asennusskripti kysyy, miten Mumcord asennetaan: pakettivarastosta (oletus, kun järjestelmä tukee sitä), ladattuna pakettina tai AppImagena. --method repo|package|appimage valitsee kysymättä, ja --uninstall poistaa myös varaston asetukset.",
+            "Kun Mumcord on tullut pakettivarastosta, päivitysikkuna näyttää pakettienhallinnan komennon sen sijaan, että ohjaisi julkaisusivulle.",
+            "Paluu edelliselle kanavalle (#871): pikanäppäimellä tai palvelinvalikon uudesta kohdasta, siirryitpä itse tai siirsikö joku sinut. Jos edellistä kanavaa ei enää ole tai et saa mennä sinne, ilmoitus kertoo sen.",
+            "”Aina päällä” kolmantena puhetilana puheaktivoinnin ja push-to-talkin rinnalla (#862), kuten Mumblen ”Jatkuva”. Itsesi mykistäminen tai kuuroutuminen lopettaa edelleen lähetyksen, ja Mumblesta tuonti säilyttää nyt tämän tilan.",
+            "Pääsytunnisteet palvelimittain (#870): palvelimen muokkausikkunassa lisäät tunnisteet, jotka palvelimen ylläpitäjä antaa, esimerkiksi moderaattorin roolia tai yksityistä kanavaa varten. Ne säilytetään järjestelmäsi suojatussa tallennustilassa, lähetetään jokaisessa yhdistämisessä ja näytetään sen jälkeen vain piilotettuina.",
+            "Paikallisten mykistysten unohtaminen käynnistyksessä (#872): uudella kytkimellä Mumcord tyhjentää kaikki paikalliset mykistykset kaikilta palvelimilta joka käynnistyksessä. Äänenvoimakkuudet, estetyt käyttäjät ja kaverit säilyvät. Oletuksena pois päältä.",
+            "Kun joku potkitaan tai asetetaan porttikieltoon, toimintaloki ja ilmoitukset kertovat nyt, kuka sen teki, eikä vain ”yhteys katkesi”.",
+            "Yksinkertaistettu kiina (简体中文) käyttöliittymän kielenä, kielenvalitsimessa ja ilmoitusalueen valikossa. Mumcord valitsee sen automaattisesti, kun järjestelmän kieli on kiina (Kiina, Singapore tai yksinkertaistettu kirjoitus). Kiitos zenggetothere käännöksestä (#933).",
+            "”Lähetä puhelimeesi…” kohdassa Tili ja identiteetti, tulevaa Android-sovellusta varten: Mumcord näyttää valitsemasi identiteetit ja halutessasi palvelinlistasi QR-koodeina, joihin kuuluu 8-numeroinen koodi, voimassa 2 minuuttia. Mitään ei lähetetä verkon kautta, eikä tallennettuja salasanoja ja kanavatunnisteita sisällytetä koskaan."
+          ]
+        },
+        {
+          "title": "Parannettu",
+          "items": [
+            "Näytönjako pitää kuvataajuutensa myös hitaammilla tietokoneilla: kuva muunnetaan kooderille yhdellä kertaa täyskokoisen kopion kautta kulkemisen sijaan. 1080p:nä jaettu 6144×3456-työpöytä vie noin 8 ms ruutua kohti 19 ms:n sijaan, ja kuva on sama tavu tavulta.",
+            "Wayland: ison näytön jakaminen vie paljon vähemmän prosessoritehoa, koska compositorin ruutuja ei enää kopioida kokonaan joka kerta.",
+            "FreeBSD: näytönjako lähettää noin 19 % enemmän ruutuja sekunnissa, ja lisäosien pelihaku tarvitsee noin 77 % vähemmän hakuja.",
+            "Kameran taustatehosteet (sumennus ja taustakuvat) tulevat nyt avoimen lähdekoodin bgmatte-kirjastosta, jota Mumcord-tiimi ylläpitää omassa repositoriossaan (#454). Ne näyttävät ja toimivat samalla tavalla.",
+            "Italian käännöksen tarkisti äidinkielinen puhuja (#291): englanniksi jääneet tekstit on käännetty ja termit ovat yhdenmukaisia."
+          ]
+        },
+        {
+          "title": "Korjattu",
+          "items": [
+            "Palvelimiin, jotka julkaisevat osoitteensa DNS SRV -tietueena, pääsee pelkällä verkkotunnuksella, kuten virallisessa asiakkaassa (#859). Ilman tietuetta Mumcord yhdistää porttiin 64738 kuten ennenkin.",
+            "Vierityspalkkeja ei enää piirretä valikoiden, ponnahdusikkunoiden ja dialogien päälle (#875): jokaisessa listassa on nyt ohut teeman värinen vierityspalkki sisällön vieressä, ei sen päällä.",
+            "Windows: näytönjako ei enää kaada Mumcordia sekunneissa (STATUS_HEAP_CORRUPTION, #931). Kaksi todennäköistä syytä on korjattu.",
+            "FreeBSD: näytönjaon katsominen ei enää pääty siihen, että Mumcord tapetaan muistin loppumisen vuoksi. Mumcord purkaa nyt jaetut näytöt ja kamerat itse, kiinteän muistibudjetin sisällä.",
+            "Raspberry Pi 4: ikkuna ei enää piirry rikkinäisinä raitoina Raspberry Pi OS:ssä, jossa on WebKitGTK 2.54.",
+            "Väärä salasana identiteettitiedostoa tuotaessa ilmoitetaan nyt sellaisena.",
+            "MUMCORD-teksti asennusskriptin yläreunassa on taas kohdakkain."
+          ]
+        },
+        {
+          "title": "Tietoturva",
+          "items": [
+            "Kohinanvaimennus (RNNoise) hylkää vaurioituneen tai manipuloidun kohinamallin latauksessa sen sijaan, että kaatuisi myöhemmin puhelun aikana.",
+            "Lisäosien ajoympäristö Wasmtime päivitetään versioon 50.0.2, mukana korjaukset kahdeksaan tietoturvailmoitukseen (RUSTSEC-2026-0566 – 0573), jotka lisäosa olisi voinut laukaista. Hiekkalaatikko ja lisäosien rajapinta pysyvät samoina.",
+            "Korjatut versiot kirjastoista url (RUSTSEC-2026-0592) ja cookie (RUSTSEC-2026-0594). Mumcordiin ne eivät käytännössä vaikuttaneet."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera ja näytönjako uudessa mediamuodossa, jokaiselle katsojalle suora tie tai relayn kautta, raportit Linuxin jumeista, FreeBSD asennusskriptissä ja paljon korjauksia.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Kaikki, mitä Mumble tekee",
-        "summary": "Versiolla 0.10.0 Mumcord kuroo kiinni sen, minkä virallinen asiakas on osannut jo pitkään: kanavan kuuntelu, puheluiden tallennus, viestien lukeminen ääneen, kolmansien osapuolten Mumble-lisäosat ja paikkaan perustuva ääni pois beetasta. Lisäksi mukavuutta pelaajille ja ylläpitäjille.",
+        "summary": "Mumcord kirii kiinni sen, minkä virallinen asiakas on tehnyt jo pitkään. 0.10.0 tuo alun: aina lähettäminen, pääsytunnisteet palvelimittain, paluu edelliselle kanavalle ja paikallisten mykistysten unohtaminen käynnistyksessä. 0.11.0 jatkaa kanavan kuuntelulla, puheluiden tallennuksella, viestien lukemisella ääneen, kolmansien osapuolten Mumble-lisäosilla ja paikallisella äänellä pois betasta.",
         "groups": [
           {
             "title": "Kuuntelu ja puhuminen",
@@ -4448,12 +4530,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Kanavan puheen kuuntelu liittymättä siihen",
-            "note": "Mumblen kanavakuuntelijat. Mumcord näyttää kuuntelijat jo nyt ja osaa kuunnella itse versiosta 0.10.0 alkaen."
+            "note": "Mumblen kanavakuuntelijat. Mumcord näyttää kuuntelijat jo nyt ja osaa kuunnella itse versiosta 0.11.0 alkaen."
           },
           {
             "id": "recording-conversations",
             "feature": "Keskustelujen tallennus",
-            "note": "Mumblessa on sisäänrakennettu monikanavatallennin. Mumcord saa tallennuksen versiossa 0.10.0."
+            "note": "Mumblessa on sisäänrakennettu monikanavatallennin. Mumcord saa tallennuksen versiossa 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Aina lähettäminen",
+            "note": "Mumblen ”Jatkuva”-tila, jota Mumcordissa kutsutaan ”Aina päällä” versiosta 0.10.0 lähtien."
           }
         ]
       },
@@ -4504,7 +4591,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Viestien tekstistä puheeksi -toiminto",
-            "note": "Mumcord saa tekstistä puheeksi -toiminnon versiossa 0.10.0."
+            "note": "Mumcord saa tekstistä puheeksi -toiminnon versiossa 0.11.0."
           }
         ]
       },
@@ -4639,6 +4726,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Ylläpitokomennot chatissa (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Pääsytunnisteet palvelimittain",
+            "note": "Mumcord säilyttää ne järjestelmäsi suojatussa tallennustilassa versiosta 0.10.0 lähtien."
           }
         ]
       },

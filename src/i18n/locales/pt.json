@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "O Mumcord funciona em FreeBSD 15 (amd64) como um .pkg que se instala com pkg add e se atualiza com pkg upgrade, com voz, chat, ficheiros, plugins, push-to-talk e partilha de ecrã sob X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Servidores pelo domínio",
+            "body": "Quando um servidor publica o endereço como registo DNS SRV, o domínio chega, como no cliente oficial. O Mumcord tenta os destinos indicados por ordem."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Tokens de acesso por servidor",
+            "body": "Adiciona os tokens que o dono de um servidor te dá, por exemplo para um papel de moderador ou um canal privado. Ficam guardados no armazenamento seguro do teu sistema, são enviados em cada ligação e depois só aparecem mascarados."
+          },
+          {
+            "id": "package-repository",
+            "title": "Repositório de pacotes para Linux e FreeBSD",
+            "body": "Um repositório assinado para APT, DNF, zypper, pacman e o pkg do FreeBSD: adicionas uma vez e todas as versões estáveis chegam com a atualização normal do sistema. O script de instalação pode configurá-lo, e a janela de atualização mostra então o comando certo."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Arrasta canais para os mover",
             "body": "Larga um canal sobre outro para o mover para lá com os subcanais e as pessoas, ou entre dois canais para mudar a ordem. Um novo canal pai pergunta primeiro e mostra o caminho antes e depois. Funciona com qualquer servidor Mumble padrão."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Esquecer os silenciamentos locais ao iniciar",
+            "body": "Se quiseres, cada arranque começa sem silenciamentos locais: o Mumcord limpa-os em todos os servidores, enquanto os volumes, os utilizadores bloqueados e os amigos ficam. Desligado por predefinição."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Voltar ao canal anterior",
+            "body": "Salta de volta para o canal onde estavas antes, por atalho ou pelo menu do servidor, mesmo quando alguém te moveu."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Câmara no painel do utilizador",
             "body": "Um botão de câmara junto a silenciar e ensurdecer abre a pré-visualização. Com a câmara ligada, fica vermelho e desliga-a de imediato, “Câmara ligada” aparece sob o teu nome e um emblema vermelho mostra-o na bandeja."
+          },
+          {
+            "id": "always-on",
+            "title": "Modo de fala “Sempre ligado”",
+            "body": "A par da ativação por voz e do push-to-talk, “Sempre ligado” envia o teu microfone o tempo todo, como o “Contínuo” do Mumble. Silenciares-te continua a parar o envio."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 idiomas, sem reiniciar",
-            "body": "Todos os 24 idiomas oficiais da UE, do búlgaro ao sueco, aplicam-se de imediato, incluindo o menu da área de notificação. Cada um aparece com o seu próprio nome. Traduzido pela equipa sem revisão por falantes nativos: correções são bem-vindas como issue. Utilização completa por teclado e leitor de ecrã incluída.",
+            "title": "25 idiomas, sem reiniciar",
+            "body": "Todos os 24 idiomas oficiais da UE, do búlgaro ao sueco, e desde a 0.10.0 o chinês simplificado aplicam-se de imediato, incluindo o menu da área de notificação. Cada um aparece com o seu próprio nome. O italiano e o chinês foram feitos ou revistos por falantes nativos, o resto foi traduzido pela equipa: correções são bem-vindas como issue. Utilização completa por teclado e leitor de ecrã incluída.",
             "alt": "Definições, secção do idioma da interface"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Um repositório de pacotes assinado para Linux e FreeBSD, o modo de fala “Sempre ligado”, tokens de acesso, voltar ao canal anterior, chinês e uma partilha de ecrã mais fluida.",
+      "summary": "A 0.10.0 leva o Mumcord para o teu gestor de pacotes: no Linux e no FreeBSD cada nova versão chega por um repositório assinado, com a atualização normal do sistema. Traz também coisas que o cliente oficial tem há muito: “Sempre ligado” como modo de fala, tokens de acesso por servidor e um caminho de volta ao canal anterior. O Mumcord fala agora chinês simplificado, a partilha de ecrã precisa de muito menos CPU e os servidores com um registo SRV entram-se só pelo domínio.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Repositório de pacotes para Linux e FreeBSD (#620): Debian, Ubuntu e Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) e FreeBSD 15.x (pkg) adicionam-no uma vez e depois recebem todas as versões estáveis com a atualização normal do sistema. Os pacotes e os metadados são assinados com uma chave própria do Mumcord, por isso um pacote alterado é rejeitado.",
+            "O script de instalação pergunta como instalar o Mumcord: a partir do repositório de pacotes (a predefinição onde o sistema o suporta), como pacote descarregado ou como AppImage. --method repo|package|appimage escolhe sem perguntar, e --uninstall remove também a configuração do repositório.",
+            "Quando o Mumcord veio do repositório de pacotes, a janela de atualização mostra o comando do gestor de pacotes em vez de apontar para a página da versão.",
+            "Voltar ao canal anterior (#871): por atalho ou pela nova entrada no menu do servidor, quer tenhas mudado tu ou alguém te tenha movido. Quando já não há canal anterior ou não podes entrar nele, um aviso di-lo.",
+            "“Sempre ligado” como terceiro modo de fala, a par da ativação por voz e do push-to-talk (#862), como o “Contínuo” do Mumble. Silenciar-te ou ensurdecer-te continua a parar o envio, e a importação do Mumble mantém agora este modo.",
+            "Tokens de acesso por servidor (#870): na janela de edição do servidor adicionas os tokens que o dono de um servidor te dá, por exemplo para um papel de moderador ou um canal privado. Ficam guardados no armazenamento seguro do teu sistema, são enviados em cada ligação e depois só aparecem mascarados.",
+            "Esquecer os silenciamentos locais ao iniciar (#872): com o novo interruptor, o Mumcord limpa todos os silenciamentos locais em todos os servidores a cada arranque. Os volumes, os utilizadores bloqueados e os amigos ficam. Desligado por predefinição.",
+            "Quando alguém é expulso ou banido, o registo de atividade e os avisos dizem agora por quem, em vez de só “desligado”.",
+            "Chinês simplificado (简体中文) como idioma da interface, no seletor de idioma e no menu da área de notificação. O Mumcord escolhe-o sozinho quando o idioma do sistema é chinês (China, Singapura ou escrita simplificada). Obrigado a zenggetothere pela tradução (#933).",
+            "“Enviar para o telemóvel…” em Conta e identidade, para a futura app Android: o Mumcord mostra as identidades que escolheres, e opcionalmente a tua lista de servidores, como códigos QR com um código de 8 dígitos, válido por 2 minutos. Nada vai pela rede, e as palavras-passe guardadas e os tokens de canal nunca são incluídos."
+          ]
+        },
+        {
+          "title": "Melhorado",
+          "items": [
+            "A partilha de ecrã mantém a taxa de imagens também em computadores mais lentos: a imagem é convertida para o codificador numa só passagem, em vez de por uma cópia em tamanho total. Um ambiente de trabalho de 6144×3456 partilhado a 1080p demora cerca de 8 ms por imagem em vez de 19 ms, e a imagem é a mesma, byte a byte.",
+            "Wayland: partilhar um ecrã grande custa muito menos CPU, porque as imagens do compositor já não são copiadas por inteiro de cada vez.",
+            "FreeBSD: a partilha de ecrã envia cerca de 19 % mais imagens por segundo, e a procura de jogos para plugins precisa de cerca de 77 % menos consultas.",
+            "Os efeitos de fundo da câmara (desfoque e imagens de fundo) vêm agora da biblioteca de código aberto bgmatte, que a equipa do Mumcord mantém no seu próprio repositório (#454). Têm o mesmo aspeto e comportamento.",
+            "A tradução para italiano foi revista por um falante nativo (#291): as cadeias que ainda estavam em inglês foram traduzidas e os termos são coerentes."
+          ]
+        },
+        {
+          "title": "Corrigido",
+          "items": [
+            "Os servidores que publicam o endereço como registo DNS SRV entram-se só com o domínio, como no cliente oficial (#859). Sem registo, o Mumcord liga-se à porta 64738 como antes.",
+            "As barras de deslocamento já não são desenhadas por cima de menus, popovers e diálogos (#875): cada lista tem agora uma barra fina nas cores do tema, ao lado do conteúdo em vez de por cima.",
+            "Windows: a partilha de ecrã já não faz o Mumcord falhar em segundos (STATUS_HEAP_CORRUPTION, #931). Duas causas prováveis foram corrigidas.",
+            "FreeBSD: ver uma partilha de ecrã já não acaba com o Mumcord morto por falta de memória. O Mumcord descodifica agora ali os ecrãs e câmaras partilhados, dentro de um orçamento de memória fixo.",
+            "Raspberry Pi 4: a janela já não é desenhada como riscas corrompidas no Raspberry Pi OS com WebKitGTK 2.54.",
+            "Uma palavra-passe errada ao importar um ficheiro de identidade passa a ser indicada como tal.",
+            "O letreiro MUMCORD no topo do script de instalação volta a ficar alinhado."
+          ]
+        },
+        {
+          "title": "Segurança",
+          "items": [
+            "A supressão de ruído (RNNoise) rejeita ao carregar um modelo de ruído danificado ou manipulado, em vez de falhar mais tarde durante uma chamada.",
+            "O runtime de plugins Wasmtime foi atualizado para a 50.0.2, com as correções de oito avisos de segurança (RUSTSEC-2026-0566 a 0573) que um plugin poderia ter provocado. A sandbox e a API de plugins mantêm-se iguais.",
+            "Versões corrigidas de url (RUSTSEC-2026-0592) e cookie (RUSTSEC-2026-0594). O Mumcord não foi afetado na prática."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Câmara e partilha de ecrã num novo formato de media, com caminho direto ou pelo relay para cada espectador, relatórios de bloqueios no Linux, FreeBSD no script de instalação e muitas correções.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Tudo o que o Mumble faz",
-        "summary": "Com a 0.10.0 o Mumcord apanha o que o cliente oficial faz há muito: ouvir um canal, gravar chamadas, ler mensagens em voz alta, plugins de terceiros para o Mumble e áudio posicional fora da beta. Mais conforto para jogadores e administradores.",
+        "summary": "O Mumcord apanha o que o cliente oficial faz há muito. A 0.10.0 traz o início: transmitir sempre, tokens de acesso por servidor, voltar ao canal anterior e esquecer os silenciamentos locais ao iniciar. A 0.11.0 segue com ouvir um canal, gravar chamadas, ler mensagens em voz alta, plugins de terceiros para o Mumble e áudio posicional fora da beta.",
         "groups": [
           {
             "title": "Ouvir e falar",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Ouvir a voz de um canal sem entrar",
-            "note": "O Mumble tem ouvintes de canal. O Mumcord já mostra os ouvintes e, com a 0.10.0, também consegue ouvir."
+            "note": "O Mumble tem ouvintes de canal. O Mumcord já mostra os ouvintes e, com a 0.11.0, também consegue ouvir."
           },
           {
             "id": "recording-conversations",
             "feature": "Gravar conversas",
-            "note": "O Mumble tem um gravador multicanal integrado. O Mumcord ganha gravação com a 0.10.0."
+            "note": "O Mumble tem um gravador multicanal integrado. O Mumcord ganha gravação com a 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Transmitir sempre",
+            "note": "O modo “Contínuo” do Mumble, chamado “Sempre ligado” no Mumcord desde a 0.10.0."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Texto para voz nas mensagens",
-            "note": "O Mumcord ganha texto para voz com a 0.10.0."
+            "note": "O Mumcord ganha texto para voz com a 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Comandos de administração no chat (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Tokens de acesso por servidor",
+            "note": "O Mumcord guarda-os no armazenamento seguro do teu sistema, desde a 0.10.0."
           }
         ]
       },

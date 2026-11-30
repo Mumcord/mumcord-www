@@ -680,11 +680,12 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic 4.2",
         title: "Alles, was Mumble kann",
         status: "now",
-        version: "0.10.0",
-        summary: "Mit 0.10.0 holt Mumcord auf, was der offizielle Client schon lange kann: einem Kanal zuhören, Gespräche aufnehmen, Nachrichten vorlesen, Mumble-Plugins von Dritten und Positional Audio ohne Beta. Dazu Komfort für Vielspieler und Admins.",
+        version: "0.11.0",
+        summary: "Mumcord holt auf, was der offizielle Client schon lange kann. 0.10.0 bringt den Anfang: dauerhaft senden, Zugangstokens je Server, zurück in den vorherigen Kanal und lokale Stummschaltungen beim Start vergessen. Mit 0.11.0 folgen einem Kanal zuhören, Gespräche aufnehmen, Nachrichten vorlesen, Mumble-Plugins von Dritten und Positional Audio ohne Beta.",
         groups: [
           {
             title: "Zuhören und Sprechen",
+            done: [1, 3, 4],
             items: [
               "Einem anderen Kanal zuhören, ohne ihn zu betreten, mit eigener Lautstärke je Kanal (#873, #863)",
               "Dauerhaft senden als eigener Sprachmodus (#862)",
@@ -710,6 +711,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Für Admins und Skripte",
+            done: [0],
             items: [
               "Zugangs-Tokens je Server verwalten (#870)",
               "Aktionen, die der Server festlegt, in den Menüs (#867)",
@@ -1409,11 +1411,12 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic 4.2",
         title: "Everything Mumble does",
         status: "now",
-        version: "0.10.0",
-        summary: "With 0.10.0 Mumcord catches up on what the official client has long done: listening to a channel, recording calls, reading messages aloud, third-party Mumble plugins and positional audio out of beta. Plus comfort for gamers and admins.",
+        version: "0.11.0",
+        summary: "Mumcord catches up on what the official client has long done. 0.10.0 brings the start: always transmit, access tokens per server, back to the previous channel and forgetting local mutes on start. 0.11.0 follows with listening to a channel, recording calls, reading messages aloud, third-party Mumble plugins and positional audio out of beta.",
         groups: [
           {
             title: "Listening and talking",
+            done: [1, 3, 4],
             items: [
               "Listen to another channel without joining it, with a volume per channel (#873, #863)",
               "Always transmit as a voice mode of its own (#862)",
@@ -1439,6 +1442,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "For admins and scripts",
+            done: [0],
             items: [
               "Manage access tokens per server (#870)",
               "Actions the server defines, in the menus (#867)",

@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord radi na FreeBSD-u 15 (amd64) kao .pkg koji se instalira naredbom pkg add i ažurira naredbom pkg upgrade, s glasom, chatom, datotekama, dodacima, push-to-talk i dijeljenjem zaslona pod X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Poslužitelji preko domene",
+            "body": "Kad poslužitelj svoju adresu objavljuje kao DNS SRV zapis, dovoljna je domena, kao u službenom klijentu. Mumcord isprobava navedene ciljeve redom."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Pristupni tokeni po poslužitelju",
+            "body": "Dodaj tokene koje ti da vlasnik poslužitelja, na primjer za ulogu moderatora ili privatni kanal. Čuvaju se u sigurnoj pohrani tvog sustava, šalju se pri svakom spajanju, a poslije se prikazuju samo maskirani."
+          },
+          {
+            "id": "package-repository",
+            "title": "Repozitorij paketa za Linux i FreeBSD",
+            "body": "Potpisani repozitorij za APT, DNF, zypper, pacman i FreeBSD-ov pkg: dodaš ga jednom, a svako stabilno izdanje stiže uobičajenim ažuriranjem sustava. Instalacijska skripta ga može postaviti, a dijalog za ažuriranje tada prikazuje odgovarajuću naredbu."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Premještaj kanala povlačenjem",
             "body": "Ispusti kanal na drugi da ga premjestiš tamo s podkanalima i ljudima, ili između dva kanala da promijeniš redoslijed. Novi nadređeni kanal prvo pita i prikazuje putanju prije i poslije. Radi sa svakim standardnim Mumble poslužiteljem."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Zaboravi lokalna utišavanja pri pokretanju",
+            "body": "Ako želiš, svako pokretanje počinje bez lokalnih utišavanja: Mumcord ih briše na svim poslužiteljima, a glasnoće, blokirani korisnici i prijatelji ostaju. Prema zadanim postavkama isključeno."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Povratak u prethodni kanal",
+            "body": "Skoči natrag u kanal u kojem si bio prije, tipkovničkim prečacem ili iz izbornika poslužitelja, čak i kad te je netko premjestio."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera u korisničkoj ploči",
             "body": "Gumb kamere pored utišavanja i gluhoće otvara pregled. Dok je kamera uključena, postaje crven i odmah je isključuje, pod tvojim imenom prikazuje se „Kamera uključena“, a crvena značka to pokazuje u traci sustava."
+          },
+          {
+            "id": "always-on",
+            "title": "Govorni način „Uvijek uključeno”",
+            "body": "Uz glasovnu aktivaciju i push-to-talk, „Uvijek uključeno” šalje tvoj mikrofon cijelo vrijeme, kao „Continuous” u Mumbleu. Utišavanje mikrofona i dalje prekida slanje."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 jezika, promjena bez ponovnog pokretanja",
-            "body": "Svih 24 službenih jezika EU-a, od bugarskog do švedskog, primjenjuju se odmah, uključujući izbornik u traci sustava. Svaki je naveden pod svojim imenom. Prevela ih je ekipa bez provjere izvornih govornika: ispravke su dobrodošle kao issue. Uz to dolazi potpuno korištenje tipkovnicom i čitačem zaslona.",
+            "title": "25 jezika, promjena bez ponovnog pokretanja",
+            "body": "Svih 24 službenih jezika EU-a, od bugarskog do švedskog, i od verzije 0.10.0 pojednostavljeni kineski primjenjuju se odmah, uključujući izbornik u traci sustava. Svaki je naveden pod svojim imenom. Talijanski i kineski napravili su ili pregledali izvorni govornici, ostale je preveo tim: ispravke su dobrodošle kao issue. Uz to dolazi potpuno korištenje tipkovnicom i čitačem zaslona.",
             "alt": "Postavke, odjeljak jezika sučelja"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Potpisani repozitorij paketa za Linux i FreeBSD, govorni način „Uvijek uključeno”, pristupni tokeni, povratak u prethodni kanal, kineski i glađe dijeljenje zaslona.",
+      "summary": "Verzija 0.10.0 donosi Mumcord u tvoj upravitelj paketa: na Linuxu i FreeBSD-u svako novo izdanje stiže iz potpisanog repozitorija s uobičajenim ažuriranjem sustava. Dodaje i stvari koje službeni klijent odavno ima: „Uvijek uključeno” kao govorni način, pristupne tokene po poslužitelju i put natrag u prethodni kanal. Mumcord sada govori pojednostavljeni kineski, dijeljenje zaslona treba puno manje procesora, a poslužitelju sa SRV zapisom možeš se pridružiti samo domenom.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Repozitorij paketa za Linux i FreeBSD (#620): Debian, Ubuntu i Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) i FreeBSD 15.x (pkg) dodaju ga jednom, a zatim svako stabilno izdanje dobivaju uobičajenim ažuriranjem sustava. Paketi i metapodaci potpisani su posebnim Mumcord ključem, pa se izmijenjen paket odbija.",
+            "Instalacijska skripta pita kako želiš instalirati Mumcord: iz repozitorija paketa (zadano gdje ga sustav podržava), kao preuzeti paket ili kao AppImage. --method repo|package|appimage bira bez pitanja, a --uninstall uklanja i postavke repozitorija.",
+            "Kad je Mumcord stigao iz repozitorija paketa, dijalog za ažuriranje prikazuje naredbu upravitelja paketa umjesto upućivanja na stranicu izdanja.",
+            "Povratak u prethodni kanal (#871): tipkovničkim prečacem ili iz novog stavka izbornika poslužitelja, bilo da si se premjestio sam ili te je netko premjestio. Kad prethodnog kanala više nema ili u njega ne smiješ ući, obavijest to kaže.",
+            "„Uvijek uključeno” kao treći govorni način uz glasovnu aktivaciju i push-to-talk (#862), kao „Continuous” u Mumbleu. Utišavanje mikrofona ili zvuka i dalje prekida slanje, a uvoz iz Mumblea sada zadržava ovaj način.",
+            "Pristupni tokeni po poslužitelju (#870): u dijalogu za uređivanje poslužitelja dodaješ tokene koje ti da vlasnik poslužitelja, na primjer za ulogu moderatora ili privatni kanal. Čuvaju se u sigurnoj pohrani tvog sustava, šalju se pri svakom spajanju, a poslije se prikazuju samo maskirani.",
+            "Zaboravi lokalna utišavanja pri pokretanju (#872): s novom sklopkom Mumcord pri svakom pokretanju briše sva lokalna utišavanja na svim poslužiteljima. Glasnoće, blokirani korisnici i prijatelji ostaju. Prema zadanim postavkama isključeno.",
+            "Kad je netko izbačen ili banan, zapisnik aktivnosti i obavijesti sada kažu tko je to napravio, umjesto samo „odspojen”.",
+            "Pojednostavljeni kineski (简体中文) kao jezik sučelja, u odabiru jezika i izborniku u traci sustava. Mumcord ga bira automatski kad je jezik sustava kineski (Kina, Singapur ili pojednostavljeno pismo). Hvala zenggetothere na prijevodu (#933).",
+            "„Pošalji na telefon…” u Račun i identitet, za nadolazeću Android aplikaciju: Mumcord prikazuje identitete koje odabereš, a po želji i tvoj popis poslužitelja, kao QR kodove s 8-znamenkastim kodom, koji vrijedi 2 minute. Ništa ne ide preko mreže, a spremljene lozinke i tokeni kanala nikad nisu uključeni."
+          ]
+        },
+        {
+          "title": "Poboljšano",
+          "items": [
+            "Dijeljenje zaslona drži broj sličica u sekundi i na sporijim računalima: slika se za enkoder pretvara u jednom prolazu umjesto preko kopije pune veličine. Desktop od 6144×3456 podijeljen u 1080p traje oko 8 ms po sličici umjesto 19 ms, a slika je ista, bajt po bajt.",
+            "Wayland: dijeljenje velikog zaslona troši puno manje procesora jer se sličice kompozitora više ne kopiraju u cijelosti svaki put.",
+            "FreeBSD: dijeljenje zaslona šalje oko 19 % više sličica u sekundi, a skeniranje igara za dodatke treba oko 77 % manje upita.",
+            "Efekti pozadine kamere (zamućenje i slike pozadine) sada dolaze iz otvorene biblioteke bgmatte, koju Mumcord tim održava u vlastitom repozitoriju (#454). Izgledaju i ponašaju se isto.",
+            "Talijanski prijevod pregledao je izvorni govornik (#291): preostali engleski nizovi su prevedeni, a pojmovi usklađeni."
+          ]
+        },
+        {
+          "title": "Popravljeno",
+          "items": [
+            "Poslužitelju koji svoju adresu objavljuje kao DNS SRV zapis možeš se pridružiti samo domenom, kao u službenom klijentu (#859). Bez zapisa Mumcord se spaja na port 64738 kao i prije.",
+            "Trake za pomicanje više se ne crtaju preko izbornika, skočnih prozora i dijaloga (#875): svaki popis sada ima tanku traku u bojama teme, pokraj sadržaja umjesto preko njega.",
+            "Windows: dijeljenje zaslona više ne ruši Mumcord u roku od nekoliko sekundi (STATUS_HEAP_CORRUPTION, #931). Popravljena su dva vjerojatna uzroka.",
+            "FreeBSD: gledanje dijeljenog zaslona više ne završava tako da Mumcord bude ubijen zbog nedostatka memorije. Mumcord ondje sada sam dekodira dijeljene zaslone i kamere, unutar fiksnog proračuna memorije.",
+            "Raspberry Pi 4: prozor se više ne prikazuje kao oštećene pruge na Raspberry Pi OS-u s WebKitGTK 2.54.",
+            "Pogrešna lozinka pri uvozu datoteke identiteta sada se prijavljuje kao takva.",
+            "Natpis MUMCORD na vrhu instalacijske skripte opet je poravnat."
+          ]
+        },
+        {
+          "title": "Sigurnost",
+          "items": [
+            "Suzbijanje šuma (RNNoise) pri učitavanju odbija oštećen ili izmanipuliran model šuma, umjesto da kasnije sruši program usred poziva.",
+            "Okruženje za dodatke Wasmtime ažurirano je na 50.0.2, s popravcima za osam sigurnosnih upozorenja (RUSTSEC-2026-0566 do 0573) koja je mogao izazvati neki dodatak. Sandbox i API za dodatke ostaju isti.",
+            "Zakrpane verzije biblioteka url (RUSTSEC-2026-0592) i cookie (RUSTSEC-2026-0594). Mumcord praktički nije bio pogođen."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera i dijeljenje zaslona u novom medijskom formatu s izravnim putem ili putem releja za svakog gledatelja, izvješća o zamrzavanju na Linuxu, FreeBSD u instalacijskoj skripti i mnogo ispravaka.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Sve što Mumble radi",
-        "summary": "S verzijom 0.10.0 Mumcord sustiže ono što službeni klijent odavno radi: slušanje kanala, snimanje poziva, čitanje poruka naglas, Mumble dodaci trećih strana i pozicijski zvuk izvan bete. Uz to udobnost za igrače i administratore.",
+        "summary": "Mumcord sustiže ono što službeni klijent odavno radi. Verzija 0.10.0 donosi početak: uvijek odašiljanje, pristupni tokeni po poslužitelju, povratak u prethodni kanal i zaboravljanje lokalnih utišavanja pri pokretanju. Verzija 0.11.0 slijedi sa slušanjem kanala, snimanjem poziva, čitanjem poruka naglas, Mumble dodacima trećih strana i pozicijskim zvukom izvan bete.",
         "groups": [
           {
             "title": "Slušanje i govor",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Slušanje glasa kanala bez ulaska u njega",
-            "note": "Mumbleovi slušatelji kanala. Mumcord već prikazuje slušatelje, a s 0.10.0 i sam može slušati."
+            "note": "Mumbleovi slušatelji kanala. Mumcord već prikazuje slušatelje, a s 0.11.0 i sam može slušati."
           },
           {
             "id": "recording-conversations",
             "feature": "Snimanje razgovora",
-            "note": "Mumble ima ugrađeni višekanalni snimač. Mumcord dobiva snimanje s 0.10.0."
+            "note": "Mumble ima ugrađeni višekanalni snimač. Mumcord dobiva snimanje s 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Uvijek odašiljanje",
+            "note": "Mumbleov način „Continuous”, u Mumcordu od verzije 0.10.0 zvan „Uvijek uključeno”."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Pretvaranje poruka u govor",
-            "note": "Mumcord dobiva pretvaranje teksta u govor s 0.10.0."
+            "note": "Mumcord dobiva pretvaranje teksta u govor s 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Admin naredbe u chatu (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Pristupni tokeni po poslužitelju",
+            "note": "Mumcord ih čuva u sigurnoj pohrani tvog sustava, od verzije 0.10.0."
           }
         ]
       },

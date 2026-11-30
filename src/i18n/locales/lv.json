@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord darbojas uz FreeBSD 15 (amd64) kā .pkg, ko instalē ar pkg add un atjaunina ar pkg upgrade, ar balsi, tērzēšanu, failiem, spraudņiem, push-to-talk un ekrāna kopīgošanu zem X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Serveri pēc domēna",
+            "body": "Ja serveris savu adresi publicē kā DNS SRV ierakstu, pietiek ar domēnu, kā oficiālajā klientā. Mumcord izmēģina norādītos mērķus pēc kārtas."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Piekļuves marķieri katram serverim",
+            "body": "Pievieno marķierus, ko dod servera īpašnieks, piemēram, moderatora lomai vai privātam kanālam. Tie tiek glabāti tavas sistēmas drošajā krātuvē, tiek sūtīti katrā savienojumā un pēc tam redzami tikai maskēti."
+          },
+          {
+            "id": "package-repository",
+            "title": "Pakotņu krātuve Linux un FreeBSD",
+            "body": "Parakstīta krātuve APT, DNF, zypper, pacman un FreeBSD pkg: pievieno vienreiz, un katrs stabilais laidiens nāk ar parasto sistēmas atjauninājumu. Instalēšanas skripts to var iestatīt, un atjaunināšanas dialoglodziņš tad rāda atbilstošo komandu."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Pārvieto kanālus ar vilkšanu",
             "body": "Nomet kanālu uz citu, lai to pārvietotu turp kopā ar apakškanāliem un cilvēkiem, vai starp diviem kanāliem, lai mainītu secību. Jauns vecākkanāls vispirms jautā un parāda ceļu pirms un pēc. Darbojas ar katru standarta Mumble serveri."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Aizmirst vietējos apklusinājumus startējot",
+            "body": "Ja vēlies, katrs starts sākas bez vietējiem apklusinājumiem: Mumcord tos notīra visos serveros, bet skaļumi, bloķētie lietotāji un draugi paliek. Pēc noklusējuma izslēgts."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Atpakaļ uz iepriekšējo kanālu",
+            "body": "Atgriezies kanālā, kurā biji iepriekš, ar īsinājumtaustiņu vai no servera izvēlnes, pat ja kāds tevi pārcēla."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera lietotāja panelī",
             "body": "Kameras poga blakus izslēgšanai un apklusināšanai atver priekšskatījumu. Kamēr kamera ir ieslēgta, poga kļūst sarkana un uzreiz to izslēdz, zem tava vārda redzams „Kamera ieslēgta”, un sarkana nozīmīte to rāda arī teknē."
+          },
+          {
+            "id": "always-on",
+            "title": "Runāšanas režīms „Vienmēr ieslēgts”",
+            "body": "Līdzās balss aktivizācijai un push-to-talk „Vienmēr ieslēgts” sūta tavu mikrofonu visu laiku, kā Mumble „Continuous”. Izslēdzot sev mikrofonu, sūtīšana tāpat apstājas."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 valodas, maināmas bez restartēšanas",
-            "body": "Visas 24 ES oficiālās valodas, no bulgāru līdz zviedru, stājas spēkā uzreiz, ieskaitot paplātes izvēlni. Katra norādīta ar savu nosaukumu. Komanda tulkojusi bez dzimtās valodas runātāju pārbaudes: labojumi ir laipni gaidīti kā issue. Pilna tastatūras un ekrāna lasītāja lietošana ir iekļauta.",
+            "title": "25 valodas, maināmas bez restartēšanas",
+            "body": "Visas 24 ES oficiālās valodas, no bulgāru līdz zviedru, un kopš 0.10.0 arī vienkāršotā ķīniešu valoda stājas spēkā uzreiz, ieskaitot paplātes izvēlni. Katra norādīta ar savu nosaukumu. Itāļu un ķīniešu valodu veica vai pārskatīja dzimtās valodas runātāji, pārējās tulkojusi komanda: labojumi ir laipni gaidīti kā issue. Pilnībā var lietot tastatūru un ekrāna lasītāju.",
             "alt": "Iestatījumi, saskarnes valodas sadaļa"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Parakstīta pakotņu krātuve Linux un FreeBSD, runāšanas režīms „Vienmēr ieslēgts”, piekļuves marķieri, atpakaļ uz iepriekšējo kanālu, ķīniešu valoda un vienmērīgāka ekrāna kopīgošana.",
+      "summary": "0.10.0 ienes Mumcord tavā pakotņu pārvaldniekā: Linux un FreeBSD katrs jauns laidiens nāk caur parakstītu krātuvi ar parasto sistēmas atjauninājumu. Tas pievieno arī to, kas oficiālajam klientam ir jau sen: „Vienmēr ieslēgts” kā runāšanas režīmu, piekļuves marķierus katram serverim un ceļu atpakaļ uz iepriekšējo kanālu. Mumcord tagad runā vienkāršotajā ķīniešu valodā, ekrāna kopīgošanai vajag daudz mazāk procesora, un serveriem ar SRV ierakstu var pievienoties pēc to domēna.",
+      "groups": [
+        {
+          "title": "Jaunumi",
+          "items": [
+            "Pakotņu krātuve Linux un FreeBSD (#620): Debian, Ubuntu un Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) un FreeBSD 15.x (pkg) to pievieno vienreiz un pēc tam saņem katru stabilo laidienu ar parasto sistēmas atjauninājumu. Pakotnes un metadati ir parakstīti ar īpašu Mumcord atslēgu, tāpēc izmainīta pakotne tiek noraidīta.",
+            "Instalēšanas skripts pajautā, kā instalēt Mumcord: no pakotņu krātuves (noklusējums tur, kur sistēma to atbalsta), kā lejupielādētu pakotni vai kā AppImage. --method repo|package|appimage izvēlas bez jautāšanas, un --uninstall noņem arī krātuves iestatījumus.",
+            "Ja Mumcord nācis no pakotņu krātuves, atjaunināšanas dialoglodziņš rāda pakotņu pārvaldnieka komandu, nevis norāda uz laidiena lapu.",
+            "Atpakaļ uz iepriekšējo kanālu (#871): ar īsinājumtaustiņu vai no jaunā servera izvēlnes ieraksta, vai nu tu pats pārgāji, vai kāds tevi pārcēla. Ja iepriekšējā kanāla vairs nav vai tu tajā nedrīksti ieiet, paziņojums to pasaka.",
+            "„Vienmēr ieslēgts” kā trešais runāšanas režīms līdzās balss aktivizācijai un push-to-talk (#862), kā Mumble „Continuous”. Izslēdzot sev mikrofonu vai skaņu, sūtīšana tāpat apstājas, un importēšana no Mumble tagad saglabā šo režīmu.",
+            "Piekļuves marķieri katram serverim (#870): servera rediģēšanas dialoglodziņā pievieno marķierus, ko dod servera īpašnieks, piemēram, moderatora lomai vai privātam kanālam. Tie tiek glabāti tavas sistēmas drošajā krātuvē, tiek sūtīti katrā savienojumā un pēc tam redzami tikai maskēti.",
+            "Aizmirst vietējos apklusinājumus startējot (#872): ar jauno slēdzi Mumcord katrā startā notīra visus vietējos apklusinājumus visos serveros. Skaļumi, bloķētie lietotāji un draugi paliek. Pēc noklusējuma izslēgts.",
+            "Kad kāds tiek izmests vai nobanots, aktivitāšu žurnāls un paziņojumi tagad norāda, kas to izdarīja, nevis tikai „atvienojās”.",
+            "Vienkāršotā ķīniešu valoda (简体中文) kā saskarnes valoda, valodu izvēlnē un paplātes izvēlnē. Mumcord to izvēlas automātiski, ja sistēmas valoda ir ķīniešu (Ķīna, Singapūra vai vienkāršotā rakstība). Paldies zenggetothere par tulkojumu (#933).",
+            "„Sūtīt uz tālruni…” sadaļā Konts un identitāte topošajai Android lietotnei: Mumcord parāda tevis izvēlētās identitātes un, ja vēlies, serveru sarakstu kā QR kodus ar 8 ciparu kodu, kas derīgs 2 minūtes. Nekas netiek sūtīts pa tīklu, un saglabātās paroles un kanālu marķieri nekad netiek iekļauti."
+          ]
+        },
+        {
+          "title": "Uzlabojumi",
+          "items": [
+            "Ekrāna kopīgošana notur kadru ātrumu arī lēnākos datoros: attēls kodētājam tiek pārveidots vienā piegājienā, nevis caur pilna izmēra kopiju. 6144×3456 darbvirsma, kas kopīgota 1080p, aizņem apmēram 8 ms uz kadru, nevis 19 ms, un attēls ir tāds pats, baitu pa baitam.",
+            "Wayland: lielā ekrāna kopīgošana prasa daudz mazāk procesora, jo kompozitora kadri vairs netiek katru reizi pilnībā kopēti.",
+            "FreeBSD: ekrāna kopīgošana sūta apmēram 19 % vairāk kadru sekundē, un spēļu meklēšanai spraudņiem vajag apmēram 77 % mazāk pārbaužu.",
+            "Kameras fona efekti (izpludināšana un fona attēli) tagad nāk no atvērtā koda bibliotēkas bgmatte, ko Mumcord komanda uztur savā krātuvē (#454). Tie izskatās un darbojas tāpat.",
+            "Itāļu tulkojumu pārskatīja dzimtās valodas runātājs (#291): atlikušās angļu virknes ir iztulkotas un termini ir konsekventi."
+          ]
+        },
+        {
+          "title": "Labots",
+          "items": [
+            "Serveriem, kas savu adresi publicē kā DNS SRV ierakstu, var pievienoties tikai ar domēnu, kā oficiālajā klientā (#859). Bez ieraksta Mumcord savienojas ar portu 64738 kā iepriekš.",
+            "Ritjoslas vairs netiek zīmētas virs izvēlnēm, uznirstošajiem logiem un dialoglodziņiem (#875): katram sarakstam tagad ir šaura ritjosla tēmas krāsās, blakus saturam, nevis virs tā.",
+            "Windows: ekrāna kopīgošana vairs nekrāš Mumcord dažu sekunžu laikā (STATUS_HEAP_CORRUPTION, #931). Divi iespējamie iemesli ir novērsti.",
+            "FreeBSD: skatoties ekrāna kopīgošanu, Mumcord vairs netiek nogalināts atmiņas trūkuma dēļ. Mumcord tur tagad pats dekodē kopīgotos ekrānus un kameras, ievērojot noteiktu atmiņas budžetu.",
+            "Raspberry Pi 4: logs Raspberry Pi OS ar WebKitGTK 2.54 vairs netiek zīmēts kā bojātas joslas.",
+            "Nepareiza parole, importējot identitātes failu, tagad tiek paziņota kā tāda.",
+            "MUMCORD burti instalēšanas skripta augšā atkal ir izlīdzināti."
+          ]
+        },
+        {
+          "title": "Drošība",
+          "items": [
+            "Trokšņu slāpēšana (RNNoise) ielādējot noraida bojātu vai manipulētu trokšņu modeli, nevis vēlāk sarunas laikā avarē.",
+            "Spraudņu izpildes vide Wasmtime ir atjaunināta uz 50.0.2 ar labojumiem astoņiem drošības ziņojumiem (RUSTSEC-2026-0566 līdz 0573), ko spraudnis varēja izraisīt. Smilškaste un spraudņu API paliek tie paši.",
+            "Salabotas url (RUSTSEC-2026-0592) un cookie (RUSTSEC-2026-0594) versijas. Mumcord praktiski netika ietekmēts."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera un ekrāna kopīgošana jaunā multivides formātā, katram skatītājam tiešā vai relay ceļā, ziņojumi par uzkāršanos Linux sistēmā, FreeBSD instalēšanas skriptā un daudz labojumu.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Viss, ko dara Mumble",
-        "summary": "Ar 0.10.0 Mumcord panāk to, ko oficiālais klients jau sen prot: kanāla klausīšanos, zvanu ierakstīšanu, ziņu nolasīšanu skaļi, trešo pušu Mumble spraudņus un pozicionālo skaņu bez beta. Turklāt ērtības spēlētājiem un administratoriem.",
+        "summary": "Mumcord panāk to, ko oficiālais klients jau sen dara. 0.10.0 ienes sākumu: vienmēr pārraidīt, piekļuves marķieri katram serverim, atpakaļ uz iepriekšējo kanālu un vietējo apklusinājumu aizmiršanu startējot. 0.11.0 seko ar kanāla klausīšanos, sarunu ierakstīšanu, ziņu nolasīšanu skaļi, trešo pušu Mumble spraudņiem un pozicionālo audio ārpus beta.",
         "groups": [
           {
             "title": "Klausīšanās un runāšana",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Kanāla balss klausīšanās, neiejot tajā",
-            "note": "Mumble kanāla klausītāji. Mumcord klausītājus jau rāda, un ar 0.10.0 pats arī var klausīties."
+            "note": "Mumble kanāla klausītāji. Mumcord klausītājus jau rāda, un ar 0.11.0 pats arī var klausīties."
           },
           {
             "id": "recording-conversations",
             "feature": "Sarunu ierakstīšana",
-            "note": "Mumble ir iebūvēts daudzkanālu ierakstītājs. Mumcord ierakstīšanu iegūs ar 0.10.0."
+            "note": "Mumble ir iebūvēts daudzkanālu ierakstītājs. Mumcord ierakstīšanu iegūs ar 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Vienmēr pārraidīt",
+            "note": "Mumble režīms „Continuous”, Mumcord kopš 0.10.0 saukts „Vienmēr ieslēgts”."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Ziņu pārvēršana runā",
-            "note": "Mumcord ziņu pārvēršanu runā iegūs ar 0.10.0."
+            "note": "Mumcord ziņu pārvēršanu runā iegūs ar 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Administratora komandas tērzēšanā (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Piekļuves marķieri katram serverim",
+            "note": "Mumcord tos glabā tavas sistēmas drošajā krātuvē, kopš 0.10.0."
           }
         ]
       },

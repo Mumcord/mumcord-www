@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord beží na FreeBSD 15 (amd64) ako balík .pkg, ktorý sa inštaluje pomocou pkg add a aktualizuje pomocou pkg upgrade, s hlasom, chatom, súbormi, pluginmi, push-to-talk a zdieľaním obrazovky pod X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Servery podľa domény",
+            "body": "Keď server zverejňuje adresu ako záznam DNS SRV, stačí doména, ako v oficiálnom klientovi. Mumcord skúša uvedené ciele postupne."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Prístupové tokeny pre každý server",
+            "body": "Pridaj tokeny, ktoré ti dá vlastník servera, napríklad pre rolu moderátora alebo súkromný kanál. Ukladajú sa do bezpečného úložiska tvojho systému, posielajú sa pri každom pripojení a potom sa zobrazujú len zamaskované."
+          },
+          {
+            "id": "package-repository",
+            "title": "Repozitár balíkov pre Linux a FreeBSD",
+            "body": "Podpísaný repozitár pre APT, DNF, zypper, pacman a pkg z FreeBSD: pridáš ho raz a každé stabilné vydanie príde s bežnou aktualizáciou systému. Inštalačný skript ho vie nastaviť a okno aktualizácie potom ukáže zodpovedajúci príkaz."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Kanály presúvaj ťahaním",
             "body": "Pusť kanál na iný, aby sa tam presunul s podkanálmi a ľuďmi, alebo medzi dva kanály, aby sa zmenilo poradie. Nový nadradený kanál sa najprv pýta a ukáže cestu pred zmenou a po nej. Funguje s každým štandardným serverom Mumble."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Zabudnutie lokálnych stlmení pri štarte",
+            "body": "Ak chceš, každý štart začne bez lokálnych stlmení: Mumcord ich vymaže na všetkých serveroch, kým hlasitosti, blokovaní používatelia a priatelia zostanú. Predvolene vypnuté."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Späť do predchádzajúceho kanála",
+            "body": "Skoč späť do kanála, v ktorom si bol predtým, klávesovou skratkou alebo z ponuky servera, aj keď ťa niekto presunul."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera v paneli používateľa",
             "body": "Tlačidlo kamery vedľa stlmenia mikrofónu a zvuku otvorí náhľad. Kým kamera beží, zčervenie a jedným kliknutím ju vypne, pod tvojím menom sa zobrazí „Kamera zapnutá“ a červená značka to ukazuje aj v oznamovacej oblasti."
+          },
+          {
+            "id": "always-on",
+            "title": "Hovorový režim „Vždy zapnuté“",
+            "body": "Vedľa aktivácie hlasom a push-to-talk „Vždy zapnuté“ posiela tvoj mikrofón stále, ako „Nepretržite“ v Mumble. Stlmenie seba samého stále zastaví vysielanie."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 jazykov, prepínanie bez reštartu",
-            "body": "Všetkých 24 úradných jazykov EÚ, od bulharčiny po švédčinu, sa uplatní okamžite, vrátane menu v systémovej lište. Každý jazyk je uvedený pod vlastným menom. Preložené tímom bez kontroly rodenými hovorcami: opravy sú vítané ako issue. Plné ovládanie klávesnicou aj čítačkou obrazovky je samozrejmosť.",
+            "title": "25 jazykov, prepínanie bez reštartu",
+            "body": "Všetkých 24 úradných jazykov EÚ, od bulharčiny po švédčinu, a od 0.10.0 aj zjednodušená čínština sa uplatní okamžite, vrátane menu v systémovej lište. Každý jazyk je uvedený pod vlastným menom. Taliančinu a čínštinu urobili alebo skontrolovali rodení hovorcovia, zvyšok preložil tím: opravy sú vítané ako issue. Plné ovládanie klávesnicou aj čítačkou obrazovky je samozrejmosť.",
             "alt": "Nastavenia, sekcia jazyka rozhrania"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Podpísaný repozitár balíkov pre Linux a FreeBSD, hovorový režim „Vždy zapnuté“, prístupové tokeny, späť do predchádzajúceho kanála, čínština a plynulejšie zdieľanie obrazovky.",
+      "summary": "Verzia 0.10.0 prináša Mumcord do tvojho správcu balíkov: na Linuxe a FreeBSD každé nové vydanie prichádza cez podpísaný repozitár s bežnou aktualizáciou systému. Pridáva aj veci, ktoré oficiálny klient má už dlho: „Vždy zapnuté“ ako hovorový režim, prístupové tokeny pre každý server a cestu späť do predchádzajúceho kanála. Mumcord teraz hovorí zjednodušenou čínštinou, zdieľanie obrazovky potrebuje oveľa menej procesora a na servery so záznamom SRV sa dá pripojiť len cez doménu.",
+      "groups": [
+        {
+          "title": "Nové",
+          "items": [
+            "Repozitár balíkov pre Linux a FreeBSD (#620): Debian, Ubuntu a Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) a FreeBSD 15.x (pkg) ho pridajú raz a potom dostávajú každé stabilné vydanie s bežnou aktualizáciou systému. Balíky a metadáta sú podpísané vyhradeným kľúčom Mumcordu, takže zmenený balík sa odmietne.",
+            "Inštalačný skript sa opýta, ako Mumcord nainštalovať: z repozitára balíkov (predvolené, kde ho systém podporuje), ako stiahnutý balík alebo ako AppImage. --method repo|package|appimage vyberie bez pýtania a --uninstall odstráni aj nastavenie repozitára.",
+            "Keď Mumcord pochádza z repozitára balíkov, okno aktualizácie ukáže príkaz správcu balíkov namiesto odkazu na stránku vydania.",
+            "Späť do predchádzajúceho kanála (#871): klávesovou skratkou alebo z novej položky v ponuke servera, či už si kanál zmenil ty, alebo ťa niekto presunul. Keď predchádzajúci kanál už neexistuje alebo doň nesmieš vstúpiť, oznámi to upozornenie.",
+            "„Vždy zapnuté“ ako tretí hovorový režim vedľa aktivácie hlasom a push-to-talk (#862), ako „Nepretržite“ v Mumble. Stlmenie alebo ohluchnutie seba samého stále zastaví vysielanie a import z Mumble teraz tento režim zachová.",
+            "Prístupové tokeny pre každý server (#870): v dialógu úpravy servera pridáš tokeny, ktoré ti dá vlastník servera, napríklad pre rolu moderátora alebo súkromný kanál. Ukladajú sa do bezpečného úložiska tvojho systému, posielajú sa pri každom pripojení a potom sa zobrazujú len zamaskované.",
+            "Zabudnutie lokálnych stlmení pri štarte (#872): s novým prepínačom Mumcord pri každom spustení vymaže všetky lokálne stlmenia na všetkých serveroch. Hlasitosti, blokovaní používatelia a priatelia zostanú. Predvolene vypnuté.",
+            "Keď niekoho vyhodia alebo zabanujú, denník aktivity a upozornenia teraz uvádzajú, kto to urobil, namiesto samotného „odpojený“.",
+            "Zjednodušená čínština (简体中文) ako jazyk rozhrania, vo výbere jazyka aj v ponuke v systémovej lište. Mumcord ju vyberie sám, keď je jazyk systému čínsky (Čína, Singapur alebo zjednodušené písmo). Vďaka zenggetothere za preklad (#933).",
+            "„Odoslať do telefónu…“ v časti Účet a identita, pre pripravovanú aplikáciu pre Android: Mumcord zobrazí identity, ktoré vyberieš, a voliteľne aj tvoj zoznam serverov ako QR kódy s 8-miestnym kódom platným 2 minúty. Nič nejde cez sieť a uložené heslá ani tokeny kanálov sa nikdy nezahrnú."
+          ]
+        },
+        {
+          "title": "Vylepšené",
+          "items": [
+            "Zdieľanie obrazovky drží snímkovú frekvenciu aj na pomalších počítačoch: obraz sa pre kodér konvertuje v jednom prechode namiesto cez kópiu v plnej veľkosti. Plocha 6144×3456 zdieľaná v 1080p trvá približne 8 ms na snímku namiesto 19 ms a obraz je rovnaký, bajt po bajte.",
+            "Wayland: zdieľanie veľkej obrazovky stojí oveľa menej procesora, pretože snímky kompozitora sa už nekopírujú vždy celé.",
+            "FreeBSD: zdieľanie obrazovky posiela približne o 19 % viac snímok za sekundu a skenovanie hier pre pluginy potrebuje približne o 77 % menej vyhľadávaní.",
+            "Efekty pozadia kamery (rozostrenie a obrázky na pozadí) teraz pochádzajú z open-source knižnice bgmatte, ktorú tím Mumcordu udržiava vo vlastnom repozitári (#454). Vyzerajú a správajú sa rovnako.",
+            "Taliansky preklad skontroloval rodený hovorca (#291): zostávajúce anglické reťazce sú preložené a pojmy sú jednotné."
+          ]
+        },
+        {
+          "title": "Opravené",
+          "items": [
+            "Na servery, ktoré zverejňujú adresu ako záznam DNS SRV, sa dá pripojiť len cez doménu, ako v oficiálnom klientovi (#859). Bez záznamu sa Mumcord pripája na porte 64738 ako doteraz.",
+            "Posuvníky sa už nekreslia cez ponuky, popovery a dialógy (#875): každý zoznam má teraz tenký posuvník vo farbách témy, vedľa obsahu namiesto cez neho.",
+            "Windows: zdieľanie obrazovky už nezhodí Mumcord do pár sekúnd (STATUS_HEAP_CORRUPTION, #931). Opravené sú dve pravdepodobné príčiny.",
+            "FreeBSD: sledovanie zdieľanej obrazovky už nekončí tým, že Mumcord je zabitý pre nedostatok pamäte. Mumcord tam teraz zdieľané obrazovky a kamery dekóduje sám, v pevnom pamäťovom rozpočte.",
+            "Raspberry Pi 4: okno sa už nevykresľuje ako poškodené pruhy na Raspberry Pi OS s WebKitGTK 2.54.",
+            "Nesprávne heslo pri importe súboru identity sa teraz hlási ako také.",
+            "Nápis MUMCORD na vrchu inštalačného skriptu je opäť zarovnaný."
+          ]
+        },
+        {
+          "title": "Bezpečnosť",
+          "items": [
+            "Potlačenie šumu (RNNoise) pri načítaní odmietne poškodený alebo zmanipulovaný model šumu namiesto toho, aby neskôr počas hovoru spadlo.",
+            "Runtime pluginov Wasmtime je aktualizovaný na 50.0.2 s opravami ôsmich bezpečnostných upozornení (RUSTSEC-2026-0566 až 0573), ktoré mohol vyvolať plugin. Sandbox a plugin API zostávajú rovnaké.",
+            "Opravené verzie url (RUSTSEC-2026-0592) a cookie (RUSTSEC-2026-0594). Mumcord sa to prakticky netýkalo."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera a zdieľanie obrazovky v novom mediálnom formáte s priamou alebo relay cestou pre každého diváka, správy o zaseknutiach na Linuxe, FreeBSD v inštalačnom skripte a veľa opráv.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Všetko, čo vie Mumble",
-        "summary": "S verziou 0.10.0 Mumcord dobieha to, čo oficiálny klient vie už dlho: počúvanie kanála, nahrávanie hovorov, čítanie správ nahlas, pluginy Mumble od tretích strán a pozičný zvuk mimo bety. K tomu pohodlie pre hráčov a správcov.",
+        "summary": "Mumcord dobieha to, čo oficiálny klient robí už dlho. Verzia 0.10.0 prináša začiatok: vždy vysielať, prístupové tokeny pre každý server, späť do predchádzajúceho kanála a zabudnutie lokálnych stlmení pri štarte. Verzia 0.11.0 nasleduje s počúvaním kanála, nahrávaním hovorov, čítaním správ nahlas, pluginmi Mumble od tretích strán a pozičným zvukom mimo bety.",
         "groups": [
           {
             "title": "Počúvanie a rozprávanie",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Počúvanie hlasu kanála bez pripojenia doň",
-            "note": "Mumble má poslucháčov kanála. Mumcord poslucháčov už zobrazuje a s verziou 0.10.0 vie aj sám počúvať."
+            "note": "Mumble má poslucháčov kanála. Mumcord poslucháčov už zobrazuje a s verziou 0.11.0 vie aj sám počúvať."
           },
           {
             "id": "recording-conversations",
             "feature": "Nahrávanie rozhovorov",
-            "note": "Mumble má vstavaný viackanálový rekordér. Mumcord získa nahrávanie vo verzii 0.10.0."
+            "note": "Mumble má vstavaný viackanálový rekordér. Mumcord získa nahrávanie vo verzii 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Vždy vysielať",
+            "note": "Režim „Nepretržite“ z Mumble, v Mumcorde od 0.10.0 nazývaný „Vždy zapnuté“."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Prevod správ na reč",
-            "note": "Mumcord získa prevod textu na reč vo verzii 0.10.0."
+            "note": "Mumcord získa prevod textu na reč vo verzii 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Admin príkazy v chate (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Prístupové tokeny pre každý server",
+            "note": "Mumcord ich ukladá do bezpečného úložiska tvojho systému, od 0.10.0."
           }
         ]
       },

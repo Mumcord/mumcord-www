@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "A Mumcord FreeBSD 15-ön (amd64) fut .pkg-ként, amely a pkg add paranccsal telepíthető és a pkg upgrade paranccsal frissíthető, hanggal, chattel, fájlokkal, bővítményekkel, push-to-talk-kal és képernyőmegosztással X11 alatt."
+          },
+          {
+            "id": "srv-records",
+            "title": "Szerverek a domainjükkel",
+            "body": "Ha egy szerver a címét DNS SRV-rekordként teszi közzé, elég a domain, mint a hivatalos kliensben. A Mumcord sorrendben kipróbálja a megadott célokat."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Hozzáférési tokenek szerverenként",
+            "body": "Add hozzá azokat a tokeneket, amelyeket a szerver tulajdonosa ad, például moderátori szerepkörhöz vagy privát csatornához. A rendszer biztonságos tárolójában vannak, minden csatlakozáskor elküldi őket a program, és utána csak elmaszkolva látszanak."
+          },
+          {
+            "id": "package-repository",
+            "title": "Csomagtár Linuxra és FreeBSD-re",
+            "body": "Aláírt csomagtár APT-hoz, DNF-hez, zypperhez, pacmanhez és a FreeBSD pkg-jéhez: egyszer add hozzá, és minden stabil kiadás a szokásos rendszerfrissítéssel érkezik. A telepítőszkript be tudja állítani, a frissítési ablak pedig ezután a megfelelő parancsot mutatja."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Csatornák mozgatása húzással",
             "body": "Ejts egy csatornát egy másikra, hogy az alcsatornáival és az emberekkel együtt oda kerüljön, vagy két csatorna közé, hogy megváltozzon a sorrend. Új szülő előtt a program rákérdez, és megmutatja az útvonalat előtte és utána. Minden szabványos Mumble szerverrel működik."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Helyi némítások elfelejtése indításkor",
+            "body": "Ha szeretnéd, minden indítás helyi némítások nélkül kezdődik: a Mumcord törli őket az összes szerveren, a hangerők, a letiltott felhasználók és a barátok pedig megmaradnak. Alapból kikapcsolva."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Vissza az előző csatornába",
+            "body": "Ugorj vissza a csatornába, ahol előtte voltál, gyorsbillentyűvel vagy a szerver menüjéből, akkor is, ha valaki átrakott."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera a felhasználói panelen",
             "body": "A némítás és a süketítés melletti kamera gomb megnyitja az előnézetet. Amíg a kamera be van kapcsolva, pirosra vált és azonnal kikapcsolja, a neved alatt „Kamera bekapcsolva” látszik, a tálcán pedig piros jelvény mutatja."
+          },
+          {
+            "id": "always-on",
+            "title": "„Mindig be” beszédmód",
+            "body": "A hangaktiválás és a push-to-talk mellett a „Mindig be” folyamatosan küldi a mikrofonodat, mint a Mumble „Continuous” módja. Ha némítod magad, az adás továbbra is leáll."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 nyelv, újraindítás nélkül váltható",
-            "body": "Mind a 24 hivatalos EU-s nyelv, a bolgártól a svédig, azonnal érvénybe lép, a tálcamenüt is beleértve. Mindegyik a saját nevén szerepel. A csapat fordította anyanyelvi lektorálás nélkül: a javításokat issue-ként szívesen fogadjuk. Teljes billentyűzetes és képernyőolvasós használat is jár hozzá.",
+            "title": "25 nyelv, újraindítás nélkül váltható",
+            "body": "Mind a 24 hivatalos EU-s nyelv, a bolgártól a svédig, és a 0.10.0 óta az egyszerűsített kínai is azonnal érvénybe lép, a tálcamenüt is beleértve. Mindegyik a saját nevén szerepel. Az olaszt és a kínait anyanyelvi beszélők készítették vagy lektorálták, a többit a csapat fordította: a javításokat issue-ként szívesen fogadjuk. Teljes billentyűzetes és képernyőolvasós használat is jár hozzá.",
             "alt": "Beállítások, felület nyelve szakasz"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Aláírt csomagtár Linuxra és FreeBSD-re, „Mindig be” beszédmód, hozzáférési tokenek, vissza az előző csatornába, kínai nyelv és gördülékenyebb képernyőmegosztás.",
+      "summary": "A 0.10.0 a csomagkezelődbe hozza a Mumcordot: Linuxon és FreeBSD-n minden új kiadás aláírt csomagtárból érkezik, a szokásos rendszerfrissítéssel. Olyasmit is hoz, amit a hivatalos kliens régóta tud: a „Mindig be” beszédmódot, szerverenkénti hozzáférési tokeneket és egy utat vissza az előző csatornába. A Mumcord mostantól egyszerűsített kínaiul is beszél, a képernyőmegosztás sokkal kevesebb CPU-t kér, az SRV-rekorddal rendelkező szerverekhez pedig elég a domain.",
+      "groups": [
+        {
+          "title": "Új",
+          "items": [
+            "Csomagtár Linuxra és FreeBSD-re (#620): a Debian, Ubuntu és Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) és FreeBSD 15.x (pkg) egyszer adja hozzá, utána minden stabil kiadást a szokásos rendszerfrissítéssel kap meg. A csomagokat és a metaadatokat egy dedikált Mumcord-kulcs írja alá, így a megváltoztatott csomagot elutasítja a rendszer.",
+            "A telepítőszkript megkérdezi, hogyan telepítsd a Mumcordot: a csomagtárból (ott az alapértelmezés, ahol a rendszer támogatja), letöltött csomagként vagy AppImage-ként. A --method repo|package|appimage kérdezés nélkül választ, a --uninstall pedig a csomagtár beállítását is eltávolítja.",
+            "Ha a Mumcord a csomagtárból érkezett, a frissítési ablak a csomagkezelő parancsát mutatja ahelyett, hogy a kiadási oldalra irányítana.",
+            "Vissza az előző csatornába (#871): gyorsbillentyűvel vagy a szerver menüjének új pontjából, akár te léptél át, akár valaki átrakott. Ha már nincs előző csatorna, vagy nem léphetsz be oda, egy értesítés szól erről.",
+            "A „Mindig be” harmadik beszédmódként a hangaktiválás és a push-to-talk mellett (#862), mint a Mumble „Continuous” módja. Ha némítod vagy süketíted magad, az adás továbbra is leáll, és a Mumble-ból importálás most megtartja ezt a módot.",
+            "Hozzáférési tokenek szerverenként (#870): a szerver szerkesztése ablakban hozzáadod azokat a tokeneket, amelyeket a szerver tulajdonosa ad, például moderátori szerepkörhöz vagy privát csatornához. A rendszer biztonságos tárolójában vannak, minden csatlakozáskor elküldi őket a program, és utána csak elmaszkolva látszanak.",
+            "Helyi némítások elfelejtése indításkor (#872): az új kapcsolóval a Mumcord minden indításkor törli az összes helyi némítást az összes szerveren. A hangerők, a letiltott felhasználók és a barátok megmaradnak. Alapból kikapcsolva.",
+            "Ha valakit kirúgnak vagy kitiltanak, a tevékenységnapló és az értesítések mostantól azt is megmondják, ki tette, a puszta „lekapcsolódott” helyett.",
+            "Egyszerűsített kínai (简体中文) felületi nyelvként, a nyelvválasztóban és a tálcamenüben. A Mumcord magától ezt választja, ha a rendszer nyelve kínai (Kína, Szingapúr vagy egyszerűsített írás). Köszönet zenggetotherenek a fordításért (#933).",
+            "„Küldés a telefonra…” a Fiók és identitás alatt, a készülő Android-apphoz: a Mumcord az általad kiválasztott identitásokat, kérésre pedig a szerverlistádat is QR-kódként mutatja, 8 számjegyű kóddal, 2 percig érvényesen. Semmi nem megy át a hálózaton, a mentett jelszavak és csatornatokenek pedig soha nem kerülnek bele."
+          ]
+        },
+        {
+          "title": "Továbbfejlesztve",
+          "items": [
+            "A képernyőmegosztás lassabb gépeken is tartja a képkockasebességet: a kép az enkóder számára egy menetben alakul át, teljes méretű másolat nélkül. Egy 6144×3456-os asztal 1080p-ben megosztva kb. 8 ms-ot vesz igénybe képkockánként a korábbi 19 ms helyett, a kép pedig bájtra pontosan ugyanaz.",
+            "Wayland: egy nagy képernyő megosztása sokkal kevesebb CPU-t igényel, mert a compositor képkockáit már nem másolja le teljes egészében minden alkalommal.",
+            "FreeBSD: a képernyőmegosztás kb. 19 %-kal több képkockát küld másodpercenként, a bővítmények játékkeresése pedig kb. 77 %-kal kevesebb lekérdezést igényel.",
+            "A kamera háttéreffektjei (elmosás és háttérképek) mostantól a nyílt forráskódú bgmatte könyvtárból jönnek, amelyet a Mumcord csapata saját tárolójában gondoz (#454). Ugyanúgy néznek ki és viselkednek.",
+            "Az olasz fordítást anyanyelvi beszélő ellenőrizte (#291): a megmaradt angol szövegek le vannak fordítva, a kifejezések pedig egységesek."
+          ]
+        },
+        {
+          "title": "Javítva",
+          "items": [
+            "Az olyan szerverekhez, amelyek a címüket DNS SRV-rekordként teszik közzé, elég a domain, mint a hivatalos kliensben (#859). Rekord nélkül a Mumcord a 64738-as porton csatlakozik, mint eddig.",
+            "A görgetősávok már nem rajzolódnak a menük, felugró panelek és ablakok fölé (#875): minden lista karcsú, a téma színeiben tartott görgetősávot kapott, a tartalom mellett, nem fölötte.",
+            "Windows: a képernyőmegosztás már nem omlasztja össze a Mumcordot másodperceken belül (STATUS_HEAP_CORRUPTION, #931). Két valószínű ok ki van javítva.",
+            "FreeBSD: a megosztott képernyő nézése már nem úgy végződik, hogy a Mumcordot memóriahiány miatt kilövik. A Mumcord ott most maga dekódolja a megosztott képernyőket és kamerákat, rögzített memóriakereten belül.",
+            "Raspberry Pi 4: az ablak már nem jelenik meg sérült csíkokként a WebKitGTK 2.54-es Raspberry Pi OS-en.",
+            "Az identitásfájl importálásakor megadott rossz jelszót most rossz jelszóként jelzi a program.",
+            "A MUMCORD felirat a telepítőszkript tetején újra egy vonalban van."
+          ]
+        },
+        {
+          "title": "Biztonság",
+          "items": [
+            "A zajszűrés (RNNoise) betöltéskor elutasítja a sérült vagy manipulált zajmodellt, ahelyett hogy később, hívás közben összeomlana.",
+            "A Wasmtime bővítményfuttatókörnyezet 50.0.2-re frissült, nyolc biztonsági közlemény (RUSTSEC-2026-0566 – 0573) javításaival, amelyeket egy bővítmény kiválthatott volna. A sandbox és a bővítmény-API változatlan marad.",
+            "Javított verziók az url (RUSTSEC-2026-0592) és a cookie (RUSTSEC-2026-0594) könyvtárból. A Mumcordot gyakorlatilag nem érintette."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera és képernyőmegosztás új médiaformátumban, nézőnként közvetlen vagy relay-úton, jelentések Linuxon a lefagyásokról, FreeBSD a telepítőszkriptben és sok javítás.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Minden, amit a Mumble tud",
-        "summary": "A 0.10.0-val a Mumcord behozza, amit a hivatalos kliens már régóta tud: csatorna hallgatása, hívások rögzítése, üzenetek felolvasása, harmadik féltől származó Mumble-bővítmények és a pozicionális hang a bétából kikerülve. Hozzá kényelem játékosoknak és adminoknak.",
+        "summary": "A Mumcord felzárkózik ahhoz, amit a hivatalos kliens régóta tud. A 0.10.0 hozza az elejét: mindig adás, szerverenkénti hozzáférési tokenek, vissza az előző csatornába és a helyi némítások elfelejtése indításkor. A 0.11.0 követi: csatorna hallgatása, hívások rögzítése, üzenetek felolvasása, harmadik féltől származó Mumble-bővítmények és a pozicionális hang a bétából kikerülve.",
         "groups": [
           {
             "title": "Hallgatás és beszéd",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Csatorna hangjának hallgatása belépés nélkül",
-            "note": "A Mumble csatornafigyelői. A Mumcord már megmutatja a figyelőket, és a 0.10.0-val maga is tud figyelni."
+            "note": "A Mumble csatornafigyelői. A Mumcord már megmutatja a figyelőket, és a 0.11.0-val maga is tud figyelni."
           },
           {
             "id": "recording-conversations",
             "feature": "Beszélgetések rögzítése",
-            "note": "A Mumble beépített többcsatornás felvevővel rendelkezik. A Mumcord a 0.10.0-val kap felvételt."
+            "note": "A Mumble beépített többcsatornás felvevővel rendelkezik. A Mumcord a 0.11.0-val kap felvételt."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Mindig adás",
+            "note": "A Mumble „Continuous” módja, a Mumcordban a 0.10.0 óta „Mindig be” a neve."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Üzenetek felolvasása",
-            "note": "A Mumcord a 0.10.0-val kap felolvasást."
+            "note": "A Mumcord a 0.11.0-val kap felolvasást."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Admin parancsok a chatben (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Hozzáférési tokenek szerverenként",
+            "note": "A Mumcord a rendszer biztonságos tárolójában őrzi őket, a 0.10.0 óta."
           }
         ]
       },

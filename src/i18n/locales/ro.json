@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord rulează pe FreeBSD 15 (amd64) ca un .pkg care se instalează cu pkg add și se actualizează cu pkg upgrade, cu voce, chat, fișiere, pluginuri, push-to-talk și partajarea ecranului sub X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Servere după domeniu",
+            "body": "Când un server publică adresa ca înregistrare DNS SRV, domeniul este suficient, ca în clientul oficial. Mumcord încearcă țintele indicate în ordine."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Token-uri de acces pentru fiecare server",
+            "body": "Adaugă token-urile pe care ți le dă proprietarul serverului, de exemplu pentru un rol de moderator sau un canal privat. Sunt păstrate în stocarea securizată a sistemului tău, trimise la fiecare conectare și afișate apoi doar mascate."
+          },
+          {
+            "id": "package-repository",
+            "title": "Depozit de pachete pentru Linux și FreeBSD",
+            "body": "Un depozit semnat pentru APT, DNF, zypper, pacman și pkg de pe FreeBSD: îl adaugi o dată și fiecare versiune stabilă ajunge cu actualizarea obișnuită a sistemului. Scriptul de instalare îl poate configura, iar fereastra de actualizare arată apoi comanda potrivită."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Trage canalele ca să le muți",
             "body": "Lasă un canal peste altul ca să-l muți acolo cu subcanalele și oamenii lui, sau între două canale ca să schimbi ordinea. Un părinte nou cere mai întâi confirmare și arată calea înainte și după. Merge cu orice server Mumble standard."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Uitarea dezactivărilor locale la pornire",
+            "body": "Dacă vrei, fiecare pornire începe fără dezactivări locale: Mumcord le șterge pe toate serverele, în timp ce volumele, utilizatorii blocați și prietenii rămân. Dezactivat implicit."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Înapoi la canalul anterior",
+            "body": "Sari înapoi la canalul în care erai înainte, cu o scurtătură de tastatură sau din meniul serverului, chiar și când te-a mutat altcineva."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Camera în panoul utilizatorului",
             "body": "Un buton de cameră lângă mute și deafen deschide previzualizarea. Cât timp camera e pornită, devine roșu și o oprește imediat, „Cameră pornită” apare sub numele tău, iar o insignă roșie o arată în tray."
+          },
+          {
+            "id": "always-on",
+            "title": "Modul de vorbire „Mereu pornit”",
+            "body": "Lângă activarea prin voce și push-to-talk, „Mereu pornit” trimite microfonul tot timpul, ca „Continuu” din Mumble. Dezactivarea sunetului tău oprește în continuare trimiterea."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 de limbi, schimbate fără repornire",
-            "body": "Toate cele 24 de limbi oficiale ale UE, de la bulgară la suedeză, se aplică imediat, inclusiv meniul din bara de sistem. Fiecare apare cu numele ei propriu. Traduse de echipă, fără verificare de la vorbitori nativi: corecturile sunt binevenite ca issue. Vine la pachet utilizarea completă din tastatură și cu cititor de ecran.",
+            "title": "25 de limbi, schimbate fără repornire",
+            "body": "Toate cele 24 de limbi oficiale ale UE, de la bulgară la suedeză, și din 0.10.0 chineza simplificată se aplică imediat, inclusiv meniul din bara de sistem. Fiecare apare cu numele ei propriu. Italiana și chineza au fost făcute sau verificate de vorbitori nativi, restul a fost tradus de echipă: corecturile sunt binevenite ca issue. Vine la pachet utilizarea completă din tastatură și cu cititor de ecran.",
             "alt": "Setări, secțiunea limba interfeței"
           },
           {
@@ -1757,6 +1787,58 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Un depozit de pachete semnat pentru Linux și FreeBSD, modul de vorbire „Mereu pornit”, token-uri de acces, înapoi la canalul anterior, chineză și o partajare a ecranului mai fluidă.",
+      "summary": "0.10.0 aduce Mumcord în managerul tău de pachete: pe Linux și FreeBSD fiecare versiune nouă ajunge printr-un depozit semnat, cu actualizarea obișnuită a sistemului. Adaugă și lucruri pe care clientul oficial le are de mult: „Mereu pornit” ca mod de vorbire, token-uri de acces pentru fiecare server și o cale înapoi la canalul anterior. Mumcord vorbește acum chineza simplificată, partajarea ecranului are nevoie de mult mai puțin procesor, iar serverele cu o înregistrare SRV pot fi accesate doar prin domeniu.",
+      "groups": [
+        {
+          "title": "Nou",
+          "items": [
+            "Depozit de pachete pentru Linux și FreeBSD (#620): Debian, Ubuntu și Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) și FreeBSD 15.x (pkg) îl adaugă o dată și apoi primesc fiecare versiune stabilă cu actualizarea obișnuită a sistemului. Pachetele și metadatele sunt semnate cu o cheie Mumcord dedicată, așa că un pachet modificat este respins.",
+            "Scriptul de instalare întreabă cum să instaleze Mumcord: din depozitul de pachete (implicit, unde sistemul îl acceptă), ca pachet descărcat sau ca AppImage. --method repo|package|appimage alege fără să întrebe, iar --uninstall șterge și configurarea depozitului.",
+            "Când Mumcord a venit din depozitul de pachete, fereastra de actualizare arată comanda managerului de pachete, în loc să trimită la pagina versiunii.",
+            "Înapoi la canalul anterior (#871): cu o scurtătură de tastatură sau din noua intrare din meniul serverului, fie că te-ai mutat tu, fie că te-a mutat altcineva. Când nu mai există un canal anterior sau nu ai voie să intri în el, o notificare spune asta.",
+            "„Mereu pornit” ca al treilea mod de vorbire, lângă activarea prin voce și push-to-talk (#862), ca „Continuu” din Mumble. Dezactivarea sunetului sau a auzului tău oprește în continuare trimiterea, iar importul din Mumble păstrează acum acest mod.",
+            "Token-uri de acces pentru fiecare server (#870): în fereastra de editare a serverului adaugi token-urile pe care ți le dă proprietarul serverului, de exemplu pentru un rol de moderator sau un canal privat. Sunt păstrate în stocarea securizată a sistemului tău, trimise la fiecare conectare și afișate apoi doar mascate.",
+            "Uitarea dezactivărilor locale la pornire (#872): cu noul comutator, Mumcord șterge la fiecare pornire toate dezactivările locale ale sunetului de pe toate serverele. Volumele, utilizatorii blocați și prietenii rămân. Dezactivat implicit.",
+            "Când cineva este exclus sau interzis, jurnalul de activitate și notificările spun acum de către cine, în loc de simplul „deconectat”.",
+            "Chineza simplificată (简体中文) ca limbă a interfeței, în selectorul de limbă și în meniul din bara de sistem. Mumcord o alege automat când limba sistemului este chineza (China, Singapore sau scriere simplificată). Mulțumim lui zenggetothere pentru traducere (#933).",
+            "„Trimite pe telefon…” la Cont și identitate, pentru viitoarea aplicație Android: Mumcord arată identitățile pe care le alegi, și opțional lista ta de servere, ca coduri QR cu un cod de 8 cifre, valabil 2 minute. Nimic nu trece prin rețea, iar parolele salvate și token-urile de canal nu sunt incluse niciodată."
+          ]
+        },
+        {
+          "title": "Îmbunătățit",
+          "items": [
+            "Partajarea ecranului își păstrează rata de cadre și pe calculatoare mai lente: imaginea este convertită pentru codificator într-o singură trecere, nu printr-o copie la dimensiune completă. Un desktop de 6144×3456 partajat la 1080p durează aproximativ 8 ms pe cadru în loc de 19 ms, iar imaginea este aceeași, octet cu octet.",
+            "Wayland: partajarea unui ecran mare consumă mult mai puțin procesor, pentru că cadrele compozitorului nu mai sunt copiate integral de fiecare dată.",
+            "FreeBSD: partajarea ecranului trimite cu aproximativ 19 % mai multe cadre pe secundă, iar scanarea jocurilor pentru pluginuri are nevoie de aproximativ 77 % mai puține căutări.",
+            "Efectele de fundal ale camerei (estompare și imagini de fundal) vin acum din biblioteca open-source bgmatte, pe care echipa Mumcord o întreține în propriul depozit (#454). Arată și se comportă la fel.",
+            "Traducerea în italiană a fost revizuită de un vorbitor nativ (#291): șirurile rămase în engleză sunt traduse, iar termenii sunt consecvenți."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Serverele care publică adresa ca înregistrare DNS SRV pot fi accesate doar cu domeniul, ca în clientul oficial (#859). Fără înregistrare, Mumcord se conectează pe portul 64738, ca înainte.",
+            "Barele de derulare nu mai sunt desenate peste meniuri, popovere și dialoguri (#875): fiecare listă are acum o bară subțire în culorile temei, lângă conținut, nu peste el.",
+            "Windows: partajarea ecranului nu mai blochează Mumcord în câteva secunde (STATUS_HEAP_CORRUPTION, #931). Două cauze probabile sunt reparate.",
+            "FreeBSD: urmărirea unui ecran partajat nu se mai termină cu Mumcord oprit din lipsă de memorie. Mumcord decodifică acum acolo ecranele și camerele partajate, într-un buget fix de memorie.",
+            "Raspberry Pi 4: fereastra nu se mai afișează ca dungi corupte pe Raspberry Pi OS cu WebKitGTK 2.54.",
+            "O parolă greșită la importul unui fișier de identitate este acum raportată ca atare.",
+            "Literele MUMCORD din partea de sus a scriptului de instalare sunt din nou aliniate."
+          ]
+        },
+        {
+          "title": "Securitate",
+          "items": [
+            "Reducerea zgomotului (RNNoise) respinge la încărcare un model de zgomot deteriorat sau manipulat, în loc să se blocheze mai târziu în timpul unui apel.",
+            "Runtime-ul de pluginuri Wasmtime a fost actualizat la 50.0.2, cu remedierile pentru opt avize de securitate (RUSTSEC-2026-0566 până la 0573) pe care un plugin le-ar fi putut declanșa. Sandbox-ul și API-ul de pluginuri rămân neschimbate.",
+            "Versiuni corectate pentru url (RUSTSEC-2026-0592) și cookie (RUSTSEC-2026-0594). Mumcord nu a fost afectat practic."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Camera și partajarea ecranului într-un format media nou, cu cale directă sau prin relay pentru fiecare spectator, rapoarte pentru blocări pe Linux, FreeBSD în scriptul de instalare și multe remedieri.",
@@ -3214,7 +3296,7 @@
       {
         "id": "epic-4.2",
         "title": "Tot ce face Mumble",
-        "summary": "Cu 0.10.0 Mumcord le ajunge din urmă pe cele pe care clientul oficial le face de mult: ascultarea unui canal, înregistrarea apelurilor, citirea mesajelor cu voce tare, pluginuri Mumble de la terți și audio pozițional ieșit din beta. Plus confort pentru jucători și administratori.",
+        "summary": "Mumcord le ajunge din urmă pe cele pe care clientul oficial le face de mult. 0.10.0 aduce începutul: transmitere mereu, token-uri de acces pentru fiecare server, înapoi la canalul anterior și uitarea dezactivărilor locale la pornire. 0.11.0 urmează cu ascultarea unui canal, înregistrarea apelurilor, citirea mesajelor cu voce tare, pluginuri Mumble de la terți și audio pozițional ieșit din beta.",
         "groups": [
           {
             "title": "Ascultare și vorbire",
@@ -4449,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Ascultarea vocii unui canal fără a intra în el",
-            "note": "Mumble are ascultători de canal. Mumcord îi arată deja, iar cu 0.10.0 poate asculta și el însuși."
+            "note": "Mumble are ascultători de canal. Mumcord îi arată deja, iar cu 0.11.0 poate asculta și el însuși."
           },
           {
             "id": "recording-conversations",
             "feature": "Înregistrarea conversațiilor",
-            "note": "Mumble are un recorder multicanal încorporat. Mumcord primește înregistrare în 0.10.0."
+            "note": "Mumble are un recorder multicanal încorporat. Mumcord primește înregistrare în 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Transmitere mereu",
+            "note": "Modul „Continuu” din Mumble, numit „Mereu pornit” în Mumcord din 0.10.0."
           }
         ]
       },
@@ -4505,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Text-to-speech pentru mesaje",
-            "note": "Mumcord primește text-to-speech în 0.10.0."
+            "note": "Mumcord primește text-to-speech în 0.11.0."
           }
         ]
       },
@@ -4640,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Comenzi de administrare în chat (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Token-uri de acces pentru fiecare server",
+            "note": "Mumcord le păstrează în stocarea securizată a sistemului tău, din 0.10.0."
           }
         ]
       },
