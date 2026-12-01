@@ -1,5 +1,5 @@
-// The site speaks the same languages as the app: the 24 official EU languages (FR-1.36) and
-// Simplified Chinese. German lives at the
+// The site speaks the same languages as the app: the 24 official EU languages (FR-1.36),
+// Simplified Chinese and, for fun, Klingon. German lives at the
 // root and English under /en, as before; the other languages get a /<code> prefix with the
 // English page slugs.
 
@@ -29,6 +29,7 @@ export const LANGS = [
   "sl",
   "sv",
   "zh",
+  "tlh",
 ] as const;
 
 export type Lang = (typeof LANGS)[number];
@@ -74,6 +75,8 @@ export const LANG_INFO: Record<Lang, LangInfo> = {
   sl: { name: "Slovenščina", intl: "sl-SI", og: "sl_SI" },
   sv: { name: "Svenska", intl: "sv-SE", og: "sv_SE" },
   zh: { name: "简体中文", intl: "zh-CN", og: "zh_CN", tag: "zh-Hans" },
+  // Browsers have no Klingon dates or numbers; English formats them.
+  tlh: { name: "tlhIngan Hol", intl: "en-GB", og: "tlh", tag: "tlh" },
 };
 
 /** The tag for `<html lang>` and hreflang. */

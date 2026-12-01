@@ -27,6 +27,25 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.10.1",
+      teaser: "Klingonisch als Sprache der Oberfläche und eine klare Meldung, wenn ein Mumble-1.6-Server gerade niemanden hereinlässt.",
+      summary: "0.10.1 ist ein kleines Update: Mumcord spricht jetzt auch Klingonisch, für alle, die es wollen, und versteht die erste Neuerung von Mumble-1.6-Servern.",
+      groups: [
+        {
+          title: "Neu",
+          items: [
+            "Klingonisch (tlhIngan Hol, in lateinischer Umschrift) als Sprache der Oberfläche, im Sprachwähler und im Tray-Menü (#947). Mumcord nimmt es nur, wenn du es unter Einstellungen → Allgemein auswählst, nie von der Systemsprache aus. Eine Sprache zum Spaß: Korrekturen von Klingonisch-Sprechern sind willkommen.",
+          ],
+        },
+        {
+          title: "Verbessert",
+          items: [
+            "Nimmt ein Mumble-1.6-Server gerade keine neuen Verbindungen an, etwa weil seine Datenbank nur lesbar ist, sagt Mumcord das in klaren Worten statt mit einer allgemeinen Absage (#955).",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.10.0",
       teaser: "Signiertes Paket-Repository für Linux und FreeBSD, „Immer an“ als Sprachmodus, Zugangstokens, zurück zum vorherigen Kanal, Chinesisch und flüssigeres Bildschirm teilen.",
       summary: "0.10.0 bringt Mumcord in die Paketverwaltung: Unter Linux und FreeBSD kommt jedes neue Release über ein signiertes Repository mit dem normalen Systemupdate. Dazu kommen Dinge, die der offizielle Client schon lange kann: „Immer an“ als Sprachmodus, Zugangstokens je Server und ein Weg zurück in den vorherigen Kanal. Mumcord spricht jetzt auch vereinfachtes Chinesisch, Bildschirm teilen braucht deutlich weniger CPU, und Server mit SRV-Eintrag lassen sich über ihre Domain betreten.",
@@ -974,6 +993,25 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.10.1",
+      teaser: "Klingon as a UI language and a clear message when a Mumble 1.6 server isn't letting anyone in.",
+      summary: "0.10.1 is a small update: Mumcord now speaks Klingon, for anyone who wants it, and understands the first addition of Mumble 1.6 servers.",
+      groups: [
+        {
+          title: "New",
+          items: [
+            "Klingon (tlhIngan Hol, in the Latin transcription) as a UI language, in the language picker and the tray menu (#947). Mumcord only uses it when you pick it in Settings → General, never from the system language. A language for fun: corrections from Klingon speakers are welcome.",
+          ],
+        },
+        {
+          title: "Improved",
+          items: [
+            "When a Mumble 1.6 server takes no new connections at the moment, for example while its database is read-only, Mumcord says so in plain words instead of showing a generic refusal (#955).",
+          ],
+        },
+      ],
+    },
     {
       version: "0.10.0",
       teaser: "A signed package repository for Linux and FreeBSD, \"Always on\" talk mode, access tokens, back to the previous channel, Chinese and smoother screen sharing.",
