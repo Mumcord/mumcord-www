@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Pakketrepository voor Linux en FreeBSD",
             "body": "Een ondertekende repository voor APT, DNF, zypper, pacman en pkg van FreeBSD: voeg hem één keer toe en elke stabiele release komt binnen met de gewone systeemupdate. Het installatiescript kan hem instellen en het updatevenster toont dan de bijbehorende opdracht."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "mumpeer-versie in de serverinfo",
+            "body": "Als een server de relay gebruikt, toont de serverinfo de versie ervan, wat helpt om relay-problemen te herleiden. Daarvoor is mumpeer 0.3.2 en mumbot 0.6.1 op de server nodig."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 talen, zonder herstart te wisselen",
-            "body": "Alle 24 officiële talen van de EU, van Bulgaars tot Zweeds, en sinds 0.10.0 ook Vereenvoudigd Chinees gelden meteen, het traymenu inbegrepen. Elke taal staat onder haar eigen naam. Italiaans en Chinees zijn door moedertaalsprekers gemaakt of nagekeken, de rest is vertaald door het team: correcties zijn welkom als issue. Volledig gebruik met toetsenbord en schermlezer hoort erbij.",
+            "title": "26 talen, zonder herstart te wisselen",
+            "body": "Alle 24 officiële talen van de EU, van Bulgaars tot Zweeds, plus Vereenvoudigd Chinees (sinds 0.10.0) en Hindi (sinds 0.10.1) gelden meteen, het traymenu inbegrepen. Elke taal staat onder haar eigen naam. Italiaans en Chinees zijn door moedertaalsprekers gemaakt of nagekeken, de rest is vertaald door het team: correcties zijn welkom als issue. Volledig gebruik met toetsenbord en schermlezer hoort erbij.",
             "alt": "Instellingen, sectie interfacetaal"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingon als interfacetaal en een duidelijke melding wanneer een Mumble 1.6-server niemand binnenlaat.",
-      "summary": "0.10.1 is een kleine update: Mumcord spreekt nu Klingon, voor wie dat wil, en begrijpt de eerste nieuwigheid van Mumble 1.6-servers.",
+      "teaser": "Schermdelen via de relay toont weer beeld, Hindi en Klingon, de mumpeer-versie in de serverinfo en eerste ondersteuning voor Mumble 1.6.",
+      "summary": "0.10.1 herstelt schermdelen en camera's via een relay met het nieuwere mediaformaat, die voor kijkers zwart bleven. Mumcord spreekt nu ook Hindi en, voor de lol, Klingon, laat zien welke mumpeer-versie een server draait en begrijpt de eerste nieuwigheden van Mumble 1.6-servers.",
       "groups": [
         {
           "title": "Nieuw",
           "items": [
-            "Klingon (tlhIngan Hol, in Latijnse transcriptie) als interfacetaal, in de taalkeuze en in het menu van het systeemvak (#947). Mumcord gebruikt het alleen als je het kiest onder Instellingen → Algemeen, nooit op basis van de systeemtaal. Een taal voor de lol: correcties van Klingonsprekers zijn welkom."
+            "Hindi (हिन्दी) als interfacetaal, in de taalkeuze en in het menu van het systeemvak. Mumcord kiest het automatisch als de systeemtaal Hindi is.",
+            "Klingon (tlhIngan Hol, in Latijnse transcriptie) als interfacetaal, in de taalkeuze en in het menu van het systeemvak (#947). Mumcord gebruikt het alleen als je het kiest onder Instellingen → Algemeen, nooit op basis van de systeemtaal. Een taal voor de lol: correcties van Klingonsprekers zijn welkom.",
+            "De serverinfo toont een nieuwe rij “mumpeer-versie” naast de relay-rijen (#959): welke relay-versie een server draait, zodat relay-problemen makkelijker te herleiden zijn. Daarvoor is mumpeer 0.3.2 en mumbot 0.6.1 op de server nodig; bij oudere versies toont de rij “—”, en zonder relay wordt ze niet getoond.",
+            "Op Mumble 1.6-servers tonen de verbindingsdetails van iemand ook pakketverlies en te late pakketten over het recente tijdvenster van de server, bijvoorbeeld de laatste 5 minuten, naast de cijfers sinds iemand verbonden is (#955). Zo zie je hoe de verbinding er nu voor staat."
           ]
         },
         {
           "title": "Verbeterd",
           "items": [
             "Als een Mumble 1.6-server op dit moment geen nieuwe verbindingen aanneemt, bijvoorbeeld terwijl de database alleen-lezen is, zegt Mumcord dat in duidelijke woorden in plaats van een algemene weigering te tonen (#955)."
+          ]
+        },
+        {
+          "title": "Opgelost",
+          "items": [
+            "Schermdelen en camera's via een relay met het nieuwere mediaformaat (mumpeer 0.3.0 en nieuwer) tonen weer beeld (#956). Het verzoek van een kijker om een nieuw volledig beeld ging in het oude formaat de deur uit; de relay kon het niet lezen en sloot de verbinding van die kijker."
           ]
         }
       ]

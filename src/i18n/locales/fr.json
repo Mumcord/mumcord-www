@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Dépôt de paquets pour Linux et FreeBSD",
             "body": "Un dépôt signé pour APT, DNF, zypper, pacman et le pkg de FreeBSD : tu l’ajoutes une fois, et chaque version stable arrive avec la mise à jour normale du système. Le script d’installation peut le configurer, et la fenêtre de mise à jour affiche alors la commande correspondante."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "Version de mumpeer dans les infos du serveur",
+            "body": "Quand un serveur utilise le relais, les infos du serveur affichent sa version, ce qui aide à cerner les problèmes de relais. Il faut mumpeer 0.3.2 et mumbot 0.6.1 sur le serveur."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 langues, changées sans redémarrer",
-            "body": "Les 24 langues officielles de l’UE, du bulgare au suédois, et depuis la 0.10.0 le chinois simplifié s’appliquent tout de suite, menu de la zone de notification compris. Chacune apparaît sous son propre nom. L’italien et le chinois ont été faits ou relus par des personnes de langue maternelle, le reste est traduit par l’équipe : les corrections sont les bienvenues sous forme d’issue. L’usage complet au clavier et avec un lecteur d’écran est inclus.",
+            "title": "26 langues, changées sans redémarrer",
+            "body": "Les 24 langues officielles de l’UE, du bulgare au suédois, plus le chinois simplifié (depuis la 0.10.0) et l’hindi (depuis la 0.10.1) s’appliquent tout de suite, menu de la zone de notification compris. Chacune apparaît sous son propre nom. L’italien et le chinois ont été faits ou relus par des personnes de langue maternelle, le reste est traduit par l’équipe : les corrections sont les bienvenues sous forme d’issue. L’usage complet au clavier et avec un lecteur d’écran est inclus.",
             "alt": "Paramètres, section langue de l’interface"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Le klingon comme langue de l’interface et un message clair quand un serveur Mumble 1.6 ne laisse entrer personne.",
-      "summary": "La 0.10.1 est une petite mise à jour : Mumcord parle désormais klingon, pour qui le veut, et comprend la première nouveauté des serveurs Mumble 1.6.",
+      "teaser": "Le partage d’écran par le relais affiche de nouveau une image, l’hindi et le klingon, la version de mumpeer dans les infos du serveur et une première prise en charge de Mumble 1.6.",
+      "summary": "La 0.10.1 corrige les partages d’écran et les caméras passant par un relais avec le nouveau format média, qui restaient noirs pour les spectateurs. Mumcord parle maintenant aussi l’hindi et, pour le plaisir, le klingon, indique quelle version de mumpeer tourne sur un serveur et comprend les premières nouveautés des serveurs Mumble 1.6.",
       "groups": [
         {
           "title": "Nouveau",
           "items": [
-            "Le klingon (tlhIngan Hol, en transcription latine) comme langue de l’interface, dans le sélecteur de langue et le menu de la zone de notification (#947). Mumcord ne l’utilise que si tu le choisis sous Paramètres → Général, jamais d’après la langue du système. Une langue pour le plaisir : les corrections de personnes parlant klingon sont les bienvenues."
+            "L’hindi (हिन्दी) comme langue de l’interface, dans le sélecteur de langue et le menu de la zone de notification. Mumcord le choisit automatiquement quand la langue du système est l’hindi.",
+            "Le klingon (tlhIngan Hol, en transcription latine) comme langue de l’interface, dans le sélecteur de langue et le menu de la zone de notification (#947). Mumcord ne l’utilise que si tu le choisis sous Paramètres → Général, jamais d’après la langue du système. Une langue pour le plaisir : les corrections de personnes parlant klingon sont les bienvenues.",
+            "Les infos du serveur affichent une nouvelle ligne « Version de mumpeer » à côté des lignes du relais (#959) : la version du relais que fait tourner un serveur, pour cerner plus facilement les problèmes de relais. Il faut mumpeer 0.3.2 et mumbot 0.6.1 sur le serveur ; avec des versions plus anciennes, la ligne affiche « — », et sans relais elle n’apparaît pas.",
+            "Sur les serveurs Mumble 1.6, les détails de connexion d’une personne affichent aussi la perte de paquets et les paquets en retard sur la fenêtre récente du serveur, par exemple les 5 dernières minutes, à côté des chiffres depuis sa connexion (#955). Tu vois ainsi comment va la connexion en ce moment."
           ]
         },
         {
           "title": "Amélioré",
           "items": [
             "Quand un serveur Mumble 1.6 n’accepte pas de nouvelles connexions pour le moment, par exemple pendant que sa base de données est en lecture seule, Mumcord le dit clairement au lieu d’afficher un refus générique (#955)."
+          ]
+        },
+        {
+          "title": "Corrigé",
+          "items": [
+            "Les partages d’écran et les caméras passant par un relais avec le nouveau format média (mumpeer 0.3.0 et plus récent) affichent de nouveau une image (#956). La demande d’une nouvelle image complète d’un spectateur partait dans l’ancien format ; le relais ne pouvait pas la lire et fermait la liaison de ce spectateur."
           ]
         }
       ]

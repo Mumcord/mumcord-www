@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Pakkeregister til Linux og FreeBSD",
             "body": "Et signeret register til APT, DNF, zypper, pacman og FreeBSD's pkg: tilføj det én gang, og hver stabil udgave kommer med den almindelige systemopdatering. Installationsscriptet kan sætte det op, og opdateringsdialogen viser så den passende kommando."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "mumpeer-version i serverinfoen",
+            "body": "Når en server bruger relayet, viser serverinfoen dets version, hvilket hjælper med at indkredse relay-problemer. Det kræver mumpeer 0.3.2 og mumbot 0.6.1 på serveren."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 sprog, der skiftes uden genstart",
-            "body": "Alle 24 officielle EU-sprog, fra bulgarsk til svensk, og siden 0.10.0 forenklet kinesisk slår igennem med det samme, også bakkemenuen. Hvert sprog står under sit eget navn. Italiensk og kinesisk er lavet eller gennemgået af modersmålstalere, resten er oversat af teamet: rettelser er velkomne som issue. Fuld betjening med tastatur og skærmlæser følger med.",
+            "title": "26 sprog, der skiftes uden genstart",
+            "body": "Alle 24 officielle EU-sprog, fra bulgarsk til svensk, plus forenklet kinesisk (siden 0.10.0) og hindi (siden 0.10.1) slår igennem med det samme, også bakkemenuen. Hvert sprog står under sit eget navn. Italiensk og kinesisk er lavet eller gennemgået af modersmålstalere, resten er oversat af teamet: rettelser er velkomne som issue. Fuld betjening med tastatur og skærmlæser følger med.",
             "alt": "Indstillinger, sektionen sprog i brugerfladen"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingon som brugerfladesprog og en tydelig besked, når en Mumble 1.6-server ikke lukker nogen ind.",
-      "summary": "0.10.1 er en lille opdatering: Mumcord taler nu klingon for dem, der vil have det, og forstår den første nyhed ved Mumble 1.6-servere.",
+      "teaser": "Skærmdeling gennem relayet viser igen et billede, hindi og klingon, mumpeer-versionen i serverinfoen og første understøttelse af Mumble 1.6.",
+      "summary": "0.10.1 retter skærmdeling og kameraer gennem et relay med det nyere medieformat, som forblev sorte for dem, der så med. Mumcord taler nu også hindi og, for sjov, klingon, viser hvilken mumpeer-version en server kører og forstår de første nyheder fra Mumble 1.6-servere.",
       "groups": [
         {
           "title": "Nyt",
           "items": [
-            "Klingon (tlhIngan Hol, i latinsk transskription) som sprog i brugerfladen, i sprogvalget og i bakkemenuen (#947). Mumcord bruger det kun, når du vælger det under Indstillinger → Generelt, aldrig ud fra systemsproget. Et sprog for sjov: rettelser fra klingontalende er velkomne."
+            "Hindi (हिन्दी) som sprog i brugerfladen, i sprogvalget og i bakkemenuen. Mumcord vælger det automatisk, når systemsproget er hindi.",
+            "Klingon (tlhIngan Hol, i latinsk transskription) som sprog i brugerfladen, i sprogvalget og i bakkemenuen (#947). Mumcord bruger det kun, når du vælger det under Indstillinger → Generelt, aldrig ud fra systemsproget. Et sprog for sjov: rettelser fra klingontalende er velkomne.",
+            "Serverinfoen viser en ny række „mumpeer-version“ ved siden af relay-rækkerne (#959): hvilken relay-version en server kører, så relay-problemer er lettere at indkredse. Det kræver mumpeer 0.3.2 og mumbot 0.6.1 på serveren; med ældre viser rækken „—“, og uden relay vises den ikke.",
+            "På Mumble 1.6-servere viser en persons forbindelsesdetaljer også pakketab og forsinkede pakker over serverens seneste tidsvindue, for eksempel de sidste 5 minutter, ved siden af tallene siden vedkommende oprettede forbindelse (#955). Det fortæller, hvordan forbindelsen har det lige nu."
           ]
         },
         {
           "title": "Forbedret",
           "items": [
             "Når en Mumble 1.6-server lige nu ikke tager imod nye forbindelser, for eksempel mens dens database er skrivebeskyttet, siger Mumcord det i klart sprog i stedet for at vise en generisk afvisning (#955)."
+          ]
+        },
+        {
+          "title": "Rettet",
+          "items": [
+            "Skærmdeling og kameraer gennem et relay med det nyere medieformat (mumpeer 0.3.0 og nyere) viser igen et billede (#956). En tilskuers anmodning om et nyt fuldt billede gik ud i det gamle format; relayet kunne ikke læse den og lukkede tilskuerens forbindelse."
           ]
         }
       ]

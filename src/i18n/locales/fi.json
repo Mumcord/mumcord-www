@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Pakettivarasto Linuxille ja FreeBSD:lle",
             "body": "Allekirjoitettu varasto APT:lle, DNF:lle, zypperille, pacmanille ja FreeBSD:n pkg:lle: lisäät sen kerran, ja jokainen vakaa julkaisu tulee tavallisen järjestelmäpäivityksen mukana. Asennusskripti osaa määrittää sen, ja päivitysikkuna näyttää sitten vastaavan komennon."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "mumpeer-versio palvelimen tiedoissa",
+            "body": "Kun palvelin käyttää välityspalvelinta, palvelimen tiedoissa näkyy sen versio, mikä auttaa rajaamaan välityspalvelinongelmia. Se vaatii palvelimelle mumpeer 0.3.2:n ja mumbot 0.6.1:n."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 kieltä, vaihdettavissa ilman uudelleenkäynnistystä",
-            "body": "Kaikki 24 EU:n virallista kieltä, bulgariasta ruotsiin, ja 0.10.0:sta lähtien yksinkertaistettu kiina tulevat voimaan heti, ilmoitusalueen valikko mukaan lukien. Jokainen on listattu omalla nimellään. Italian ja kiinan tekivät tai tarkistivat äidinkieliset puhujat, loput on tiimin kääntämiä: korjaukset ovat tervetulleita issueina. Täysi näppäimistö- ja ruudunlukijatuki tulee mukana.",
+            "title": "26 kieltä, vaihdettavissa ilman uudelleenkäynnistystä",
+            "body": "Kaikki 24 EU:n virallista kieltä, bulgariasta ruotsiin, sekä yksinkertaistettu kiina (0.10.0:sta lähtien) ja hindi (0.10.1:stä lähtien) tulevat voimaan heti, ilmoitusalueen valikko mukaan lukien. Jokainen on listattu omalla nimellään. Italian ja kiinan tekivät tai tarkistivat äidinkieliset puhujat, loput on tiimin kääntämiä: korjaukset ovat tervetulleita issueina. Täysi näppäimistö- ja ruudunlukijatuki tulee mukana.",
             "alt": "Asetukset, käyttöliittymän kieli -osio"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingon käyttöliittymän kielenä ja selkeä viesti, kun Mumble 1.6 -palvelin ei päästä ketään sisään.",
-      "summary": "0.10.1 on pieni päivitys: Mumcord puhuu nyt klingonia sitä haluaville ja ymmärtää Mumble 1.6 -palvelinten ensimmäisen uutuuden.",
+      "teaser": "Näytön jako välityspalvelimen kautta näyttää taas kuvan, hindi ja klingon, mumpeer-versio palvelimen tiedoissa ja ensimmäinen tuki Mumble 1.6:lle.",
+      "summary": "0.10.1 korjaa näytön jaon ja kamerat välityspalvelimen kautta uudemmalla mediamuodolla, jotka jäivät katsojille mustiksi. Mumcord puhuu nyt myös hindiä ja huvin vuoksi klingonia, näyttää, mitä mumpeer-versiota palvelin käyttää, ja ymmärtää Mumble 1.6 -palvelinten ensimmäiset uudistukset.",
       "groups": [
         {
           "title": "Uutta",
           "items": [
-            "Klingon (tlhIngan Hol, latinalaisella translitteraatiolla) käyttöliittymän kielenä, kielivalitsimessa ja ilmaisinalueen valikossa (#947). Mumcord käyttää sitä vain, kun valitset sen kohdassa Asetukset → Yleiset, ei koskaan järjestelmän kielen perusteella. Kieli huvin vuoksi: klingonin puhujien korjaukset ovat tervetulleita."
+            "Hindi (हिन्दी) käyttöliittymän kielenä, kielivalitsimessa ja ilmaisinalueen valikossa. Mumcord valitsee sen automaattisesti, kun järjestelmän kieli on hindi.",
+            "Klingon (tlhIngan Hol, latinalaisella translitteraatiolla) käyttöliittymän kielenä, kielivalitsimessa ja ilmaisinalueen valikossa (#947). Mumcord käyttää sitä vain, kun valitset sen kohdassa Asetukset → Yleiset, ei koskaan järjestelmän kielen perusteella. Kieli huvin vuoksi: klingonin puhujien korjaukset ovat tervetulleita.",
+            "Palvelimen tiedoissa on uusi rivi ”mumpeer-versio” välityspalvelinrivien vieressä (#959): mitä välityspalvelinversiota palvelin käyttää, jotta välityspalvelinongelmat on helpompi rajata. Se vaatii palvelimelle mumpeer 0.3.2:n ja mumbot 0.6.1:n; vanhemmilla rivillä näkyy ”—”, eikä sitä näytetä ilman välityspalvelinta.",
+            "Mumble 1.6 -palvelimilla henkilön yhteystiedoissa näkyvät myös pakettihäviö ja myöhästyneet paketit palvelimen viimeaikaiselta aikaikkunalta, esimerkiksi viimeisen 5 minuutin ajalta, yhdistämisestä lähtien laskettujen lukujen vieressä (#955). Näin näet, miten yhteys voi juuri nyt."
           ]
         },
         {
           "title": "Parannettu",
           "items": [
             "Kun Mumble 1.6 -palvelin ei juuri nyt ota vastaan uusia yhteyksiä, esimerkiksi kun sen tietokanta on vain luku -tilassa, Mumcord kertoo sen selkeästi yleisen hylkäysviestin sijaan (#955)."
+          ]
+        },
+        {
+          "title": "Korjattu",
+          "items": [
+            "Näytön jako ja kamerat välityspalvelimen kautta uudemmalla mediamuodolla (mumpeer 0.3.0 ja uudemmat) näyttävät taas kuvan (#956). Katsojan pyyntö uudesta täydestä kuvasta lähti vanhassa muodossa; välityspalvelin ei osannut lukea sitä ja sulki katsojan yhteyden."
           ]
         }
       ]

@@ -28,19 +28,28 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
       version: "0.10.1",
-      teaser: "Klingonisch als Sprache der Oberfläche und eine klare Meldung, wenn ein Mumble-1.6-Server gerade niemanden hereinlässt.",
-      summary: "0.10.1 ist ein kleines Update: Mumcord spricht jetzt auch Klingonisch, für alle, die es wollen, und versteht die erste Neuerung von Mumble-1.6-Servern.",
+      teaser: "Bildschirm teilen übers Relay zeigt wieder ein Bild, Hindi und Klingonisch, die mumpeer-Version in der Serverinfo und erste Unterstützung für Mumble 1.6.",
+      summary: "0.10.1 behebt geteilte Bildschirme und Kameras über ein Relay mit dem neueren Medienformat, die bei Zuschauern schwarz blieben. Dazu spricht Mumcord jetzt Hindi und, zum Spaß, Klingonisch, zeigt, welche mumpeer-Version ein Server nutzt, und versteht die ersten Neuerungen von Mumble-1.6-Servern.",
       groups: [
         {
           title: "Neu",
           items: [
+            "Hindi (हिन्दी) als Sprache der Oberfläche, im Sprachwähler und im Tray-Menü. Mumcord wählt es automatisch, wenn das System auf Hindi eingestellt ist.",
             "Klingonisch (tlhIngan Hol, in lateinischer Umschrift) als Sprache der Oberfläche, im Sprachwähler und im Tray-Menü (#947). Mumcord nimmt es nur, wenn du es unter Einstellungen → Allgemein auswählst, nie von der Systemsprache aus. Eine Sprache zum Spaß: Korrekturen von Klingonisch-Sprechern sind willkommen.",
+            "Die Serverinfo zeigt eine neue Zeile „mumpeer-Version“ neben den Relay-Angaben (#959): welche Version des Relays ein Server nutzt, damit sich Relay-Probleme leichter eingrenzen lassen. Dafür braucht der Server mumpeer 0.3.2 und mumbot 0.6.1; mit älteren steht dort „—“, ohne Relay fehlt die Zeile.",
+            "Auf Mumble-1.6-Servern zeigen die Verbindungsdetails einer Person auch Paketverlust und verspätete Pakete im jüngsten Zeitfenster des Servers, etwa den letzten 5 Minuten, neben den Werten seit dem Verbinden (#955). So siehst du, wie die Verbindung gerade läuft.",
           ],
         },
         {
           title: "Verbessert",
           items: [
             "Nimmt ein Mumble-1.6-Server gerade keine neuen Verbindungen an, etwa weil seine Datenbank nur lesbar ist, sagt Mumcord das in klaren Worten statt mit einer allgemeinen Absage (#955).",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Geteilte Bildschirme und Kameras über ein Relay mit dem neueren Medienformat (mumpeer 0.3.0 und neuer) zeigen wieder ein Bild (#956). Die Bitte eines Zuschauers um ein frisches Vollbild ging im alten Format raus, das Relay konnte sie nicht lesen und schloss die Verbindung des Zuschauers.",
           ],
         },
       ],
@@ -995,19 +1004,28 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
   en: [
     {
       version: "0.10.1",
-      teaser: "Klingon as a UI language and a clear message when a Mumble 1.6 server isn't letting anyone in.",
-      summary: "0.10.1 is a small update: Mumcord now speaks Klingon, for anyone who wants it, and understands the first addition of Mumble 1.6 servers.",
+      teaser: "Screen shares through the relay show a picture again, Hindi and Klingon, the mumpeer version in the server info and first support for Mumble 1.6.",
+      summary: "0.10.1 fixes screen shares and cameras through a relay with the newer media format, which stayed black for viewers. Mumcord now also speaks Hindi and, for fun, Klingon, shows which mumpeer version a server runs, and understands the first additions of Mumble 1.6 servers.",
       groups: [
         {
           title: "New",
           items: [
+            "Hindi (हिन्दी) as a UI language, in the language picker and the tray menu. Mumcord picks it automatically when the system language is Hindi.",
             "Klingon (tlhIngan Hol, in the Latin transcription) as a UI language, in the language picker and the tray menu (#947). Mumcord only uses it when you pick it in Settings → General, never from the system language. A language for fun: corrections from Klingon speakers are welcome.",
+            "The server info shows a new row \"mumpeer version\" next to the relay rows (#959): which relay version a server runs, so relay problems are easier to pin down. It needs mumpeer 0.3.2 and mumbot 0.6.1 on the server; with older ones the row shows \"—\", and without a relay it is not shown.",
+            "On Mumble 1.6 servers, a person's connection details also show packet loss and late packets over the server's recent time window, for example the last 5 minutes, next to the figures since they connected (#955). This tells you how the connection is doing right now.",
           ],
         },
         {
           title: "Improved",
           items: [
             "When a Mumble 1.6 server takes no new connections at the moment, for example while its database is read-only, Mumcord says so in plain words instead of showing a generic refusal (#955).",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Screen shares and cameras through a relay with the newer media format (mumpeer 0.3.0 and later) show a picture again (#956). A viewer's request for a fresh full picture went out in the old format; the relay could not read it and closed that viewer's link.",
           ],
         },
       ],

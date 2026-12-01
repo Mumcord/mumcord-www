@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Repositório de pacotes para Linux e FreeBSD",
             "body": "Um repositório assinado para APT, DNF, zypper, pacman e o pkg do FreeBSD: adicionas uma vez e todas as versões estáveis chegam com a atualização normal do sistema. O script de instalação pode configurá-lo, e a janela de atualização mostra então o comando certo."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "Versão do mumpeer na informação do servidor",
+            "body": "Quando um servidor usa o relay, a informação do servidor mostra a sua versão, o que ajuda a localizar problemas do relay. Precisa de mumpeer 0.3.2 e mumbot 0.6.1 no servidor."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 idiomas, sem reiniciar",
-            "body": "Todos os 24 idiomas oficiais da UE, do búlgaro ao sueco, e desde a 0.10.0 o chinês simplificado aplicam-se de imediato, incluindo o menu da área de notificação. Cada um aparece com o seu próprio nome. O italiano e o chinês foram feitos ou revistos por falantes nativos, o resto foi traduzido pela equipa: correções são bem-vindas como issue. Utilização completa por teclado e leitor de ecrã incluída.",
+            "title": "26 idiomas, sem reiniciar",
+            "body": "Todos os 24 idiomas oficiais da UE, do búlgaro ao sueco, mais o chinês simplificado (desde a 0.10.0) e o hindi (desde a 0.10.1) aplicam-se de imediato, incluindo o menu da área de notificação. Cada um aparece com o seu próprio nome. O italiano e o chinês foram feitos ou revistos por falantes nativos, o resto foi traduzido pela equipa: correções são bem-vindas como issue. Utilização completa por teclado e leitor de ecrã incluída.",
             "alt": "Definições, secção do idioma da interface"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingon como idioma da interface e uma mensagem clara quando um servidor Mumble 1.6 não deixa ninguém entrar.",
-      "summary": "A 0.10.1 é uma pequena atualização: o Mumcord agora fala klingon, para quem quiser, e percebe a primeira novidade dos servidores Mumble 1.6.",
+      "teaser": "A partilha de ecrã através do relay volta a mostrar imagem, hindi e klingon, a versão do mumpeer na informação do servidor e o primeiro suporte para o Mumble 1.6.",
+      "summary": "A 0.10.1 corrige as partilhas de ecrã e as câmaras através de um relay com o formato multimédia mais recente, que ficavam pretas para quem via. O Mumcord passa a falar também hindi e, por diversão, klingon, mostra que versão do mumpeer um servidor executa e compreende as primeiras novidades dos servidores Mumble 1.6.",
       "groups": [
         {
           "title": "Novo",
           "items": [
-            "Klingon (tlhIngan Hol, em transcrição latina) como idioma da interface, no seletor de idioma e no menu da área de notificação (#947). O Mumcord só o usa quando o escolhes em Definições → Geral, nunca a partir do idioma do sistema. Um idioma por diversão: as correções de falantes de klingon são bem-vindas."
+            "O hindi (हिन्दी) como idioma da interface, no seletor de idioma e no menu da área de notificação. O Mumcord escolhe-o automaticamente quando o idioma do sistema é o hindi.",
+            "Klingon (tlhIngan Hol, em transcrição latina) como idioma da interface, no seletor de idioma e no menu da área de notificação (#947). O Mumcord só o usa quando o escolhes em Definições → Geral, nunca a partir do idioma do sistema. Um idioma por diversão: as correções de falantes de klingon são bem-vindas.",
+            "A informação do servidor mostra uma linha nova «Versão do mumpeer» junto às linhas do relay (#959): que versão do relay um servidor executa, para ser mais fácil localizar problemas do relay. Precisa de mumpeer 0.3.2 e mumbot 0.6.1 no servidor; com versões mais antigas a linha mostra «—», e sem relay não aparece.",
+            "Nos servidores Mumble 1.6, os detalhes de ligação de uma pessoa mostram também a perda de pacotes e os pacotes atrasados na janela de tempo recente do servidor, por exemplo os últimos 5 minutos, junto aos valores desde que se ligou (#955). Assim vês como está a ligação neste momento."
           ]
         },
         {
           "title": "Melhorado",
           "items": [
             "Quando um servidor Mumble 1.6 não aceita novas ligações no momento, por exemplo enquanto a sua base de dados está só de leitura, o Mumcord diz-o com clareza em vez de mostrar uma recusa genérica (#955)."
+          ]
+        },
+        {
+          "title": "Corrigido",
+          "items": [
+            "As partilhas de ecrã e as câmaras através de um relay com o formato multimédia mais recente (mumpeer 0.3.0 e posteriores) voltam a mostrar imagem (#956). O pedido de uma imagem completa nova por parte de quem via saía no formato antigo; o relay não o conseguia ler e fechava a ligação dessa pessoa."
           ]
         }
       ]

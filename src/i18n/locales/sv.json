@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Paketförråd för Linux och FreeBSD",
             "body": "Ett signerat förråd för APT, DNF, zypper, pacman och FreeBSD:s pkg: lägg till det en gång, så kommer varje stabil version med den vanliga systemuppdateringen. Installationsskriptet kan ställa in det, och uppdateringsdialogen visar sedan rätt kommando."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "mumpeer-version i serverinfon",
+            "body": "När en server använder relayet visar serverinfon dess version, vilket hjälper till att avgränsa relay-problem. Det kräver mumpeer 0.3.2 och mumbot 0.6.1 på servern."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 språk, byts utan omstart",
-            "body": "Alla 24 officiella EU-språk, från bulgariska till svenska, och sedan 0.10.0 förenklad kinesiska gäller direkt, systemfältsmenyn inräknad. Varje språk listas med sitt eget namn. Italienska och kinesiska gjordes eller granskades av modersmålstalare, resten är översatt av teamet: rättelser tas gärna emot som ett issue. Full användning med tangentbord och skärmläsare ingår.",
+            "title": "26 språk, byts utan omstart",
+            "body": "Alla 24 officiella EU-språk, från bulgariska till svenska, plus förenklad kinesiska (sedan 0.10.0) och hindi (sedan 0.10.1) gäller direkt, systemfältsmenyn inräknad. Varje språk listas med sitt eget namn. Italienska och kinesiska gjordes eller granskades av modersmålstalare, resten är översatt av teamet: rättelser tas gärna emot som ett issue. Full användning med tangentbord och skärmläsare ingår.",
             "alt": "Inställningar, sektionen gränssnittsspråk"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingonska som gränssnittsspråk och ett tydligt meddelande när en Mumble 1.6-server inte släpper in någon.",
-      "summary": "0.10.1 är en liten uppdatering: Mumcord talar nu klingonska, för den som vill, och förstår den första nyheten hos Mumble 1.6-servrar.",
+      "teaser": "Skärmdelning genom relayet visar bild igen, hindi och klingonska, mumpeer-versionen i serverinfon och första stödet för Mumble 1.6.",
+      "summary": "0.10.1 rättar skärmdelning och kameror genom ett relay med det nyare mediaformatet, som förblev svarta för tittarna. Mumcord talar nu även hindi och, på skoj, klingonska, visar vilken mumpeer-version en server kör och förstår de första nyheterna i Mumble 1.6-servrar.",
       "groups": [
         {
           "title": "Nytt",
           "items": [
-            "Klingonska (tlhIngan Hol, i latinsk transkription) som gränssnittsspråk, i språkväljaren och i menyn i aviseringsfältet (#947). Mumcord använder det bara när du väljer det under Inställningar → Allmänt, aldrig utifrån systemspråket. Ett språk för skojs skull: rättelser från klingontalande är välkomna."
+            "Hindi (हिन्दी) som gränssnittsspråk, i språkväljaren och i menyn i aviseringsfältet. Mumcord väljer det automatiskt när systemspråket är hindi.",
+            "Klingonska (tlhIngan Hol, i latinsk transkription) som gränssnittsspråk, i språkväljaren och i menyn i aviseringsfältet (#947). Mumcord använder det bara när du väljer det under Inställningar → Allmänt, aldrig utifrån systemspråket. Ett språk för skojs skull: rättelser från klingontalande är välkomna.",
+            "Serverinfon visar en ny rad ”mumpeer-version” bredvid relay-raderna (#959): vilken relay-version en server kör, så att relay-problem är lättare att avgränsa. Det kräver mumpeer 0.3.2 och mumbot 0.6.1 på servern; med äldre visar raden ”—”, och utan relay visas den inte.",
+            "På Mumble 1.6-servrar visar en persons anslutningsuppgifter också paketförlust och sena paket under serverns senaste tidsfönster, till exempel de senaste 5 minuterna, bredvid siffrorna sedan personen anslöt (#955). Då ser du hur anslutningen mår just nu."
           ]
         },
         {
           "title": "Förbättrat",
           "items": [
             "När en Mumble 1.6-server just nu inte tar emot nya anslutningar, till exempel medan databasen är skrivskyddad, säger Mumcord det på ett begripligt sätt i stället för att visa ett allmänt avslag (#955)."
+          ]
+        },
+        {
+          "title": "Åtgärdat",
+          "items": [
+            "Skärmdelning och kameror genom ett relay med det nyare mediaformatet (mumpeer 0.3.0 och senare) visar bild igen (#956). En tittares begäran om en ny hel bild gick ut i det gamla formatet; relayet kunde inte läsa den och stängde tittarens anslutning."
           ]
         }
       ]

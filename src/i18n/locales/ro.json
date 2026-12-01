@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Depozit de pachete pentru Linux și FreeBSD",
             "body": "Un depozit semnat pentru APT, DNF, zypper, pacman și pkg de pe FreeBSD: îl adaugi o dată și fiecare versiune stabilă ajunge cu actualizarea obișnuită a sistemului. Scriptul de instalare îl poate configura, iar fereastra de actualizare arată apoi comanda potrivită."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "Versiunea mumpeer în informațiile serverului",
+            "body": "Când un server folosește releul, informațiile serverului arată versiunea lui, ceea ce ajută la delimitarea problemelor releului. Are nevoie de mumpeer 0.3.2 și mumbot 0.6.1 pe server."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 de limbi, schimbate fără repornire",
-            "body": "Toate cele 24 de limbi oficiale ale UE, de la bulgară la suedeză, și din 0.10.0 chineza simplificată se aplică imediat, inclusiv meniul din bara de sistem. Fiecare apare cu numele ei propriu. Italiana și chineza au fost făcute sau verificate de vorbitori nativi, restul a fost tradus de echipă: corecturile sunt binevenite ca issue. Vine la pachet utilizarea completă din tastatură și cu cititor de ecran.",
+            "title": "26 de limbi, schimbate fără repornire",
+            "body": "Toate cele 24 de limbi oficiale ale UE, de la bulgară la suedeză, plus chineza simplificată (din 0.10.0) și hindi (din 0.10.1) se aplică imediat, inclusiv meniul din bara de sistem. Fiecare apare cu numele ei propriu. Italiana și chineza au fost făcute sau verificate de vorbitori nativi, restul a fost tradus de echipă: corecturile sunt binevenite ca issue. Vine la pachet utilizarea completă din tastatură și cu cititor de ecran.",
             "alt": "Setări, secțiunea limba interfeței"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingoniana ca limbă a interfeței și un mesaj clar când un server Mumble 1.6 nu lasă pe nimeni să intre.",
-      "summary": "0.10.1 este o actualizare mică: Mumcord vorbește acum klingoniană, pentru cine o vrea, și înțelege prima noutate a serverelor Mumble 1.6.",
+      "teaser": "Partajarea ecranului prin releu arată din nou imaginea, hindi și klingoniana, versiunea mumpeer în informațiile serverului și primul sprijin pentru Mumble 1.6.",
+      "summary": "0.10.1 repară partajările de ecran și camerele prin releu cu formatul media mai nou, care rămâneau negre pentru spectatori. Mumcord vorbește acum și hindi și, de distracție, klingoniană, arată ce versiune de mumpeer rulează un server și înțelege primele noutăți ale serverelor Mumble 1.6.",
       "groups": [
         {
           "title": "Nou",
           "items": [
-            "Klingoniana (tlhIngan Hol, în transcriere latină) ca limbă a interfeței, în selectorul de limbă și în meniul din zona de notificare (#947). Mumcord o folosește doar dacă o alegi în Setări → General, niciodată după limba sistemului. O limbă de distracție: corecturile de la vorbitorii de klingoniană sunt binevenite."
+            "Hindi (हिन्दी) ca limbă a interfeței, în selectorul de limbă și în meniul din zona de notificare. Mumcord o alege automat când limba sistemului este hindi.",
+            "Klingoniana (tlhIngan Hol, în transcriere latină) ca limbă a interfeței, în selectorul de limbă și în meniul din zona de notificare (#947). Mumcord o folosește doar dacă o alegi în Setări → General, niciodată după limba sistemului. O limbă de distracție: corecturile de la vorbitorii de klingoniană sunt binevenite.",
+            "Informațiile serverului arată un rând nou „versiunea mumpeer” lângă rândurile releului (#959): ce versiune de releu rulează un server, ca problemele releului să fie mai ușor de delimitat. Are nevoie de mumpeer 0.3.2 și mumbot 0.6.1 pe server; cu cele mai vechi rândul arată „—”, iar fără releu nu apare.",
+            "Pe serverele Mumble 1.6, detaliile conexiunii unei persoane arată și pierderea de pachete și pachetele întârziate din fereastra de timp recentă a serverului, de exemplu ultimele 5 minute, lângă cifrele de la conectare (#955). Așa vezi cum stă conexiunea chiar acum."
           ]
         },
         {
           "title": "Îmbunătățit",
           "items": [
             "Când un server Mumble 1.6 nu primește momentan conexiuni noi, de exemplu cât timp baza lui de date este doar în citire, Mumcord spune asta pe înțeles, în loc să arate o respingere generică (#955)."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Partajările de ecran și camerele prin releu cu formatul media mai nou (mumpeer 0.3.0 și mai nou) arată din nou imaginea (#956). Cererea unui spectator pentru o imagine completă nouă pleca în formatul vechi; releul nu o putea citi și închidea legătura spectatorului."
           ]
         }
       ]

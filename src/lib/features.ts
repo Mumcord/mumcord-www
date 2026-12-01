@@ -201,6 +201,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             since: "0.5.0",
           },
           {
+            id: "mumpeer-version",
+            title: "mumpeer-Version in der Serverinfo",
+            body: "Nutzt ein Server das Relay, zeigt die Serverinfo dessen Version. Das hilft, Relay-Probleme einzugrenzen. Dafür braucht der Server mumpeer 0.3.2 und mumbot 0.6.1.",
+            since: "0.10.1",
+          },
+          {
             id: "einrichtung-wiederholen",
             title: "Einrichtung noch mal durchgehen",
             body: "Unter Einstellungen → Über läuft der Einrichtungsassistent noch einmal, um deine Entscheidungen zu prüfen. Der Identitätsschritt entfällt, damit sich an deinem Zertifikat nichts versehentlich ändert, und gespeichert wird nur, was du wirklich änderst.",
@@ -1214,8 +1220,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "sprachen",
-            title: "25 Sprachen, gewechselt ohne Neustart",
-            body: "Alle 24 Amtssprachen der EU, von Bulgarisch bis Schwedisch, und seit 0.10.0 vereinfachtes Chinesisch gelten sofort, auch im Tray-Menü. Jede steht in ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler durchgesehen, die übrigen übersetzt das Team: Korrekturen gern als Issue. Bedienung per Tastatur und Screenreader gehört dazu.",
+            title: "26 Sprachen, gewechselt ohne Neustart",
+            body: "Alle 24 Amtssprachen der EU, von Bulgarisch bis Schwedisch, dazu vereinfachtes Chinesisch (seit 0.10.0) und Hindi (seit 0.10.1), gelten sofort, auch im Tray-Menü. Jede steht in ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler durchgesehen, die übrigen übersetzt das Team: Korrekturen gern als Issue. Bedienung per Tastatur und Screenreader gehört dazu.",
             shot: "settings-07-language-dark",
             alt: "Einstellungen, Bereich Sprache der Oberfläche",
           },
@@ -1481,6 +1487,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "server-info-dark",
             alt: "Server info with version, limits and the TLS certificate's fingerprint, issuer and validity",
             since: "0.5.0",
+          },
+          {
+            id: "mumpeer-version",
+            title: "mumpeer version in the server info",
+            body: "When a server uses the relay, the server info shows its version, which helps to pin down relay problems. It needs mumpeer 0.3.2 and mumbot 0.6.1 on the server.",
+            since: "0.10.1",
           },
           {
             id: "setup-again",
@@ -2496,8 +2508,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "languages",
-            title: "25 languages, switched without restarting",
-            body: "All 24 official EU languages, from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese apply at once, the tray menu included. Each is listed in its own name. Italian and Chinese were done or reviewed by native speakers, the rest is translated by the team: corrections are welcome as an issue. Full keyboard and screen reader use come with it.",
+            title: "26 languages, switched without restarting",
+            body: "All 24 official EU languages, from Bulgarian to Swedish, plus Simplified Chinese (since 0.10.0) and Hindi (since 0.10.1), apply at once, the tray menu included. Each is listed in its own name. Italian and Chinese were done or reviewed by native speakers, the rest is translated by the team: corrections are welcome as an issue. Full keyboard and screen reader use come with it.",
             shot: "settings-07-language-dark",
             alt: "Settings, interface language section",
           },

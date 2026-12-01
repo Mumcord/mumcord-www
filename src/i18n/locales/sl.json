@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Repozitorij paketov za Linux in FreeBSD",
             "body": "Podpisan repozitorij za APT, DNF, zypper, pacman in FreeBSD pkg: dodaš ga enkrat, vsaka stabilna različica pa prispe z običajno posodobitvijo sistema. Namestitveni skript ga lahko nastavi, pogovorno okno za posodobitev pa nato pokaže ustrezen ukaz."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "Različica mumpeer v informacijah o strežniku",
+            "body": "Kadar strežnik uporablja relay, informacije o strežniku prikažejo njegovo različico, kar pomaga zožiti težave z relayem. Potrebuje mumpeer 0.3.2 in mumbot 0.6.1 na strežniku."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 jezikov, preklop brez ponovnega zagona",
-            "body": "Vseh 24 uradnih jezikov EU, od bolgarščine do švedščine, in od 0.10.0 tudi poenostavljena kitajščina veljajo takoj, vključno z menijem v sistemski vrstici. Vsak jezik je naveden pod svojim imenom. Italijanščino in kitajščino so naredili ali pregledali naravni govorci, ostalo je prevedla ekipa: popravki so dobrodošli kot prijava na GitHubu. Poln nadzor s tipkovnico in uporaba z bralnikom zaslona sta zraven.",
+            "title": "26 jezikov, preklop brez ponovnega zagona",
+            "body": "Vseh 24 uradnih jezikov EU, od bolgarščine do švedščine, ter poenostavljena kitajščina (od 0.10.0) in hindijščina (od 0.10.1) veljajo takoj, vključno z menijem v sistemski vrstici. Vsak jezik je naveden pod svojim imenom. Italijanščino in kitajščino so naredili ali pregledali naravni govorci, ostalo je prevedla ekipa: popravki so dobrodošli kot prijava na GitHubu. Poln nadzor s tipkovnico in uporaba z bralnikom zaslona sta zraven.",
             "alt": "Nastavitve, razdelek jezik vmesnika"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingonščina kot jezik vmesnika in jasno sporočilo, kadar strežnik Mumble 1.6 ne spusti nikogar noter.",
-      "summary": "0.10.1 je majhna posodobitev: Mumcord zdaj govori klingonsko, za vsakogar, ki to želi, in razume prvo novost strežnikov Mumble 1.6.",
+      "teaser": "Deljenje zaslona prek relaya spet prikazuje sliko, hindijščina in klingonščina, različica mumpeer v informacijah o strežniku in prva podpora za Mumble 1.6.",
+      "summary": "0.10.1 popravlja deljenje zaslona in kamere prek relaya z novejšo obliko medijev, ki so gledalcem ostajali črni. Mumcord zdaj govori tudi hindijsko in, za zabavo, klingonsko, prikaže, katero različico mumpeer izvaja strežnik, in razume prve novosti strežnikov Mumble 1.6.",
       "groups": [
         {
           "title": "Novo",
           "items": [
-            "Klingonščina (tlhIngan Hol, v latinični transkripciji) kot jezik vmesnika, v izbirniku jezika in v meniju v območju za obvestila (#947). Mumcord jo uporabi samo, če jo izbereš v Nastavitve → Splošno, nikoli glede na jezik sistema. Jezik za zabavo: popravki govorcev klingonščine so dobrodošli."
+            "Hindijščina (हिन्दी) kot jezik vmesnika, v izbirniku jezika in v meniju v območju za obvestila. Mumcord jo izbere samodejno, ko je jezik sistema hindijščina.",
+            "Klingonščina (tlhIngan Hol, v latinični transkripciji) kot jezik vmesnika, v izbirniku jezika in v meniju v območju za obvestila (#947). Mumcord jo uporabi samo, če jo izbereš v Nastavitve → Splošno, nikoli glede na jezik sistema. Jezik za zabavo: popravki govorcev klingonščine so dobrodošli.",
+            "Informacije o strežniku prikazujejo novo vrstico »različica mumpeer« ob vrsticah relaya (#959): katero različico relaya izvaja strežnik, da je težave z relayem lažje zožiti. Potrebuje mumpeer 0.3.2 in mumbot 0.6.1 na strežniku; pri starejših vrstica prikaže »—«, brez relaya pa se ne prikaže.",
+            "Na strežnikih Mumble 1.6 podrobnosti povezave neke osebe prikazujejo tudi izgubo paketov in zakasnele pakete v nedavnem časovnem oknu strežnika, na primer v zadnjih 5 minutah, ob številkah od vzpostavitve povezave (#955). Tako vidiš, kako je povezava videti prav zdaj."
           ]
         },
         {
           "title": "Izboljšano",
           "items": [
             "Kadar strežnik Mumble 1.6 trenutno ne sprejema novih povezav, na primer medtem ko je njegova zbirka podatkov samo za branje, Mumcord to jasno pove, namesto da bi pokazal splošno zavrnitev (#955)."
+          ]
+        },
+        {
+          "title": "Popravljeno",
+          "items": [
+            "Deljenje zaslona in kamere prek relaya z novejšo obliko medijev (mumpeer 0.3.0 in novejši) spet prikazujejo sliko (#956). Zahteva gledalca za novo celotno sliko je odšla v stari obliki; relay je ni mogel prebrati in je zaprl povezavo tega gledalca."
           ]
         }
       ]

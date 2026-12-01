@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Repozitář balíčků pro Linux a FreeBSD",
             "body": "Podepsaný repozitář pro APT, DNF, zypper, pacman a pkg z FreeBSD: přidáš ho jednou a každé stabilní vydání přijde s běžnou systémovou aktualizací. Instalační skript ho umí nastavit a aktualizační dialog pak ukáže odpovídající příkaz."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "Verze mumpeer v informacích o serveru",
+            "body": "Když server používá relay, informace o serveru ukazují jeho verzi, což pomáhá dohledat problémy s relay. Vyžaduje mumpeer 0.3.2 a mumbot 0.6.1 na serveru."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 jazyků, přepínání bez restartu",
-            "body": "Všech 24 oficiálních jazyků EU, od bulharštiny po švédštinu, a od 0.10.0 i zjednodušená čínština se použijí hned, včetně nabídky v oznamovací oblasti. Každý je uvedený pod vlastním názvem. Italštinu a čínštinu dělali nebo kontrolovali rodilí mluvčí, zbytek přeložil tým: opravy uvítáme jako issue. Plné ovládání klávesnicí a čtečkou obrazovky je samozřejmostí.",
+            "title": "26 jazyků, přepínání bez restartu",
+            "body": "Všech 24 oficiálních jazyků EU, od bulharštiny po švédštinu, a k tomu zjednodušená čínština (od 0.10.0) a hindština (od 0.10.1) se použijí hned, včetně nabídky v oznamovací oblasti. Každý je uvedený pod vlastním názvem. Italštinu a čínštinu dělali nebo kontrolovali rodilí mluvčí, zbytek přeložil tým: opravy uvítáme jako issue. Plné ovládání klávesnicí a čtečkou obrazovky je samozřejmostí.",
             "alt": "Nastavení, sekce jazyka rozhraní"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingonština jako jazyk rozhraní a jasná zpráva, když server Mumble 1.6 nikoho nepouští.",
-      "summary": "0.10.1 je malá aktualizace: Mumcord teď mluví klingonsky pro každého, kdo chce, a rozumí první novince serverů Mumble 1.6.",
+      "teaser": "Sdílení obrazovky přes relay zase ukazuje obraz, hindština a klingonština, verze mumpeer v informacích o serveru a první podpora Mumble 1.6.",
+      "summary": "0.10.1 opravuje sdílení obrazovky a kamery přes relay s novějším formátem médií, které divákům zůstávaly černé. Mumcord teď mluví i hindsky a pro zábavu klingonsky, ukazuje, jakou verzi mumpeer server používá, a rozumí prvním novinkám serverů Mumble 1.6.",
       "groups": [
         {
           "title": "Nové",
           "items": [
-            "Klingonština (tlhIngan Hol, v latinském přepisu) jako jazyk rozhraní, ve výběru jazyka i v nabídce v oznamovací oblasti (#947). Mumcord ji použije jen tehdy, když ji vybereš v Nastavení → Obecné, nikdy podle jazyka systému. Jazyk pro zábavu: opravy od mluvčích klingonštiny jsou vítány."
+            "Hindština (हिन्दी) jako jazyk rozhraní, ve výběru jazyka i v nabídce v oznamovací oblasti. Mumcord ji vybere automaticky, když je jazyk systému hindština.",
+            "Klingonština (tlhIngan Hol, v latinském přepisu) jako jazyk rozhraní, ve výběru jazyka i v nabídce v oznamovací oblasti (#947). Mumcord ji použije jen tehdy, když ji vybereš v Nastavení → Obecné, nikdy podle jazyka systému. Jazyk pro zábavu: opravy od mluvčích klingonštiny jsou vítány.",
+            "Informace o serveru ukazují nový řádek „Verze mumpeer“ vedle řádků o relay (#959): jakou verzi relay server používá, takže se problémy s relay snáz dohledají. Vyžaduje mumpeer 0.3.2 a mumbot 0.6.1 na serveru; u starších řádek ukazuje „—“ a bez relay se nezobrazí.",
+            "Na serverech Mumble 1.6 ukazují podrobnosti o připojení někoho také ztrátu paketů a zpožděné pakety za nedávné okno serveru, například posledních 5 minut, vedle hodnot od jeho připojení (#955). Tak poznáš, jak si připojení vede právě teď."
           ]
         },
         {
           "title": "Vylepšeno",
           "items": [
             "Když server Mumble 1.6 právě nepřijímá nová připojení, například zatímco je jeho databáze jen pro čtení, Mumcord to řekne srozumitelně místo obecného odmítnutí (#955)."
+          ]
+        },
+        {
+          "title": "Opraveno",
+          "items": [
+            "Sdílení obrazovky a kamery přes relay s novějším formátem médií (mumpeer 0.3.0 a novější) zase ukazují obraz (#956). Žádost diváka o nový úplný obraz odešla ve starém formátu; relay ji nepřečetl a spojení tohoto diváka zavřel."
           ]
         }
       ]

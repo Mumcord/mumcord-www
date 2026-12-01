@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Repozytorium pakietów dla Linuksa i FreeBSD",
             "body": "Podpisane repozytorium dla APT, DNF, zypper, pacman i pkg z FreeBSD: dodajesz je raz, a każde stabilne wydanie przychodzi ze zwykłą aktualizacją systemu. Skrypt instalacyjny może je skonfigurować, a okno aktualizacji pokazuje wtedy pasujące polecenie."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "Wersja mumpeera w informacjach o serwerze",
+            "body": "Gdy serwer używa przekaźnika, informacje o serwerze pokazują jego wersję, co pomaga zawęzić problemy z przekaźnikiem. Wymaga mumpeera 0.3.2 i mumbota 0.6.1 na serwerze."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 języków, zmiana bez restartu",
-            "body": "Wszystkie 24 oficjalne języki UE, od bułgarskiego po szwedzki, a od 0.10.0 także chiński uproszczony działają od razu, łącznie z menu w zasobniku. Każdy jest podany pod własną nazwą. Włoski i chiński zrobili lub sprawdzili native speakerzy, resztę przetłumaczył zespół: poprawki chętnie przyjmiemy jako zgłoszenie. W zestawie pełna obsługa klawiaturą i czytnikiem ekranu.",
+            "title": "26 języków, zmiana bez restartu",
+            "body": "Wszystkie 24 oficjalne języki UE, od bułgarskiego po szwedzki, a także chiński uproszczony (od 0.10.0) i hindi (od 0.10.1) działają od razu, łącznie z menu w zasobniku. Każdy jest podany pod własną nazwą. Włoski i chiński zrobili lub sprawdzili native speakerzy, resztę przetłumaczył zespół: poprawki chętnie przyjmiemy jako zgłoszenie. W zestawie pełna obsługa klawiaturą i czytnikiem ekranu.",
             "alt": "Ustawienia, sekcja języka interfejsu"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingoński jako język interfejsu i jasny komunikat, gdy serwer Mumble 1.6 nikogo nie wpuszcza.",
-      "summary": "0.10.1 to mała aktualizacja: Mumcord mówi teraz po klingońsku, dla każdego, kto tego chce, i rozumie pierwszą nowość serwerów Mumble 1.6.",
+      "teaser": "Udostępnianie ekranu przez przekaźnik znów pokazuje obraz, hindi i klingoński, wersja mumpeera w informacjach o serwerze i pierwsza obsługa Mumble 1.6.",
+      "summary": "0.10.1 naprawia udostępnianie ekranu i kamery przez przekaźnik z nowszym formatem mediów, które dla oglądających pozostawały czarne. Mumcord mówi teraz także po hindi i, dla zabawy, po klingońsku, pokazuje, jaką wersję mumpeera uruchamia serwer, i rozumie pierwsze nowości serwerów Mumble 1.6.",
       "groups": [
         {
           "title": "Nowe",
           "items": [
-            "Klingoński (tlhIngan Hol, w transkrypcji łacińskiej) jako język interfejsu, w wyborze języka i w menu w obszarze powiadomień (#947). Mumcord używa go tylko wtedy, gdy wybierzesz go w Ustawienia → Ogólne, nigdy na podstawie języka systemu. Język dla zabawy: poprawki od osób mówiących po klingońsku są mile widziane."
+            "Hindi (हिन्दी) jako język interfejsu, w wyborze języka i w menu w obszarze powiadomień. Mumcord wybiera go automatycznie, gdy językiem systemu jest hindi.",
+            "Klingoński (tlhIngan Hol, w transkrypcji łacińskiej) jako język interfejsu, w wyborze języka i w menu w obszarze powiadomień (#947). Mumcord używa go tylko wtedy, gdy wybierzesz go w Ustawienia → Ogólne, nigdy na podstawie języka systemu. Język dla zabawy: poprawki od osób mówiących po klingońsku są mile widziane.",
+            "Informacje o serwerze pokazują nowy wiersz „wersja mumpeera” obok wierszy przekaźnika (#959): jaką wersję przekaźnika uruchamia serwer, dzięki czemu łatwiej zawęzić problemy z przekaźnikiem. Wymaga mumpeera 0.3.2 i mumbota 0.6.1 na serwerze; ze starszymi wiersz pokazuje „—”, a bez przekaźnika nie jest wyświetlany.",
+            "Na serwerach Mumble 1.6 szczegóły połączenia danej osoby pokazują też utratę pakietów i spóźnione pakiety z niedawnego okna czasowego serwera, na przykład z ostatnich 5 minut, obok liczb od chwili połączenia (#955). Dzięki temu widzisz, jak połączenie radzi sobie teraz."
           ]
         },
         {
           "title": "Ulepszone",
           "items": [
             "Gdy serwer Mumble 1.6 w danej chwili nie przyjmuje nowych połączeń, na przykład gdy jego baza danych jest tylko do odczytu, Mumcord mówi o tym jasno zamiast pokazywać ogólną odmowę (#955)."
+          ]
+        },
+        {
+          "title": "Naprawione",
+          "items": [
+            "Udostępnianie ekranu i kamery przez przekaźnik z nowszym formatem mediów (mumpeer 0.3.0 i nowszy) znów pokazują obraz (#956). Prośba oglądającego o nowy pełny obraz wychodziła w starym formacie; przekaźnik nie mógł jej odczytać i zamykał połączenie tego oglądającego."
           ]
         }
       ]

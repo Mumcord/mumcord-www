@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Paketų saugykla Linux ir FreeBSD",
             "body": "Pasirašyta saugykla APT, DNF, zypper, pacman ir FreeBSD pkg: pridedi vieną kartą, o kiekvienas stabilus leidimas ateina su įprastu sistemos atnaujinimu. Diegimo scenarijus gali ją nustatyti, o atnaujinimo lange tada rodoma atitinkama komanda."
+          },
+          {
+            "id": "mumpeer-version",
+            "title": "mumpeer versija serverio informacijoje",
+            "body": "Kai serveris naudoja relay, serverio informacijoje rodoma jo versija, o tai padeda susiaurinti relay problemas. Reikia mumpeer 0.3.2 ir mumbot 0.6.1 serveryje."
           }
         ]
       },
@@ -1682,8 +1687,8 @@
           },
           {
             "id": "languages",
-            "title": "25 kalbos, keičiamos be paleidimo iš naujo",
-            "body": "Visos 24 oficialios ES kalbos, nuo bulgarų iki švedų, o nuo 0.10.0 ir supaprastinta kinų kalba įsigalioja iš karto, įskaitant dėklo meniu. Kiekviena pateikta savo pavadinimu. Italų ir kinų kalbas padarė ar peržiūrėjo gimtakalbiai, likusias išvertė komanda: pataisymų laukiame kaip issue. Pilnas naudojimas klaviatūra ir ekrano skaitytuvu eina kartu.",
+            "title": "26 kalbos, keičiamos be paleidimo iš naujo",
+            "body": "Visos 24 oficialios ES kalbos, nuo bulgarų iki švedų, o taip pat supaprastinta kinų kalba (nuo 0.10.0) ir hindi (nuo 0.10.1) įsigalioja iš karto, įskaitant dėklo meniu. Kiekviena pateikta savo pavadinimu. Italų ir kinų kalbas padarė ar peržiūrėjo gimtakalbiai, likusias išvertė komanda: pataisymų laukiame kaip issue. Pilnas naudojimas klaviatūra ir ekrano skaitytuvu eina kartu.",
             "alt": "Nustatymai, sąsajos kalbos skiltis"
           },
           {
@@ -1794,19 +1799,28 @@
   "changelog": [
     {
       "version": "0.10.1",
-      "teaser": "Klingonų kalba kaip sąsajos kalba ir aiški žinutė, kai Mumble 1.6 serveris niekieno neįleidžia.",
-      "summary": "0.10.1 yra nedidelis atnaujinimas: Mumcord dabar kalba klingonų kalba, kam jos reikia, ir supranta pirmąją Mumble 1.6 serverių naujovę.",
+      "teaser": "Ekrano bendrinimas per relay vėl rodo vaizdą, hindi ir klingonų kalbos, mumpeer versija serverio informacijoje ir pirmoji Mumble 1.6 palaikymo dalis.",
+      "summary": "0.10.1 pataiso ekrano bendrinimą ir kameras per relay su naujesniu medijos formatu, kurie žiūrintiesiems likdavo juodi. Mumcord dabar kalba ir hindi bei, pramogai, klingonų kalba, parodo, kokią mumpeer versiją naudoja serveris, ir supranta pirmąsias Mumble 1.6 serverių naujoves.",
       "groups": [
         {
           "title": "Nauja",
           "items": [
-            "Klingonų kalba (tlhIngan Hol, lotyniška transkripcija) kaip sąsajos kalba, kalbos parinkiklyje ir pranešimų srities meniu (#947). Mumcord ją naudoja tik tada, kai pasirenki skiltyje Nustatymai → Bendra, niekada pagal sistemos kalbą. Kalba pramogai: klingonų kalbos mokančių pataisymų laukiame."
+            "Hindi kalba (हिन्दी) kaip sąsajos kalba, kalbos parinkiklyje ir pranešimų srities meniu. Mumcord ją parenka automatiškai, kai sistemos kalba yra hindi.",
+            "Klingonų kalba (tlhIngan Hol, lotyniška transkripcija) kaip sąsajos kalba, kalbos parinkiklyje ir pranešimų srities meniu (#947). Mumcord ją naudoja tik tada, kai pasirenki skiltyje Nustatymai → Bendra, niekada pagal sistemos kalbą. Kalba pramogai: klingonų kalbos mokančių pataisymų laukiame.",
+            "Serverio informacijoje atsiranda nauja eilutė „mumpeer versija“ šalia relay eilučių (#959): kokią relay versiją naudoja serveris, todėl relay problemas lengviau susiaurinti. Reikia mumpeer 0.3.2 ir mumbot 0.6.1 serveryje; su senesnėmis eilutėje rodoma „—“, o be relay ji nerodoma.",
+            "Mumble 1.6 serveriuose asmens ryšio informacijoje rodomi ir paketų praradimas bei pavėluoti paketai per neseniai serverio laiko langą, pavyzdžiui, per paskutines 5 minutes, šalia skaičių nuo prisijungimo (#955). Taip matai, kaip ryšys veikia dabar."
           ]
         },
         {
           "title": "Patobulinta",
           "items": [
             "Kai Mumble 1.6 serveris šiuo metu nepriima naujų ryšių, pavyzdžiui, kol jo duomenų bazė skirta tik skaityti, Mumcord tai pasako aiškiai, o ne rodo bendrą atsisakymą (#955)."
+          ]
+        },
+        {
+          "title": "Ištaisyta",
+          "items": [
+            "Ekrano bendrinimas ir kameros per relay su naujesniu medijos formatu (mumpeer 0.3.0 ir naujesnė) vėl rodo vaizdą (#956). Žiūrinčiojo prašymas gauti naują pilną vaizdą išeidavo senu formatu; relay jo nesugebėdavo perskaityti ir uždarydavo to žiūrinčiojo ryšį."
           ]
         }
       ]
