@@ -28,6 +28,12 @@
   color-scheme: dark;
 }
 
+/* Latin fonts carry no Chinese glyphs; name the usual system fonts so the browser picks a good one. */
+:root:lang(zh) {
+  --font-display: "Bricolage Grotesque Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-body: "Instrument Sans Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+
 *,
 *::before,
 *::after {
@@ -967,6 +973,10 @@ p {
   display: inline-block;
   /* Two words on two lines: the box (and the squiggle) is as wide as the longer word. */
   width: min-content;
+}
+/* Chinese has no spaces, so min-content would break after every character; keep each run whole. */
+:lang(zh) .hero-title {
+  word-break: keep-all;
 }
 .squiggle {
   position: absolute;

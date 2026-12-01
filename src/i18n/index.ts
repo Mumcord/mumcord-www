@@ -1,9 +1,9 @@
 import { de, type Dict } from "./de";
 import { en } from "./en";
 import { bundles } from "./locales";
-import { EXTRA_LANGS, LANGS, LANG_INFO, type Lang } from "./langs";
+import { EXTRA_LANGS, LANGS, LANG_INFO, langTag, type Lang } from "./langs";
 
-export { LANGS, EXTRA_LANGS, LANG_INFO };
+export { LANGS, EXTRA_LANGS, LANG_INFO, langTag };
 export type { Lang };
 export type { ExtraLang } from "./langs";
 export type PageId = "home" | "features" | "games" | "themes" | "roadmap" | "changelog" | "download" | "server" | "mumbot" | "plugins" | "mumpeer" | "mumquiz" | "hwcodec" | "protocol" | "bgmatte" | "compare" | "imprint" | "privacy";

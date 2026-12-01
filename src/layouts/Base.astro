@@ -5,7 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { dicts, routes, pageLangs, LANG_INFO, type Lang, type PageId } from "../i18n";
+import { dicts, routes, pageLangs, LANG_INFO, langTag, type Lang, type PageId } from "../i18n";
 
 interface Props {
   lang: Lang;
@@ -24,7 +24,8 @@ const t = dicts[lang];
 // says "Features — Mumcord" gets what Mumcord is; a long description ends at a sentence or a word.
 const MAX_TITLE = 62;
 const MAX_DESC = 160;
-const brand = `Mumcord, ${t.meta.altClient}`;
+// Chinese joins with a full-width comma.
+const brand = `Mumcord${lang === "zh" ? "，" : ", "}${t.meta.altClient}`;
 const titled = / — Mumcord$/.test(rawTitle) ? rawTitle.replace(/ — Mumcord$/, ` — ${brand}`) : /Mumcord/.test(rawTitle) ? rawTitle : `${rawTitle} · Mumcord`;
 const title = page !== "home" && titled.length <= MAX_TITLE ? titled : rawTitle;
 const clamp = (text: string) => {
@@ -42,14 +43,14 @@ const ogImage = new URL("/og.jpg", site).href;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={langTag(lang)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    {alternates.map((a) => <link rel="alternate" hreflang={langTag(a.lang)} href={a.href} />)}
     <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
     {noindex && <meta name="robots" content="noindex" />}
 
