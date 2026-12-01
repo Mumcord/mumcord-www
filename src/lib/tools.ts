@@ -17,7 +17,7 @@ export const TOOL_CODE: Record<ToolId, { file: string; code: string; terms?: str
     file: "docker-compose.yml",
     code: `services:
   mumpeer:
-    image: ghcr.io/mumcord/mumpeer:0.3.1
+    image: ghcr.io/mumcord/mumpeer:0.3.2
     restart: unless-stopped
     environment:
       MUMPEER_API_SECRET: \${PEER_API_SECRET:?set PEER_API_SECRET in .env}
@@ -26,7 +26,7 @@ export const TOOL_CODE: Record<ToolId, { file: string; code: string; terms?: str
       - ./mumpeer.toml:/config/mumpeer.toml:ro
       - mumpeer-data:/var/lib/mumpeer
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.5.4
+    image: ghcr.io/mumcord/mumbot:0.6.1
     command: ["peer"]
     restart: unless-stopped
     network_mode: "service:mumpeer"
