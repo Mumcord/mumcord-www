@@ -9,7 +9,7 @@ export type LangStatus = "reviewed" | "machine" | "missing";
 /** Translations a native speaker has gone through. */
 const REVIEWED = new Set<string>(["de", "en", "it"]);
 /** Languages the site offers but the app does not (yet). */
-const SITE_ONLY = new Set<string>(["hi"]);
+const SITE_ONLY = new Set<string>([]);
 
 export const langStatus = (code: string): LangStatus =>
   REVIEWED.has(code) ? "reviewed" : (LANGS as readonly string[]).includes(code) ? "machine" : "missing";
