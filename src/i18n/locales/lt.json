@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "„Mumcord“ veikia FreeBSD 15 (amd64) kaip .pkg, kuris diegiamas su pkg add ir atnaujinamas su pkg upgrade, su balsu, pokalbiais, failais, papildiniais, push-to-talk ir ekrano bendrinimu su X11."
+          },
+          {
+            "id": "srv-records",
+            "title": "Serveriai pagal domeną",
+            "body": "Kai serveris skelbia savo adresą kaip DNS SRV įrašą, užtenka domeno, kaip oficialiame kliente. Mumcord išbando nurodytus taikinius iš eilės."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Prieigos raktai kiekvienam serveriui",
+            "body": "Pridėk raktus, kuriuos duoda serverio savininkas, pavyzdžiui, moderatoriaus vaidmeniui ar privačiam kanalui. Jie laikomi saugioje sistemos saugykloje, siunčiami kiekvieną kartą jungiantis, o vėliau rodomi tik užmaskuoti."
+          },
+          {
+            "id": "package-repository",
+            "title": "Paketų saugykla Linux ir FreeBSD",
+            "body": "Pasirašyta saugykla APT, DNF, zypper, pacman ir FreeBSD pkg: pridedi vieną kartą, o kiekvienas stabilus leidimas ateina su įprastu sistemos atnaujinimu. Diegimo scenarijus gali ją nustatyti, o atnaujinimo lange tada rodoma atitinkama komanda."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Kanalus perkelk tempdamas",
             "body": "Numesk kanalą ant kito, kad jis būtų perkeltas ten su pakanaliais ir žmonėmis, arba tarp dviejų kanalų, kad pasikeistų tvarka. Naujas tėvinis kanalas pirmiausia paklausia ir parodo kelią prieš ir po. Veikia su kiekvienu standartiniu Mumble serveriu."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Pamiršti vietinius nutildymus paleidžiant",
+            "body": "Jei nori, kiekvienas paleidimas prasideda be vietinių nutildymų: Mumcord juos panaikina visuose serveriuose, o garsumai, užblokuoti žmonės ir draugai lieka. Pagal numatytuosius nustatymus išjungta."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Atgal į ankstesnį kanalą",
+            "body": "Šok atgal į kanalą, kuriame buvai anksčiau, sparčiuoju klavišu arba iš serverio meniu, net jei tave perkėlė kitas."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kamera naudotojo skydelyje",
             "body": "Kameros mygtukas šalia nutildymo ir klausos išjungimo atidaro peržiūrą. Kol kamera įjungta, jis tampa raudonas ir iškart ją išjungia, po tavo vardu rodoma „Kamera įjungta“, o raudonas ženklelis rodo tai sistemos dėkle."
+          },
+          {
+            "id": "always-on",
+            "title": "Kalbėjimo režimas „Visada įjungta“",
+            "body": "Šalia balso aktyvavimo ir push-to-talk „Visada įjungta“ siunčia tavo mikrofoną nuolat, kaip Mumble „Continuous“. Nutildymas sau vis tiek sustabdo siuntimą."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 kalbos, keičiamos be paleidimo iš naujo",
-            "body": "Visos 24 oficialios ES kalbos, nuo bulgarų iki švedų, įsigalioja iš karto, įskaitant dėklo meniu. Kiekviena pateikta savo pavadinimu. Komandos išversta be gimtakalbių patikros: pataisymai laukiami kaip issue. Pilnas naudojimas klaviatūra ir ekrano skaitytuvu įeina.",
+            "title": "25 kalbos, keičiamos be paleidimo iš naujo",
+            "body": "Visos 24 oficialios ES kalbos, nuo bulgarų iki švedų, o nuo 0.10.0 ir supaprastinta kinų kalba įsigalioja iš karto, įskaitant dėklo meniu. Kiekviena pateikta savo pavadinimu. Italų ir kinų kalbas padarė ar peržiūrėjo gimtakalbiai, likusias išvertė komanda: pataisymų laukiame kaip issue. Pilnas naudojimas klaviatūra ir ekrano skaitytuvu eina kartu.",
             "alt": "Nustatymai, sąsajos kalbos skiltis"
           },
           {
@@ -1757,6 +1787,59 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Pasirašyta paketų saugykla Linux ir FreeBSD, „Visada įjungta“ kalbėjimo režimas, prieigos raktai, grįžimas į ankstesnį kanalą, kinų kalba ir sklandesnis ekrano bendrinimas.",
+      "summary": "0.10.0 perkelia Mumcord į tavo paketų tvarkyklę: Linux ir FreeBSD kiekvienas naujas leidimas ateina per pasirašytą saugyklą su įprastu sistemos atnaujinimu. Be to, atsiranda tai, ką oficialus klientas turi jau seniai: „Visada įjungta“ kaip kalbėjimo režimas, prieigos raktai kiekvienam serveriui ir kelias atgal į ankstesnį kanalą. Mumcord dabar kalba supaprastinta kinų kalba, ekrano bendrinimui reikia gerokai mažiau procesoriaus, o prie serverių su SRV įrašu galima prisijungti pagal jų domeną.",
+      "groups": [
+        {
+          "title": "Nauja",
+          "items": [
+            "Paketų saugykla Linux ir FreeBSD (#620): Debian, Ubuntu ir Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) ir FreeBSD 15.x (pkg) ją prideda vieną kartą, o paskui gauna kiekvieną stabilų leidimą su įprastu sistemos atnaujinimu. Paketai ir metaduomenys pasirašomi specialiu Mumcord raktu, todėl pakeistas paketas atmetamas.",
+            "Diegimo scenarijus paklausia, kaip įdiegti Mumcord: iš paketų saugyklos (numatytasis, kur sistema tai palaiko), kaip atsisiųstą paketą ar kaip AppImage. --method repo|package|appimage pasirenka be klausimo, o --uninstall pašalina ir saugyklos nustatymus.",
+            "Kai Mumcord atėjo iš paketų saugyklos, atnaujinimo lange rodoma paketų tvarkyklės komanda, o ne nuoroda į leidimo puslapį.",
+            "Atgal į ankstesnį kanalą (#871): sparčiuoju klavišu arba iš naujo serverio meniu punkto, nesvarbu, ar persikėlei pats, ar tave perkėlė kitas. Jei ankstesnio kanalo nebėra arba į jį negali įeiti, pranešimas tai pasako.",
+            "„Visada įjungta“ kaip trečias kalbėjimo režimas šalia balso aktyvavimo ir push-to-talk (#862), kaip Mumble „Continuous“. Nutildymas ar ausinių išjungimas vis tiek sustabdo siuntimą, o importuojant iš Mumble šis režimas dabar išsaugomas.",
+            "Prieigos raktai kiekvienam serveriui (#870): serverio redagavimo lange pridedi raktus, kuriuos duoda serverio savininkas, pavyzdžiui, moderatoriaus vaidmeniui ar privačiam kanalui. Jie laikomi saugioje sistemos saugykloje, siunčiami kiekvieną kartą jungiantis, o vėliau rodomi tik užmaskuoti.",
+            "Pamiršti vietinius nutildymus paleidžiant (#872): su nauju jungikliu Mumcord kiekvieną kartą paleistas panaikina visus vietinius nutildymus visuose serveriuose. Garsumai, užblokuoti žmonės ir draugai lieka. Pagal numatytuosius nustatymus išjungta.",
+            "Kai kas nors išmetamas ar užblokuojamas, veiklos žurnalas ir pranešimai dabar nurodo, kas tai padarė, o ne tik „atsijungė“.",
+            "Supaprastinta kinų kalba (简体中文) kaip sąsajos kalba, kalbų parinkiklyje ir dėklo meniu. Mumcord ją pasirenka pats, kai sistemos kalba yra kinų (Kinija, Singapūras ar supaprastintas raštas). Ačiū zenggetothere už vertimą (#933).",
+            "„Siųsti į telefoną…“ skiltyje Paskyra ir tapatybė būsimai Android programai: Mumcord parodo tavo pasirinktas tapatybes ir, jei nori, serverių sąrašą kaip QR kodus su 8 skaitmenų kodu, galiojančiu 2 minutes. Niekas neina per tinklą, o išsaugoti slaptažodžiai ir kanalų raktai niekada neįtraukiami."
+          ]
+        },
+        {
+          "title": "Patobulinta",
+          "items": [
+            "Ekrano bendrinimas išlaiko kadrų dažnį ir lėtesniuose kompiuteriuose: vaizdas koduotojui paruošiamas per vieną praėjimą, o ne per pilno dydžio kopiją. 6144×3456 darbalaukis, bendrinamas 1080p, užtrunka apie 8 ms vienam kadrui vietoj 19 ms, o vaizdas lieka toks pat, baitas į baitą.",
+            "Wayland: didelio ekrano bendrinimas kainuoja gerokai mažiau procesoriaus, nes kompozitoriaus kadrai nebekopijuojami visi iš naujo kaskart.",
+            "FreeBSD: ekrano bendrinimas siunčia apie 19 % daugiau kadrų per sekundę, o žaidimų paieškai papildiniuose reikia apie 77 % mažiau užklausų.",
+            "Kameros fono efektai (suliejimas ir fono paveikslėliai) dabar ateina iš atvirojo kodo bibliotekos bgmatte, kurią Mumcord komanda prižiūri savo saugykloje (#454). Atrodo ir veikia taip pat.",
+            "Itališką vertimą peržiūrėjo gimtakalbis (#291): likusios angliškos eilutės išverstos, terminai nuoseklūs."
+          ]
+        },
+        {
+          "title": "Ištaisyta",
+          "items": [
+            "Prie serverių, kurie skelbia savo adresą kaip DNS SRV įrašą, galima prisijungti vien su domenu, kaip oficialiame kliente (#859). Be įrašo Mumcord jungiasi prie prievado 64738 kaip anksčiau.",
+            "Slinkties juostos nebebrėžiamos ant meniu, iššokančių langų ir dialogų (#875): kiekvienas sąrašas dabar turi ploną slinkties juostą temos spalvomis, šalia turinio, o ne ant jo.",
+            "Windows: ekrano bendrinimas nebesugriauna Mumcord po kelių sekundžių (STATUS_HEAP_CORRUPTION, #931). Ištaisytos dvi tikėtinos priežastys.",
+            "FreeBSD: žiūrint ekrano bendrinimą Mumcord nebebaigia darbo, nes sistema jį nužudo dėl atminties trūkumo. Mumcord ten dabar pats dekoduoja bendrinamus ekranus ir kameras, laikydamasis nustatyto atminties limito.",
+            "Raspberry Pi 4: langas Raspberry Pi OS su WebKitGTK 2.54 nebebraižomas kaip sugadintos juostos.",
+            "FreeBSD: paketas dabar priklauso nuo dėklo piktogramos bibliotekos libayatana-appindicator. Be jos Mumcord užsidarydavo iškart po paleidimo.",
+            "Neteisingas slaptažodis importuojant tapatybės failą dabar pranešamas kaip toks.",
+            "MUMCORD užrašas diegimo scenarijaus viršuje vėl sulygiuotas."
+          ]
+        },
+        {
+          "title": "Sauga",
+          "items": [
+            "Triukšmo slopinimas (RNNoise) įkeldamas atmeta sugadintą ar pakeistą triukšmo modelį, užuot vėliau pokalbio metu sugriuvęs.",
+            "Papildinių vykdymo aplinka Wasmtime atnaujinta iki 50.0.2 su aštuonių saugumo pranešimų (RUSTSEC-2026-0566 iki 0573) pataisomis, kurias galėjo išprovokuoti papildinys. Izoliavimas ir papildinių API lieka tie patys.",
+            "Pataisytos url (RUSTSEC-2026-0592) ir cookie (RUSTSEC-2026-0594) versijos. Mumcord praktiškai nebuvo paveiktas."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kamera ir ekrano bendrinimas naujame medijos formate, kiekvienam žiūrovui tiesiu keliu arba per relay, strigčių ataskaitos Linux sistemoje, FreeBSD diegimo scenarijuje ir daug pataisymų.",
@@ -3214,7 +3297,7 @@
       {
         "id": "epic-4.2",
         "title": "Viskas, ką daro Mumble",
-        "summary": "Su 0.10.0 Mumcord pasivys tai, ką oficialus klientas jau seniai moka: kanalo klausymą, skambučių įrašymą, žinučių skaitymą balsu, trečiųjų šalių „Mumble“ papildinius ir pozicinį garsą be beta. Be to, patogumo žaidėjams ir administratoriams.",
+        "summary": "Mumcord pasivaiko tai, ką oficialus klientas jau seniai moka. 0.10.0 atneša pradžią: nuolatinį siuntimą, prieigos raktus kiekvienam serveriui, grįžimą į ankstesnį kanalą ir vietinių nutildymų pamiršimą paleidžiant. 0.11.0 seka su kanalo klausymu, pokalbių įrašymu, žinučių skaitymu garsiai, trečiųjų šalių Mumble papildiniais ir pozicine garso funkcija be beta.",
         "groups": [
           {
             "title": "Klausymas ir kalbėjimas",
@@ -4449,12 +4532,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Kanalo balso klausymas neįėjus į jį",
-            "note": "„Mumble“ kanalo klausytojai. „Mumcord“ klausytojus jau rodo, o su 0.10.0 ir pats gali klausytis."
+            "note": "„Mumble“ kanalo klausytojai. „Mumcord“ klausytojus jau rodo, o su 0.11.0 ir pats gali klausytis."
           },
           {
             "id": "recording-conversations",
             "feature": "Pokalbių įrašymas",
-            "note": "„Mumble“ turi įtaisytą daugiakanalį įrašymo įrankį. „Mumcord“ įrašymą gaus su 0.10.0."
+            "note": "„Mumble“ turi įtaisytą daugiakanalį įrašymo įrankį. „Mumcord“ įrašymą gaus su 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Visada siųsti",
+            "note": "Mumble režimas „Continuous“, Mumcord nuo 0.10.0 vadinamas „Visada įjungta“."
           }
         ]
       },
@@ -4505,7 +4593,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Žinučių skaitymas balsu",
-            "note": "„Mumcord“ gaus skaitymą balsu su 0.10.0."
+            "note": "„Mumcord“ gaus skaitymą balsu su 0.11.0."
           }
         ]
       },
@@ -4640,6 +4728,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Administratoriaus komandos pokalbyje (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Prieigos raktai kiekvienam serveriui",
+            "note": "Mumcord laiko juos saugioje sistemos saugykloje, nuo 0.10.0."
           }
         ]
       },

@@ -107,6 +107,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "Dialog „Server hinzufügen“",
           },
           {
+            id: "srv-records",
+            title: "Server über ihre Domain",
+            body: "Veröffentlicht ein Server seine Adresse als DNS-SRV-Eintrag, reicht die Domain, wie im offiziellen Client. Mumcord probiert die genannten Ziele der Reihe nach.",
+            since: "0.10.0",
+          },
+          {
             id: "zertifikate",
             title: "Zertifikate, die man versteht",
             body: "Beim ersten Kontakt zeigt Mumcord den Fingerabdruck des Servers und merkt ihn sich. Ändert er sich später, gibt es eine deutliche Warnung statt eines stillen Klicks.",
@@ -137,10 +143,22 @@ const source: Record<"de" | "en", FeaturesPage> = {
             since: "0.4.0",
           },
           {
+            id: "access-tokens",
+            title: "Zugangstokens je Server",
+            body: "Trag die Tokens ein, die dir ein Serverbetreiber gibt, etwa für eine Moderatorenrolle oder einen privaten Kanal. Sie liegen im sicheren Speicher deines Systems, werden bei jeder Verbindung gesendet und danach nur maskiert angezeigt.",
+            since: "0.10.0",
+          },
+          {
             id: "linux-pakete",
             title: "Installation unter Linux",
             body: "Pakete für Debian und Ubuntu, Fedora und openSUSE, Arch (AUR: mumcord-bin) und das AppImage, für x86_64 und ARM64, auch mit einer Zeile im Terminal. Auf Wunsch ein Hinweis, wenn eine neue Version da ist.",
             since: "0.4.0",
+          },
+          {
+            id: "package-repository",
+            title: "Paket-Repository für Linux und FreeBSD",
+            body: "Ein signiertes Repository für APT, DNF, zypper, pacman und FreeBSDs pkg: einmal einrichten, danach kommt jedes stabile Release mit dem normalen Systemupdate. Das Installskript richtet es auf Wunsch ein, und der Update-Dialog zeigt dann den passenden Befehl.",
+            since: "0.10.0",
           },
           {
             id: "mumble-import",
@@ -336,6 +354,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             since: "0.5.0",
           },
           {
+            id: "forget-local-mutes",
+            title: "Lokale Stummschaltungen beim Start vergessen",
+            body: "Wer es will, startet jedes Mal ohne lokale Stummschaltungen: Mumcord hebt sie beim Start auf allen Servern auf, Lautstärken, Blockierte und Freunde bleiben. Standardmäßig aus.",
+            since: "0.10.0",
+          },
+          {
             id: "kick-ban",
             shot: "ban-dialog-dark",
             alt: "Der Dialog zum Bannen einer Person",
@@ -382,6 +406,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "move-picker-dark",
             alt: "Die Kanalauswahl zum Verschieben mit Nutzerlimits",
             since: "0.8.0",
+          },
+          {
+            id: "previous-channel",
+            title: "Zurück zum vorherigen Kanal",
+            body: "Per Tastenkürzel oder über das Servermenü zurück in den Kanal, in dem du vorher warst, auch wenn dich jemand verschoben hat.",
+            since: "0.10.0",
           },
           {
             id: "moderation",
@@ -653,6 +683,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             body: "Tasten und Maustasten, auch wenn ein Spiel im Vordergrund läuft. Unter Wayland über das Shortcut-Portal oder im Kompatibilitätsmodus.",
             shot: "wizard-voice-dark",
             alt: "Einrichtungsassistent, Schritt Stimme mit Mikrofon, Lautsprechern und Sprechmodus",
+          },
+          {
+            id: "always-on",
+            title: "„Immer an“ als Sprachmodus",
+            body: "Neben Sprachaktivierung und Push-to-Talk sendet „Immer an“ dein Mikrofon die ganze Zeit, wie „Kontinuierlich“ in Mumble. Stummschalten beendet das Senden weiterhin.",
+            since: "0.10.0",
           },
           {
             id: "tastenkuerzel",
@@ -1178,8 +1214,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "sprachen",
-            title: "24 Sprachen, gewechselt ohne Neustart",
-            body: "Alle 24 Amtssprachen der EU, von Bulgarisch bis Schwedisch, gelten sofort, auch im Tray-Menü. Jede steht in ihrem eigenen Namen in der Auswahl. Übersetzt vom Team ohne Prüfung durch Muttersprachler: Korrekturen gern als Issue. Bedienung per Tastatur und Screenreader gehört dazu.",
+            title: "25 Sprachen, gewechselt ohne Neustart",
+            body: "Alle 24 Amtssprachen der EU, von Bulgarisch bis Schwedisch, und seit 0.10.0 vereinfachtes Chinesisch gelten sofort, auch im Tray-Menü. Jede steht in ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler durchgesehen, die übrigen übersetzt das Team: Korrekturen gern als Issue. Bedienung per Tastatur und Screenreader gehört dazu.",
             shot: "settings-07-language-dark",
             alt: "Einstellungen, Bereich Sprache der Oberfläche",
           },
@@ -1347,6 +1383,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "“Add server” dialog",
           },
           {
+            id: "srv-records",
+            title: "Servers by their domain",
+            body: "When a server publishes its address as a DNS SRV record, the domain is enough, like in the official client. Mumcord tries the named targets in order.",
+            since: "0.10.0",
+          },
+          {
             id: "certificates",
             title: "Certificates that make sense",
             body: "On first contact Mumcord shows the server's fingerprint and remembers it. If it changes later, you get a clear warning instead of a silent click-through.",
@@ -1377,10 +1419,22 @@ const source: Record<"de" | "en", FeaturesPage> = {
             since: "0.4.0",
           },
           {
+            id: "access-tokens",
+            title: "Access tokens per server",
+            body: "Add the tokens a server owner gives you, for example for a moderator role or a private channel. They are kept in your system's secure storage, sent on every connect and only shown masked afterwards.",
+            since: "0.10.0",
+          },
+          {
             id: "linux-packages",
             title: "Installing on Linux",
             body: "Packages for Debian and Ubuntu, Fedora and openSUSE, Arch (AUR: mumcord-bin) and the AppImage, for x86_64 and ARM64, also with one line in the terminal. Optionally a hint when a new version is out.",
             since: "0.4.0",
+          },
+          {
+            id: "package-repository",
+            title: "Package repository for Linux and FreeBSD",
+            body: "A signed repository for APT, DNF, zypper, pacman and FreeBSD's pkg: add it once, and every stable release arrives with the normal system update. The install script can set it up, and the update dialog then shows the matching command.",
+            since: "0.10.0",
           },
           {
             id: "mumble-import",
@@ -1576,6 +1630,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             since: "0.5.0",
           },
           {
+            id: "forget-local-mutes",
+            title: "Forget local mutes on start",
+            body: "If you want, every start begins without local mutes: Mumcord clears them on all servers, while volumes, blocked users and friends stay. Off by default.",
+            since: "0.10.0",
+          },
+          {
             id: "kick-ban",
             shot: "ban-dialog-dark",
             alt: "The dialog for banning a person",
@@ -1622,6 +1682,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "move-picker-dark",
             alt: "The channel picker for moving people, with user limits",
             since: "0.8.0",
+          },
+          {
+            id: "previous-channel",
+            title: "Back to the previous channel",
+            body: "Jump back to the channel you were in before, by hotkey or from the server menu, even when someone moved you.",
+            since: "0.10.0",
           },
           {
             id: "moderation",
@@ -1893,6 +1959,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             body: "Keys and mouse buttons, even with a game in the foreground. On Wayland via the shortcuts portal or in a compatibility mode.",
             shot: "wizard-voice-dark",
             alt: "Setup wizard, voice step with microphone, speakers and talk mode",
+          },
+          {
+            id: "always-on",
+            title: "\"Always on\" talk mode",
+            body: "Next to voice activation and push-to-talk, \"Always on\" sends your microphone all the time, like Mumble's \"Continuous\". Muting yourself still stops sending.",
+            since: "0.10.0",
           },
           {
             id: "hotkeys",
@@ -2418,8 +2490,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "languages",
-            title: "24 languages, switched without restarting",
-            body: "All 24 official EU languages, from Bulgarian to Swedish, apply at once, the tray menu included. Each is listed in its own name. Translated by the team without review by native speakers: corrections are welcome as an issue. Full keyboard and screen reader use come with it.",
+            title: "25 languages, switched without restarting",
+            body: "All 24 official EU languages, from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese apply at once, the tray menu included. Each is listed in its own name. Italian and Chinese were done or reviewed by native speakers, the rest is translated by the team: corrections are welcome as an issue. Full keyboard and screen reader use come with it.",
             shot: "settings-07-language-dark",
             alt: "Settings, interface language section",
           },

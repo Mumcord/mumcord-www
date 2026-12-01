@@ -923,6 +923,21 @@
             "id": "freebsd",
             "title": "FreeBSD",
             "body": "Mumcord töötab FreeBSD 15 (amd64) peal .pkg-ina, mis paigaldatakse käsuga pkg add ja uuendatakse käsuga pkg upgrade, koos hääle, vestluse, failide, pluginate, push-to-talk’i ja ekraanijagamisega X11 all."
+          },
+          {
+            "id": "srv-records",
+            "title": "Serverid domeeni kaudu",
+            "body": "Kui server avaldab oma aadressi DNS SRV kirjena, piisab domeenist, nagu ametlikus kliendis. Mumcord proovib nimetatud sihte järjekorras."
+          },
+          {
+            "id": "access-tokens",
+            "title": "Juurdepääsutokenid serveri kaupa",
+            "body": "Lisa tokenid, mille serveri omanik sulle annab, näiteks moderaatori rolli või privaatse kanali jaoks. Need hoitakse sinu süsteemi turvalises hoidlas, saadetakse igal ühendamisel ja hiljem näidatakse ainult maskeeritult."
+          },
+          {
+            "id": "package-repository",
+            "title": "Pakettide hoidla Linuxile ja FreeBSD-le",
+            "body": "Allkirjastatud hoidla APT, DNF, zypperi, pacmani ja FreeBSD pkg jaoks: lisad selle üks kord ning iga stabiilne väljalase tuleb tavalise süsteemivärskendusega. Paigaldusskript oskab selle seadistada ja värskendusdialoog näitab siis vastavat käsku."
           }
         ]
       },
@@ -1073,6 +1088,16 @@
             "id": "drag-channels",
             "title": "Lohista kanaleid liigutamiseks",
             "body": "Lase kanal teise peale, et see koos alamkanalite ja inimestega sinna liigutada, või kahe kanali vahele, et järjekorda muuta. Uus vanem küsib enne ja näitab teed enne ja pärast. Töötab iga tavalise Mumble'i serveriga."
+          },
+          {
+            "id": "forget-local-mutes",
+            "title": "Kohalike vaigistuste unustamine käivitusel",
+            "body": "Soovi korral algab iga käivitus ilma kohalike vaigistusteta: Mumcord tühjendab need kõigis serverites, helitugevused, blokeeritud kasutajad ja sõbrad jäävad. Vaikimisi väljas."
+          },
+          {
+            "id": "previous-channel",
+            "title": "Tagasi eelmisele kanalile",
+            "body": "Hüppa tagasi kanalile, kus enne olid, kiirklahviga või serverimenüüst, ka siis kui keegi sind liigutas."
           }
         ]
       },
@@ -1342,6 +1367,11 @@
             "id": "camera-entry",
             "title": "Kaamera kasutajapaneelis",
             "body": "Kaameranupp vaigistamise ja kurdistamise kõrval avab eelvaate. Kuni kaamera on sees, muutub see punaseks ja lülitab kaamera kohe välja, sinu nime all kuvatakse „Kaamera sees“ ja punane märk näitab seda salves."
+          },
+          {
+            "id": "always-on",
+            "title": "Kõnerežiim „Alati sees“",
+            "body": "Häälaktiveerimise ja push-to-talk'i kõrval saadab „Alati sees“ sinu mikrofoni kogu aeg, nagu Mumble'i „Pidev“. Enda vaigistamine lõpetab saatmise endiselt."
           }
         ]
       },
@@ -1652,8 +1682,8 @@
           },
           {
             "id": "languages",
-            "title": "24 keelt, vahetatavad ilma taaskäivituseta",
-            "body": "Kõik 24 ELi ametlikku keelt, bulgaaria keelest rootsi keeleni, rakenduvad kohe, salvemenüü kaasa arvatud. Iga keel on loetletud oma nimega. Tõlkinud meeskond ilma emakeelsete kõnelejate ülevaatuseta: parandused on issue'na teretulnud. Täielik klaviatuuri ja ekraanilugeja tugi on kaasas.",
+            "title": "25 keelt, vahetatavad ilma taaskäivitamata",
+            "body": "Kõik 24 ELi ametlikku keelt, bulgaaria keelest rootsi keeleni, ja alates 0.10.0-st lihtsustatud hiina keel rakenduvad kohe, salvemenüü kaasa arvatud. Iga keel on loetletud oma nime all. Itaalia ja hiina keele tegid või vaatasid üle emakeelsed kõnelejad, ülejäänud tõlkis meeskond: parandused on teretulnud issue'na. Täielik klaviatuuri- ja ekraanilugejatugi tuleb kaasa.",
             "alt": "Seaded, liidese keele jaotis"
           },
           {
@@ -1757,6 +1787,59 @@
     ]
   },
   "changelog": [
+    {
+      "version": "0.10.0",
+      "teaser": "Allkirjastatud pakettide hoidla Linuxile ja FreeBSD-le, kõnerežiim „Alati sees“, juurdepääsutokenid, tagasi eelmisele kanalile, hiina keel ja sujuvam ekraani jagamine.",
+      "summary": "0.10.0 toob Mumcordi sinu paketihaldurisse: Linuxis ja FreeBSD-s jõuab iga uus väljalase kohale allkirjastatud hoidla kaudu tavalise süsteemivärskendusega. Lisaks tulevad asjad, mis ametlikul kliendil on juba ammu: „Alati sees“ kõnerežiimina, juurdepääsutokenid serveri kaupa ja võimalus minna tagasi eelmisele kanalile. Mumcord räägib nüüd lihtsustatud hiina keelt, ekraani jagamine vajab palju vähem protsessorit ja SRV-kirjega serveritega saab liituda domeeni kaudu.",
+      "groups": [
+        {
+          "title": "Uus",
+          "items": [
+            "Pakettide hoidla Linuxile ja FreeBSD-le (#620): Debian, Ubuntu ja Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) ja FreeBSD 15.x (pkg) lisavad selle üks kord ja saavad siis iga stabiilse väljalaske tavalise süsteemivärskendusega. Paketid ja metaandmed on allkirjastatud Mumcordi oma võtmega, nii et muudetud pakett lükatakse tagasi.",
+            "Paigaldusskript küsib, kuidas Mumcord paigaldada: pakettide hoidlast (vaikimisi seal, kus süsteem seda toetab), allalaaditud paketina või AppImage'ina. --method repo|package|appimage valib ilma küsimata ning --uninstall eemaldab ka hoidla seadistuse.",
+            "Kui Mumcord tuli pakettide hoidlast, näitab värskendusdialoog paketihalduri käsku, selle asemel et viidata väljalaskelehele.",
+            "Tagasi eelmisele kanalile (#871): kiirklahviga või serverimenüü uuest kirjest, olgu sa ise liikunud või keegi sind liigutanud. Kui eelmist kanalit enam pole või sa ei tohi sinna siseneda, annab teade sellest teada.",
+            "„Alati sees“ kolmanda kõnerežiimina häälaktiveerimise ja push-to-talk'i kõrval (#862), nagu Mumble'i „Pidev“. Enda vaigistamine või kurdistamine lõpetab saatmise endiselt ning Mumble'ist importimine säilitab nüüd selle režiimi.",
+            "Juurdepääsutokenid serveri kaupa (#870): serveri muutmise dialoogis lisad tokenid, mille serveri omanik sulle annab, näiteks moderaatori rolli või privaatse kanali jaoks. Need hoitakse sinu süsteemi turvalises hoidlas, saadetakse igal ühendamisel ja hiljem näidatakse ainult maskeeritult.",
+            "Kohalike vaigistuste unustamine käivitusel (#872): uue lülitiga tühjendab Mumcord igal käivitusel kõik kohalikud vaigistused kõigis serverites. Helitugevused, blokeeritud kasutajad ja sõbrad jäävad. Vaikimisi väljas.",
+            "Kui keegi visatakse välja või bännitakse, ütlevad tegevuslogi ja teated nüüd, kelle poolt, mitte ainult „ühendus katkes“.",
+            "Lihtsustatud hiina keel (简体中文) kasutajaliidese keelena, keelevalikus ja salvemenüüs. Mumcord valib selle automaatselt, kui süsteemi keel on hiina (Hiina, Singapur või lihtsustatud kiri). Täname zenggetothere'i tõlke eest (#933).",
+            "„Saada telefoni…“ jaotises Konto ja identiteet, tulevase Androidi rakenduse jaoks: Mumcord näitab sinu valitud identiteete ja soovi korral sinu serverite loendit QR-koodidena koos 8-kohalise koodiga, mis kehtib 2 minutit. Võrku ei saadeta midagi ning salvestatud paroole ja kanalitokeneid ei lisata kunagi."
+          ]
+        },
+        {
+          "title": "Täiustatud",
+          "items": [
+            "Ekraani jagamine hoiab kaadrisagedust ka aeglasematel arvutitel: pilt teisendatakse kodeerijale ühe käiguga, mitte täismõõdus koopia kaudu. 1080p-s jagatud 6144×3456 töölaud võtab ühe kaadri kohta umbes 8 ms, mitte 19 ms, ja pilt on sama, bait baidi haaval.",
+            "Wayland: suure ekraani jagamine nõuab palju vähem protsessorit, sest komposiitori kaadreid ei kopeerita enam iga kord täielikult.",
+            "FreeBSD: ekraani jagamine saadab umbes 19 % rohkem kaadreid sekundis ning mängude otsing pluginatele vajab umbes 77 % vähem päringuid.",
+            "Kaamera taustaefektid (hägustus ja taustapildid) tulevad nüüd avatud lähtekoodiga bgmatte'i teegist, mida Mumcordi meeskond hoiab oma hoidlas (#454). Need näevad välja ja töötavad sama moodi.",
+            "Itaalia tõlke vaatas üle emakeelne kõneleja (#291): inglise keelde jäänud tekstid on tõlgitud ja terminid ühtlased."
+          ]
+        },
+        {
+          "title": "Parandatud",
+          "items": [
+            "Serveritega, mis avaldavad oma aadressi DNS SRV kirjena, saab liituda ainult domeeniga, nagu ametlikus kliendis (#859). Ilma kirjeta ühendub Mumcord pordiga 64738 nagu varem.",
+            "Kerimisribasid ei joonistata enam menüüde, hüpikute ja dialoogide peale (#875): iga loend saab nüüd peene teema värvides kerimisriba sisu kõrvale, mitte selle peale.",
+            "Windows: ekraani jagamine ei jooksuta Mumcordi enam mõne sekundiga kokku (STATUS_HEAP_CORRUPTION, #931). Kaks tõenäolist põhjust on parandatud.",
+            "FreeBSD: jagatud ekraani vaatamine ei lõpe enam sellega, et Mumcord tapetakse mälu otsasaamise tõttu. Mumcord dekodeerib seal nüüd jagatud ekraanid ja kaamerad ise, kindla mälueelarve piires.",
+            "Raspberry Pi 4: aken ei joonistu enam rikutud triipudena Raspberry Pi OS-is, kus on WebKitGTK 2.54.",
+            "FreeBSD: pakett sõltub nüüd salve ikooni teegist libayatana-appindicator. Ilma selleta sulgus Mumcord kohe pärast käivitamist.",
+            "Vale parool identiteedifaili importimisel teatatakse nüüd just vale paroolina.",
+            "MUMCORD-i kiri paigaldusskripti ülaosas on jälle joondatud."
+          ]
+        },
+        {
+          "title": "Turvalisus",
+          "items": [
+            "Müravaigistus (RNNoise) lükkab kahjustatud või manipuleeritud mürumudeli laadimisel tagasi, selle asemel et hiljem kõne ajal kokku joosta.",
+            "Pluginate käituskeskkond Wasmtime on värskendatud versioonile 50.0.2, koos parandustega kaheksale turvateatele (RUSTSEC-2026-0566 kuni 0573), mille võinuks plugin esile kutsuda. Liivakast ja pluginate API jäävad samaks.",
+            "Parandatud versioonid teekidest url (RUSTSEC-2026-0592) ja cookie (RUSTSEC-2026-0594). Mumcordi need praktiliselt ei mõjutanud."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.9.0",
       "teaser": "Kaamera ja ekraanijagamine uues meediavormingus, iga vaataja jaoks otsetee või tee relay kaudu, krahhiaruanded Linuxi hangumiste kohta, FreeBSD paigaldusskriptis ja palju parandusi.",
@@ -3214,7 +3297,7 @@
       {
         "id": "epic-4.2",
         "title": "Kõik, mida Mumble teeb",
-        "summary": "Versiooniga 0.10.0 jõuab Mumcord järele sellele, mida ametlik klient on juba ammu osanud: kanali kuulamine, kõnede salvestamine, sõnumite ettelugemine, kolmandate osapoolte Mumble'i pluginad ja positsiooniline heli beetast väljas. Lisaks mugavust mängijatele ja administraatoritele.",
+        "summary": "Mumcord jõuab järele sellele, mida ametlik klient on ammu teinud. 0.10.0 toob algus: alati saatmine, juurdepääsutokenid serveri kaupa, tagasi eelmisele kanalile ja kohalike vaigistuste unustamine käivitusel. 0.11.0 jätkab kanali kuulamise, kõnede salvestamise, sõnumite ettelugemise, kolmandate osapoolte Mumble'i pluginate ja positsioonilise heliga väljaspool beetat.",
         "groups": [
           {
             "title": "Kuulamine ja rääkimine",
@@ -4448,12 +4531,17 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Kanali hääle kuulamine liitumata",
-            "note": "Mumble’i kanalikuulajad. Mumcord näitab kuulajaid juba praegu ja versioonist 0.10.0 alates oskab ka ise kuulata."
+            "note": "Mumble’i kanalikuulajad. Mumcord näitab kuulajaid juba praegu ja versioonist 0.11.0 alates oskab ka ise kuulata."
           },
           {
             "id": "recording-conversations",
             "feature": "Vestluste salvestamine",
-            "note": "Mumble’il on sisseehitatud mitmekanaliline salvesti. Mumcord saab salvestuse versiooniga 0.10.0."
+            "note": "Mumble’il on sisseehitatud mitmekanaliline salvesti. Mumcord saab salvestuse versiooniga 0.11.0."
+          },
+          {
+            "id": "always-transmit",
+            "feature": "Alati saatmine",
+            "note": "Mumble'i režiim „Pidev“, mida Mumcordis kutsutakse alates 0.10.0-st „Alati sees“."
           }
         ]
       },
@@ -4504,7 +4592,7 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Sõnumite tekstist kõneks",
-            "note": "Mumcord saab teksti kõneks versiooniga 0.10.0."
+            "note": "Mumcord saab teksti kõneks versiooniga 0.11.0."
           }
         ]
       },
@@ -4639,6 +4727,11 @@
           {
             "id": "admin-commands-in-the-chat-kick-move",
             "feature": "Halduskäsud vestluses (/kick, /move …)"
+          },
+          {
+            "id": "access-tokens-per-server",
+            "feature": "Juurdepääsutokenid serveri kaupa",
+            "note": "Mumcord hoiab neid alates 0.10.0-st sinu süsteemi turvalises hoidlas."
           }
         ]
       },

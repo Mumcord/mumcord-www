@@ -27,6 +27,59 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.10.0",
+      teaser: "Signiertes Paket-Repository für Linux und FreeBSD, „Immer an“ als Sprachmodus, Zugangstokens, zurück zum vorherigen Kanal, Chinesisch und flüssigeres Bildschirm teilen.",
+      summary: "0.10.0 bringt Mumcord in die Paketverwaltung: Unter Linux und FreeBSD kommt jedes neue Release über ein signiertes Repository mit dem normalen Systemupdate. Dazu kommen Dinge, die der offizielle Client schon lange kann: „Immer an“ als Sprachmodus, Zugangstokens je Server und ein Weg zurück in den vorherigen Kanal. Mumcord spricht jetzt auch vereinfachtes Chinesisch, Bildschirm teilen braucht deutlich weniger CPU, und Server mit SRV-Eintrag lassen sich über ihre Domain betreten.",
+      groups: [
+        {
+          title: "Neu",
+          items: [
+            "Paket-Repository für Linux und FreeBSD (#620): Debian, Ubuntu und Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) und FreeBSD 15.x (pkg) richten es einmal ein und bekommen danach jedes stabile Release mit dem normalen Systemupdate. Pakete und Metadaten sind mit einem eigenen Mumcord-Schlüssel signiert, ein verändertes Paket wird abgelehnt.",
+            "Das Installskript fragt, wie Mumcord installiert werden soll: aus dem Paket-Repository (wo das System es kann, der Standard), als heruntergeladenes Paket oder als AppImage. --method repo|package|appimage wählt ohne Nachfrage, --uninstall entfernt auch die Einrichtung des Repositorys.",
+            "Kommt Mumcord aus dem Paket-Repository, zeigt der Update-Dialog den passenden Befehl der Paketverwaltung, statt auf die Release-Seite zu verweisen.",
+            "Zurück zum vorherigen Kanal (#871): per Tastenkürzel oder über den neuen Eintrag im Servermenü, egal ob du selbst gewechselt hast oder verschoben wurdest. Gibt es keinen vorherigen Kanal mehr oder darfst du ihn nicht betreten, sagt ein Hinweis das.",
+            "„Immer an“ als dritter Sprachmodus neben Sprachaktivierung und Push-to-Talk (#862), wie „Kontinuierlich“ in Mumble. Stummschalten und Taubschalten beenden das Senden weiterhin. Der Import aus Mumble übernimmt diesen Modus jetzt.",
+            "Zugangstokens je Server (#870): Im Dialog zum Bearbeiten eines Servers trägst du die Tokens ein, die dir ein Serverbetreiber gibt, etwa für eine Moderatorenrolle oder einen privaten Kanal. Sie liegen im sicheren Speicher deines Systems, werden bei jeder Verbindung gesendet und danach nur noch maskiert angezeigt.",
+            "Lokale Stummschaltungen beim Start vergessen (#872): Mit dem neuen Schalter hebt Mumcord bei jedem Start alle lokalen Stummschaltungen auf, auf allen Servern. Lautstärken, Blockierte und Freunde bleiben. Standardmäßig aus.",
+            "Wird jemand gekickt oder gebannt, steht im Aktivitätsprotokoll und in den Hinweisen jetzt, von wem, statt nur „getrennt“.",
+            "Vereinfachtes Chinesisch (简体中文) als Sprache der Oberfläche, im Sprachwähler und im Tray-Menü. Mumcord wählt es automatisch, wenn das System auf Chinesisch (China, Singapur oder vereinfachte Schrift) eingestellt ist. Danke an zenggetothere für die Übersetzung (#933).",
+            "„An dein Handy senden …“ unter Konto & Identität, für die kommende Android-App: Mumcord zeigt die gewählten Identitäten und auf Wunsch deine Serverliste als QR-Codes mit einem 8-stelligen Code, 2 Minuten gültig. Nichts geht übers Netz, gespeicherte Passwörter und Kanal-Tokens sind nie dabei.",
+          ],
+        },
+        {
+          title: "Verbessert",
+          items: [
+            "Bildschirm teilen hält seine Bildrate auch auf langsameren Rechnern: Das Bild wird in einem Durchgang ins Format des Encoders gebracht statt über eine Kopie in voller Größe. Ein 6144×3456-Desktop in 1080p braucht etwa 8 statt 19 ms pro Bild, und das Bild ist Byte für Byte dasselbe.",
+            "Wayland: Einen großen Bildschirm zu teilen kostet viel weniger CPU, weil nicht mehr jedes Bild des Compositors komplett kopiert wird.",
+            "FreeBSD: Bildschirm teilen sendet etwa 19 % mehr Bilder pro Sekunde, und die Suche nach Spielen für Plugins braucht rund 77 % weniger Abfragen.",
+            "Die Hintergrundeffekte der Kamera (Weichzeichnen und Hintergrundbilder) kommen jetzt aus der Open-Source-Bibliothek bgmatte, die das Mumcord-Team in einem eigenen Repository pflegt (#454). Aussehen und Verhalten bleiben gleich.",
+            "Die italienische Übersetzung wurde von einem Muttersprachler durchgesehen (#291): restliche englische Texte übersetzt und Begriffe vereinheitlicht.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Server, die ihre Adresse als DNS-SRV-Eintrag veröffentlichen, lassen sich wie im offiziellen Client nur mit der Domain betreten (#859). Ohne Eintrag verbindet Mumcord wie bisher auf Port 64738.",
+            "Scrollleisten liegen nicht mehr über Menüs, Popovers und Dialogen (#875): Jede Liste hat jetzt eine schmale Scrollleiste in den Farben des Themes, neben dem Inhalt statt darüber.",
+            "Windows: Bildschirm teilen lässt Mumcord nicht mehr nach wenigen Sekunden abstürzen (STATUS_HEAP_CORRUPTION, #931). Zwei wahrscheinliche Ursachen sind behoben.",
+            "FreeBSD: Wer einem geteilten Bildschirm zusieht, wird nicht mehr wegen Speichermangels beendet. Mumcord dekodiert geteilte Bildschirme und Kameras dort jetzt selbst, mit festem Speicherbudget.",
+            "Raspberry Pi 4: Das Fenster erscheint unter Raspberry Pi OS mit WebKitGTK 2.54 nicht mehr als verzerrte Streifen.",
+            "FreeBSD: Das Paket hängt jetzt von der Tray-Bibliothek libayatana-appindicator ab. Fehlte sie, beendete sich Mumcord gleich nach dem Start.",
+            "Ein falsches Passwort beim Import einer Identitätsdatei wird jetzt auch so genannt.",
+            "Der MUMCORD-Schriftzug oben im Installskript steht wieder gerade.",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "Die Rauschunterdrückung (RNNoise) lehnt ein beschädigtes oder manipuliertes Rauschmodell schon beim Laden ab, statt später im Gespräch abzustürzen.",
+            "Die Plugin-Laufzeit Wasmtime ist auf 50.0.2 aktualisiert, mit den Korrekturen für acht Sicherheitsmeldungen (RUSTSEC-2026-0566 bis 0573), die ein Plugin hätte auslösen können. Sandbox und Plugin-Schnittstelle bleiben gleich.",
+            "Gepatchte Versionen von url (RUSTSEC-2026-0592) und cookie (RUSTSEC-2026-0594). Mumcord war praktisch nicht betroffen.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.9.0",
       teaser: "Kamera und Bildschirm im neuen Medienformat mit direktem oder Relay-Weg je Zuschauer, Berichte für Hänger unter Linux, FreeBSD im Installskript und viele Korrekturen.",
       summary: "0.9.0 bringt Kamera und Bildschirm teilen auf ein neues Medienformat: Jeder Zuschauer bekommt seinen eigenen Weg, direkt oder übers Relay, und der Kameraraum zeigt, welcher es ist. Unter Linux hinterlassen Hänger und Abbrüche jetzt einen Bericht, das Installskript kann FreeBSD, und Flüstern geht nur noch an genau die Leute, die du gewählt hast. Dazu viele Korrekturen für Windows und Linux.",
@@ -921,6 +974,59 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.10.0",
+      teaser: "A signed package repository for Linux and FreeBSD, \"Always on\" talk mode, access tokens, back to the previous channel, Chinese and smoother screen sharing.",
+      summary: "0.10.0 brings Mumcord into your package manager: on Linux and FreeBSD every new release arrives through a signed repository with the normal system update. It also adds things the official client has long had: \"Always on\" as a talk mode, access tokens per server and a way back to the previous channel. Mumcord now speaks Simplified Chinese, screen sharing needs much less CPU, and servers with an SRV record can be joined by their domain.",
+      groups: [
+        {
+          title: "New",
+          items: [
+            "Package repository for Linux and FreeBSD (#620): Debian, Ubuntu and Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) and FreeBSD 15.x (pkg) add it once and then get every stable release with the normal system update. Packages and metadata are signed with a dedicated Mumcord key, so a changed package is rejected.",
+            "The install script asks how to install Mumcord: from the package repository (the default where the system supports it), as a downloaded package or as an AppImage. --method repo|package|appimage chooses without asking, and --uninstall also removes the repository setup.",
+            "When Mumcord came from the package repository, the update dialog shows the package manager command instead of pointing to the release page.",
+            "Back to the previous channel (#871): by hotkey or from the new entry in the server menu, whether you moved yourself or someone moved you. When there is no previous channel any more or you may not enter it, a notice says so.",
+            "\"Always on\" as a third talk mode next to voice activation and push-to-talk (#862), like Mumble's \"Continuous\". Muting or deafening yourself still stops sending, and importing from Mumble now keeps this mode.",
+            "Access tokens per server (#870): in the edit-server dialog you add the tokens a server owner gives you, for example for a moderator role or a private channel. They are kept in your system's secure storage, sent on every connect and only shown masked afterwards.",
+            "Forget local mutes on start (#872): with the new switch, Mumcord clears every local mute on all servers each time it starts. Volumes, blocked users and friends stay. Off by default.",
+            "When someone is kicked or banned, the activity log and notices now say by whom, instead of just \"disconnected\".",
+            "Simplified Chinese (简体中文) as a UI language, in the language picker and the tray menu. Mumcord picks it automatically when the system language is Chinese (China, Singapore or Simplified script). Thanks to zenggetothere for the translation (#933).",
+            "\"Send to your phone…\" under Account & Identity, for the coming Android app: Mumcord shows the identities you choose, and optionally your server list, as QR codes with an 8-digit code, valid for 2 minutes. Nothing goes over the network, and saved passwords and channel tokens are never included.",
+          ],
+        },
+        {
+          title: "Improved",
+          items: [
+            "Screen sharing holds its frame rate on slower computers too: the picture is converted for the encoder in one pass instead of through a full-size copy. A 6144×3456 desktop shared at 1080p takes about 8 ms per frame instead of 19 ms, and the picture is the same, byte for byte.",
+            "Wayland: sharing a big screen costs much less CPU, because the compositor's frames are no longer copied in full each time.",
+            "FreeBSD: screen sharing sends about 19 % more frames per second, and the game scan for plugins needs about 77 % fewer lookups.",
+            "The camera background effects (blur and background images) now come from the open-source bgmatte library, which the Mumcord team maintains in its own repository (#454). They look and behave the same.",
+            "The Italian translation was reviewed by a native speaker (#291): remaining English strings are translated and terms are consistent.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Servers that publish their address as a DNS SRV record can be joined with just the domain, like in the official client (#859). Without a record, Mumcord connects on port 64738 as before.",
+            "Scrollbars are no longer drawn on top of menus, popovers and dialogs (#875): every list now has a slim scrollbar in the theme's colours, beside the content instead of over it.",
+            "Windows: screen sharing no longer crashes Mumcord within seconds (STATUS_HEAP_CORRUPTION, #931). Two likely causes are fixed.",
+            "FreeBSD: watching a screen share no longer ends with Mumcord being killed for running out of memory. Mumcord now decodes shared screens and cameras itself there, within a fixed memory budget.",
+            "Raspberry Pi 4: the window no longer renders as corrupted stripes on Raspberry Pi OS with WebKitGTK 2.54.",
+            "FreeBSD: the package now depends on the tray icon library libayatana-appindicator. Without it, Mumcord quit right after starting.",
+            "A wrong password when importing an identity file is now reported as such.",
+            "The MUMCORD lettering at the top of the install script lines up again.",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "Noise suppression (RNNoise) rejects a damaged or manipulated noise model when it loads, instead of crashing later during a call.",
+            "The plugin runtime Wasmtime is updated to 50.0.2, with the fixes for eight advisories (RUSTSEC-2026-0566 to 0573) that a plugin could have triggered. The sandbox and the plugin API stay the same.",
+            "Patched versions of url (RUSTSEC-2026-0592) and cookie (RUSTSEC-2026-0594). Mumcord was not practically affected.",
+          ],
+        },
+      ],
+    },
     {
       version: "0.9.0",
       teaser: "Camera and screen share in a new media format with a direct or relay path per viewer, reports for freezes on Linux, FreeBSD in the install script and many fixes.",
