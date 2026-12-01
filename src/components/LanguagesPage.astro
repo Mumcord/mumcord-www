@@ -1,0 +1,221 @@
+---
+import Arrow from "./Arrow.astro";
+import { routes, type Lang } from "../i18n";
+import { ISSUES_URL } from "../lib/release";
+import { languagesText, languageRows, mapCountries, MAP_SIZE, type LangStatus } from "../lib/languages";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = languagesText(lang);
+// Language names in the page's own language, with the native name next to it.
+const names = new Intl.DisplayNames([lang === "de" ? "de" : "en"], { type: "language", fallback: "none" });
+const langName = (code: string) => names.of(code) ?? code;
+const count = (s: LangStatus) => mapCountries.filter((c) => c.status === s).length;
+const summary = t.summary
+  .replace("{reviewed}", String(count("reviewed")))
+  .replace("{machine}", String(count("machine")))
+  .replace("{missing}", String(count("missing")));
+const tip = (c: (typeof mapCountries)[number]) =>
+  c.lang ? `${c.name}: ${t.mainLanguage} ${langName(c.lang)}, ${t.statusLong[c.status]}` : `${c.name}: ${t.notOffered}`;
+const order: LangStatus[] = ["reviewed", "machine", "missing"];
+---
+
+<article class="wrap langs-page">
+  <header class="rp-head">
+    <p class="label" data-reveal>{t.label}</p>
+    <h1 class="h2" data-reveal>{t.title}</h1>
+    <p class="body" data-reveal>{t.intro}</p>
+  </header>
+
+  <section class="rp-section" aria-labelledby="langs-map-h">
+    <h2 id="langs-map-h" data-reveal>{t.mapTitle}</h2>
+    <ul class="langs-legend" data-reveal>
+      {
+        order.map((s) => (
+          <li>
+            <span class={`langs-swatch is-${s}`} aria-hidden="true" />
+            {t.statusLong[s]}
+          </li>
+        ))
+      }
+    </ul>
+    <figure class="langs-map" data-reveal>
+      <svg viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`} role="img" aria-labelledby="langs-map-h langs-map-sum">
+        {
+          mapCountries.map((c) =>
+            c.d ? (
+              <path class={`is-${c.status}`} d={c.d}>
+                <title>{tip(c)}</title>
+              </path>
+            ) : (
+              <circle class={`is-${c.status} is-dot`} cx={c.dot![0]} cy={c.dot![1]} r="3.2">
+                <title>{tip(c)}</title>
+              </circle>
+            ),
+          )
+        }
+      </svg>
+      <figcaption>
+        <b id="langs-map-sum">{summary}</b> {t.mapNote}
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="rp-section" aria-labelledby="langs-table-h">
+    <h2 id="langs-table-h" data-reveal>{t.tableTitle}</h2>
+    <div class="lib-table-wrap" data-reveal>
+      <table class="dlp-table langs-table">
+        <thead>
+          <tr>
+            <th scope="col">{t.head.language}</th>
+            <th scope="col">{t.head.code}</th>
+            <th scope="col">{t.head.status}</th>
+            <th scope="col">{t.head.countries}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            languageRows.map((r) => (
+              <tr>
+                <th scope="row">
+                  <a href={routes.home[r.code]} lang={r.code} hreflang={r.code}>
+                    {r.name}
+                  </a>
+                  {langName(r.code) !== r.code && langName(r.code) !== r.name && <span class="langs-alt">{langName(r.code)}</span>}
+                </th>
+                <td>
+                  <code>{r.code}</code>
+                </td>
+                <td>
+                  <span class={`langs-chip is-${r.status}`}>{t.status[r.status]}</span>
+                  {r.siteOnly && <span class="langs-alt">{t.siteOnly}</span>}
+                </td>
+                <td>{r.countries > 0 ? r.countries : <span class="langs-alt">{t.noCountry}</span>}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="fp-ask" data-reveal>
+    <h2>{t.helpTitle}</h2>
+    <p class="body">{t.helpBody}</p>
+    <p class="fp-actions">
+      <a class="btn btn-small btn-glow" href={ISSUES_URL} rel="noopener">{t.helpLink}<Arrow /></a>
+    </p>
+  </section>
+</article>
+
+<style>
+  .langs-page {
+    --lang-reviewed: #3ee39e;
+    --lang-machine: #f3c74f;
+    --lang-missing: #e2576f;
+  }
+  .langs-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .langs-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .langs-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+  }
+  .langs-swatch.is-reviewed,
+  .langs-map .is-reviewed {
+    background: var(--lang-reviewed);
+    fill: var(--lang-reviewed);
+  }
+  .langs-swatch.is-machine,
+  .langs-map .is-machine {
+    background: var(--lang-machine);
+    fill: var(--lang-machine);
+  }
+  .langs-swatch.is-missing,
+  .langs-map .is-missing {
+    background: var(--lang-missing);
+    fill: var(--lang-missing);
+  }
+  .langs-map {
+    margin: 0;
+    padding: clamp(8px, 2vw, 20px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-2);
+  }
+  .langs-map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .langs-map path,
+  .langs-map circle {
+    stroke: var(--bg-2);
+    stroke-width: 0.6;
+    fill-opacity: 0.85;
+    transition: fill-opacity 0.15s;
+  }
+  .langs-map .is-missing {
+    fill-opacity: 0.75;
+  }
+  .langs-map .is-dot {
+    stroke: var(--bg);
+    stroke-width: 1;
+    fill-opacity: 1;
+  }
+  .langs-map path:hover,
+  .langs-map circle:hover {
+    fill-opacity: 1;
+  }
+  .langs-map figcaption {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .langs-map figcaption b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .langs-table th[scope="row"] a {
+    color: var(--text);
+  }
+  .langs-alt {
+    display: block;
+    color: var(--faint);
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+  .langs-chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #17113c;
+  }
+  .langs-chip.is-reviewed {
+    background: var(--lang-reviewed);
+  }
+  .langs-chip.is-machine {
+    background: var(--lang-machine);
+  }
+  .langs-chip.is-missing {
+    background: var(--lang-missing);
+  }
+</style>

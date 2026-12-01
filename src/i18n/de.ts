@@ -39,6 +39,7 @@ export const de = {
     idea: { title: "Feature wünschen", desc: "Deine Idee als Issue" },
     bug: { title: "Fehler melden", desc: "Am besten mit Diagnosedatei" },
     issues: { title: "Alle Issues", desc: "Was gerade offen ist" },
+    languages: { title: "Sprachen", desc: "Wo Mumcord deine Sprache spricht" },
     botAbout: { title: "Mumbot", desc: "Bots für jeden Mumble-Server" },
     botDownload: { title: "Download", desc: "Linux, Windows, macOS und Docker" },
     botRoadmap: { title: "Roadmap", desc: "Was fertig ist und was kommt" },
