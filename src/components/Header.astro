@@ -41,6 +41,7 @@ const icons: Record<string, string> = {
   bug: "M8 8a4 4 0 0 1 8 0v2H8V8ZM6 10h12v4a6 6 0 0 1-12 0v-4ZM12 10v10M3 13h3M18 13h3M4 7l2 2M20 7l-2 2M4 20l2.5-2.5M20 20l-2.5-2.5",
   issues: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 8v4M12 16h.01",
   download: "M12 4v11M7 10l5 5 5-5M5 20h14",
+  languages: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18",
   bot: "M12 3v3M8 21h8M5 8h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8ZM9.5 12.5h.01M14.5 12.5h.01M2 12v3M22 12v3",
 };
 
@@ -59,6 +60,7 @@ const community = [
   { key: "idea", href: IDEA_URL, external: true },
   { key: "bug", href: BUG_URL, external: true },
   { key: "issues", href: ISSUES_URL, external: true },
+  { key: "languages", href: routes.languages[lang], external: false },
 ] as const;
 // The tools around Mumcord, each with its own page.
 const tools = [
@@ -181,7 +183,7 @@ import Arrow from "./Arrow.astro";
               {
                 community.map((c) => (
                   <li>
-                    <a class="nav-card nav-card-small" href={c.href} rel="noopener">
+                    <a class="nav-card nav-card-small" href={c.href} rel={c.external ? "noopener" : undefined} aria-current={!c.external && page === "languages" ? "page" : undefined}>
                       <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons[c.key]} /></svg>
                       <span class="nav-card-text">
                         <b>{m[c.key].title}</b>
