@@ -65,7 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
   hwcodecRun: { file: "Terminal", code: `cargo run --example detect\ncargo run --release --example encode_decode` },
   protocolInstall: {
     file: "Cargo.toml",
-    code: `[dependencies]\nmumble-client-protocol = "0.1"\ntokio = { version = "1", features = ["full"] }`,
+    code: `[dependencies]\nmumble-client-protocol = "0.2"\ntokio = { version = "1", features = ["full"] }`,
   },
   protocolConnect: {
     file: "src/main.rs",
@@ -369,7 +369,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Das Mumble-Protokoll für Rust",
         description: "mumble-client-protocol ist die Client-Seite des Mumble-Protokolls für Rust: TLS-Steuerkanal, Serverzustand, verschlüsselte UDP-Sprache und Server-Abfragen.",
         lead: "Die Client-Seite des Mumble-Protokolls für Rust: TLS-Steuerkanal, alle Protobuf-Nachrichten, der Serverzustand und die verschlüsselte Sprachübertragung über UDP. Auf dieser Bibliothek läuft Mumcords ganze Verbindung zum Server, und du kannst damit eigene Clients und Bots bauen.",
-        status: "Version 0.1: Bis 1.0 kann sich die Schnittstelle noch ändern.",
+        status: "Version 0.2: Bis 1.0 kann sich die Schnittstelle noch ändern; Änderungen stehen im Changelog.",
         highlights: [
           { title: "Steuerkanal", body: "TLS mit optionalem Client-Zertifikat, Anmeldung und jede Protobuf-Nachricht. Befehle gehen über einen `Handle`, alles vom Server kommt als `Event`. Ob du einem Zertifikat traust, entscheidest du selbst." },
           { title: "Serverzustand", body: "Kanalbaum, Nutzer und Server-Einstellungen bleiben automatisch aktuell." },
@@ -401,7 +401,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "kompatibilitaet",
             title: "Kompatibilität",
             blocks: [
-              { p: "Die Bibliothek spricht mit normalen, unveränderten Mumble-Servern und ist live gegen Mumble 1.5, 1.4 und 1.3 getestet. Was einen neueren Server braucht, etwa Kanälen zuhören oder Plugin-Daten, lehnt sie auf älteren mit einem Fehler ab." },
+              { p: "Die Bibliothek spricht mit normalen, unveränderten Mumble-Servern und ist live gegen Mumble 1.5, 1.4 und 1.3 getestet. Was einen neueren Server braucht, etwa Kanälen zuhören oder Plugin-Daten, lehnt sie auf älteren mit einem Fehler ab. Seit 0.2 kennt sie auch die Neuerungen des Mumble-1.6-Protokolls: die Absage eines Servers, der gerade keine neuen Verbindungen annimmt, getrennte Bann-Angaben für Zertifikat und Adresse und die laufende Paketstatistik." },
             ],
           },
           {
@@ -628,7 +628,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "The Mumble protocol for Rust",
         description: "mumble-client-protocol is the client side of the Mumble protocol for Rust: TLS control channel, server state, encrypted UDP voice and server queries.",
         lead: "The client side of the Mumble protocol for Rust: the TLS control channel, every protobuf message, the server state and the encrypted voice transport over UDP. Mumcord's whole connection to the server runs on this library, and you can build your own clients and bots with it.",
-        status: "Version 0.1: the interface may still change before 1.0.",
+        status: "Version 0.2: the interface may still change before 1.0; changes are listed in the changelog.",
         highlights: [
           { title: "Control channel", body: "TLS with an optional client certificate, login and every protobuf message. Commands go through a `Handle`, everything from the server arrives as an `Event`. Whether you trust a certificate is your call." },
           { title: "Server state", body: "Channel tree, users and server settings stay up to date on their own." },
@@ -660,7 +660,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "compatibility",
             title: "Compatibility",
             blocks: [
-              { p: "The library talks to standard, unmodified Mumble servers and is tested live against Mumble 1.5, 1.4 and 1.3. Features that need a newer server, such as channel listening or plugin data, are refused with an error on older ones." },
+              { p: "The library talks to standard, unmodified Mumble servers and is tested live against Mumble 1.5, 1.4 and 1.3. Features that need a newer server, such as channel listening or plugin data, are refused with an error on older ones. Since 0.2 it also knows the Mumble 1.6 protocol additions: the refusal of a server that takes no new connections, separate ban fields for certificate and address, and the rolling packet statistics." },
             ],
           },
           {

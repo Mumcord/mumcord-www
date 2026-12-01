@@ -1220,6 +1220,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "Einstellungen, Bereich Sprache der Oberfläche",
           },
           {
+            id: "klingon",
+            title: "Klingonisch, zum Spaß",
+            body: "Wer will, stellt Mumcord auf tlhIngan Hol, in lateinischer Umschrift. Mumcord wählt es nie selbst aus der Systemsprache. Korrekturen von Klingonisch-Sprechern sind willkommen.",
+            since: "0.10.1",
+          },
+          {
             id: "privatsphaere",
             title: "Keine Telemetrie",
             body: "Beim ersten Start zeigt ein kurzer Schritt, womit sich Mumcord verbindet und wann. Die Identität liegt im sicheren Speicher des Systems, und die Diagnosedatei enthält keine Chatinhalte oder Passwörter und verlässt deinen Rechner nur, wenn du sie selbst verschickst.",
@@ -2494,6 +2500,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             body: "All 24 official EU languages, from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese apply at once, the tray menu included. Each is listed in its own name. Italian and Chinese were done or reviewed by native speakers, the rest is translated by the team: corrections are welcome as an issue. Full keyboard and screen reader use come with it.",
             shot: "settings-07-language-dark",
             alt: "Settings, interface language section",
+          },
+          {
+            id: "klingon",
+            title: "Klingon, for fun",
+            body: "If you want, switch Mumcord to tlhIngan Hol, in the Latin transcription. Mumcord never picks it from the system language by itself. Corrections from Klingon speakers are welcome.",
+            since: "0.10.1",
           },
           {
             id: "privacy",
