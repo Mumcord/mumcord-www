@@ -3605,39 +3605,63 @@
       {
         "id": "epic-4.2",
         "title": "Mumble 能做的一切",
-        "summary": "Mumcord 正在补上官方客户端早就具备的功能。0.10.0 带来第一批：始终发送、每个服务器各自的访问令牌、返回上一个频道，以及启动时忘记本地静音。0.11.0 随后推出收听其他频道、通话录音、朗读消息、第三方 Mumble 插件，以及脱离 beta 的定位音频。",
+        "summary": "Mumcord 正在补上官方客户端早已具备的功能。0.10.0 迈出了第一步：始终发送、每个服务器各自的访问令牌、返回上一个频道，以及启动时忘记本地静音。0.11.0 带来监听频道、通话录音、朗读消息、第三方 Mumble 插件，以及结束测试阶段的位置音频。此外还有编辑和删除自己的消息，以及不受 7 天限制的快速聊天记录。",
         "groups": [
           {
-            "title": "聆听与说话",
+            "title": "收听与说话",
             "items": [
-              "无需加入就能聆听另一个频道，并可按频道调节音量（#873、#863）",
+              "无需加入就能收听另一个频道，每个频道有独立音量（#873、#863）",
               "“始终发送”作为独立的语音模式（#862）",
-              "有人说话时降低其他应用的音量（#866）",
               "返回上一个频道的快捷键（#871）",
-              "可选择启动时清除本地静音（#872）"
+              "可选择在启动时清除本地静音（#872）",
+              "其他应用的声音不会进入麦克风，即使不戴耳机也一样（#900）"
+            ],
+            "mockups": [
+              "收听频道，并有独立音量"
             ]
           },
           {
-            "title": "录制与朗读",
+            "title": "聊天与记录",
             "items": [
-              "在本地录制通话，混合成一个文件，或每人一个文件（#860）",
-              "让聊天和事件被朗读出来（#861）"
+              "编辑和删除自己的消息；离线的人之后会看到新版本（#971）",
+              "通过直连或中继快速加载聊天记录，可追溯到 7 天以前，并支持搜索（#970）"
+            ],
+            "mockups": [
+              "编辑自己的消息"
+            ]
+          },
+          {
+            "title": "录音与朗读",
+            "items": [
+              "在本地录制通话，可混合成一个文件，也可每人一个文件（#860）",
+              "朗读聊天和事件（#861）"
+            ],
+            "mockups": [
+              "从菜单开始录音",
+              "设置中的朗读"
             ]
           },
           {
             "title": "游戏与插件",
             "items": [
-              "通过 Mumble 的插件 API 支持第三方 Mumble 插件（#869）",
-              "定位音频带有查看器和快捷键，结束 beta（#868）",
-              "Windows 和 macOS 上独占全屏游戏中的叠加层（#864）"
+              "通过 Mumble 的插件 API 使用第三方 Mumble 插件，每个插件都需经你允许后才会运行（#869）",
+              "带查看器和快捷键的位置音频，结束测试阶段（#868）"
+            ],
+            "mockups": [
+              "其他人在游戏中的位置"
             ]
           },
           {
-            "title": "面向管理员和脚本",
+            "title": "管理员与脚本",
             "items": [
-              "按服务器管理访问令牌（#870）",
-              "在菜单中显示服务器定义的操作（#867）",
-              "通过命令行和 D-Bus 在脚本中控制 Mumcord（#865）"
+              "为每个服务器管理访问令牌（#870）",
+              "在菜单中使用服务器定义的操作（#867）",
+              "在 Mumble 1.6 服务器上只封禁证书或只封禁 IP 地址（#963）",
+              "服务器运行过时的 Mumbot 或 mumpeer 时，向管理员发出提示（#962）",
+              "通过命令行和 D-Bus 用脚本控制 Mumcord（#865）"
+            ],
+            "mockups": [
+              "人员菜单中的机器人操作"
             ]
           }
         ]
@@ -3712,12 +3736,14 @@
       {
         "id": "epic-future",
         "title": "日后的想法",
-        "summary": "尚未规划 Epic 的想法：GIF 搜索、作为插件的摄像头滤镜，以及对共享文件的恶意软件检查。",
+        "summary": "尚无规划 Epic 的想法：GIF 搜索、作为插件的摄像头滤镜、对共享文件的恶意软件检查，以及在全屏游戏中同样可用的悬浮窗。人们说话时降低其他应用的音量计划在 0.12.0 中实现。",
         "items": [
           "GIF 搜索，但不在应用里内置任何人都能提取的 API 密钥",
           "可选方案是一个小型中继服务或你自己的密钥；稍后再定",
           "作为插件的摄像头滤镜：帽子、胡子、眼镜和贴纸。人脸跟踪在你的电脑上运行，插件永远看不到你的摄像头画面，其他人也不需要插件",
-          "一个官方的“恶意软件检查”插件：它在恶意软件服务中查询共享文件的校验和，并拦截危险的下载。Mumcord 本身绝不会联系这类服务"
+          "一个官方的“恶意软件检查”插件：它在恶意软件服务中查询共享文件的校验和，并拦截危险的下载。Mumcord 本身绝不会联系这类服务",
+          "在 Windows 和 macOS 的独占全屏游戏中显示悬浮窗（#864）",
+          "人们说话时降低其他应用的音量，计划在 0.12.0 中实现（#866）"
         ]
       }
     ],
@@ -4800,7 +4826,7 @@
     "outroBody": "Mumcord 和官方客户端使用同一套协议。你的服务器保持原样，中继是可选的：运行 mumpeer 和中继机器人的社区，还能额外获得文件、更多观看者和隐藏的 IP 地址。",
     "download": "获取 Mumcord",
     "relay": "搭建 mumpeer",
-    "asOf": "截至 Mumcord 0.9、mumpeer 0.3 和 Mumble 1.5。",
+    "asOf": "截至 Mumcord 0.10.1、mumpeer 0.3 和 Mumble 1.5。“即将推出”表示计划在 Mumcord 0.11.0 中推出。",
     "columns": [
       {
         "name": "Mumble",
@@ -4846,18 +4872,23 @@
           },
           {
             "id": "listen-to-a-channel-s-voice-without-join",
-            "feature": "无需加入就能收听频道的声音",
-            "note": "Mumble 的频道监听者。Mumcord 已能显示监听者，0.11.0 起支持监听。"
+            "feature": "无需加入即可收听频道的语音",
+            "note": "Mumble 的频道监听者。Mumcord 已能显示监听者，0.11.0 起可以收听，每个频道有独立音量。"
           },
           {
             "id": "recording-conversations",
             "feature": "录制对话",
-            "note": "Mumble 内置多声道录音功能。Mumcord 将在 0.11.0 中加入录制。"
+            "note": "Mumble 内置多声道录音功能。Mumcord 将在 0.11.0 中获得录音功能，可混合成一个文件，也可每人一个文件，仅保存在你的电脑上。"
           },
           {
             "id": "always-transmit",
             "feature": "始终发送",
             "note": "Mumble 的“Continuous”模式，自 0.10.0 起在 Mumcord 中称为“始终开启”。"
+          },
+          {
+            "id": "keep-other-applications-out-of-the-mic",
+            "feature": "让其他应用的声音不进入麦克风",
+            "note": "电脑上的音乐、视频和游戏声音不会再传给其他人，即使不戴耳机。随 0.11.0 推出。"
           }
         ]
       },
@@ -4898,7 +4929,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "加入之前的聊天记录",
-            "note": "Mumcord 用户会转发最多 7 天的频道历史。要让离开过的人看到完整历史，需要 Mumbot 的历史机器人，与中继无关。"
+            "note": "Mumcord 用户会传递最多 7 天的频道记录；Mumbot 的 history 机器人保存完整记录。0.11.0 起，记录通过直连或中继快速加载，可追溯到 7 天以前，并支持搜索。"
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4908,7 +4939,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "消息文字转语音",
-            "note": "Mumcord 将在 0.11.0 中加入文字转语音。"
+            "note": "Mumcord 在 0.11.0 中获得文字转语音，使用你系统自带的语音引擎，不依赖云服务。"
+          },
+          {
+            "id": "edit-and-delete-your-own-messages",
+            "feature": "编辑和删除自己的消息",
+            "note": "随 0.11.0 推出。离线的人之后会看到新版本。"
           }
         ]
       },
@@ -4990,7 +5026,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "游戏中的位置音频",
-            "note": "Mumcord 使用 Mumble Link 和 Mumble 的官方游戏插件（beta）。"
+            "note": "Mumcord 使用 Mumble Link 和 Mumble 官方游戏插件，目前仍处于测试阶段。0.11.0 增加位置查看和快捷键，并结束测试阶段。"
           },
           {
             "id": "in-game-overlay",
@@ -5000,7 +5036,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble 插件",
-            "note": "原生插件，主要用于游戏中的位置音频。Mumcord 使用 Mumble 的官方游戏插件（beta）。"
+            "note": "无沙盒的原生插件。到目前为止，Mumcord 只为位置音频加载 Mumble 的游戏插件。0.11.0 增加其他 Mumble 插件，每个插件都需你明确允许后才会运行。"
           },
           {
             "id": "mumcord-plugins",
@@ -5016,6 +5052,11 @@
             "id": "large-plugin-game-data",
             "feature": "大型插件游戏数据",
             "note": "没有中继时，只能通过 Mumble 服务器发送小消息；有中继时每条消息最大 64 KB，并端到端加密。"
+          },
+          {
+            "id": "control-from-scripts",
+            "feature": "通过脚本控制（命令行、D-Bus）",
+            "note": "例如用 Stream Deck 按键说话。Mumcord 在 0.11.0 中获得此功能，仅限本地，不访问网络。"
           }
         ]
       },
@@ -5048,6 +5089,21 @@
             "id": "access-tokens-per-server",
             "feature": "每个服务器各自的访问令牌",
             "note": "自 0.10.0 起，Mumcord 将它们保存在系统的安全存储中。"
+          },
+          {
+            "id": "ban-by-certificate-or-ip-address-alone",
+            "feature": "只封禁证书或只封禁 IP 地址",
+            "note": "需要 Mumble 1.6，且只在 Mumble 1.6 服务器上有效。Mumcord 在 0.11.0 中获得此功能。"
+          },
+          {
+            "id": "server-defined-actions-in-the-menus",
+            "feature": "菜单中由服务器和机器人定义的操作",
+            "note": "Mumcord 从 0.11.0 起显示这些操作。"
+          },
+          {
+            "id": "notice-about-outdated-mumbot-and-mumpeer",
+            "feature": "Mumbot 或 mumpeer 过时时的提示",
+            "note": "仅面向服务器管理员，从 0.11.0 起提供。"
           }
         ]
       },
@@ -5080,8 +5136,8 @@
           },
           {
             "id": "works-with-any-standard-mumble-server",
-            "feature": "可用于任何标准 Mumble 服务器",
-            "note": "Mumcord 和官方 Mumble 用户可以一起交谈和聊天。"
+            "feature": "适用于任何标准 Mumble 服务器",
+            "note": "Mumcord 用户和官方 Mumble 用户可以一起语音和聊天。Mumcord 也已能在 Mumble 1.6 服务器上运行。"
           }
         ]
       }

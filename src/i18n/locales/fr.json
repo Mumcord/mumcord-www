@@ -3321,39 +3321,63 @@
       {
         "id": "epic-4.2",
         "title": "Tout ce que fait Mumble",
-        "summary": "Mumcord rattrape ce que le client officiel fait depuis longtemps. La 0.10.0 apporte le début : transmettre en permanence, jetons d’accès par serveur, retour au salon précédent et oubli des sourdines locales au démarrage. La 0.11.0 suit avec l’écoute d’un salon, l’enregistrement des appels, la lecture des messages à voix haute, les plugins Mumble tiers et l’audio positionnel hors bêta.",
+        "summary": "Mumcord rattrape ce que le client officiel fait depuis longtemps. 0.10.0 a donné le coup d’envoi : toujours transmettre, jetons d’accès par serveur, retour au salon précédent et oubli des sourdines locales au démarrage. 0.11.0 apporte l’écoute d’un salon, l’enregistrement des appels, la lecture des messages à voix haute, les plugins Mumble tiers et l’audio positionnel hors bêta. S’y ajoutent la modification et la suppression de tes propres messages et un historique du chat rapide sans la limite de 7 jours.",
         "groups": [
           {
             "title": "Écouter et parler",
             "items": [
-              "Écoute un autre salon sans le rejoindre, avec un volume par salon (#873, #863)",
-              "Toujours émettre, comme un mode vocal à part (#862)",
-              "Baisser les autres applications pendant que les gens parlent (#866)",
+              "Écouter un autre salon sans le rejoindre, avec un volume par salon (#873, #863)",
+              "Toujours transmettre comme mode vocal à part entière (#862)",
               "Un raccourci pour revenir au salon précédent (#871)",
-              "Effacer les mises en sourdine locales au démarrage, si tu veux (#872)"
+              "Effacer les sourdines locales au démarrage si tu le souhaites (#872)",
+              "Le son des autres applications ne passe plus dans le micro, même sans casque (#900)"
+            ],
+            "mockups": [
+              "Écouter un salon, avec son propre volume"
             ]
           },
           {
-            "title": "Enregistrer et lire à voix haute",
+            "title": "Chat et historique",
+            "items": [
+              "Modifier et supprimer tes propres messages ; les personnes hors ligne voient la nouvelle version plus tard (#971)",
+              "Charger l’historique du chat rapidement via une connexion directe ou le relais, au-delà de 7 jours et avec recherche (#970)"
+            ],
+            "mockups": [
+              "Modifier son propre message"
+            ]
+          },
+          {
+            "title": "Enregistrement et lecture à voix haute",
             "items": [
               "Enregistrer les appels en local, en un seul mixage ou un fichier par personne (#860)",
               "Faire lire le chat et les événements à voix haute (#861)"
+            ],
+            "mockups": [
+              "Lancer un enregistrement depuis le menu",
+              "La lecture à voix haute dans les paramètres"
             ]
           },
           {
             "title": "Jeux et plugins",
             "items": [
-              "Plugins Mumble tiers via l’API de plugins de Mumble (#869)",
-              "Audio positionnel avec un visualiseur et un raccourci, hors bêta (#868)",
-              "Overlay dans les jeux en plein écran exclusif sous Windows et sur macOS (#864)"
+              "Plugins Mumble tiers via l’API de plugins de Mumble, chacun seulement après ton accord (#869)",
+              "Audio positionnel avec un afficheur et un raccourci, hors bêta (#868)"
+            ],
+            "mockups": [
+              "Où se trouvent les autres dans le jeu"
             ]
           },
           {
             "title": "Pour les admins et les scripts",
             "items": [
               "Gérer les jetons d’accès par serveur (#870)",
-              "Des actions définies par le serveur, dans les menus (#867)",
-              "Piloter Mumcord depuis des scripts, en ligne de commande et par D-Bus (#865)"
+              "Actions définies par le serveur, dans les menus (#867)",
+              "Bannir uniquement le certificat ou uniquement l’adresse IP sur les serveurs Mumble 1.6 (#963)",
+              "Un avis pour les admins quand leur serveur utilise un Mumbot ou mumpeer obsolète (#962)",
+              "Piloter Mumcord depuis des scripts, par ligne de commande et D-Bus (#865)"
+            ],
+            "mockups": [
+              "Les actions d’un bot dans le menu de la personne"
             ]
           }
         ]
@@ -3420,12 +3444,14 @@
       {
         "id": "epic-future",
         "title": "Idées pour plus tard",
-        "summary": "Des idées sans epic prévu : recherche de GIF, filtres de caméra en plugins et vérification des logiciels malveillants pour les fichiers partagés.",
+        "summary": "Des idées sans epic prévu : recherche de GIF, filtres de caméra sous forme de plugins, une analyse antimalware des fichiers partagés et l’overlay aussi dans les jeux en plein écran. Baisser le volume des autres applications pendant que les gens parlent est prévu pour 0.12.0.",
         "items": [
           "Recherche de GIF sans embarquer dans l’appli une clé d’API que n’importe qui pourrait extraire",
           "Les options : un petit service relais ou ta propre clé ; à décider plus tard",
           "Filtres de caméra en plugins : chapeaux, barbes, lunettes et autocollants. Le suivi du visage tourne sur ton PC, le plugin ne voit jamais l’image de ta caméra et les autres n’ont pas besoin de plugin",
-          "Un plugin officiel « Vérification des logiciels malveillants » : il cherche la somme de contrôle des fichiers partagés auprès d’un service anti-malware et bloque les téléchargements dangereux. Mumcord lui-même ne contacte jamais un tel service"
+          "Un plugin officiel « Vérification des logiciels malveillants » : il cherche la somme de contrôle des fichiers partagés auprès d’un service anti-malware et bloque les téléchargements dangereux. Mumcord lui-même ne contacte jamais un tel service",
+          "Overlay dans les jeux en plein écran exclusif sous Windows et macOS (#864)",
+          "Baisser le volume des autres applications pendant que les gens parlent, prévu pour 0.12.0 (#866)"
         ]
       }
     ],
@@ -4508,7 +4534,7 @@
     "outroBody": "Mumcord et le client officiel parlent le même protocole. Ton serveur reste tel quel et le relais est facultatif : une communauté qui fait tourner mumpeer avec le bot relais obtient en plus les fichiers, plus de spectateurs et des adresses IP masquées.",
     "download": "Télécharger Mumcord",
     "relay": "Installer mumpeer",
-    "asOf": "État : Mumcord 0.9, mumpeer 0.3 et Mumble 1.5.",
+    "asOf": "À partir de Mumcord 0.10.1, mumpeer 0.3 et Mumble 1.5. « Bientôt » signifie prévu pour Mumcord 0.11.0.",
     "columns": [
       {
         "name": "Mumble",
@@ -4555,17 +4581,22 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Écouter la voix d’un salon sans le rejoindre",
-            "note": "Les écouteurs de salon de Mumble. Mumcord affiche déjà les écouteurs et sait écouter avec la 0.11.0."
+            "note": "Les auditeurs de salon de Mumble. Mumcord affiche déjà les auditeurs et gagne l’écoute avec 0.11.0, avec un volume par salon."
           },
           {
             "id": "recording-conversations",
             "feature": "Enregistrer les conversations",
-            "note": "Mumble a un enregistreur multicanal intégré. Mumcord gagne l’enregistrement avec la 0.11.0."
+            "note": "Mumble intègre un enregistreur multicanal. Mumcord gagne l’enregistrement avec 0.11.0, en un seul mixage ou un fichier par personne, uniquement sur ton ordinateur."
           },
           {
             "id": "always-transmit",
             "feature": "Transmettre en permanence",
             "note": "Le mode « Continu » de Mumble, appelé « Toujours actif » dans Mumcord depuis la 0.10.0."
+          },
+          {
+            "id": "keep-other-applications-out-of-the-mic",
+            "feature": "Garder le son des autres applications hors du micro",
+            "note": "La musique, les vidéos et les jeux de ton ordinateur n’arrivent plus aux autres, même sans casque. Arrive avec 0.11.0."
           }
         ]
       },
@@ -4606,7 +4637,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Historique du chat d’avant ton arrivée",
-            "note": "Les utilisateurs de Mumcord transmettent jusqu’à 7 jours d’historique du salon. L’historique complet pour les absents demande le bot d’historique de Mumbot, distinct du relais."
+            "note": "Les utilisateurs de Mumcord transmettent jusqu’à 7 jours d’historique du salon ; le bot d’historique de Mumbot conserve tout l’historique. Avec 0.11.0, l’historique arrive vite via une connexion directe ou le relais, au-delà de 7 jours et avec recherche."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4615,8 +4646,13 @@
           },
           {
             "id": "text-to-speech-for-messages",
-            "feature": "Synthèse vocale des messages",
-            "note": "Mumcord gagne la synthèse vocale avec la 0.11.0."
+            "feature": "Synthèse vocale pour les messages",
+            "note": "Mumcord gagne la synthèse vocale avec 0.11.0, avec le moteur vocal de ton système, sans service cloud."
+          },
+          {
+            "id": "edit-and-delete-your-own-messages",
+            "feature": "Modifier et supprimer ses propres messages",
+            "note": "Arrive avec 0.11.0. Les personnes hors ligne voient la nouvelle version plus tard."
           }
         ]
       },
@@ -4698,7 +4734,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Audio positionnel dans les jeux",
-            "note": "Mumcord utilise Mumble Link et les plugins de jeux officiels de Mumble (bêta)."
+            "note": "Mumcord utilise Mumble Link et les plugins de jeu officiels de Mumble, encore en bêta. 0.11.0 ajoute un aperçu des positions et un raccourci, et met fin à la bêta."
           },
           {
             "id": "in-game-overlay",
@@ -4708,7 +4744,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Plugins Mumble",
-            "note": "Plugins natifs, surtout pour l’audio positionnel dans les jeux. Mumcord utilise les plugins de jeu officiels de Mumble (bêta)."
+            "note": "Plugins natifs sans bac à sable. Jusqu’ici, Mumcord ne charge que les plugins de jeu de Mumble pour l’audio positionnel. 0.11.0 ajoute d’autres plugins Mumble, chacun seulement après ton autorisation explicite."
           },
           {
             "id": "mumcord-plugins",
@@ -4724,6 +4760,11 @@
             "id": "large-plugin-game-data",
             "feature": "Grosses données de jeu des plugins",
             "note": "Sans le relais, seulement de petits messages via le serveur Mumble ; avec lui jusqu’à 64 Ko par message, chiffrés de bout en bout."
+          },
+          {
+            "id": "control-from-scripts",
+            "feature": "Contrôle depuis des scripts (ligne de commande, D-Bus)",
+            "note": "Par exemple le push-to-talk depuis un Stream Deck. Mumcord l’obtient avec 0.11.0, en local uniquement, sans accès au réseau."
           }
         ]
       },
@@ -4756,6 +4797,21 @@
             "id": "access-tokens-per-server",
             "feature": "Jetons d’accès par serveur",
             "note": "Mumcord les garde dans le stockage sécurisé de ton système, depuis la 0.10.0."
+          },
+          {
+            "id": "ban-by-certificate-or-ip-address-alone",
+            "feature": "Bannir uniquement le certificat ou uniquement l’adresse IP",
+            "note": "Nécessite Mumble 1.6 et ne fonctionne que sur les serveurs Mumble 1.6. Mumcord l’obtient avec 0.11.0."
+          },
+          {
+            "id": "server-defined-actions-in-the-menus",
+            "feature": "Actions définies par les serveurs et les bots, dans les menus",
+            "note": "Mumcord les affiche à partir de 0.11.0."
+          },
+          {
+            "id": "notice-about-outdated-mumbot-and-mumpeer",
+            "feature": "Avis quand Mumbot ou mumpeer sont obsolètes",
+            "note": "Uniquement pour les admins du serveur, à partir de 0.11.0."
           }
         ]
       },
@@ -4789,7 +4845,7 @@
           {
             "id": "works-with-any-standard-mumble-server",
             "feature": "Fonctionne avec tout serveur Mumble standard",
-            "note": "Les utilisateurs de Mumcord et de Mumble officiel parlent et discutent ensemble."
+            "note": "Les utilisateurs de Mumcord et de Mumble officiel parlent et discutent ensemble. Mumcord fonctionne déjà aussi sur les serveurs Mumble 1.6."
           }
         ]
       }
