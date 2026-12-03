@@ -17,7 +17,7 @@ export const TOOL_CODE: Record<ToolId, { file: string; code: string; terms?: str
     file: "docker-compose.yml",
     code: `services:
   mumpeer:
-    image: ghcr.io/mumcord/mumpeer:0.3.2
+    image: ghcr.io/mumcord/mumpeer:0.4.0
     restart: unless-stopped
     environment:
       MUMPEER_API_SECRET: \${PEER_API_SECRET:?set PEER_API_SECRET in .env}
@@ -26,7 +26,7 @@ export const TOOL_CODE: Record<ToolId, { file: string; code: string; terms?: str
       - ./mumpeer.toml:/config/mumpeer.toml:ro
       - mumpeer-data:/var/lib/mumpeer
   mumbot:
-    image: ghcr.io/mumcord/mumbot:0.6.1
+    image: ghcr.io/mumcord/mumbot:0.7.0
     command: ["peer"]
     restart: unless-stopped
     network_mode: "service:mumpeer"
@@ -101,7 +101,8 @@ const source: Record<"de" | "en", ToolsPage> = {
           { title: "Durch fast jede Firewall", body: "QUIC über UDP oder, wo UDP blockiert ist, TLS über TCP. Beides auf Port 443 und mit TLS 1.3." },
           { title: "Ganz optional", body: "Mumcord funktioniert auch ohne Bot und Relay. In Mumcord wählst du: Relay aus, nur wenn direkt nicht klappt, oder immer." },
           { title: "Bildschirm, Kameras und Plugin-Daten", body: "Eine Person sendet einmal, das Relay verteilt an alle Zuschauer, ohne mitzulesen. Das gilt für Bildschirm und Kameras: Bis zu 18 Kameras gleichzeitig, jede mit höchstens 2500 kbit/s Upload, und bis zu 25 Zuschauer pro Übertragung. Plugin-Daten gehen auch, sind aber standardmäßig aus und haben die niedrigste Priorität." },
-          { title: "Du bestimmst, was erlaubt ist", body: "Im Abschnitt `[uses]` schaltest du Bilder, Dateien, Bildschirm, Kamera und Plugin-Daten einzeln an oder aus. Dazu kommen Limits für Bandbreite, Sitzungen und Übertragungen." },
+          { title: "Chatverlauf in Sekunden", body: "Ab mumpeer 0.4 und Mumcord 0.11 holen sich Mumcord-Nutzer älteren Chatverlauf übers Relay, voneinander oder vom Verlaufs-Bot: 500 Nachrichten pro Seite statt ein paar Kilobyte pro Sekunde über den Mumble-Server. Ein Verlaufs-Bot kann viele Leute gleichzeitig bedienen." },
+          { title: "Du bestimmst, was erlaubt ist", body: "Im Abschnitt `[uses]` schaltest du Bilder, Dateien, Bildschirm, Kamera, Chatverlauf und Plugin-Daten einzeln an oder aus. Dazu kommen Limits für Bandbreite, Sitzungen und Übertragungen." },
         ],
         listTitle: "Was der Betreiber sieht",
         list: [
@@ -163,7 +164,8 @@ const source: Record<"de" | "en", ToolsPage> = {
           { title: "Through almost any firewall", body: "QUIC over UDP or, where UDP is blocked, TLS over TCP. Both on port 443 and with TLS 1.3." },
           { title: "Entirely optional", body: "Mumcord works without bot and relay too. In Mumcord you choose: relay off, only when a direct connection fails, or always." },
           { title: "Screen, cameras and plugin data", body: "One person sends once and the relay passes it on to all viewers without reading it. This covers screen sharing and cameras: up to 18 cameras at the same time, each with at most 2500 kbit/s upload, and up to 25 viewers per broadcast. Plugin data works too, but is off by default and has the lowest priority." },
-          { title: "You decide what is allowed", body: "In the `[uses]` section you switch images, files, screen sharing, camera and plugin data on or off one by one. There are also limits for bandwidth, sessions and broadcasts." },
+          { title: "Chat history in seconds", body: "From mumpeer 0.4 and Mumcord 0.11, Mumcord users fetch older chat history through the relay, from each other or from the history bot: 500 messages per page instead of a few kilobytes per second over the Mumble server. One history bot can serve many people at once." },
+          { title: "You decide what is allowed", body: "In the `[uses]` section you switch images, files, screen sharing, camera, chat history and plugin data on or off one by one. There are also limits for bandwidth, sessions and broadcasts." },
         ],
         listTitle: "What the operator can see",
         list: [

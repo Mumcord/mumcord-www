@@ -711,7 +711,7 @@
       "reqTitle": "Systemkrav",
       "req": {
         "windows": [
-          "Windows 10 eller 11, 64-bit",
+          "Windows 10 eller 11, 64-bit, en processor med SSE4.2 (Intel Core i, AMD från Bulldozer)",
           "WebView2: ingår i Windows 11, installationsprogrammet hämtar det i Windows 10"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Signerad och notariserad av Apple"
         ],
         "linux": [
-          "x86_64 eller ARM64, X11 och Wayland",
+          "x86_64 med SSE4.2 eller ARM64, X11 och Wayland",
           "WebKitGTK 4.1 och en Secret Service-nyckelring (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Paketförråd för Linux och FreeBSD",
             "body": "Ett signerat förråd för APT, DNF, zypper, pacman och FreeBSD:s pkg: lägg till det en gång, så kommer varje stabil version med den vanliga systemuppdateringen. Installationsskriptet kan ställa in det, och uppdateringsdialogen visar sedan rätt kommando."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Meddelande om föråldrade följeslagare",
+            "body": "En servers administratörer ser när dess Mumbot eller mumpeer är föråldrad: ett diskret meddelande med en länk till versionsanteckningarna och ”Uppdatering finns” i serverinformationen. Alla andra ser ingenting."
           }
         ]
       },
@@ -1031,7 +1036,7 @@
           {
             "id": "kick-ban",
             "title": "Sparka ut och bannlys",
-            "body": "I en persons Admin-meny finns ”Sparka ut…” och ”Bannlys…”, med en anledning. Bannlysningar varar i 1 timme, 1 dag, 7 dagar, 30 dagar, för alltid eller till ett datum, på certifikat och IP-adress. Kräver rätten i rotkanalen.",
+            "body": "I en persons Admin-meny finns ”Sparka ut…” och ”Bannlys…”, med en anledning. Bannlysningar varar i 1 timme, 1 dag, 7 dagar, 30 dagar, för alltid eller till ett datum, på certifikat och IP-adress; på Mumble 1.6-servrar på bara en av dem. Kräver rätten i rotkanalen.",
             "alt": "Dialogen för att bannlysa en person"
           },
           {
@@ -1098,6 +1103,16 @@
             "id": "previous-channel",
             "title": "Tillbaka till föregående kanal",
             "body": "Hoppa tillbaka till kanalen du var i förut, med snabbtangent eller från servermenyn, även när någon flyttade dig."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Lyssna på en kanal",
+            "body": "Hör en annan kanals röster utan att gå med i den; din röst stannar i din egen kanal. Varje kanal har sin egen volym upp till 150 % och blir, om du vill, tystare medan någon i din kanal pratar."
+          },
+          {
+            "id": "server-actions",
+            "title": "Åtgärder från servern",
+            "body": "Poster som serverskript lägger till i person-, kanal- och servermenyerna visas under ”Serveråtgärder”, som i den officiella klienten. Meddelanden från servern själv visas i chatten som ”Server”."
           }
         ]
       },
@@ -1267,6 +1282,21 @@
             "id": "notifications-per-kind",
             "title": "Aviseringar per sort",
             "body": "För nya meddelanden och varje sorts aktivitet väljer du Av, I appen, System eller Båda, i inställningarna och redan i installationsguiden."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Redigera och ta bort meddelanden",
+            "body": "Redigera eller ta bort dina egna meddelanden i 24 timmar, även med uppil i ett tomt meddelandefält. Personer som var offline får ändringen senare via historiken."
+          },
+          {
+            "id": "chat-search",
+            "title": "Sök i chatten",
+            "body": "Förstoringsglaset i chatthuvudet söker i kanaler och privata chattar på din enhet, med orden markerade. I en kanal kan Mumcord också fråga historikbottens historik."
+          },
+          {
+            "id": "read-aloud",
+            "title": "Uppläsning",
+            "body": "Mumcord läser upp nya meddelanden, och om du vill händelser som att någon går med, med en röst från ditt system, utan molntjänst. När en skärmläsare körs läser den varje meddelande bara en gång."
           }
         ]
       },
@@ -1372,6 +1402,16 @@
             "id": "always-on",
             "title": "Pratläget ”Alltid på”",
             "body": "Vid sidan av röstaktivering och Push-to-talk skickar ”Alltid på” din mikrofon hela tiden, som Mumbles ”Continuous”. Att stänga av dig själv stoppar fortfarande sändningen."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Ta bort andra appars ljud",
+            "body": "Musik, videor och spel från dina högtalare hålls utanför din mikrofon, även utan hörlurar. Ett reglage precis under ekoreducering."
+          },
+          {
+            "id": "recording",
+            "title": "Spela in samtal",
+            "body": "Spela in kanalen du är i, bara på din egen dator: som en fil (Opus eller WAV) eller en fil per person för en podcast. Inspelningsknapp i röstfältet, i röstmenyn eller med snabbtangent."
           }
         ]
       },
@@ -1382,7 +1422,7 @@
           {
             "id": "positional",
             "title": "Positionsljud",
-            "body": "Röster från personer i samma spel kommer från deras håll och blir tystare ju längre bort de är. Via Mumble Link eller Mumbles officiella spelplugins, var och en med sitt eget reglage; en ”3D”-ikon visar vem som skickar positioner.",
+            "body": "Röster från personer i samma spel kommer från deras håll och blir tystare ju längre bort de är. Via Mumble Link eller Mumbles officiella spelplugins, var och en med sitt eget reglage; en ”3D”-ikon visar vem som skickar positioner. Sedan 0.11.0 visar en karta var de andra står, och snabbtangenter slår på och av positionsljud i spelet.",
             "alt": "Inställningar, positionsljud med avstånd och spelplugins"
           },
           {
@@ -1405,7 +1445,7 @@
           {
             "id": "history",
             "title": "Delad chatthistorik",
-            "body": "Mumcord-klienter skickar vidare upp till 7 dagars kanalhistorik så att du kan läsa vad som skrevs innan du gick med. Aldrig privata meddelanden, kan stängas av.",
+            "body": "Mumcord-klienter och Mumbots historikbot skickar vidare kanalhistorik så att du kan läsa vad som skrevs innan du gick med, sida för sida och utan gräns på 7 dagar. Via en direkt anslutning eller reläet kommer 500 meddelanden på ungefär en sekund. Aldrig privata meddelanden, kan stängas av.",
             "alt": "Chatt med meddelanden från en annan Mumcord-användares historik"
           },
           {
@@ -1661,6 +1701,11 @@
             "title": "Pluginlänkar som kort",
             "body": "En länk till ett officiellt plugin i chatten visar ett kort med ikon, namn och kort beskrivning. Därifrån installerar du pluginet, öppnar det eller ser dess detaljer.",
             "alt": "Kort för en pluginlänk i chatten med knappen Installera"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Mumble-plugins från tredje part",
+            "body": "Plugins för den officiella Mumble-klienten körs också i Mumcord, bara från en fil du väljer och efter att du godkänt det. Varje rättighet har sitt eget reglage; spelplugins körs i en egen process."
           }
         ]
       },
@@ -1786,12 +1831,62 @@
             "id": "klingon",
             "title": "Klingonska för skojs skull",
             "body": "Om du vill kan du byta Mumcord till tlhIngan Hol, i latinsk transkription. Mumcord väljer det aldrig själv utifrån systemspråket. Rättelser från klingontalande är välkomna."
+          },
+          {
+            "id": "remote-control",
+            "title": "Fjärrstyrning från skript",
+            "body": "mumcord rpc mute, starttalking, status och de andra kommandona från den officiella klienten styr Mumcord från en snabbtangent eller en Stream Deck; på Linux och FreeBSD även via D-Bus. Bara lokalt, och bara när du tillåter det."
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Lyssna på andra kanaler, spela in samtal, läs upp, redigera dina meddelanden, sök i chatten och använd Mumble-plugins från tredje part.",
+      "summary": "0.11.0 hämtar in nästan allt som den officiella klienten hade före: lyssna på andra kanaler, spela in samtal, uppläsning, Mumble-plugins från tredje part, fjärrstyrning från skript och serveråtgärder i menyerna. Dessutom kan du redigera och ta bort dina egna meddelanden, och chatthistoriken når längre bakåt, kommer snabbare och går att söka i.",
+      "groups": [
+        {
+          "title": "Nytt",
+          "items": [
+            "Lyssna på en annan kanal utan att gå med i den (#873): ”Lyssna på kanal” i högerklicksmenyn eller knappen ”Lyssna” bredvid kanalnamnet. Din röst går fortfarande bara till din egen kanal; ett öra i kanallistan visar vem du lyssnar på.",
+            "Varje kanal du lyssnar på har sin egen volym från 0 till 150 % och blir, om du vill, tystare medan någon i din kanal pratar (#863).",
+            "Spela in samtal, bara på din egen dator (#860): med inspelningsknappen i röstfältet, röstmenyn eller en snabbtangent. Som en fil (Opus eller WAV) eller en fil per person, till exempel för en podcast.",
+            "Uppläsning (#861): Mumcord läser upp nya meddelanden, och om du vill händelser som att någon går med, med en röst från ditt system, utan molntjänst. Ställ in det under Chatt & aviseringar och i snabbinställningarna; när en skärmläsare körs läser Mumcord varje meddelande bara en gång.",
+            "Redigera och ta bort dina egna meddelanden (#971), i upp till 24 timmar, markerade ”(redigerat)”. Personer som var offline får ändringarna senare via historiken.",
+            "”Ladda tidigare meddelanden” bläddrar nu bakåt utan gränsen på 7 dagar (#970). Mellan två Mumcord-användare kommer historiken via den direkta anslutningen eller reläet: 500 meddelanden på ungefär en sekund, med bilder strax efter.",
+            "Sök i chatten (#970): förstoringsglaset i chatthuvudet söker i kanaler och privata chattar på din enhet, och i en kanal också i historikbottens historik om du vill. Borttagna meddelanden kommer aldrig tillbaka via historiken.",
+            "Mumble-plugins från tredje part (beta, #869): under Inställningar → Plugins, bara från en fil du väljer och bara efter att du godkänt det. Varje rättighet, som att agera åt dig eller komma åt ljud, har sitt eget reglage och är avstängd efter installationen.",
+            "Positionsljudvisare (beta, #868): en karta visar var de du hör står runt dig i spelet. Två nya snabbtangenter slår på och av positionsljud och öppnar visaren.",
+            "”Ta också bort andra appars ljud” (beta, #900): musik, videor och spel från dina högtalare hålls utanför din mikrofon. Reglaget finns under Inställningar → Röst, precis under ekoreducering.",
+            "Administratörer får veta när Mumbot eller mumpeer på deras server är föråldrad (#962): ett diskret meddelande med en länk till versionsanteckningarna och den nya raden ”Mumbot-version” i serverinformationen.",
+            "På Mumble 1.6-servrar bestämmer bannlysningsdialogen vad en bannlysning gäller: certifikat och IP-adress, bara IP-adress eller bara certifikat (#963).",
+            "Menyposter från servern (#867): det serverskript lägger till i person-, kanal- och servermenyerna visas under ”Serveråtgärder”. Meddelanden från servern själv visas i chatten som ”Server”.",
+            "Fjärrstyrning från skript (#865): mumcord rpc mute, starttalking och de andra kommandona från den officiella klienten, plus show, hide och status. På Linux och FreeBSD även via D-Bus, till exempel för push-to-talk på Wayland. Bara lokalt, och bara när du tillåter det."
+          ]
+        },
+        {
+          "title": "Förbättrat",
+          "items": [
+            "På Intel- och AMD-processorer kräver Mumcord nu SSE4.2: Intel Core i från 2008, AMD från Bulldozer (2011). Intel Core 2, AMD Phenom II och Athlon II stöds inte längre.",
+            "Spelplugins körs i en egen process, så en felaktig plugin kan inte längre stänga Mumcord (#869). Plugins du hade slagit på fortsätter fungera utan fråga.",
+            "Linux: reservikonen i aviseringsfältet använder inte längre det föråldrade biblioteket AppIndicator (#822).",
+            "Plugin-SDK 0.11 med Bovnar 2.2. Befintliga plugins behöver ingen ändring."
+          ]
+        },
+        {
+          "title": "Åtgärdat",
+          "items": [
+            "Windows: Mumcord kraschar inte längre några sekunder efter att en skärmdelning startat (#931). Tack till @Opllat för rapporten och @timothysu för rättningen.",
+            "Historiken visar inte längre meddelanden dubbelt när den andra personens klocka går fel.",
+            "Ett rop utifrån in i en kanal du lyssnar på hörs nu.",
+            "Att dela en mapp direkt efter start misslyckas inte längre.",
+            "Bannlysningslistan visar inte längre en påhittad IP-adress för bannlysningar på enbart ett certifikat (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingonska som gränssnittsspråk och ett tydligt meddelande när en Mumble 1.6-server inte släpper in någon.",
@@ -3321,7 +3416,7 @@
       {
         "id": "epic-4.2",
         "title": "Allt som Mumble gör",
-        "summary": "Mumcord tar igen det den officiella klienten länge har gjort. 0.10.0 var början: alltid sända, åtkomsttokens per server, tillbaka till föregående kanal och glömma lokala tystningar vid start. 0.11.0 ger lyssna på en kanal, spela in samtal, högläsning av meddelanden, Mumble-plugins från tredje part och positionsljud utan beta. Dessutom kan du redigera och radera dina egna meddelanden, och chatthistoriken blir snabb och utan 7-dagarsgräns.",
+        "summary": "Mumcord hämtar in det som den officiella klienten länge har gjort. 0.10.0 gav starten: alltid sända, åtkomsttoken per server, tillbaka till föregående kanal och glömma lokala ljudavstängningar vid start. 0.11.0 ger lyssning på en kanal, inspelning av samtal, uppläsning av meddelanden, Mumble-plugins från tredje part och en positionsljudvisare. Dessutom kommer redigering och borttagning av egna meddelanden och en snabb chatthistorik utan gränsen på 7 dagar.",
         "groups": [
           {
             "title": "Lyssna och prata",
@@ -3361,7 +3456,7 @@
             "title": "Spel och tillägg",
             "items": [
               "Mumble-plugins från tredje part via Mumbles plugin-API, var och en först när du tillåter den (#869)",
-              "Positionsljud med visare och kortkommando, utan beta (#868)"
+              "Positionsljud med visare och snabbtangenter (#868)"
             ],
             "mockups": [
               "Var de andra står i spelet"
@@ -4137,11 +4232,12 @@
     },
     "history": {
       "title": "Historik",
-      "body": "Sparar chatten i de kanaler du väljer och ger den till Mumcord-användare som var borta. Som en Mumcord-klient som är online dygnet runt.",
+      "body": "Sparar chatten i de kanaler du väljer och ger den till Mumcord-användare som var borta. Som en Mumcord-klient som är online dygnet runt; efter ett uppehåll hämtar den ikapp det den missade.",
       "points": [
-        "Vilka kanaler du vill, 1 till 7 dagar",
+        "Vilka kanaler du vill, så länge du vill, även för alltid",
         "Aldrig privata meddelanden",
-        "Svarar på Mumcords historiksynkronisering som en vanlig klient"
+        "Från Mumcord 0.11 med sökning, bilder och redigerade eller borttagna meddelanden",
+        "Snabb via reläet eller en direkt anslutning, 500 meddelanden per sida"
       ]
     },
     "plugins": {
@@ -4194,8 +4290,12 @@
             "body": "En person skickar en gång och reläet för det vidare till alla tittare utan att läsa det. Det gäller skärmdelning och kameror: upp till 18 kameror samtidigt, var och en med högst 2500 kbit/s uppladdning, och upp till 25 tittare per sändning. Tilläggsdata fungerar också, men är avstängd som standard och har lägst prioritet."
           },
           {
+            "title": "Chatthistorik på sekunder",
+            "body": "Från mumpeer 0.4 och Mumcord 0.11 hämtar Mumcord-användare äldre chatthistorik via reläet, från varandra eller från historikboten: 500 meddelanden per sida i stället för några kilobyte per sekund över Mumble-servern. En historikbot kan betjäna många personer samtidigt."
+          },
+          {
             "title": "Du bestämmer vad som är tillåtet",
-            "body": "I avsnittet `[uses]` slår du på eller av bilder, filer, skärmdelning, kamera och tilläggsdata var för sig. Det finns också gränser för bandbredd, sessioner och sändningar."
+            "body": "I avsnittet `[uses]` slår du på eller av bilder, filer, skärmdelning, kamera, chatthistorik och plugin-data en och en. Det finns också gränser för bandbredd, sessioner och utsändningar."
           }
         ],
         "listTitle": "Vad operatören kan se",
@@ -4535,7 +4635,7 @@
     "outroBody": "Mumcord och den officiella klienten talar samma protokoll. Din server förblir som den är, och reläet är valfritt: en community som kör mumpeer med relä-boten får filer, fler tittare och dolda IP-adresser på köpet.",
     "download": "Hämta Mumcord",
     "relay": "Ställ in mumpeer",
-    "asOf": "Från och med Mumcord 0.10.1, mumpeer 0.3 och Mumble 1.5. ”Kommer snart” betyder planerat för Mumcord 0.11.0.",
+    "asOf": "Från och med Mumcord 0.11.0, mumpeer 0.4 och Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4582,12 +4682,12 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Lyssna på en kanals röst utan att gå med",
-            "note": "Mumbles kanallyssnare. Mumcord visar redan lyssnare och får lyssning med 0.11.0, med en volym per kanal."
+            "note": "Mumbles kanallyssnare. Mumcord sedan 0.11.0, med en volym per kanal som kan sänkas medan din kanal pratar."
           },
           {
             "id": "recording-conversations",
             "feature": "Spela in samtal",
-            "note": "Mumble har en inbyggd flerkanalsinspelare. Mumcord får inspelning med 0.11.0, som en enda mixning eller en fil per person, bara på din dator."
+            "note": "Mumble har en inbyggd flerkanalsinspelare. Mumcord sedan 0.11.0, som en fil eller en fil per person, bara på din dator."
           },
           {
             "id": "always-transmit",
@@ -4597,7 +4697,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Håll andra programs ljud utanför mikrofonen",
-            "note": "Musik, videor och spel på din dator når inte längre de andra, även utan hörlurar. Kommer med 0.11.0."
+            "note": "Musik, videor och spel på din dator når inte de andra, även utan hörlurar. Sedan 0.11.0, beta."
           }
         ]
       },
@@ -4638,7 +4738,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Chatthistorik från före du gick med",
-            "note": "Mumcord-användare för vidare upp till 7 dagars kanalhistorik; Mumbots historikbot sparar hela historiken. Med 0.11.0 kommer historiken snabbt över en direktanslutning eller reläet, längre tillbaka än 7 dagar och med sökning."
+            "note": "Mumcord-användare och Mumbots historikbot skickar vidare kanalhistorik, sedan 0.11.0 utan gränsen på 7 dagar och med sökning. Via en direkt anslutning eller reläet kommer den på sekunder i stället för minuter."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4648,12 +4748,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Text till tal för meddelanden",
-            "note": "Mumcord får text till tal med 0.11.0, med systemets talmotor och utan molntjänst."
+            "note": "Mumcord sedan 0.11.0, med systemets talsyntes, utan molntjänst, händelser inkluderade."
           },
           {
             "id": "edit-and-delete-your-own-messages",
             "feature": "Redigera och radera dina egna meddelanden",
-            "note": "Kommer med 0.11.0. Den som är offline ser den nya versionen senare."
+            "note": "Sedan 0.11.0, i 24 timmar. Personer som var offline ser den nya versionen senare. Officiella klienter ser bara den första versionen."
           }
         ]
       },
@@ -4735,7 +4835,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Positionsljud i spel",
-            "note": "Mumcord använder Mumble Link och Mumbles officiella spelplugins, fortfarande i beta. 0.11.0 lägger till en vy över positionerna och ett kortkommando, och avslutar betan."
+            "note": "Mumcord använder Mumble Link och Mumbles officiella spelplugins (beta), sedan 0.11.0 med en karta över positionerna och snabbtangenter."
           },
           {
             "id": "in-game-overlay",
@@ -4745,7 +4845,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble-plugins",
-            "note": "Inbyggda plugins utan sandlåda. Hittills laddar Mumcord bara Mumbles spelplugins för positionsljud. 0.11.0 lägger till andra Mumble-plugins, var och en först när du uttryckligen tillåter den."
+            "note": "Inbyggda plugins utan sandlåda. Mumcord läser in dem sedan 0.11.0 (beta), var och en först efter att du godkänt det och med ett reglage per rättighet."
           },
           {
             "id": "mumcord-plugins",
@@ -4765,7 +4865,7 @@
           {
             "id": "control-from-scripts",
             "feature": "Styrning från skript (kommandorad, D-Bus)",
-            "note": "Till exempel push-to-talk från en Stream Deck. Mumcord får detta med 0.11.0, bara lokalt och utan nätverksåtkomst."
+            "note": "Till exempel push-to-talk från en Stream Deck. Mumcord sedan 0.11.0, med den officiella klientens kommandon, bara lokalt."
           }
         ]
       },
@@ -4802,17 +4902,17 @@
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Banna bara certifikatet eller bara IP-adressen",
-            "note": "Kräver Mumble 1.6 och funkar bara på Mumble 1.6-servrar. Mumcord får det med 0.11.0."
+            "note": "Kräver Mumble 1.6 och fungerar bara på Mumble 1.6-servrar. Mumcord sedan 0.11.0."
           },
           {
             "id": "server-defined-actions-in-the-menus",
             "feature": "Åtgärder som servrar och botar definierar, i menyerna",
-            "note": "Mumcord visar dem från 0.11.0."
+            "note": "Mumcord visar dem under ”Serveråtgärder” sedan 0.11.0."
           },
           {
             "id": "notice-about-outdated-mumbot-and-mumpeer",
             "feature": "Avisering när Mumbot eller mumpeer är föråldrade",
-            "note": "Bara för serverns admins, från 0.11.0."
+            "note": "Bara för serverns administratörer, sedan 0.11.0."
           }
         ]
       },

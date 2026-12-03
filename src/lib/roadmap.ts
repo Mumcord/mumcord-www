@@ -681,11 +681,11 @@ const source: Record<"de" | "en", RoadmapPage> = {
         title: "Alles, was Mumble kann",
         status: "now",
         version: "0.11.0",
-        summary: "Mumcord holt auf, was der offizielle Client schon lange kann. 0.10.0 brachte den Anfang: dauerhaft senden, Zugangstokens je Server, zurück in den vorherigen Kanal und lokale Stummschaltungen beim Start vergessen. 0.11.0 bringt einem Kanal zuhören, Gespräche aufnehmen, Vorlesen, Mumble-Plugins von Dritten und Positional Audio ohne Beta. Dazu kommen eigene Nachrichten bearbeiten und löschen und ein schneller Chatverlauf ohne 7-Tage-Grenze.",
+        summary: "Mumcord holt auf, was der offizielle Client schon lange kann. 0.10.0 brachte den Anfang: dauerhaft senden, Zugangstokens je Server, zurück in den vorherigen Kanal und lokale Stummschaltungen beim Start vergessen. 0.11.0 bringt einem Kanal zuhören, Gespräche aufnehmen, Vorlesen, Mumble-Plugins von Dritten und eine Ansicht für Positional Audio. Dazu kommen eigene Nachrichten bearbeiten und löschen und ein schneller Chatverlauf ohne 7-Tage-Grenze.",
         groups: [
           {
             title: "Zuhören und Sprechen",
-            done: [1,  2,  3],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Einem anderen Kanal zuhören, ohne ihn zu betreten, mit eigener Lautstärke je Kanal (#873, #863)",
               "Dauerhaft senden als eigener Sprachmodus (#862)",
@@ -699,6 +699,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Chat und Verlauf",
+            done: [0, 1],
             items: [
               "Eigene Nachrichten bearbeiten und löschen; wer offline war, sieht später die neue Fassung (#971)",
               "Chatverlauf schnell über eine direkte Verbindung oder das Relay laden, weiter zurück als 7 Tage und mit Suche (#970)",
@@ -709,6 +710,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Aufnehmen und Vorlesen",
+            done: [0, 1],
             items: [
               "Gespräche lokal aufnehmen, als eine Mischung oder eine Datei pro Person (#860)",
               "Chat und Ereignisse vorlesen lassen (#861)",
@@ -720,9 +722,10 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Spiele und Plugins",
+            done: [0, 1],
             items: [
               "Mumble-Plugins von Dritten über Mumbles Plugin-Schnittstelle, jedes erst nach deiner Zustimmung (#869)",
-              "Positional Audio mit Ansicht und Tastenkürzel, raus aus der Beta (#868)",
+              "Positional Audio mit Ansicht und Tastenkürzeln (#868)",
             ],
             mockups: [
               { shot: "positional-viewer-dark", issue: 868, caption: "Wo die anderen im Spiel stehen" },
@@ -730,7 +733,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Für Admins und Skripte",
-            done: [0],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Zugangs-Tokens je Server verwalten (#870)",
               "Aktionen, die der Server festlegt, in den Menüs (#867)",
@@ -1438,11 +1441,11 @@ const source: Record<"de" | "en", RoadmapPage> = {
         title: "Everything Mumble does",
         status: "now",
         version: "0.11.0",
-        summary: "Mumcord catches up on what the official client has long done. 0.10.0 brought the start: always transmit, access tokens per server, back to the previous channel and forgetting local mutes on start. 0.11.0 brings listening to a channel, recording calls, reading messages aloud, third-party Mumble plugins and positional audio out of beta. On top come editing and deleting your own messages and a fast chat history without the 7-day limit.",
+        summary: "Mumcord catches up on what the official client has long done. 0.10.0 brought the start: always transmit, access tokens per server, back to the previous channel and forgetting local mutes on start. 0.11.0 brings listening to a channel, recording calls, reading messages aloud, third-party Mumble plugins and a positional audio viewer. On top come editing and deleting your own messages and a fast chat history without the 7-day limit.",
         groups: [
           {
             title: "Listening and talking",
-            done: [1,  2,  3],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Listen to another channel without joining it, with a volume per channel (#873, #863)",
               "Always transmit as a voice mode of its own (#862)",
@@ -1456,6 +1459,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Chat and history",
+            done: [0, 1],
             items: [
               "Edit and delete your own messages; people who were offline see the new version later (#971)",
               "Load chat history fast over a direct connection or the relay, further back than 7 days and with search (#970)",
@@ -1466,6 +1470,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Recording and reading aloud",
+            done: [0, 1],
             items: [
               "Record calls locally, as one mixdown or one file per person (#860)",
               "Have chat and events read aloud (#861)",
@@ -1477,9 +1482,10 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Games and plugins",
+            done: [0, 1],
             items: [
               "Third-party Mumble plugins through Mumble's plugin API, each only after you allow it (#869)",
-              "Positional audio with a viewer and a hotkey, out of beta (#868)",
+              "Positional audio with a viewer and hotkeys (#868)",
             ],
             mockups: [
               { shot: "positional-viewer-dark", issue: 868, caption: "Where the others stand in the game" },
@@ -1487,7 +1493,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "For admins and scripts",
-            done: [0],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Manage access tokens per server (#870)",
               "Actions the server defines, in the menus (#867)",

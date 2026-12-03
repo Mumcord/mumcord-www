@@ -404,10 +404,10 @@ export const de = {
     brewBody: "Auf dem Mac als Cask, unter Linux als Formel mit dem AppImage, die alles Nötige mitbringt, auch GStreamer für YouTube, Twitch und H.264. Updates kommen mit brew upgrade oder über das Auto-Update der App.",
     reqTitle: "Systemanforderungen",
     req: {
-      windows: ["Windows 10 oder 11, 64 Bit", "WebView2: bei Windows 11 schon dabei, unter Windows 10 holt der Installer es nach"],
+      windows: ["Windows 10 oder 11, 64 Bit, Prozessor mit SSE4.2 (Intel Core i, AMD ab Bulldozer)", "WebView2: bei Windows 11 schon dabei, unter Windows 10 holt der Installer es nach"],
       macos: ["Je ein nativer Build für Apple Silicon und Intel", "Signiert und von Apple notarisiert"],
-      linux: ["x86_64 oder ARM64, X11 und Wayland", "WebKitGTK 4.1 und ein Secret-Service-Schlüsselbund (GNOME Keyring, KWallet)"],
-      freebsd: ["FreeBSD 15.x, amd64, X11", "Intel-Grafik braucht drm-66-kmod, Echtzeit-Audio die Gruppe realtime"],
+      linux: ["x86_64 mit SSE4.2 oder ARM64, X11 und Wayland", "WebKitGTK 4.1 und ein Secret-Service-Schlüsselbund (GNOME Keyring, KWallet)"],
+      freebsd: ["FreeBSD 15.x, amd64 mit SSE4.2, X11", "Intel-Grafik braucht drm-66-kmod, Echtzeit-Audio die Gruppe realtime"],
     },
     verifyTitle: "Prüfen, was du lädst",
     verify: {

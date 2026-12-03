@@ -711,7 +711,7 @@
       "reqTitle": "Systémové požiadavky",
       "req": {
         "windows": [
-          "Windows 10 alebo 11, 64-bitový",
+          "Windows 10 alebo 11, 64-bitový, procesor s SSE4.2 (Intel Core i, AMD od Bulldozer)",
           "WebView2: vo Windows 11 je súčasťou, vo Windows 10 ho stiahne inštalátor"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Podpísaná a notarizovaná spoločnosťou Apple"
         ],
         "linux": [
-          "x86_64 alebo ARM64, X11 a Wayland",
+          "x86_64 s SSE4.2 alebo ARM64, X11 a Wayland",
           "WebKitGTK 4.1 a kľúčenka Secret Service (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Repozitár balíkov pre Linux a FreeBSD",
             "body": "Podpísaný repozitár pre APT, DNF, zypper, pacman a pkg z FreeBSD: pridáš ho raz a každé stabilné vydanie príde s bežnou aktualizáciou systému. Inštalačný skript ho vie nastaviť a okno aktualizácie potom ukáže zodpovedajúci príkaz."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Upozornenie na zastaraných spoločníkov",
+            "body": "Správcovia servera vidia, kedy je jeho Mumbot alebo mumpeer zastaraný: nenápadné upozornenie s odkazom na poznámky k vydaniu a „Dostupná aktualizácia“ v informáciách o serveri. Ostatní nevidia nič."
           }
         ]
       },
@@ -1031,7 +1036,7 @@
           {
             "id": "kick-ban",
             "title": "Vyhodenie a ban",
-            "body": "V ponuke Správa pri osobe nájdeš „Vyhodiť…“ a „Zabanovať…“, s dôvodom. Ban trvá 1 hodinu, 1 deň, 7 dní, 30 dní, navždy alebo do zadaného dátumu, podľa certifikátu a IP adresy. Len s právom v koreňovom kanáli.",
+            "body": "Ponuka správcu pri osobe ponúka „Vyhodiť…“ a „Zakázať…“, s uvedením dôvodu. Zákazy trvajú 1 hodinu, 1 deň, 7 dní, 30 dní, navždy alebo do dátumu, na certifikát a adresu IP; na serveroch s Mumble 1.6 len na jedno z nich. Len s oprávnením v koreňovom kanáli.",
             "alt": "Dialóg na zabanovanie osoby"
           },
           {
@@ -1098,6 +1103,16 @@
             "id": "previous-channel",
             "title": "Späť do predchádzajúceho kanála",
             "body": "Skoč späť do kanála, v ktorom si bol predtým, klávesovou skratkou alebo z ponuky servera, aj keď ťa niekto presunul."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Počúvanie kanála",
+            "body": "Počujte hlasy z iného kanála bez toho, aby ste doň vstúpili; váš hlas zostáva vo vašom kanáli. Každý kanál má vlastnú hlasitosť až 150 % a na želanie sa stíši, keď vo vašom kanáli niekto rozpráva."
+          },
+          {
+            "id": "server-actions",
+            "title": "Akcie zo servera",
+            "body": "Položky, ktoré serverové skripty pridajú do ponúk osoby, kanála a servera, sa zobrazia pod „Akcie servera“, rovnako ako v oficiálnom klientovi. Správy od samotného servera sa v chate zobrazujú ako „Server“."
           }
         ]
       },
@@ -1267,6 +1282,21 @@
             "id": "notifications-per-kind",
             "title": "Upozornenia podľa druhu",
             "body": "Pre nové správy a každý druh aktivity vyberieš Vypnuté, V aplikácii, Systémové alebo Obe, v nastaveniach a už v sprievodcovi nastavením."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Úpravy a mazanie správ",
+            "body": "Vlastné správy môžete 24 hodín upraviť alebo zmazať, aj šípkou hore v prázdnom poli správy. Ľudia, ktorí boli offline, dostanú zmenu neskôr cez históriu."
+          },
+          {
+            "id": "chat-search",
+            "title": "Hľadanie v chate",
+            "body": "Lupa v hlavičke chatu prehľadáva kanály a súkromné chaty na vašom zariadení, nájdené slová sú zvýraznené. V kanáli sa Mumcord môže opýtať aj na históriu bota histórie."
+          },
+          {
+            "id": "read-aloud",
+            "title": "Čítanie nahlas",
+            "body": "Mumcord číta nové správy a na želanie aj udalosti, napríklad pripojenia, hlasom zo systému, bez cloudovej služby. Pri spustenom čítači obrazovky prečíta každú správu len raz."
           }
         ]
       },
@@ -1372,6 +1402,16 @@
             "id": "always-on",
             "title": "Hovorový režim „Vždy zapnuté“",
             "body": "Vedľa aktivácie hlasom a push-to-talk „Vždy zapnuté“ posiela tvoj mikrofón stále, ako „Nepretržite“ v Mumble. Stlmenie seba samého stále zastaví vysielanie."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Odstránenie zvuku iných aplikácií",
+            "body": "Hudba, videá a hry z vašich reproduktorov sa nedostanú do mikrofónu, ani bez slúchadiel. Jeden prepínač hneď pod potlačením ozveny."
+          },
+          {
+            "id": "recording",
+            "title": "Nahrávanie hovorov",
+            "body": "Nahrajte kanál, v ktorom ste, len na vašom počítači: ako jeden súbor (Opus alebo WAV) alebo jeden súbor na osobu pre podcast. Tlačidlo nahrávania v hlasovom paneli, v hlasovej ponuke alebo klávesovou skratkou."
           }
         ]
       },
@@ -1382,7 +1422,7 @@
           {
             "id": "positional",
             "title": "Priestorový zvuk",
-            "body": "Hlasy ľudí v tej istej hre prichádzajú z ich smeru a so vzdialenosťou slabnú. Cez Mumble Link alebo oficiálne herné pluginy Mumble, každý s vlastným prepínačom; ikona „3D“ ukazuje, kto posiela polohu.",
+            "body": "Hlasy ľudí v rovnakej hre prichádzajú z ich smeru a so vzdialenosťou slabnú. Cez Mumble Link alebo oficiálne herné pluginy Mumble, každé s vlastným prepínačom; ikona „3D“ ukazuje, kto posiela pozície. Od verzie 0.11.0 mapa ukazuje, kde ostatní stoja, a klávesové skratky prepínajú pozičný zvuk v hre.",
             "alt": "Nastavenia, priestorový zvuk so vzdialenosťami a hernými pluginmi"
           },
           {
@@ -1405,7 +1445,7 @@
           {
             "id": "history",
             "title": "Zdieľaná história chatu",
-            "body": "Klienti Mumcord si odovzdávajú až 7 dní histórie kanála, takže si prečítaš, čo sa písalo, kým si sa pripojil. Nikdy nie súkromné správy, dá sa vypnúť.",
+            "body": "Klienti Mumcordu a bot histórie Mumbotu odovzdávajú históriu kanála, takže si prečítate, čo sa písalo pred vaším pripojením, stránku po stránke a bez sedemdňového limitu. Priamym spojením alebo cez relay príde 500 správ asi za sekundu. Nikdy súkromné správy, dá sa vypnúť.",
             "alt": "Chat so správami z histórie iného používateľa Mumcordu"
           },
           {
@@ -1661,6 +1701,11 @@
             "title": "Odkazy na pluginy ako karty",
             "body": "Odkaz na oficiálny plugin v chate zobrazí kartu s ikonou, názvom a krátkym popisom. Odtiaľ plugin nainštaluješ, otvoríš alebo si zobrazíš jeho podrobnosti.",
             "alt": "Karta odkazu na plugin v chate s tlačidlom Inštalovať"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Pluginy tretích strán pre Mumble",
+            "body": "Pluginy pre oficiálneho klienta Mumble fungujú aj v Mumcorde, len zo súboru, ktorý vyberiete, a po vašom súhlase. Každé oprávnenie má vlastný prepínač; herné pluginy bežia vo vlastnom procese."
           }
         ]
       },
@@ -1786,12 +1831,62 @@
             "id": "klingon",
             "title": "Klingónčina pre zábavu",
             "body": "Ak chceš, prepni Mumcord na tlhIngan Hol v latinskom prepise. Mumcord ju nikdy sám nevyberie podľa jazyka systému. Opravy od hovoriacich klingónsky sú vítané."
+          },
+          {
+            "id": "remote-control",
+            "title": "Vzdialené ovládanie zo skriptov",
+            "body": "mumcord rpc mute, starttalking, status a ďalšie príkazy oficiálneho klienta ovládajú Mumcord z klávesovej skratky alebo Stream Decku; na Linuxe a FreeBSD aj cez D-Bus. Len lokálne a len keď to povolíte."
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Počúvajte iné kanály, nahrávajte hovory, nechajte si správy čítať nahlas, upravujte svoje správy, prehľadávajte chat a používajte pluginy tretích strán pre Mumble.",
+      "summary": "Verzia 0.11.0 dobieha takmer všetko, čo mal oficiálny klient doteraz navyše: počúvanie iných kanálov, nahrávanie hovorov, čítanie nahlas, pluginy tretích strán pre Mumble, vzdialené ovládanie zo skriptov a akcie servera v ponukách. K tomu môžete upravovať a mazať vlastné správy a história chatu siaha ďalej do minulosti, prichádza rýchlejšie a dá sa prehľadávať.",
+      "groups": [
+        {
+          "title": "Nové",
+          "items": [
+            "Počúvanie iného kanála bez pripojenia doň (#873): „Počúvať kanál“ v ponuke po kliknutí pravým tlačidlom alebo tlačidlo „Počúvať“ vedľa názvu kanála. Váš hlas ide stále len do vášho kanála; ucho v zozname kanálov ukazuje, ktoré kanály počúvate.",
+            "Každý počúvaný kanál má vlastnú hlasitosť od 0 do 150 % a na želanie sa stíši, keď vo vašom kanáli niekto rozpráva (#863).",
+            "Nahrávanie hovorov, len na vašom počítači (#860): tlačidlom nahrávania v hlasovom paneli, z hlasovej ponuky alebo klávesovou skratkou. Ako jeden súbor (Opus alebo WAV) alebo jeden súbor na osobu, napríklad pre podcast.",
+            "Čítanie nahlas (#861): Mumcord číta nové správy a na želanie aj udalosti, napríklad pripojenia, hlasom zo systému, bez cloudovej služby. Nastavíte to v časti Chat a upozornenia a v rýchlom nastavení; pri spustenom čítači obrazovky Mumcord prečíta každú správu len raz.",
+            "Úpravy a mazanie vlastných správ (#971) po dobu až 24 hodín, upravené správy sú označené „(upravené)“. Ľudia, ktorí boli offline, dostanú zmeny neskôr cez históriu.",
+            "„Načítať staršie správy“ teraz listuje späť bez sedemdňového limitu (#970). Medzi dvoma používateľmi Mumcordu prichádza história priamym spojením alebo cez relay: 500 správ asi za sekundu, obrázky hneď potom.",
+            "Hľadanie v chate (#970): lupa v hlavičke chatu prehľadáva kanály a súkromné chaty na vašom zariadení a v kanáli na želanie aj históriu bota histórie. Zmazané správy sa cez históriu nikdy nevrátia.",
+            "Pluginy tretích strán pre Mumble (beta, #869): v Nastaveniach → Pluginy, len zo súboru, ktorý vyberiete, a len s vaším súhlasom. Každé oprávnenie, napríklad konanie vo vašom mene alebo prístup k zvuku, má vlastný prepínač a po inštalácii je vypnuté.",
+            "Prehliadač pozičného zvuku (beta, #868): mapa ukazuje, kde v hre okolo vás stoja ľudia, ktorých počujete. Dve nové klávesové skratky prepínajú pozičný zvuk a otvárajú prehliadač.",
+            "„Odstrániť aj zvuk iných aplikácií“ (beta, #900): hudba, videá a hry z vašich reproduktorov sa nedostanú do mikrofónu. Prepínač nájdete v Nastaveniach → Hlas, hneď pod potlačením ozveny.",
+            "Správcovia sa dozvedia, že Mumbot alebo mumpeer na ich serveri je zastaraný (#962): nenápadné upozornenie s odkazom na poznámky k vydaniu a nový riadok „Verzia Mumbota“ v informáciách o serveri.",
+            "Na serveroch s Mumble 1.6 dialóg zákazu určuje, čo zákaz zahŕňa: certifikát a adresu IP, len adresu IP, alebo len certifikát (#963).",
+            "Položky ponuky zo servera (#867): to, čo serverové skripty pridajú do ponúk osoby, kanála a servera, sa zobrazí pod „Akcie servera“. Správy od samotného servera sa v chate zobrazujú ako „Server“.",
+            "Vzdialené ovládanie zo skriptov (#865): mumcord rpc mute, starttalking a ďalšie príkazy oficiálneho klienta, plus show, hide a status. Na Linuxe a FreeBSD aj cez D-Bus, napríklad pre push-to-talk na Wayland. Len lokálne a len keď to povolíte."
+          ]
+        },
+        {
+          "title": "Vylepšené",
+          "items": [
+            "Na procesoroch Intel a AMD teraz Mumcord vyžaduje SSE4.2: Intel Core i od roku 2008, AMD od Bulldozer (2011). Intel Core 2, AMD Phenom II a Athlon II už nie sú podporované.",
+            "Herné pluginy bežia vo vlastnom procese, takže chybný plugin už Mumcord nemôže zatvoriť (#869). Pluginy, ktoré ste mali zapnuté, fungujú ďalej bez otázky.",
+            "Linux: záložná ikona v oznamovacej oblasti už nepoužíva zastaranú knižnicu AppIndicator (#822).",
+            "Plugin SDK 0.11 s Bovnar 2.2. Existujúce pluginy netreba upravovať."
+          ]
+        },
+        {
+          "title": "Opravené",
+          "items": [
+            "Windows: Mumcord už nepadá niekoľko sekúnd po spustení zdieľania obrazovky (#931). Vďaka @Opllat za nahlásenie a @timothysu za opravu.",
+            "História už nezobrazuje správy dvakrát, keď má druhá osoba zle nastavené hodiny.",
+            "Výkrik zvonku do kanála, ktorý počúvate, je teraz počuť.",
+            "Zdieľanie priečinka hneď po spustení už nekončí chybou.",
+            "Zoznam zákazov už neukazuje vymyslenú adresu IP pri zákazoch len na certifikát (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingónčina ako jazyk rozhrania a jasná správa, keď server Mumble 1.6 nikoho nepustí dnu.",
@@ -3321,7 +3416,7 @@
       {
         "id": "epic-4.2",
         "title": "Všetko, čo vie Mumble",
-        "summary": "Mumcord dobieha, čo oficiálny klient vie už dávno. Verzia 0.10.0 priniesla začiatok: stále vysielanie, prístupové tokeny pre každý server, návrat do predchádzajúceho kanála a zabudnutie lokálnych stlmení pri štarte. Verzia 0.11.0 prináša počúvanie kanála, nahrávanie hovorov, čítanie správ nahlas, pluginy tretích strán pre Mumble a pozičný zvuk bez bety. K tomu pribúda úprava a mazanie vlastných správ a rýchla história chatu bez obmedzenia na 7 dní.",
+        "summary": "Mumcord dobieha, čo oficiálny klient dávno vie. Verzia 0.10.0 priniesla začiatok: vysielanie bez prestávky, prístupové tokeny pre každý server, návrat do predchádzajúceho kanála a zabúdanie lokálnych stlmení pri štarte. Verzia 0.11.0 prináša počúvanie kanála, nahrávanie hovorov, čítanie správ nahlas, pluginy tretích strán pre Mumble a prehliadač pozičného zvuku. K tomu úpravy a mazanie vlastných správ a rýchlu históriu chatu bez sedemdňového limitu.",
         "groups": [
           {
             "title": "Počúvanie a rozprávanie",
@@ -3361,7 +3456,7 @@
             "title": "Hry a pluginy",
             "items": [
               "Pluginy tretích strán pre Mumble cez plugin API Mumble, každý až po tvojom povolení (#869)",
-              "Pozičný zvuk s prehliadačom a klávesovou skratkou, bez bety (#868)"
+              "Poziční zvuk s prehliadačom a klávesovými skratkami (#868)"
             ],
             "mockups": [
               "Kde v hre stoja ostatní"
@@ -4137,11 +4232,12 @@
     },
     "history": {
       "title": "História",
-      "body": "Uchováva chat vybraných kanálov a odovzdáva ho používateľom Mumcordu, ktorí boli preč. Ako klient Mumcordu, ktorý je online celý deň.",
+      "body": "Uchováva chat vybraných kanálov a odovzdáva ho používateľom Mumcordu, ktorí boli preč. Ako klient Mumcordu, ktorý je online celý deň; po prestávke dobehne, čo zmeškal.",
       "points": [
-        "Ľubovoľné kanály podľa teba, 1 až 7 dní",
+        "Ľubovoľné kanály podľa teba, ako dlho chceš, aj navždy",
         "Nikdy súkromné správy",
-        "Odpovedá na synchronizáciu histórie Mumcordu ako bežný klient"
+        "Od Mumcordu 0.11 s hľadaním, obrázkami a upravenými alebo zmazanými správami",
+        "Rýchlo cez relay alebo priame spojenie, 500 správ na stránku"
       ]
     },
     "plugins": {
@@ -4194,8 +4290,12 @@
             "body": "Jedna osoba odosiela raz a relay to odovzdá všetkým divákom bez čítania. Týka sa to zdieľania obrazovky a kamier: až 18 kamier naraz, každá s najviac 2500 kbit/s odosielania, a až 25 divákov na vysielanie. Dáta pluginov fungujú tiež, ale sú predvolene vypnuté a majú najnižšiu prioritu."
           },
           {
+            "title": "História chatu za pár sekúnd",
+            "body": "Od mumpeer 0.4 a Mumcordu 0.11 získavajú používatelia Mumcordu staršiu históriu chatu cez relay, jeden od druhého alebo od bota histórie: 500 správ na stránku namiesto niekoľkých kilobajtov za sekundu cez server Mumble. Jeden bot histórie môže obslúžiť veľa ľudí naraz."
+          },
+          {
             "title": "Ty rozhoduješ, čo je povolené",
-            "body": "V sekcii `[uses]` zapínaš a vypínaš obrázky, súbory, zdieľanie obrazovky, kameru a dáta pluginov jednotlivo. K dispozícii sú aj limity pre šírku pásma, relácie a vysielania."
+            "body": "V sekcii `[uses]` zapínate a vypínate obrázky, súbory, zdieľanie obrazovky, kameru, históriu chatu a dáta pluginov po jednom. K dispozícii sú aj limity pre šírku pásma, relácie a broadcasty."
           }
         ],
         "listTitle": "Čo môže prevádzkovateľ vidieť",
@@ -4535,7 +4635,7 @@
     "outroBody": "Mumcord a oficiálny klient hovoria rovnakým protokolom. Tvoj server zostáva, aký je, a relay je voliteľný: komunita, ktorá prevádzkuje mumpeer s relay botom, získa navyše súbory, viac divákov a skryté IP adresy.",
     "download": "Stiahnuť Mumcord",
     "relay": "Nastaviť mumpeer",
-    "asOf": "Stav: Mumcord 0.10.1, mumpeer 0.3 a Mumble 1.5. „Čoskoro“ znamená plánované pre Mumcord 0.11.0.",
+    "asOf": "K stavu Mumcord 0.11.0, mumpeer 0.4 a Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4582,12 +4682,12 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Počúvanie hlasu kanála bez pripojenia doň",
-            "note": "Channel listeners v Mumble. Mumcord už listenerov zobrazuje a počúvanie získa s 0.11.0, s vlastnou hlasitosťou pre každý kanál."
+            "note": "Mumble má kanálových poslucháčov. Mumcord od verzie 0.11.0, s hlasitosťou pre každý kanál, ktorá sa môže znížiť, keď rozpráva váš kanál."
           },
           {
             "id": "recording-conversations",
             "feature": "Nahrávanie rozhovorov",
-            "note": "Mumble má vstavaný viackanálový rekordér. Mumcord nahrávanie získa s 0.11.0, ako jeden spoločný mix alebo jeden súbor na osobu, len na tvojom počítači."
+            "note": "Mumble má vstavaný viackanálový rekordér. Mumcord od verzie 0.11.0, ako jeden súbor alebo jeden súbor na osobu, len na vašom počítači."
           },
           {
             "id": "always-transmit",
@@ -4597,7 +4697,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Zvuk iných aplikácií mimo mikrofónu",
-            "note": "Hudba, videá a hry na tvojom počítači už nepôjdu k ostatným, ani bez slúchadiel. Príde s 0.11.0."
+            "note": "Hudba, videá a hry na vašom počítači sa k ostatným nedostanú, ani bez slúchadiel. Od verzie 0.11.0, beta."
           }
         ]
       },
@@ -4638,7 +4738,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "História chatu spred tvojho pripojenia",
-            "note": "Používatelia Mumcordu odovzdávajú až 7 dní histórie kanála; historický bot Mumbotu uchováva históriu celú. S 0.11.0 prichádza história rýchlo priamym spojením alebo cez relay, ďalej ako 7 dní a s vyhľadávaním."
+            "note": "Používatelia Mumcordu a bot histórie Mumbotu odovzdávajú históriu kanála, od verzie 0.11.0 bez sedemdňového limitu a s hľadaním. Priamym spojením alebo cez relay dorazí za sekundy namiesto minút."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4648,12 +4748,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Prevod správ na reč",
-            "note": "Mumcord získa prevod na reč s 0.11.0, pomocou rečového enginu tvojho systému, bez cloudovej služby."
+            "note": "Mumcord od verzie 0.11.0, s rečovým syntetizátorom vášho systému, bez cloudovej služby, vrátane udalostí."
           },
           {
             "id": "edit-and-delete-your-own-messages",
             "feature": "Úprava a mazanie vlastných správ",
-            "note": "Čoskoro s 0.11.0. Ľudia offline uvidia novú verziu neskôr."
+            "note": "Od verzie 0.11.0, na 24 hodín. Ľudia, ktorí boli offline, uvidia novú verziu neskôr. Oficiálni klienti vidia len prvú verziu."
           }
         ]
       },
@@ -4735,7 +4835,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Pozičný zvuk v hrách",
-            "note": "Mumcord používa Mumble Link a oficiálne herné pluginy Mumble, stále v bete. Verzia 0.11.0 pridáva zobrazenie pozícií a klávesovú skratku a beta končí."
+            "note": "Mumcord používa Mumble Link a oficiálne herné pluginy Mumble (beta), od verzie 0.11.0 s mapou pozícií a klávesovými skratkami."
           },
           {
             "id": "in-game-overlay",
@@ -4745,7 +4845,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Pluginy Mumble",
-            "note": "Natívne pluginy bez sandboxu. Doteraz Mumcord načítava len herné pluginy Mumble pre pozičný zvuk. Verzia 0.11.0 pridáva ďalšie pluginy Mumble, každý až po tvojom výslovnom povolení."
+            "note": "Natívne pluginy bez sandboxu. Mumcord ich načítava od verzie 0.11.0 (beta), každý len po vašom súhlase a s prepínačom pre každé oprávnenie."
           },
           {
             "id": "mumcord-plugins",
@@ -4765,7 +4865,7 @@
           {
             "id": "control-from-scripts",
             "feature": "Ovládanie zo skriptov (príkazový riadok, D-Bus)",
-            "note": "Napríklad push-to-talk zo Stream Decku. Mumcord to získa s 0.11.0, len lokálne, bez prístupu k sieti."
+            "note": "Napríklad push-to-talk zo Stream Decku. Mumcord od verzie 0.11.0, s príkazmi oficiálneho klienta, len lokálne."
           }
         ]
       },
@@ -4802,17 +4902,17 @@
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Ban len certifikátu alebo len IP adresy",
-            "note": "Vyžaduje Mumble 1.6 a funguje len na serveroch Mumble 1.6. Mumcord to získa s 0.11.0."
+            "note": "Vyžaduje Mumble 1.6 a funguje len na serveroch s Mumble 1.6. Mumcord od verzie 0.11.0."
           },
           {
             "id": "server-defined-actions-in-the-menus",
             "feature": "Akcie definované servermi a botmi v ponukách",
-            "note": "Mumcord ich zobrazuje od 0.11.0."
+            "note": "Mumcord ich zobrazuje pod „Akcie servera“ od verzie 0.11.0."
           },
           {
             "id": "notice-about-outdated-mumbot-and-mumpeer",
             "feature": "Upozornenie na zastaraný Mumbot a mumpeer",
-            "note": "Len pre správcov servera, od 0.11.0."
+            "note": "Len pre správcov servera, od verzie 0.11.0."
           }
         ]
       },

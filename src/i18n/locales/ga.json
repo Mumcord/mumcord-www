@@ -711,7 +711,7 @@
       "reqTitle": "Riachtanais chórais",
       "req": {
         "windows": [
-          "Windows 10 nó 11, 64-giotán",
+          "Windows 10 nó 11, 64-giotán, próiseálaí le SSE4.2 (Intel Core i, AMD ó Bulldozer)",
           "WebView2: ionsuite i Windows 11, faigheann an suiteálaí é ar Windows 10"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Sínithe agus nótaráilte ag Apple"
         ],
         "linux": [
-          "x86_64 nó ARM64, X11 agus Wayland",
+          "x86_64 le SSE4.2 nó ARM64, X11 agus Wayland",
           "WebKitGTK 4.1 agus eochairshlabhra Secret Service (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Stór pacáistí do Linux agus FreeBSD",
             "body": "Stór sínithe do APT, DNF, zypper, pacman agus pkg FreeBSD: cuir leis é uair amháin, agus sroicheann gach eisiúint chobhsaí leis an ngnáth-nuashonrú córais. Is féidir leis an script suiteála é a shocrú, agus taispeánann an dialóg nuashonraithe an t-ordú cuí ansin."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Fógra faoi chompánaigh as dáta",
+            "body": "Feiceann riarthóirí freastalaí cathain atá a Mumbot nó mumpeer as dáta: fógra ciúin le nasc chuig nótaí an eisiúna agus “Nuashonrú ar fáil” i bhfaisnéis an fhreastalaí. Ní fheiceann aon duine eile faic."
           }
         ]
       },
@@ -1031,7 +1036,7 @@
           {
             "id": "kick-ban",
             "title": "Caitheamh amach agus toirmeasc",
-            "body": "Tairgeann roghchlár Riar duine “Caith amach…” agus “Toirmisc…”, le cúis. Maireann toirmisc 1 uair an chloig, 1 lá, 7 lá, 30 lá, go deo nó go dtí dáta, ar theastas agus ar sheoladh IP. Leis an gceart ar an bpríomhchainéal amháin.",
+            "body": "Cuireann roghchlár Riarthóra duine “Cic…” agus “Toirmisc…” ar fáil, le cúis. Maireann toirmisc 1 uair an chloig, 1 lá, 7 lá, 30 lá, go brách nó go dtí dáta, ar dheimhniú agus ar sheoladh IP; ar fhreastalaithe Mumble 1.6 ar cheann acu amháin. Leis an gceart ar an bpríomhchainéal amháin.",
             "alt": "An dialóg chun duine a thoirmeasc"
           },
           {
@@ -1098,6 +1103,16 @@
             "id": "previous-channel",
             "title": "Ar ais go dtí an cainéal roimhe",
             "body": "Léim ar ais go dtí an cainéal a raibh tú ann roimhe, le haicearra nó ó roghchlár an fhreastalaí, fiú nuair a bhog duine éigin thú."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Éisteacht le cainéal",
+            "body": "Cluin guthanna cainéil eile gan dul isteach ann; fanann do ghuth i do chainéal féin. Tá a airde fuaime féin ag gach cainéal suas le 150 % agus, más mian leat, éiríonn sé níos ciúine nuair a labhraíonn duine i do chainéal."
+          },
+          {
+            "id": "server-actions",
+            "title": "Gníomhartha ón bhfreastalaí",
+            "body": "Taispeántar na hiontrálacha a chuireann scripteanna an fhreastalaí leis na roghchláir don duine, don chainéal agus don fhreastalaí faoi “Gníomhartha freastalaí”, cosúil leis an gcliant oifigiúil. Taispeántar teachtaireachtaí ón bhfreastalaí féin sa chomhrá mar “Freastalaí”."
           }
         ]
       },
@@ -1267,6 +1282,21 @@
             "id": "notifications-per-kind",
             "title": "Fógraí de réir cineáil",
             "body": "Do theachtaireachtaí nua agus gach cineál gníomhaíochta roghnaíonn tú As, San aip, Córais nó An dá cheann, sna Socruithe agus cheana féin sa draoi socraithe."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Cuir teachtaireachtaí in eagar agus scrios iad",
+            "body": "Cuir do theachtaireachtaí féin in eagar nó scrios iad ar feadh 24 uair an chloig, leis an tsaighead suas i réimse teachtaireachta folamh freisin. Faigheann daoine a bhí as líne an t-athrú níos déanaí tríd an stair."
+          },
+          {
+            "id": "chat-search",
+            "title": "Cuardaigh an comhrá",
+            "body": "Cuardaíonn an formhéadán i gceannteideal an chomhrá cainéil agus comhráite príobháideacha ar do ghléas, agus na focail aibhsithe. I gcainéal, féadann Mumcord stair an bhota staire a iarraidh freisin."
+          },
+          {
+            "id": "read-aloud",
+            "title": "Léamh os ard",
+            "body": "Léann Mumcord teachtaireachtaí nua, agus imeachtaí cosúil le teacht isteach más mian leat, le guth ó do chóras, gan seirbhís scamall. Nuair atá léitheoir scáileáin ag rith, léann sé gach teachtaireacht uair amháin ach."
           }
         ]
       },
@@ -1372,6 +1402,16 @@
             "id": "always-on",
             "title": "Mód gutha “Ar siúl i gcónaí”",
             "body": "In aice le gníomhachtú gutha agus push-to-talk, seolann “Ar siúl i gcónaí” do mhicreafón an t-am ar fad, cosúil le “Leanúnach” Mumble. Stopann tú féin a bhalbhú an tarchur fós."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Bain fuaim aipeanna eile as",
+            "body": "Fanann ceol, físeáin agus cluichí ó do chaint-bhoscaí as do mhicreafón, fiú gan cluasáin. Lasc amháin díreach faoi chealú macalla."
+          },
+          {
+            "id": "recording",
+            "title": "Taifead glaonna",
+            "body": "Taifead an cainéal ina bhfuil tú, ar do ríomhaire féin amháin: mar chomhad amháin (Opus nó WAV) nó comhad amháin an duine do phodchraoladh. Cnaipe taifeadta sa bharra gutha, sa roghchlár gutha nó le heochair aicearra."
           }
         ]
       },
@@ -1382,7 +1422,7 @@
           {
             "id": "positional",
             "title": "Fuaim shuíomhach",
-            "body": "Tagann guthanna daoine sa chluiche céanna óna dtreo agus éiríonn siad níos ciúine le fad. Trí Mumble Link nó trí breiseáin chluichí oifigiúla Mumble, gach ceann le lasc dá chuid féin; taispeánann deilbhín “3D” cé atá ag seoladh suíomhanna.",
+            "body": "Tagann guthanna daoine sa chluiche céanna óna dtreo agus éiríonn siad níos ciúine le fad. Trí Mumble Link nó trí bhreiseáin chluichí oifigiúla Mumble, a lasc féin ag gach ceann; taispeánann deilbhín “3D” cé atá ag seoladh suíomhanna. Ó 0.11.0 taispeánann léarscáil cá seasann na daoine eile, agus casann eochracha aicearra fuaim shuíomhaigh air sa chluiche.",
             "alt": "Socruithe, fuaim shuíomhach le faid agus breiseáin chluichí"
           },
           {
@@ -1405,7 +1445,7 @@
           {
             "id": "history",
             "title": "Stair chomhrá roinnte",
-            "body": "Cuireann cliaint Mumcord suas le 7 lá de stair an chainéil ar aghaidh ionas gur féidir leat a léamh cad a scríobhadh sular tháinig tú isteach. Ní chuirtear teachtaireachtaí príobháideacha riamh, agus is féidir é a mhúchadh.",
+            "body": "Cuireann cliaint Mumcord agus bot staire Mumbot stair na gcainéal ar aghaidh ionas gur féidir leat a léamh cad a scríobhadh sular tháinig tú isteach, leathanach ar leathanach agus gan teorainn 7 lá. Thar cheangal díreach nó thar an athsheachadán, tagann 500 teachtaireacht i thart ar shoicind. Ná teachtaireachtaí príobháideacha choíche, is féidir é a mhúchadh.",
             "alt": "Comhrá le teachtaireachtaí ó stair úsáideora eile Mumcord"
           },
           {
@@ -1661,6 +1701,11 @@
             "title": "Naisc breiseán mar chártaí",
             "body": "Taispeánann nasc chuig breiseán oifigiúil sa chomhrá cárta le deilbhín, ainm agus cur síos gearr. As sin, suiteálann tú an breiseán, osclaíonn tú é nó féachann tú ar a shonraí.",
             "alt": "Cárta do nasc breiseáin sa chomhrá leis an gcnaipe Suiteáil"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Breiseáin Mumble ó thríú páirtithe",
+            "body": "Ritheann breiseáin don chliant oifigiúil Mumble i Mumcord freisin, ó chomhad a roghnaíonn tú amháin agus tar éis duit aontú. Tá a lasc féin ag gach ceart; ritheann breiseáin chluichí i bpróiseas astu féin."
           }
         ]
       },
@@ -1786,12 +1831,62 @@
             "id": "klingon",
             "title": "Klingeonais, ar son an spraoi",
             "body": "Más mian leat, athraigh Mumcord go tlhIngan Hol, i gcrutlaithriú Laidineach. Ní roghnaíonn Mumcord í riamh uaidh féin ó theanga an chórais. Tá fáilte roimh cheartúcháin ó chainteoirí Klingeonaise."
+          },
+          {
+            "id": "remote-control",
+            "title": "Cianrialú ó scripteanna",
+            "body": "Is féidir Mumcord a rialú le mumcord rpc mute, starttalking, status agus orduithe eile an chliaint oifigiúil ó eochair aicearra nó ó Stream Deck; ar Linux agus FreeBSD thar D-Bus freisin. Go háitiúil amháin, agus nuair a cheadaíonn tú é amháin."
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Éist le cainéil eile, taifead glaonna, léigh os ard, cuir do theachtaireachtaí in eagar, cuardaigh an comhrá agus úsáid breiseáin Mumble ó thríú páirtithe.",
+      "summary": "Tá 0.11.0 ag teacht suas le beagnach gach rud a bhí fós chun cinn ag an gcliant oifigiúil: éisteacht le cainéil eile, glaonna a thaifeadadh, léamh os ard, breiseáin Mumble ó thríú páirtithe, cianrialú ó scripteanna agus gníomhartha ón bhfreastalaí sna roghchláir. Ina theannta sin, is féidir leat do theachtaireachtaí féin a chur in eagar agus a scriosadh, agus téann stair an chomhrá níos faide siar, tagann sí níos tapúla agus is féidir cuardach a dhéanamh inti.",
+      "groups": [
+        {
+          "title": "Nua",
+          "items": [
+            "Éist le cainéal eile gan dul isteach ann (#873): “Éist leis an gcainéal” sa roghchlár deaschliceáil nó an cnaipe “Éist” cois ainm an chainéil. Ní théann do ghuth ach go dtí do chainéal féin i gcónaí; léiríonn cluas sa liosta cainéal cé leis a bhfuil tú ag éisteacht.",
+            "Tá a airde fuaime féin ag gach cainéal a n-éisteann tú leis, ó 0 go 150 %, agus, más mian leat, éiríonn sé níos ciúine nuair a labhraíonn duine i do chainéal (#863).",
+            "Taifead glaonna, ar do ríomhaire féin amháin (#860): ón gcnaipe taifeadta sa bharra gutha, ón roghchlár gutha nó le heochair aicearra. Mar chomhad amháin (Opus nó WAV) nó comhad amháin an duine, mar shampla do phodchraoladh.",
+            "Léamh os ard (#861): léann Mumcord teachtaireachtaí nua, agus imeachtaí cosúil le teacht isteach más mian leat, le guth ó do chóras, gan seirbhís scamall. Socraigh é faoi “Comhrá agus fógraí” agus sna sonraí tapa; nuair atá léitheoir scáileáin ag rith, léann Mumcord gach teachtaireacht uair amháin ach.",
+            "Cuir do theachtaireachtaí féin in eagar agus scrios iad (#971), suas le 24 uair an chloig, marcáilte “(curtha in eagar)”. Faigheann daoine a bhí as líne na hathruithe níos déanaí tríd an stair.",
+            "Téann “Luchtaigh teachtaireachtaí níos luaithe” siar anois gan teorainn 7 lá (#970). Idir beirt úsáideoirí Mumcord, tagann an stair thar an gceangal díreach nó thar an athsheachadán: 500 teachtaireacht i thart ar shoicind, agus na pictiúir díreach ina ndiaidh.",
+            "Cuardaigh an comhrá (#970): cuardaíonn an formhéadán i gceannteideal an chomhrá cainéil agus comhráite príobháideacha ar do ghléas, agus i gcainéal, stair an bhota staire freisin más mian leat. Ní thagann teachtaireachtaí scriosta ar ais tríd an stair choíche.",
+            "Breiseáin Mumble ó thríú páirtithe (béite, #869): faoi Socruithe → Breiseáin, ó chomhad a roghnaíonn tú amháin, agus tar éis duit aontú amháin. Tá a lasc féin ag gach ceart, mar ghníomhú ar do shon nó rochtain ar fhuaim, agus tá sé múchta tar éis a shuiteála.",
+            "Amharcóir fuaime suíomhaigh (béite, #868): taispeánann léarscáil cá seasann na daoine a chloiseann tú timpeall ort sa chluiche. Casann dhá eochair aicearra nua fuaim shuíomhaigh air agus osclaíonn siad an t-amharcóir.",
+            "“Bain fuaim aipeanna eile as freisin” (béite, #900): fanann ceol, físeáin agus cluichí ó do chaint-bhoscaí as do mhicreafón. Tá an lasc faoi Socruithe → Guth, díreach faoi chealú macalla.",
+            "Cuireann Mumbot nó mumpeer as dáta ar a bhfreastalaí in iúl do na riarthóirí (#962): fógra ciúin le nasc chuig nótaí an eisiúna agus an tsraith nua “Leagan Mumbot” i bhfaisnéis an fhreastalaí.",
+            "Ar fhreastalaithe Mumble 1.6, socraíonn an dialóg toirmisc cad a chlúdaíonn toirmeasc: deimhniú agus seoladh IP, seoladh IP amháin nó deimhniú amháin (#963).",
+            "Iontrálacha roghchláir ón bhfreastalaí (#867): cuirtear sna roghchláir don duine, don chainéal agus don fhreastalaí an méid a chuireann scripteanna an fhreastalaí leo, le feiceáil faoi “Gníomhartha freastalaí”. Taispeántar teachtaireachtaí ón bhfreastalaí féin sa chomhrá mar “Freastalaí”.",
+            "Cianrialú ó scripteanna (#865): mumcord rpc mute, starttalking agus orduithe eile an chliaint oifigiúil, móide show, hide agus status. Ar Linux agus FreeBSD thar D-Bus freisin, mar shampla do push-to-talk ar Wayland. Go háitiúil amháin, agus nuair a cheadaíonn tú é amháin."
+          ]
+        },
+        {
+          "title": "Feabhsaithe",
+          "items": [
+            "Ar phróiseálaithe Intel agus AMD teastaíonn SSE4.2 ó Mumcord anois: Intel Core i ó 2008, AMD ó Bulldozer (2011). Ní thacaítear a thuilleadh le Intel Core 2, AMD Phenom II agus Athlon II.",
+            "Ritheann breiseáin chluichí ina bpróiseas féin, mar sin ní féidir le breiseán lochtach Mumcord a dhúnadh a thuilleadh (#869). Leanann breiseáin a bhí casta air ag obair gan ceist.",
+            "Linux: ní úsáideann an deilbhín tráidire cúltaca an leabharlann AppIndicator atá imithe i léig a thuilleadh (#822).",
+            "Plugin SDK 0.11 le Bovnar 2.2. Ní gá aon athrú do bhreiseáin atá ann cheana."
+          ]
+        },
+        {
+          "title": "Socraithe",
+          "items": [
+            "Windows: ní thuairteann Mumcord a thuilleadh cúpla soicind tar éis comhroinnt scáileáin a thosú (#931). Go raibh maith agat do @Opllat as an tuairisc agus do @timothysu as an gceartúchán.",
+            "Ní thaispeánann an stair teachtaireachtaí faoi dhó a thuilleadh nuair atá clog an duine eile mícheart.",
+            "Cloistear anois liú ón taobh amuigh isteach i gcainéal a n-éisteann tú leis.",
+            "Ní theipeann ar fhillteán a chomhroinnt díreach tar éis tosaithe a thuilleadh.",
+            "Ní thaispeánann an liosta toirmisc seoladh IP cumtha a thuilleadh do thoirmisc ar dheimhniú amháin (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingeonais mar theanga don chomhéadan agus teachtaireacht shoiléir nuair nach ligeann freastalaí Mumble 1.6 aon duine isteach.",
@@ -3321,7 +3416,7 @@
       {
         "id": "epic-4.2",
         "title": "An méid a dhéanann Mumble",
-        "summary": "Tagann Mumcord suas leis an méid atá déanta ag an gcliant oifigiúil le fada. Thosaigh 0.10.0 é: tarchur i gcónaí, Tokens rochtana in aghaidh an fhreastalaí, filleadh ar an gcainéal roimhe agus dearmad a dhéanamh ar bhalbhú áitiúil ag tosú. Tugann 0.11.0 éisteacht le cainéal, taifeadadh glaonna, teachtaireachtaí a léamh os ard, breiseáin Mumble tríú páirtí agus fuaim shuíomhaigh as beta. Ina theannta sin, eagarthóireacht agus scriosadh do chuid teachtaireachtaí féin agus stair comhrá thapa gan teorainn 7 lá.",
+        "summary": "Tá Mumcord ag teacht suas leis an méid atá déanta ag an gcliant oifigiúil le fada. Thug 0.10.0 an tús: tarchur i gcónaí, comharthaí rochtana in aghaidh an fhreastalaí, ar ais go dtí an cainéal roimhe agus tostaithe áitiúla a dhearmad ag tosú. Tugann 0.11.0 éisteacht le cainéal, glaonna a thaifeadadh, teachtaireachtaí a léamh os ard, breiseáin Mumble ó thríú páirtithe agus amharcóir fuaime suíomhaigh. Os a chionn sin tagann do theachtaireachtaí féin a chur in eagar agus a scriosadh agus stair thapa comhrá gan teorainn 7 lá.",
         "groups": [
           {
             "title": "Éisteacht agus labhairt",
@@ -3361,7 +3456,7 @@
             "title": "Cluichí agus breiseáin",
             "items": [
               "Breiseáin Mumble tríú páirtí tríd an API breiseán de chuid Mumble, gach ceann acu tar éis duit é a cheadú amháin (#869)",
-              "Fuaim shuíomhaigh le radharc agus eochair aicearra, as beta (#868)"
+              "Fuaim shuíomhaigh le hamharcóir agus eochracha aicearra (#868)"
             ],
             "mockups": [
               "An áit a seasann na daoine eile sa chluiche"
@@ -4137,11 +4232,12 @@
     },
     "history": {
       "title": "Stair",
-      "body": "Coinníonn sé comhrá na gcainéal a roghnaíonn tú agus tugann d’úsáideoirí Mumcord a bhí as láthair é. Cosúil le cliant Mumcord atá ar líne an t-am ar fad.",
+      "body": "Coinníonn sé comhrá na gcainéal a roghnaíonn tú agus tugann sé d’úsáideoirí Mumcord a bhí ar shiúl é. Cosúil le cliant Mumcord atá ar líne an t-am ar fad; tar éis sosa, glacann sé suas leis an méid a chaill sé.",
       "points": [
-        "Aon chainéil is mian leat, 1 go 7 lá",
+        "Aon chainéil is mian leat, chomh fada agus is mian leat, fiú go brách",
         "Teachtaireachtaí príobháideacha, ná choíche",
-        "Freagraíonn sé do shioncronú staire Mumcord cosúil le gnáthchliant"
+        "Ó Mumcord 0.11 le cuardach, pictiúir agus teachtaireachtaí curtha in eagar nó scriosta",
+        "Tapa thar an athsheachadán nó ceangal díreach, 500 teachtaireacht an leathanach"
       ]
     },
     "plugins": {
@@ -4194,8 +4290,12 @@
             "body": "Seolann duine amháin uair amháin agus cuireann an t-athsheachadán ar aghaidh chuig na breathnóirí go léir é gan é a léamh. Baineann sé seo le comhroinnt scáileáin agus ceamaraí: suas le 18 gceamara ag an am céanna, gach ceann acu le 2500 kbit/s uaslódála ar a mhéad, agus suas le 25 breathnóir in aghaidh na craoladh. Oibríonn sonraí breiseán freisin, ach tá siad as de réir réamhshocraithe agus tá an tosaíocht is ísle acu."
           },
           {
+            "title": "Stair comhrá i soicindí",
+            "body": "Ó mumpeer 0.4 agus Mumcord 0.11, faigheann úsáideoirí Mumcord stair comhrá níos sine thar an athsheachadán, óna chéile nó ón mbot staire: 500 teachtaireacht an leathanach in ionad cúpla cilibheart sa soicind thar fhreastalaí Mumble. Féadann bot staire amháin go leor daoine a fhreastal ag an am céanna."
+          },
+          {
             "title": "Cinneann tusa cad atá ceadaithe",
-            "body": "Sa roinn `[uses]` casann tú íomhánna, comhaid, comhroinnt scáileáin, ceamara agus sonraí breiseán ar siúl nó as ceann ar cheann. Tá teorainneacha ann freisin do bhandaleithead, seisiúin agus craolta."
+            "body": "Sa chuid `[uses]` casann tú pictiúir, comhaid, comhroinnt scáileáin, ceamara, stair comhrá agus sonraí breiseán air nó as ceann ar cheann. Tá teorainneacha ann freisin do bhandaleithead, seisiúin agus craoltaí."
           }
         ],
         "listTitle": "Cad a fheiceann an t-oibreoir",
@@ -4535,7 +4635,7 @@
     "outroBody": "Labhraíonn Mumcord agus an cliant oifigiúil an prótacal céanna. Fanann do fhreastalaí mar atá, agus tá an relay roghnach: faigheann pobal a ritheann mumpeer leis an mbot relay comhaid, níos mó breathnóirí agus seoltaí IP folaithe air sin.",
     "download": "Faigh Mumcord",
     "relay": "Socraigh mumpeer",
-    "asOf": "Ó Mumcord 0.10.1, mumpeer 0.3 agus Mumble 1.5. Ciallaíonn “Ar fáil go luath” pleanáilte do Mumcord 0.11.0.",
+    "asOf": "Ó Mumcord 0.11.0, mumpeer 0.4 agus Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4582,12 +4682,12 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Éisteacht le guth cainéil gan dul isteach ann",
-            "note": "Éisteoirí cainéil Mumble. Taispeánann Mumcord éisteoirí cheana féin agus faigheann sé éisteacht le 0.11.0, le toirt in aghaidh an chainéil."
+            "note": "Éisteoirí cainéal Mumble. I Mumcord ó 0.11.0, le hairde fuaime in aghaidh an chainéil a féadfaidh titim nuair a labhraíonn do chainéal."
           },
           {
             "id": "recording-conversations",
             "feature": "Comhráite a thaifeadadh",
-            "note": "Tá taifeadán ilchainéil ionsuite ag Mumble. Faigheann Mumcord taifeadadh le 0.11.0, mar mheascán amháin nó comhad amháin an duine, ar do ríomhaire amháin."
+            "note": "Tá taifeadán ilchainéil ionsuite ag Mumble. I Mumcord ó 0.11.0, mar chomhad amháin nó comhad amháin an duine, ar do ríomhaire amháin."
           },
           {
             "id": "always-transmit",
@@ -4597,7 +4697,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Fuaim aipeanna eile a choinneáil as an micreafón",
-            "note": "Ní shroicheann ceol, físeáin ná cluichí do ríomhaire na daoine eile a thuilleadh, fiú gan cluasáin. Ag teacht le 0.11.0."
+            "note": "Ní shroicheann ceol, físeáin agus cluichí ar do ríomhaire na daoine eile, fiú gan cluasáin. Ó 0.11.0, béite."
           }
         ]
       },
@@ -4638,7 +4738,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Stair comhrá ó roimh duit teacht isteach",
-            "note": "Cuireann úsáideoirí Mumcord suas le 7 lá de stair cainéil ar aghaidh; coinníonn bot staire Mumbot an stair iomlán. Le 0.11.0 tagann an stair go tapa thar nasc díreach nó tríd an relay, níos faide siar ná 7 lá agus le cuardach."
+            "note": "Cuireann úsáideoirí Mumcord agus bot staire Mumbot stair na gcainéal ar aghaidh, ó 0.11.0 gan teorainn 7 lá agus le cuardach. Thar cheangal díreach nó thar an athsheachadán tagann sí i soicindí in ionad nóiméad."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4648,12 +4748,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Téacs-go-hurlabhra do theachtaireachtaí",
-            "note": "Faigheann Mumcord téacs-go-hurlabhra le 0.11.0, le inneall urlabhra do chórais, gan seirbhís scamall."
+            "note": "Mumcord ó 0.11.0, le inneall urlabhra do chórais, gan seirbhís scamall, imeachtaí san áireamh."
           },
           {
             "id": "edit-and-delete-your-own-messages",
             "feature": "Do chuid teachtaireachtaí féin a chur in eagar agus a scriosadh",
-            "note": "Ag teacht le 0.11.0. Feiceann daoine atá as líne an leagan nua ar ball."
+            "note": "Ó 0.11.0, ar feadh 24 uair an chloig. Feiceann daoine a bhí as líne an leagan nua níos déanaí. Ní fheiceann cliaint oifigiúla ach an chéad leagan."
           }
         ]
       },
@@ -4735,7 +4835,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Fuaim shuíomhaigh i gcluichí",
-            "note": "Úsáideann Mumcord Mumble Link agus breiseáin chluichí oifigiúla Mumble, atá fós i mbeta. Cuireann 0.11.0 radharc ar na suíomhanna agus eochair aicearra leis, agus cuireann sé deireadh leis an mbeta."
+            "note": "Úsáideann Mumcord Mumble Link agus breiseáin chluichí oifigiúla Mumble (béite), ó 0.11.0 le léarscáil de na suíomhanna agus eochracha aicearra."
           },
           {
             "id": "in-game-overlay",
@@ -4745,7 +4845,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Breiseáin Mumble",
-            "note": "Breiseáin dhúchasacha gan bosca gainimh. Go dtí seo ní luchtaíonn Mumcord ach breiseáin chluichí Mumble le haghaidh fuaime suíomhaigh. Cuireann 0.11.0 breiseáin Mumble eile leis, gach ceann acu tar éis duit é a cheadú go sainráite amháin."
+            "note": "Breiseáin dhúchasacha gan bosca gainimh. Luchtaíonn Mumcord iad ó 0.11.0 (béite), gach ceann tar éis duit aontú amháin agus le lasc in aghaidh an chirt."
           },
           {
             "id": "mumcord-plugins",
@@ -4765,7 +4865,7 @@
           {
             "id": "control-from-scripts",
             "feature": "Rialú ó scripteanna (líne ordaithe, D-Bus)",
-            "note": "Mar shampla push-to-talk ó Stream Deck. Faigheann Mumcord é seo le 0.11.0, áitiúil amháin, gan rochtain ar an líonra."
+            "note": "Mar shampla push-to-talk ó Stream Deck. Mumcord ó 0.11.0, le horduithe an chliaint oifigiúil, go háitiúil amháin."
           }
         ]
       },
@@ -4802,12 +4902,12 @@
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Cosc ar an deimhniú amháin nó ar an seoladh IP amháin",
-            "note": "Teastaíonn Mumble 1.6 agus oibríonn sé ar fhreastalaithe Mumble 1.6 amháin. Faigheann Mumcord é le 0.11.0."
+            "note": "Teastaíonn Mumble 1.6 agus oibríonn sé ar fhreastalaithe Mumble 1.6 amháin. Mumcord ó 0.11.0."
           },
           {
             "id": "server-defined-actions-in-the-menus",
             "feature": "Gníomhartha a shainíonn freastalaithe agus botanna, sna roghchláir",
-            "note": "Taispeánann Mumcord iad ó 0.11.0."
+            "note": "Taispeánann Mumcord iad faoi “Gníomhartha freastalaí” ó 0.11.0."
           },
           {
             "id": "notice-about-outdated-mumbot-and-mumpeer",

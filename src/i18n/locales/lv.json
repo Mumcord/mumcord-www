@@ -711,7 +711,7 @@
       "reqTitle": "Sistēmas prasības",
       "req": {
         "windows": [
-          "Windows 10 vai 11, 64 bitu",
+          "Windows 10 vai 11, 64 bitu, procesors ar SSE4.2 (Intel Core i, AMD no Bulldozer)",
           "WebView2: Windows 11 tas ir iebūvēts, Windows 10 to lejupielādē instalētājs"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Apple parakstīta un notarizēta"
         ],
         "linux": [
-          "x86_64 vai ARM64, X11 un Wayland",
+          "x86_64 ar SSE4.2 vai ARM64, X11 un Wayland",
           "WebKitGTK 4.1 un Secret Service atslēgu saišķis (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,11 @@
             "id": "package-repository",
             "title": "Pakotņu krātuve Linux un FreeBSD",
             "body": "Parakstīta krātuve APT, DNF, zypper, pacman un FreeBSD pkg: pievieno vienreiz, un katrs stabilais laidiens nāk ar parasto sistēmas atjauninājumu. Instalēšanas skripts to var iestatīt, un atjaunināšanas dialoglodziņš tad rāda atbilstošo komandu."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Paziņojums par novecojušiem palīgiem",
+            "body": "Servera administratori redz, kad tā Mumbot vai mumpeer ir novecojis: kluss paziņojums ar saiti uz laidiena piezīmēm un „Pieejams atjauninājums” servera informācijā. Visi pārējie neredz neko."
           }
         ]
       },
@@ -1031,7 +1036,7 @@
           {
             "id": "kick-ban",
             "title": "Izmest un bloķēt",
-            "body": "Cilvēka izvēlnē Administrēšana ir „Izmest…” un „Bloķēt…”, norādot iemeslu. Bloķēšana ilgst 1 stundu, 1 dienu, 7 dienas, 30 dienas, uz visiem laikiem vai līdz datumam, pēc sertifikāta un IP adreses. Tikai ar tiesībām saknes kanālā.",
+            "body": "Cilvēka izvēlnē Administrēšana ir „Izmest…” un „Bloķēt…”, norādot iemeslu. Bloķēšana ilgst 1 stundu, 1 dienu, 7 dienas, 30 dienas, uz visiem laikiem vai līdz datumam, pēc sertifikāta un IP adreses; Mumble 1.6 serveros tikai pēc kāda no tiem. Tikai ar tiesībām saknes kanālā.",
             "alt": "Dialogs cilvēka bloķēšanai"
           },
           {
@@ -1098,6 +1103,16 @@
             "id": "previous-channel",
             "title": "Atpakaļ uz iepriekšējo kanālu",
             "body": "Atgriezies kanālā, kurā biji iepriekš, ar īsinājumtaustiņu vai no servera izvēlnes, pat ja kāds tevi pārcēla."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Klausīties kanālu",
+            "body": "Dzirdi cita kanāla balsis, tam nepievienojoties; tava balss paliek tavā kanālā. Katram kanālam ir sava skaļuma robeža līdz 150 %, un, ja vēlies, tas kļūst klusāks, kamēr kāds tavā kanālā runā."
+          },
+          {
+            "id": "server-actions",
+            "title": "Darbības no servera",
+            "body": "Ieraksti, ko servera skripti pievieno cilvēka, kanāla un servera izvēlnēm, parādās sadaļā „Servera darbības”, tāpat kā oficiālajā klientā. Paša servera ziņas tērzēšanā parādās kā „Server”."
           }
         ]
       },
@@ -1267,6 +1282,21 @@
             "id": "notifications-per-kind",
             "title": "Paziņojumi pa veidiem",
             "body": "Jaunām ziņām un katram aktivitātes veidam izvēlies Izslēgts, Lietotnē, Sistēmas vai Abi, iestatījumos un jau iestatīšanas vednī."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Rediģēt un dzēst ziņas",
+            "body": "Rediģē vai dzēs savas ziņas 24 stundas, arī ar augšupvērsto bultiņu tukšā ziņas laukā. Cilvēki, kas bija bezsaistē, izmaiņu saņem vēlāk caur vēsturi."
+          },
+          {
+            "id": "chat-search",
+            "title": "Meklēt tērzēšanā",
+            "body": "Lupa tērzēšanas galvenē meklē kanālos un privātajās tērzēšanās tavā ierīcē, atrastos vārdus izceļot. Kanālā Mumcord var jautāt arī vēstures robota vēsturei."
+          },
+          {
+            "id": "read-aloud",
+            "title": "Lasīšana skaļi",
+            "body": "Mumcord nolasa jaunas ziņas un, ja vēlies, notikumus, piemēram, pievienošanos, ar tavas sistēmas balsi, bez mākoņpakalpojuma. Kad darbojas ekrāna lasītājs, tas katru ziņu nolasa tikai vienu reizi."
           }
         ]
       },
@@ -1372,6 +1402,16 @@
             "id": "always-on",
             "title": "Runāšanas režīms „Vienmēr ieslēgts”",
             "body": "Līdzās balss aktivizācijai un push-to-talk „Vienmēr ieslēgts” sūta tavu mikrofonu visu laiku, kā Mumble „Continuous”. Izslēdzot sev mikrofonu, sūtīšana tāpat apstājas."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Noņemt citu lietotņu skaņu",
+            "body": "Mūzika, video un spēles no tavām skaņdušām netiek tavā mikrofonā, arī bez austiņām. Viens slēdzis tieši zem atbalss slāpēšanas."
+          },
+          {
+            "id": "recording",
+            "title": "Ierakstīt zvanus",
+            "body": "Ieraksti kanālu, kurā atrodies, tikai savā datorā: kā vienu failu (Opus vai WAV) vai vienu failu uz cilvēku aplādei. Ierakstīšanas poga balss joslā, balss izvēlnē vai ar karsto taustiņu."
           }
         ]
       },
@@ -1382,7 +1422,7 @@
           {
             "id": "positional",
             "title": "Telpiskā skaņa",
-            "body": "Tās pašas spēles cilvēku balsis nāk no viņu virziena un kļūst klusākas līdz ar attālumu. Ar Mumble Link vai Mumble oficiālajiem spēļu spraudņiem, katram sava slēdža; “3D” ikona rāda, kas sūta pozīcijas.",
+            "body": "Tās pašas spēles cilvēku balsis nāk no viņu virziena un kļūst klusākas līdz ar attālumu. Ar Mumble Link vai Mumble oficiālajiem spēļu spraudņiem, katram savs slēdzis; „3D” ikona rāda, kas sūta pozīcijas. Kopš 0.11.0 karte rāda, kur atrodas pārējie, un karstie taustiņi ieslēdz un izslēdz telpisko skaņu spēlē.",
             "alt": "Iestatījumi, telpiskā skaņa ar attālumiem un spēļu spraudņiem"
           },
           {
@@ -1405,7 +1445,7 @@
           {
             "id": "history",
             "title": "Kopīga tērzēšanas vēsture",
-            "body": "Mumcord klienti nodod līdz 7 dienām kanāla vēstures, lai tu varētu izlasīt, kas tika rakstīts pirms tavas pievienošanās. Nekad privātās ziņas, var izslēgt.",
+            "body": "Mumcord klienti un Mumbot vēstures robots nodod kanālu vēsturi, lai tu varētu izlasīt, kas tika rakstīts pirms tavas pievienošanās, lappuse pa lappusei un bez 7 dienu ierobežojuma. Pa tiešo savienojumu vai releju 500 ziņu ierodas apmēram sekundē. Nekad privātās ziņas, var izslēgt.",
             "alt": "Tērzēšana ar ziņām no cita Mumcord lietotāja vēstures"
           },
           {
@@ -1661,6 +1701,11 @@
             "title": "Spraudņu saites kā kartes",
             "body": "Saite uz oficiālu spraudni tērzēšanā parāda karti ar ikonu, nosaukumu un īsu aprakstu. No turienes spraudni instalē, atver vai apskati tā sīkāku informāciju.",
             "alt": "Spraudņa saites karte tērzēšanā ar pogu Instalēt"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Trešo pušu Mumble spraudņi",
+            "body": "Oficiālā Mumble klienta spraudņi darbojas arī Mumcord, tikai no tevis izvēlēta faila un pēc tavas piekrišanas. Katrai tiesībai ir savs slēdzis; spēļu spraudņi darbojas savā procesā."
           }
         ]
       },
@@ -1786,12 +1831,62 @@
             "id": "klingon",
             "title": "Klingonu valoda jautrības pēc",
             "body": "Ja vēlies, pārslēdz Mumcord uz tlhIngan Hol latīņu transkripcijā. Mumcord nekad pats to neizvēlas pēc sistēmas valodas. Klingonu valodas pratēju labojumi ir laipni gaidīti."
+          },
+          {
+            "id": "remote-control",
+            "title": "Tālvadība no skriptiem",
+            "body": "mumcord rpc mute, starttalking, status un citas oficiālā klienta komandas vada Mumcord no karstā taustiņa vai Stream Deck; Linux un FreeBSD arī caur D-Bus. Tikai lokāli un tikai tad, ja to atļauj."
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Klausies citus kanālus, ieraksti zvanus, lasi skaļi, rediģē savas ziņas, meklē tērzēšanā un izmanto trešo pušu Mumble spraudņus.",
+      "summary": "0.11.0 panāk gandrīz visu, kas oficiālajam klientam bija priekšā: citu kanālu klausīšanos, zvanu ierakstīšanu, lasīšanu skaļi, trešo pušu Mumble spraudņus, tālvadību no skriptiem un servera darbības izvēlnēs. Turklāt vari rediģēt un dzēst savas ziņas, un tērzēšanas vēsture sniedzas tālāk atpakaļ, ierodas ātrāk un ir meklējama.",
+      "groups": [
+        {
+          "title": "Jaunumi",
+          "items": [
+            "Klausies citu kanālu, tam nepievienojoties (#873): „Klausīties kanālu” labā peles taustiņa izvēlnē vai poga „Klausīties” blakus kanāla nosaukumam. Tava balss joprojām nonāk tikai tavā kanālā; auss kanālu sarakstā rāda, ko tu klausies.",
+            "Katram kanālam, ko klausies, ir sava skaļuma robeža no 0 līdz 150 %, un, ja vēlies, tas kļūst klusāks, kamēr kāds tavā kanālā runā (#863).",
+            "Ieraksti zvanus tikai savā datorā (#860): ar ierakstīšanas pogu balss joslā, balss izvēlnē vai ar karsto taustiņu. Kā vienu failu (Opus vai WAV) vai vienu failu uz cilvēku, piemēram, aplādei.",
+            "Lasīšana skaļi (#861): Mumcord nolasa jaunas ziņas un, ja vēlies, notikumus, piemēram, pievienošanos, ar tavas sistēmas balsi, bez mākoņpakalpojuma. Iestatīšana sadaļā Tērzēšana un paziņojumi un ātrajos iestatījumos; kad darbojas ekrāna lasītājs, Mumcord katru ziņu nolasa tikai vienu reizi.",
+            "Rediģē un dzēs savas ziņas (#971) līdz 24 stundām, atzīmētas ar „(rediģēta)”. Cilvēki, kas bija bezsaistē, izmaiņas saņem vēlāk caur vēsturi.",
+            "„Ielādēt agrākas ziņas” tagad ritina atpakaļ bez 7 dienu ierobežojuma (#970). Starp diviem Mumcord lietotājiem vēsture nāk pa tiešo savienojumu vai releju: 500 ziņu apmēram sekundē, attēli uzreiz pēc tām.",
+            "Meklē tērzēšanā (#970): lupa tērzēšanas galvenē meklē kanālos un privātajās tērzēšanās tavā ierīcē, bet kanālā, ja vēlies, arī vēstures robota vēsturē. Dzēstās ziņas caur vēsturi nekad neatgriežas.",
+            "Trešo pušu Mumble spraudņi (beta, #869): sadaļā Iestatījumi → Spraudņi, tikai no tevis izvēlēta faila un tikai pēc tavas piekrišanas. Katrai tiesībai, piemēram, rīkoties tavā vārdā vai piekļūt audio, ir savs slēdzis, un pēc instalēšanas tas ir izslēgts.",
+            "Telpiskās skaņas skatītājs (beta, #868): karte rāda, kur spēlē ap tevi atrodas cilvēki, kurus dzirdi. Divi jauni karstie taustiņi ieslēdz un izslēdz telpisko skaņu un atver skatītāju.",
+            "„Noņemt arī citu lietotņu skaņu” (beta, #900): mūzika, video un spēles no tavām skaņdušām netiek tavā mikrofonā. Slēdzis ir sadaļā Iestatījumi → Balss, tieši zem atbalss slāpēšanas.",
+            "Administratori uzzina, kad viņu servera Mumbot vai mumpeer ir novecojis (#962): kluss paziņojums ar saiti uz laidiena piezīmēm un jauna rinda „Mumbot versija” servera informācijā.",
+            "Mumble 1.6 serveros bloķēšanas dialogs nosaka, uz ko bloķēšana attiecas: sertifikātu un IP adresi, tikai IP adresi vai tikai sertifikātu (#963).",
+            "Izvēlnes ieraksti no servera (#867): ko servera skripti pievieno cilvēka, kanāla un servera izvēlnēm, parādās sadaļā „Servera darbības”. Paša servera ziņas tērzēšanā parādās kā „Server”.",
+            "Tālvadība no skriptiem (#865): mumcord rpc mute, starttalking un citas oficiālā klienta komandas, kā arī show, hide un status. Linux un FreeBSD arī caur D-Bus, piemēram, push-to-talk Wayland vidē. Tikai lokāli un tikai tad, ja to atļauj."
+          ]
+        },
+        {
+          "title": "Uzlabots",
+          "items": [
+            "Intel un AMD procesoriem Mumcord tagad nepieciešams SSE4.2: Intel Core i no 2008. gada, AMD no Bulldozer (2011). Intel Core 2, AMD Phenom II un Athlon II vairs netiek atbalstīti.",
+            "Spēļu spraudņi darbojas savā procesā, tāpēc kļūdains spraudnis vairs nevar aizvērt Mumcord (#869). Spraudņi, kurus biji ieslēdzis, turpina darboties bez jautājuma.",
+            "Linux: rezerves ikona paziņojumu apgabalā vairs neizmanto novecojušo AppIndicator bibliotēku (#822).",
+            "Spraudņu SDK 0.11 ar Bovnar 2.2. Esošajiem spraudņiem izmaiņas nav vajadzīgas."
+          ]
+        },
+        {
+          "title": "Labots",
+          "items": [
+            "Windows: Mumcord vairs neavarē dažas sekundes pēc ekrāna kopīgošanas sākuma (#931). Paldies @Opllat par ziņojumu un @timothysu par labojumu.",
+            "Vēsture vairs nerāda ziņas divreiz, ja otra cilvēka pulkstenis ir nepareizs.",
+            "Kliedziens no ārpuses kanālā, kuru klausies, tagad ir dzirdams.",
+            "Mapes kopīgošana uzreiz pēc palaišanas vairs neizdodas.",
+            "Bloķēto saraksts vairs nerāda izdomātu IP adresi bloķējumiem tikai pēc sertifikāta (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingonu valoda kā saskarnes valoda un skaidrs ziņojums, kad Mumble 1.6 serveris nevienu neielaiž.",
@@ -3321,7 +3416,7 @@
       {
         "id": "epic-4.2",
         "title": "Viss, ko Mumble māk",
-        "summary": "Mumcord panāk to, ko oficiālais klients jau sen māk. Versija 0.10.0 bija sākums: vienmēr pārraidīt, piekļuves marķieri katram serverim, atgriešanās iepriekšējā kanālā un lokālo izslēgšanu aizmiršana startējot. Versija 0.11.0 atnes kanāla klausīšanos, sarunu ierakstīšanu, ziņu nolasīšanu skaļi, trešo pušu Mumble spraudņus un pozicionālo skaņu bez bētas. Turklāt vari rediģēt un dzēst savas ziņas, un tērzēšanas vēsture ielādējas ātri bez 7 dienu ierobežojuma.",
+        "summary": "Mumcord panāk to, ko oficiālais klients jau sen dara. 0.10.0 sniedza sākumu: vienmēr pārraidīt, piekļuves marķieri katram serverim, atpakaļ uz iepriekšējo kanālu un vietējo izslēgšanu aizmiršana startā. 0.11.0 sniedz kanāla klausīšanos, zvanu ierakstīšanu, ziņu lasīšanu skaļi, trešo pušu Mumble spraudņus un telpiskās skaņas skatītāju. Turklāt nāk savu ziņu rediģēšana un dzēšana un ātra tērzēšanas vēsture bez 7 dienu ierobežojuma.",
         "groups": [
           {
             "title": "Klausīšanās un runāšana",
@@ -3361,7 +3456,7 @@
             "title": "Spēles un spraudņi",
             "items": [
               "Trešo pušu Mumble spraudņi caur Mumble spraudņu API, katrs tikai pēc tavas atļaujas (#869)",
-              "Pozicionālā skaņa ar skatu un karsto taustiņu, bez bētas (#868)"
+              "Telpiskā skaņa ar skatītāju un karstajiem taustiņiem (#868)"
             ],
             "mockups": [
               "Kur spēlē atrodas pārējie"
@@ -4137,11 +4232,12 @@
     },
     "history": {
       "title": "Vēsture",
-      "body": "Glabā tevis izvēlēto kanālu čatu un nodod to Mumcord lietotājiem, kuri bija prom. Kā Mumcord klients, kas ir tiešsaistē visu diennakti.",
+      "body": "Glabā tevis izvēlēto kanālu čatu un nodod to Mumcord lietotājiem, kuri bija prom. Kā Mumcord klients, kas ir tiešsaistē visu diennakti; pēc pārtraukuma tas panāk to, ko palaida garām.",
       "points": [
-        "Jebkuri kanāli, kādus vēlies, no 1 līdz 7 dienām",
+        "Jebkuri kanāli, cik ilgi vēlies, pat uz visiem laikiem",
         "Nekad privātās ziņas",
-        "Atbild uz Mumcord vēstures sinhronizāciju kā parasts klients"
+        "No Mumcord 0.11 ar meklēšanu, attēliem un rediģētām vai dzēstām ziņām",
+        "Ātri pa releju vai tiešo savienojumu, 500 ziņu lappusē"
       ]
     },
     "plugins": {
@@ -4194,8 +4290,12 @@
             "body": "Viens cilvēks sūta vienreiz, un relejs to pārsūta visiem skatītājiem, to nelasot. Tas attiecas uz ekrāna kopīgošanu un kamerām: līdz 18 kamerām vienlaikus, katra ar augšupielādi ne vairāk kā 2500 kbit/s, un līdz 25 skatītājiem katrā pārraidē. Spraudņu dati arī darbojas, bet pēc noklusējuma ir izslēgti un ar zemāko prioritāti."
           },
           {
+            "title": "Tērzēšanas vēsture sekundēs",
+            "body": "No mumpeer 0.4 un Mumcord 0.11 Mumcord lietotāji ielādē vecāku tērzēšanas vēsturi caur releju, cits no cita vai no vēstures robota: 500 ziņu lappusē, nevis daži kilobaiti sekundē caur Mumble serveri. Viens vēstures robots var apkalpot daudzus cilvēkus vienlaikus."
+          },
+          {
             "title": "Tu izlem, kas ir atļauts",
-            "body": "Sadaļā `[uses]` pa vienam ieslēdz vai izslēdz attēlus, failus, ekrāna kopīgošanu, kameru un spraudņu datus. Ir arī ierobežojumi joslas platumam, sesijām un pārraidēm."
+            "body": "Sadaļā `[uses]` attēlus, failus, ekrāna kopīgošanu, kameru, tērzēšanas vēsturi un spraudņu datus ieslēdz vai izslēdz pa vienam. Ir arī ierobežojumi joslas platumam, sesijām un apraidēm."
           }
         ],
         "listTitle": "Ko operators var redzēt",
@@ -4535,7 +4635,7 @@
     "outroBody": "Mumcord un oficiālais klients runā vienā protokolā. Tavs serveris paliek tāds, kāds ir, un relay nav obligāts: kopiena, kas darbina mumpeer ar relay botu, papildus iegūst failus, vairāk skatītāju un paslēptas IP adreses.",
     "download": "Iegūt Mumcord",
     "relay": "Iestatīt mumpeer",
-    "asOf": "Pēc Mumcord 0.10.1, mumpeer 0.3 un Mumble 1.5. „Drīzumā“ nozīmē plānots Mumcord 0.11.0.",
+    "asOf": "Uz Mumcord 0.11.0, mumpeer 0.4 un Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4582,12 +4682,12 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Kanāla balss klausīšanās, neiejot tajā",
-            "note": "Mumble kanāla klausītāji. Mumcord jau rāda klausītājus un klausīšanos iegūst ar 0.11.0, ar skaļumu katram kanālam."
+            "note": "Mumble kanālu klausītāji. Mumcord kopš 0.11.0, ar skaļumu katram kanālam, kas var pazemināties, kamēr tavs kanāls runā."
           },
           {
             "id": "recording-conversations",
             "feature": "Sarunu ierakstīšana",
-            "note": "Mumble ir iebūvēts daudzkanālu ierakstītājs. Mumcord ierakstīšanu iegūst ar 0.11.0, kā vienu sajaukumu vai vienu failu katram cilvēkam, tikai tavā datorā."
+            "note": "Mumble ir iebūvēts daudzkanālu ierakstītājs. Mumcord kopš 0.11.0, kā viens fails vai viens fails uz cilvēku, tikai tavā datorā."
           },
           {
             "id": "always-transmit",
@@ -4597,7 +4697,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Citu lietotņu skaņa ārpus mikrofona",
-            "note": "Mūzika, video un spēles tavā datorā vairs nenonāk pie pārējiem, arī bez austiņām. Drīzumā ar 0.11.0."
+            "note": "Mūzika, video un spēles tavā datorā nenonāk pie citiem, arī bez austiņām. Kopš 0.11.0, beta."
           }
         ]
       },
@@ -4638,7 +4738,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Tērzēšanas vēsture pirms tavas pievienošanās",
-            "note": "Mumcord lietotāji nodod tālāk līdz 7 dienām kanāla vēstures; Mumbot vēstures bots glabā visu vēsturi. Ar 0.11.0 vēsture nāk ātri pa tiešo savienojumu vai relay, tālāk par 7 dienām un ar meklēšanu."
+            "note": "Mumcord lietotāji un Mumbot vēstures robots nodod kanālu vēsturi, kopš 0.11.0 bez 7 dienu ierobežojuma un ar meklēšanu. Pa tiešo savienojumu vai releju tā ierodas sekundēs, nevis minūtēs."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4648,12 +4748,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Teksts runā ziņām",
-            "note": "Mumcord teksta pārvēršanu runā iegūst ar 0.11.0, izmantojot tavas sistēmas runas dzinēju, bez mākoņpakalpojuma."
+            "note": "Mumcord kopš 0.11.0, izmantojot sistēmas runas sintēzi, bez mākoņpakalpojuma, notikumus ieskaitot."
           },
           {
             "id": "edit-and-delete-your-own-messages",
             "feature": "Savu ziņu rediģēšana un dzēšana",
-            "note": "Drīzumā ar 0.11.0. Cilvēki bezsaistē jauno versiju redz vēlāk."
+            "note": "Kopš 0.11.0, 24 stundas. Cilvēki, kas bija bezsaistē, jauno versiju redz vēlāk. Oficiālie klienti redz tikai pirmo versiju."
           }
         ]
       },
@@ -4735,7 +4835,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Pozicionālā skaņa spēlēs",
-            "note": "Mumcord izmanto Mumble Link un Mumble oficiālos spēļu spraudņus, joprojām bētā. Versija 0.11.0 pievieno pozīciju skatu un karsto taustiņu un beidz bētu."
+            "note": "Mumcord izmanto Mumble Link un Mumble oficiālos spēļu spraudņus (beta), kopš 0.11.0 ar pozīciju karti un karstajiem taustiņiem."
           },
           {
             "id": "in-game-overlay",
@@ -4745,7 +4845,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble spraudņi",
-            "note": "Dabiskie spraudņi bez smilškastes. Līdz šim Mumcord ielādē tikai Mumble spēļu spraudņus pozicionālajai skaņai. Versija 0.11.0 pievieno citus Mumble spraudņus, katru tikai pēc tavas skaidras atļaujas."
+            "note": "Dabiskie spraudņi bez smilškastes. Mumcord tos ielādē kopš 0.11.0 (beta), katru tikai pēc tavas piekrišanas un ar slēdzi katrai tiesībai."
           },
           {
             "id": "mumcord-plugins",
@@ -4765,7 +4865,7 @@
           {
             "id": "control-from-scripts",
             "feature": "Vadība no skriptiem (komandrinda, D-Bus)",
-            "note": "Piemēram, push-to-talk no Stream Deck. Mumcord to iegūst ar 0.11.0, tikai lokāli, bez piekļuves tīklam."
+            "note": "Piemēram, push-to-talk no Stream Deck. Mumcord kopš 0.11.0, ar oficiālā klienta komandām, tikai lokāli."
           }
         ]
       },
@@ -4802,17 +4902,17 @@
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Aizliegums tikai sertifikātam vai tikai IP adresei",
-            "note": "Vajag Mumble 1.6 un darbojas tikai Mumble 1.6 serveros. Mumcord to iegūst ar 0.11.0."
+            "note": "Nepieciešams Mumble 1.6, un darbojas tikai Mumble 1.6 serveros. Mumcord kopš 0.11.0."
           },
           {
             "id": "server-defined-actions-in-the-menus",
             "feature": "Darbības, ko definē serveri un boti, izvēlnēs",
-            "note": "Mumcord tās rāda no 0.11.0."
+            "note": "Mumcord tās rāda sadaļā „Servera darbības” kopš 0.11.0."
           },
           {
             "id": "notice-about-outdated-mumbot-and-mumpeer",
             "feature": "Paziņojums, ja Mumbot vai mumpeer ir novecojis",
-            "note": "Tikai servera administratoriem, no 0.11.0."
+            "note": "Tikai servera administratoriem, kopš 0.11.0."
           }
         ]
       },
