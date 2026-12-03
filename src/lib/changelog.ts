@@ -27,6 +27,51 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.11.0",
+      teaser: "Anderen Kanälen zuhören, Gespräche aufnehmen, Vorlesen, eigene Nachrichten bearbeiten, Suche im Chat und Mumble-Plugins von Dritten.",
+      summary: "0.11.0 holt fast alles nach, was der offizielle Client noch voraushatte: anderen Kanälen zuhören, Gespräche aufnehmen, Vorlesen, Mumble-Plugins von Dritten, Fernsteuerung aus Skripten und Aktionen des Servers in den Menüs. Dazu kannst du eigene Nachrichten bearbeiten und löschen, und der Chatverlauf reicht weiter zurück, kommt schneller an und lässt sich durchsuchen.",
+      groups: [
+        {
+          title: "Neu",
+          items: [
+            "Einem anderen Kanal zuhören, ohne ihn zu betreten (#873): „Kanal zuhören“ im Rechtsklickmenü oder der Knopf „Zuhören“ neben dem Kanalnamen. Deine Stimme geht weiter nur in deinen eigenen Kanal; ein Ohr in der Kanalliste zeigt, wem du zuhörst.",
+            "Jeder Kanal, dem du zuhörst, hat seine eigene Lautstärke von 0 bis 150 % und wird auf Wunsch leiser, während in deinem Kanal jemand spricht (#863).",
+            "Gespräche aufnehmen, nur auf deinem Computer (#860): über den Aufnahmeknopf in der Sprachleiste, das Sprachmenü oder ein Tastenkürzel. Als eine Datei (Opus oder WAV) oder als eine Datei pro Person, etwa für einen Podcast.",
+            "Vorlesen (#861): Mumcord liest neue Nachrichten und auf Wunsch Ereignisse wie Beitritte mit einer Stimme deines Systems vor, ohne Cloud-Dienst. Einstellbar unter Chat & Benachrichtigungen und in den Schnelleinstellungen; mit einem Screenreader liest Mumcord jede Nachricht nur einmal.",
+            "Eigene Nachrichten bearbeiten und löschen (#971), bis zu 24 Stunden lang, mit dem Hinweis „(bearbeitet)“. Wer offline war, bekommt die Änderungen später über den Verlauf.",
+            "„Ältere Nachrichten laden“ blättert jetzt seitenweise zurück, ohne 7-Tage-Grenze (#970). Zwischen zwei Mumcord-Nutzern kommt der Verlauf über die direkte Verbindung oder das Relay: 500 Nachrichten in etwa einer Sekunde, Bilder gleich hinterher.",
+            "Suche im Chat (#970): Die Lupe im Chatkopf durchsucht Kanäle und private Chats auf deinem Gerät, im Kanal auf Wunsch auch den Verlauf des Verlaufs-Bots. Gelöschte Nachrichten kommen über den Verlauf nie zurück.",
+            "Mumble-Plugins von Dritten (Beta, #869): unter Einstellungen → Plugins, nur aus einer Datei, die du selbst wählst, und erst nach deiner Zustimmung. Jedes Recht, etwa für dich handeln oder auf Audio zugreifen, hat einen eigenen Schalter und ist nach der Installation aus.",
+            "Positional-Audio-Ansicht (Beta, #868): Eine Karte zeigt, wo die Leute, die du hörst, im Spiel um dich herum stehen. Zwei neue Tastenkürzel schalten Positional Audio um und öffnen die Ansicht.",
+            "„Auch Ton anderer Programme entfernen“ (Beta, #900): Musik, Videos und Spiele aus deinen Lautsprechern bleiben aus deinem Mikrofon. Der Schalter steht unter Einstellungen → Sprache, direkt unter der Echounterdrückung.",
+            "Admins erfahren, wenn Mumbot oder mumpeer auf ihrem Server veraltet sind (#962): ein ruhiger Hinweis mit Link zu den Release Notes und die neue Zeile „Mumbot-Version“ in der Serverinfo.",
+            "Auf Mumble-1.6-Servern legt der Bann-Dialog fest, was ein Bann trifft: Zertifikat und IP-Adresse, nur die IP-Adresse oder nur das Zertifikat (#963).",
+            "Menüeinträge vom Server (#867): Was Server-Skripte in die Menüs für Personen, Kanäle und den Server eintragen, steht unter „Server-Aktionen“. Nachrichten vom Server selbst erscheinen im Chat als „Server“.",
+            "Fernsteuerung aus Skripten (#865): mumcord rpc mute, starttalking und die anderen Befehle des offiziellen Clients, dazu show, hide und status. Unter Linux und FreeBSD auch über D-Bus, etwa für Push-to-Talk unter Wayland. Nur lokal, und nur wenn du es erlaubst.",
+          ],
+        },
+        {
+          title: "Verbessert",
+          items: [
+            "Mumcord braucht auf Intel- und AMD-Prozessoren jetzt SSE4.2: Intel Core i ab 2008, AMD ab Bulldozer (2011). Intel Core 2, AMD Phenom II und Athlon II werden nicht mehr unterstützt.",
+            "Spiel-Plugins laufen in einem eigenen Prozess, ein fehlerhaftes Plugin kann Mumcord nicht mehr beenden (#869). Eingeschaltete Plugins laufen ohne Nachfrage weiter.",
+            "Linux: Das Ersatz-Symbol im Tray nutzt nicht mehr die veraltete AppIndicator-Bibliothek (#822).",
+            "Plugin-SDK 0.11 mit Bovnar 2.2. Vorhandene Plugins brauchen keine Änderung.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Windows: Mumcord stürzt nicht mehr wenige Sekunden nach dem Start einer Bildschirmfreigabe ab (#931). Danke an @Opllat für die Meldung und @timothysu für die Korrektur.",
+            "Der Verlauf zeigt Nachrichten nicht mehr doppelt, wenn die Uhr der anderen Person falsch geht.",
+            "Ruft jemand von außen in einen Kanal, dem du zuhörst, hörst du das jetzt auch.",
+            "Einen Ordner direkt nach dem Start zu teilen, schlägt nicht mehr fehl.",
+            "Die Bannliste zeigt bei Banns nur auf ein Zertifikat keine erfundene IP-Adresse mehr (#963).",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.10.1",
       teaser: "Klingonisch als Sprache der Oberfläche und eine klare Meldung, wenn ein Mumble-1.6-Server gerade niemanden hereinlässt.",
       summary: "0.10.1 ist ein kleines Update: Mumcord spricht jetzt auch Klingonisch, für alle, die es wollen, und versteht die erste Neuerung von Mumble-1.6-Servern.",
@@ -993,6 +1038,51 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.11.0",
+      teaser: "Listen to other channels, record calls, read aloud, edit your messages, search the chat and third-party Mumble plugins.",
+      summary: "0.11.0 catches up on nearly everything the official client still had ahead: listening to other channels, recording calls, reading aloud, third-party Mumble plugins, remote control from scripts and server actions in the menus. On top, you can edit and delete your own messages, and chat history reaches further back, arrives faster and can be searched.",
+      groups: [
+        {
+          title: "New",
+          items: [
+            "Listen to another channel without joining it (#873): “Listen to channel” in the right-click menu or the “Listen” button next to the channel name. Your voice still only goes to your own channel; an ear in the channel list shows whom you listen to.",
+            "Every channel you listen to has its own volume from 0 to 150 % and, if you want, gets quieter while someone in your channel talks (#863).",
+            "Record calls, only on your own computer (#860): from the record button in the voice bar, the voice menu or a hotkey. As one file (Opus or WAV) or one file per person, for example for a podcast.",
+            "Read aloud (#861): Mumcord reads new messages, and events like joins if you want, with a voice from your system, no cloud service. Set it up under Chat & Notifications and in the quick settings; with a screen reader running, Mumcord reads each message only once.",
+            "Edit and delete your own messages (#971), for up to 24 hours, marked “(edited)”. People who were offline get the changes later through the history.",
+            "“Load earlier messages” now pages back without the 7-day limit (#970). Between two Mumcord users the history comes over the direct connection or the relay: 500 messages in about a second, with pictures right after.",
+            "Search the chat (#970): the magnifier in the chat header searches channels and private chats on your device, and in a channel the history bot's history too if you want. Deleted messages never come back through the history.",
+            "Third-party Mumble plugins (beta, #869): under Settings → Plugins, only from a file you choose, and only after you agree. Every right, such as acting for you or audio access, has its own switch and is off after install.",
+            "Positional audio viewer (beta, #868): a map shows where the people you hear stand around you in the game. Two new hotkeys toggle positional audio and open the viewer.",
+            "“Also remove other apps' sound” (beta, #900): music, videos and games from your speakers stay out of your microphone. The switch is under Settings → Voice, right below echo cancellation.",
+            "Admins learn when the Mumbot or mumpeer on their server is outdated (#962): a quiet notice with a link to the release notes and the new “Mumbot version” row in the server info.",
+            "On Mumble 1.6 servers the ban dialog sets what a ban covers: certificate and IP address, IP address only or certificate only (#963).",
+            "Menu entries from the server (#867): what server scripts add to the person, channel and server menus appears under “Server actions”. Messages from the server itself show up in the chat as “Server”.",
+            "Remote control from scripts (#865): mumcord rpc mute, starttalking and the other commands of the official client, plus show, hide and status. On Linux and FreeBSD also over D-Bus, for example for push-to-talk on Wayland. Local only, and only when you allow it.",
+          ],
+        },
+        {
+          title: "Improved",
+          items: [
+            "On Intel and AMD processors Mumcord now needs SSE4.2: Intel Core i from 2008, AMD from Bulldozer (2011). Intel Core 2, AMD Phenom II and Athlon II are no longer supported.",
+            "Game plugins run in their own process, so a faulty plugin can no longer close Mumcord (#869). Plugins you had turned on keep working without a question.",
+            "Linux: the fallback tray icon no longer uses the deprecated AppIndicator library (#822).",
+            "Plugin SDK 0.11 with Bovnar 2.2. Existing plugins need no change.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Windows: Mumcord no longer crashes a few seconds after a screen share starts (#931). Thanks to @Opllat for the report and @timothysu for the fix.",
+            "History no longer shows messages twice when the other person's clock is wrong.",
+            "A shout from outside into a channel you listen to is now audible.",
+            "Sharing a folder right after start no longer fails.",
+            "The ban list no longer shows a made-up IP address for bans on a certificate only (#963).",
+          ],
+        },
+      ],
+    },
     {
       version: "0.10.1",
       teaser: "Klingon as a UI language and a clear message when a Mumble 1.6 server isn't letting anyone in.",

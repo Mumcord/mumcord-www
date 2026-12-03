@@ -681,41 +681,68 @@ const source: Record<"de" | "en", RoadmapPage> = {
         title: "Alles, was Mumble kann",
         status: "now",
         version: "0.11.0",
-        summary: "Mumcord holt auf, was der offizielle Client schon lange kann. 0.10.0 bringt den Anfang: dauerhaft senden, Zugangstokens je Server, zurück in den vorherigen Kanal und lokale Stummschaltungen beim Start vergessen. Mit 0.11.0 folgen einem Kanal zuhören, Gespräche aufnehmen, Nachrichten vorlesen, Mumble-Plugins von Dritten und Positional Audio ohne Beta.",
+        summary: "Mumcord holt auf, was der offizielle Client schon lange kann. 0.10.0 brachte den Anfang: dauerhaft senden, Zugangstokens je Server, zurück in den vorherigen Kanal und lokale Stummschaltungen beim Start vergessen. 0.11.0 bringt einem Kanal zuhören, Gespräche aufnehmen, Vorlesen, Mumble-Plugins von Dritten und eine Ansicht für Positional Audio. Dazu kommen eigene Nachrichten bearbeiten und löschen und ein schneller Chatverlauf ohne 7-Tage-Grenze.",
         groups: [
           {
             title: "Zuhören und Sprechen",
-            done: [1, 3, 4],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Einem anderen Kanal zuhören, ohne ihn zu betreten, mit eigener Lautstärke je Kanal (#873, #863)",
               "Dauerhaft senden als eigener Sprachmodus (#862)",
-              "Andere Programme leiser, während jemand spricht (#866)",
               "Ein Tastenkürzel zurück in den vorherigen Kanal (#871)",
               "Lokale Stummschaltungen beim Start zurücksetzen, wenn du willst (#872)",
+              "Ton anderer Programme bleibt aus dem Mikrofon, auch ohne Kopfhörer (#900)",
+            ],
+            mockups: [
+              { shot: "listen-channel-dark", issue: 873, caption: "Einem Kanal zuhören, mit eigener Lautstärke" },
+            ],
+          },
+          {
+            title: "Chat und Verlauf",
+            done: [0, 1],
+            items: [
+              "Eigene Nachrichten bearbeiten und löschen; wer offline war, sieht später die neue Fassung (#971)",
+              "Chatverlauf schnell über eine direkte Verbindung oder das Relay laden, weiter zurück als 7 Tage und mit Suche (#970)",
+            ],
+            mockups: [
+              { shot: "edit-message-dark", issue: 971, caption: "Eine eigene Nachricht bearbeiten" },
             ],
           },
           {
             title: "Aufnehmen und Vorlesen",
+            done: [0, 1],
             items: [
               "Gespräche lokal aufnehmen, als eine Mischung oder eine Datei pro Person (#860)",
               "Chat und Ereignisse vorlesen lassen (#861)",
             ],
+            mockups: [
+              { shot: "record-calls-dark", issue: 860, caption: "Aufnahme starten aus dem Menü" },
+              { shot: "read-aloud-dark", issue: 861, caption: "Vorlesen in den Einstellungen" },
+            ],
           },
           {
             title: "Spiele und Plugins",
+            done: [0, 1],
             items: [
-              "Mumble-Plugins von Dritten über Mumbles Plugin-Schnittstelle (#869)",
-              "Positional Audio mit Ansicht und Tastenkürzel, raus aus der Beta (#868)",
-              "Overlay auch in Vollbild-Spielen unter Windows und auf macOS (#864)",
+              "Mumble-Plugins von Dritten über Mumbles Plugin-Schnittstelle, jedes erst nach deiner Zustimmung (#869)",
+              "Positional Audio mit Ansicht und Tastenkürzeln (#868)",
+            ],
+            mockups: [
+              { shot: "positional-viewer-dark", issue: 868, caption: "Wo die anderen im Spiel stehen" },
             ],
           },
           {
             title: "Für Admins und Skripte",
-            done: [0],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Zugangs-Tokens je Server verwalten (#870)",
               "Aktionen, die der Server festlegt, in den Menüs (#867)",
+              "Auf Mumble-1.6-Servern nur das Zertifikat oder nur die IP-Adresse bannen (#963)",
+              "Ein Hinweis für Admins, wenn auf ihrem Server ein veraltetes Mumbot oder mumpeer läuft (#962)",
               "Mumcord aus Skripten steuern, über die Kommandozeile und D-Bus (#865)",
+            ],
+            mockups: [
+              { shot: "context-actions-dark", issue: 867, caption: "Aktionen eines Bots im Personenmenü" },
             ],
           },
         ],
@@ -788,12 +815,14 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic Future",
         title: "Ideen für später",
         status: "later",
-        summary: "Ideen ohne festes Epic: GIF-Suche, Kamera-Filter als Plugins und ein Malware-Check für geteilte Dateien.",
+        summary: "Ideen ohne festes Epic: GIF-Suche, Kamera-Filter als Plugins, ein Malware-Check für geteilte Dateien und das Overlay auch in Vollbild-Spielen. Andere Programme leiser zu machen, während jemand spricht, ist für 0.12.0 geplant.",
         items: [
           "GIF-Suche, ohne einen API-Schlüssel in die App zu packen, den jemand auslesen könnte",
           "Möglich wäre ein kleiner Vermittlungsdienst oder ein eigener Schlüssel; entschieden wird später",
           "Kamera-Filter als Plugins: Hüte, Bärte, Brillen und Sticker. Die Gesichtserkennung läuft auf deinem PC, das Plugin sieht nie dein Kamerabild, und die anderen brauchen kein Plugin",
           "Ein offizielles Plugin „Malware-Check“: Es schlägt die Prüfsumme geteilter Dateien bei einem Malware-Dienst nach und blockt gefährliche Downloads. Mumcord selbst fragt keinen solchen Dienst an",
+          "Overlay auch in Vollbild-Spielen unter Windows und auf macOS (#864)",
+          "Andere Programme leiser, während jemand spricht, geplant für 0.12.0 (#866)",
         ],
       },
     ],
@@ -1412,41 +1441,68 @@ const source: Record<"de" | "en", RoadmapPage> = {
         title: "Everything Mumble does",
         status: "now",
         version: "0.11.0",
-        summary: "Mumcord catches up on what the official client has long done. 0.10.0 brings the start: always transmit, access tokens per server, back to the previous channel and forgetting local mutes on start. 0.11.0 follows with listening to a channel, recording calls, reading messages aloud, third-party Mumble plugins and positional audio out of beta.",
+        summary: "Mumcord catches up on what the official client has long done. 0.10.0 brought the start: always transmit, access tokens per server, back to the previous channel and forgetting local mutes on start. 0.11.0 brings listening to a channel, recording calls, reading messages aloud, third-party Mumble plugins and a positional audio viewer. On top come editing and deleting your own messages and a fast chat history without the 7-day limit.",
         groups: [
           {
             title: "Listening and talking",
-            done: [1, 3, 4],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Listen to another channel without joining it, with a volume per channel (#873, #863)",
               "Always transmit as a voice mode of its own (#862)",
-              "Lower other applications while people talk (#866)",
               "A hotkey back to the previous channel (#871)",
               "Clear local mutes on start if you want (#872)",
+              "Other applications' sound stays out of the microphone, even without headphones (#900)",
+            ],
+            mockups: [
+              { shot: "listen-channel-dark", issue: 873, caption: "Listening to a channel, with its own volume" },
+            ],
+          },
+          {
+            title: "Chat and history",
+            done: [0, 1],
+            items: [
+              "Edit and delete your own messages; people who were offline see the new version later (#971)",
+              "Load chat history fast over a direct connection or the relay, further back than 7 days and with search (#970)",
+            ],
+            mockups: [
+              { shot: "edit-message-dark", issue: 971, caption: "Editing your own message" },
             ],
           },
           {
             title: "Recording and reading aloud",
+            done: [0, 1],
             items: [
               "Record calls locally, as one mixdown or one file per person (#860)",
               "Have chat and events read aloud (#861)",
             ],
+            mockups: [
+              { shot: "record-calls-dark", issue: 860, caption: "Starting a recording from the menu" },
+              { shot: "read-aloud-dark", issue: 861, caption: "Read aloud in the settings" },
+            ],
           },
           {
             title: "Games and plugins",
+            done: [0, 1],
             items: [
-              "Third-party Mumble plugins through Mumble's plugin API (#869)",
-              "Positional audio with a viewer and a hotkey, out of beta (#868)",
-              "Overlay in exclusive full-screen games on Windows and on macOS (#864)",
+              "Third-party Mumble plugins through Mumble's plugin API, each only after you allow it (#869)",
+              "Positional audio with a viewer and hotkeys (#868)",
+            ],
+            mockups: [
+              { shot: "positional-viewer-dark", issue: 868, caption: "Where the others stand in the game" },
             ],
           },
           {
             title: "For admins and scripts",
-            done: [0],
+            done: [0, 1, 2, 3, 4],
             items: [
               "Manage access tokens per server (#870)",
               "Actions the server defines, in the menus (#867)",
+              "Ban only the certificate or only the IP address on Mumble 1.6 servers (#963)",
+              "A notice for admins when their server runs an outdated Mumbot or mumpeer (#962)",
               "Control Mumcord from scripts, by command line and D-Bus (#865)",
+            ],
+            mockups: [
+              { shot: "context-actions-dark", issue: 867, caption: "A bot's actions in the person menu" },
             ],
           },
         ],
@@ -1519,12 +1575,14 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic Future",
         title: "Ideas for later",
         status: "later",
-        summary: "Ideas without a planned epic: GIF search, camera filters as plugins and a malware check for shared files.",
+        summary: "Ideas without a planned epic: GIF search, camera filters as plugins, a malware check for shared files and the overlay in full-screen games too. Lowering other applications while people talk is planned for 0.12.0.",
         items: [
           "GIF search without shipping an API key in the app that anyone could extract",
           "Options are a small relay service or your own key; to be decided later",
           "Camera filters as plugins: hats, beards, glasses and stickers. Face tracking runs on your PC, the plugin never sees your camera picture, and others need no plugin",
           "An official \"Malware check\" plugin: it looks up the checksum of shared files at a malware service and blocks dangerous downloads. Mumcord itself never contacts such a service",
+          "Overlay in exclusive full-screen games on Windows and on macOS (#864)",
+          "Lower other applications while people talk, planned for 0.12.0 (#866)",
         ],
       },
     ],

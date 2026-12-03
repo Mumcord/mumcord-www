@@ -711,7 +711,7 @@
       "reqTitle": "Cerințe de sistem",
       "req": {
         "windows": [
-          "Windows 10 sau 11, pe 64 de biți",
+          "Windows 10 sau 11, pe 64 de biți, procesor cu SSE4.2 (Intel Core i, AMD începând cu Bulldozer)",
           "WebView2: integrat în Windows 11, programul de instalare îl descarcă pe Windows 10"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Semnată și notarizată de Apple"
         ],
         "linux": [
-          "x86_64 sau ARM64, X11 și Wayland",
+          "x86_64 cu SSE4.2 sau ARM64, X11 și Wayland",
           "WebKitGTK 4.1 și un inel de chei Secret Service (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,12 @@
             "id": "package-repository",
             "title": "Depozit de pachete pentru Linux și FreeBSD",
             "body": "Un depozit semnat pentru APT, DNF, zypper, pacman și pkg de pe FreeBSD: îl adaugi o dată și fiecare versiune stabilă ajunge cu actualizarea obișnuită a sistemului. Scriptul de instalare îl poate configura, iar fereastra de actualizare arată apoi comanda potrivită."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Notificare despre însoțitori depășiți",
+            "body": "Adminii unui server văd când Mumbot sau mumpeer al lui este depășit: o notificare discretă cu un link către notele de versiune și „Actualizare disponibilă” în informațiile despre server. Ceilalți nu văd nimic.",
+            "alt": "Notificarea „Actualizări disponibile” cu versiunile în execuție și cele mai recente ale Mumbot și mumpeer"
           }
         ]
       },
@@ -1031,7 +1037,7 @@
           {
             "id": "kick-ban",
             "title": "Kick și ban",
-            "body": "Meniul Admin al unei persoane oferă „Kick…” și „Ban…”, cu un motiv. Banurile durează 1 oră, 1 zi, 7 zile, 30 de zile, pe vecie sau până la o dată, după certificat și adresa IP. Doar cu dreptul pe canalul rădăcină.",
+            "body": "Meniul Admin al unei persoane oferă „Dă afară…” și „Interzice…”, cu un motiv. Interdicțiile durează 1 oră, 1 zi, 7 zile, 30 de zile, pentru totdeauna sau până la o dată, pe certificat și adresă IP; pe serverele Mumble 1.6 doar pe una dintre ele. Doar cu dreptul pe canalul rădăcină.",
             "alt": "Dialogul pentru banarea unei persoane"
           },
           {
@@ -1098,6 +1104,18 @@
             "id": "previous-channel",
             "title": "Înapoi la canalul anterior",
             "body": "Sari înapoi la canalul în care erai înainte, cu o scurtătură de tastatură sau din meniul serverului, chiar și când te-a mutat altcineva."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Ascultă un canal",
+            "body": "Auzi vocile altui canal fără să intri în el; vocea ta rămâne în canalul tău. Fiecare canal are volumul lui, până la 150 %, și, dacă vrei, se face mai încet cât timp vorbește cineva din canalul tău.",
+            "alt": "Arborele de canale cu fereastra „Ascultare Raid”: glisor de volum și „Scade cât vorbește canalul meu”"
+          },
+          {
+            "id": "server-actions",
+            "title": "Acțiuni de la server",
+            "body": "Intrările pe care scripturile serverului le adaugă în meniurile persoanei, canalului și serverului apar la „Acțiuni server”, ca în clientul oficial. Mesajele de la server însuși apar în chat ca „Server”.",
+            "alt": "Meniul canalului cu secțiunea „Acțiuni de la server”"
           }
         ]
       },
@@ -1267,6 +1285,24 @@
             "id": "notifications-per-kind",
             "title": "Notificări pe tipuri",
             "body": "Pentru mesaje noi și fiecare tip de activitate alegi Oprit, În aplicație, Sistem sau Ambele, în Setări și încă din expertul de configurare."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Editează și șterge mesaje",
+            "body": "Îți poți edita sau șterge propriile mesaje timp de 24 de ore, și cu săgeata sus într-un câmp de mesaj gol. Cei care au fost offline primesc modificarea mai târziu prin istoric.",
+            "alt": "Chat cu un mesaj în curs de editare și mesaje șterse"
+          },
+          {
+            "id": "chat-search",
+            "title": "Caută în chat",
+            "body": "Lupa din antetul chatului caută în canale și în chaturile private de pe dispozitivul tău, cu cuvintele evidențiate. Într-un canal, Mumcord poate interoga și istoricul botului de istoric.",
+            "alt": "Chat cu panoul de căutare și rezultate evidențiate"
+          },
+          {
+            "id": "read-aloud",
+            "title": "Citire cu voce tare",
+            "body": "Mumcord citește mesajele noi și, dacă vrei, evenimente precum intrările, cu o voce din sistem, fără serviciu în cloud. Când rulează un cititor de ecran, citește fiecare mesaj o singură dată.",
+            "alt": "Cardul de setări „Citire cu voce tare” cu voce, viteză și volum"
           }
         ]
       },
@@ -1372,6 +1408,18 @@
             "id": "always-on",
             "title": "Modul de vorbire „Mereu pornit”",
             "body": "Lângă activarea prin voce și push-to-talk, „Mereu pornit” trimite microfonul tot timpul, ca „Continuu” din Mumble. Dezactivarea sunetului tău oprește în continuare trimiterea."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Elimină sunetul altor aplicații",
+            "body": "Muzica, videoclipurile și jocurile din boxele tale nu ajung în microfon, nici fără căști. Un singur comutator, chiar sub anularea ecoului.",
+            "alt": "Setări de voce cu comutatorul „Elimină și sunetul altor aplicații”"
+          },
+          {
+            "id": "recording",
+            "title": "Înregistrează apeluri",
+            "body": "Înregistrează canalul în care ești, doar pe computerul tău: într-un singur fișier (Opus sau WAV) sau câte un fișier pe persoană pentru un podcast. Buton de înregistrare în bara de voce, în meniul de voce sau cu o scurtătură.",
+            "alt": "Dialogul „Înregistrează acest apel” cu mod, format și dosar"
           }
         ]
       },
@@ -1382,8 +1430,8 @@
           {
             "id": "positional",
             "title": "Audio pozițional",
-            "body": "Vocile celor din același joc vin din direcția lor și se aud mai încet odată cu distanța. Prin Mumble Link sau pluginurile oficiale de jocuri ale Mumble, fiecare cu propriul comutator; o iconiță „3D” arată cine transmite poziții.",
-            "alt": "Setări, audio pozițional cu distanțe și pluginuri de jocuri"
+            "body": "Vocile celor din același joc vin din direcția lor și se aud mai încet cu distanța. Prin Mumble Link sau prin pluginurile oficiale Mumble pentru jocuri, fiecare cu comutatorul lui; o pictogramă „3D” arată cine trimite poziții. Din 0.11.0, o hartă arată unde stau ceilalți, iar scurtăturile pornesc sau opresc audio pozițional în joc.",
+            "alt": "Vizualizator de audio pozițional: o hartă a persoanelor din joc și o listă cu direcție și distanță"
           },
           {
             "id": "in-game-overlay",
@@ -1405,7 +1453,7 @@
           {
             "id": "history",
             "title": "Istoric de chat comun",
-            "body": "Clienții Mumcord transmit până la 7 zile din istoricul canalului, ca să poți citi ce s-a scris înainte să intri. Niciodată mesaje private; se poate dezactiva.",
+            "body": "Clienții Mumcord și botul de istoric al Mumbot transmit istoricul canalului, ca să poți citi ce s-a scris înainte să intri, pagină cu pagină și fără limita de 7 zile. Prin conexiune directă sau prin relay, 500 de mesaje ajung în aproximativ o secundă. Niciodată mesajele private, se poate opri.",
             "alt": "Chat cu mesaje din istoricul altui utilizator Mumcord"
           },
           {
@@ -1661,6 +1709,12 @@
             "title": "Linkuri de pluginuri ca carduri",
             "body": "Un link către un plugin oficial în chat afișează un card cu pictogramă, nume și descriere scurtă. De acolo instalezi pluginul, îl deschizi sau îi vezi detaliile.",
             "alt": "Cardul unui link de plugin în chat cu butonul Instalează"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Pluginuri Mumble de la terți",
+            "body": "Pluginurile pentru clientul Mumble oficial rulează și în Mumcord, doar dintr-un fișier ales de tine și după acordul tău. Fiecare drept are comutatorul lui; pluginurile pentru jocuri rulează într-un proces separat.",
+            "alt": "Lista de pluginuri Mumble cu avertisment și comutatoare"
           }
         ]
       },
@@ -1786,12 +1840,63 @@
             "id": "klingon",
             "title": "Klingoniană, de distracție",
             "body": "Dacă vrei, comută Mumcord pe tlhIngan Hol, în transcriere latină. Mumcord nu o alege niciodată singur după limba sistemului. Corecturile de la vorbitorii de klingoniană sunt binevenite."
+          },
+          {
+            "id": "remote-control",
+            "title": "Control de la distanță din scripturi",
+            "body": "mumcord rpc mute, starttalking, status și celelalte comenzi ale clientului oficial controlează Mumcord de la o scurtătură sau de la un Stream Deck; pe Linux și FreeBSD și prin D-Bus. Doar local și doar când permiți.",
+            "alt": "Cardul de setări „Control de la distanță” cu comutatoare, linia de comandă și starea D-Bus"
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Ascultă alte canale, înregistrează apeluri, citește mesajele cu voce tare, editează-ți mesajele, caută în chat și folosește pluginuri Mumble de la terți.",
+      "summary": "Versiunea 0.11.0 recuperează aproape tot ce mai avea în față clientul oficial: ascultarea altor canale, înregistrarea apelurilor, citirea cu voce tare, pluginuri Mumble de la terți, control de la distanță din scripturi și acțiuni ale serverului în meniuri. În plus, îți poți edita și șterge propriile mesaje, iar istoricul chatului ajunge mai departe în trecut, vine mai repede și poate fi căutat.",
+      "groups": [
+        {
+          "title": "Nou",
+          "items": [
+            "Ascultă un alt canal fără să intri în el (#873): „Ascultă canalul” în meniul clic dreapta sau butonul „Ascultă” de lângă numele canalului. Vocea ta merge în continuare doar în canalul tău; o ureche în lista de canale arată pe cine asculți.",
+            "Fiecare canal pe care îl asculți are volumul lui, de la 0 la 150 %, și, dacă vrei, se face mai încet cât timp vorbește cineva din canalul tău (#863).",
+            "Înregistrează apeluri, doar pe computerul tău (#860): din butonul de înregistrare din bara de voce, din meniul de voce sau cu o scurtătură. Într-un singur fișier (Opus sau WAV) sau câte un fișier pe persoană, de exemplu pentru un podcast.",
+            "Citire cu voce tare (#861): Mumcord citește mesajele noi și, dacă vrei, evenimente precum intrările, cu o voce din sistem, fără serviciu în cloud. Se setează la Chat și notificări și în setările rapide; când rulează un cititor de ecran, Mumcord citește fiecare mesaj o singură dată.",
+            "Editează și șterge-ți propriile mesaje (#971), timp de până la 24 de ore, marcate cu „(editat)”. Cei care au fost offline primesc modificările mai târziu prin istoric.",
+            "„Încarcă mesaje mai vechi” derulează acum înapoi fără limita de 7 zile (#970). Între doi utilizatori Mumcord, istoricul vine prin conexiunea directă sau prin relay: 500 de mesaje în aproximativ o secundă, cu imaginile imediat după.",
+            "Caută în chat (#970): lupa din antetul chatului caută în canale și în chaturile private de pe dispozitivul tău, iar într-un canal, dacă vrei, și în istoricul botului de istoric. Mesajele șterse nu revin niciodată prin istoric.",
+            "Pluginuri Mumble de la terți (beta, #869): la Setări → Pluginuri, doar dintr-un fișier ales de tine și doar după acordul tău. Fiecare drept, de exemplu să acționeze în numele tău sau accesul la audio, are comutatorul lui și este oprit după instalare.",
+            "Vizualizator de audio pozițional (beta, #868): o hartă arată unde stau în joc, în jurul tău, oamenii pe care îi auzi. Două scurtături noi pornesc sau opresc audio pozițional și deschid vizualizatorul.",
+            "„Elimină și sunetul altor aplicații” (beta, #900): muzica, videoclipurile și jocurile din boxele tale nu ajung în microfon. Comutatorul este la Setări → Voce, chiar sub anularea ecoului.",
+            "Adminii află când Mumbot sau mumpeer de pe serverul lor este depășit (#962): o notificare discretă cu un link către notele de versiune și un rând nou „Versiune Mumbot” în informațiile despre server.",
+            "Pe serverele Mumble 1.6, dialogul de interdicție stabilește ce acoperă interdicția: certificat și adresă IP, doar adresa IP sau doar certificatul (#963).",
+            "Intrări de meniu de la server (#867): ce adaugă scripturile serverului în meniurile persoanei, canalului și serverului apare la „Acțiuni server”. Mesajele de la server însuși apar în chat ca „Server”.",
+            "Control de la distanță din scripturi (#865): mumcord rpc mute, starttalking și celelalte comenzi ale clientului oficial, plus show, hide și status. Pe Linux și FreeBSD și prin D-Bus, de exemplu pentru push-to-talk pe Wayland. Doar local și doar când permiți."
+          ]
+        },
+        {
+          "title": "Îmbunătățit",
+          "items": [
+            "Pe procesoarele Intel și AMD, Mumcord are acum nevoie de SSE4.2: Intel Core i din 2008, AMD începând cu Bulldozer (2011). Intel Core 2, AMD Phenom II și Athlon II nu mai sunt acceptate.",
+            "Pluginurile pentru jocuri rulează în propriul proces, așa că un plugin defect nu mai poate închide Mumcord (#869). Pluginurile pe care le aveai pornite continuă să funcționeze fără întrebare.",
+            "Linux: pictograma de rezervă din zona de notificare nu mai folosește biblioteca învechită AppIndicator (#822).",
+            "Plugin SDK 0.11 cu Bovnar 2.2. Pluginurile existente nu necesită modificări."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Windows: Mumcord nu se mai blochează la câteva secunde după începerea partajării ecranului (#931). Mulțumiri lui @Opllat pentru raport și lui @timothysu pentru remediere.",
+            "Istoricul nu mai arată mesajele de două ori când ceasul celeilalte persoane este greșit.",
+            "Un strigăt din afară într-un canal pe care îl asculți se aude acum.",
+            "Partajarea unui folder imediat după pornire nu mai eșuează.",
+            "Lista de interdicții nu mai arată o adresă IP inventată pentru interdicțiile doar pe certificat (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingoniana ca limbă a interfeței și un mesaj clar când un server Mumble 1.6 nu lasă pe nimeni să intre.",
@@ -3320,40 +3425,64 @@
       },
       {
         "id": "epic-4.2",
-        "title": "Tot ce face Mumble",
-        "summary": "Mumcord le ajunge din urmă pe cele pe care clientul oficial le face de mult. 0.10.0 aduce începutul: transmitere mereu, token-uri de acces pentru fiecare server, înapoi la canalul anterior și uitarea dezactivărilor locale la pornire. 0.11.0 urmează cu ascultarea unui canal, înregistrarea apelurilor, citirea mesajelor cu voce tare, pluginuri Mumble de la terți și audio pozițional ieșit din beta.",
+        "title": "Tot ce poate Mumble",
+        "summary": "Mumcord recuperează ce face clientul oficial de mult. Versiunea 0.10.0 a adus începutul: transmitere permanentă, tokenuri de acces pentru fiecare server, revenirea la canalul anterior și uitarea dezactivărilor locale ale sunetului la pornire. Versiunea 0.11.0 aduce ascultarea unui canal, înregistrarea apelurilor, citirea mesajelor cu voce tare, pluginuri Mumble de la terți și un vizualizator de audio pozițional. În plus, editarea și ștergerea propriilor mesaje și un istoric de chat rapid, fără limita de 7 zile.",
         "groups": [
           {
             "title": "Ascultare și vorbire",
             "items": [
-              "Ascultă un alt canal fără să intri în el, cu un volum pentru fiecare canal (#873, #863)",
-              "Transmitere mereu, ca mod de voce separat (#862)",
-              "Reducerea volumului celorlalte aplicații cât timp vorbesc oamenii (#866)",
-              "O scurtătură de tastatură înapoi la canalul anterior (#871)",
-              "Ștergerea dezactivărilor locale ale sunetului la pornire, dacă vrei (#872)"
+              "Ascultă un alt canal fără a intra în el, cu volum separat pentru fiecare canal (#873, #863)",
+              "Transmitere permanentă ca mod vocal separat (#862)",
+              "O scurtătură de tastatură înapoi în canalul anterior (#871)",
+              "Șterge mutările locale la pornire, dacă vrei (#872)",
+              "Sunetul altor aplicații nu ajunge în microfon, nici fără căști (#900)"
+            ],
+            "mockups": [
+              "Ascultarea unui canal, cu volum propriu"
+            ]
+          },
+          {
+            "title": "Chat și istoric",
+            "items": [
+              "Editează și șterge propriile mesaje; cei care au fost offline văd mai târziu versiunea nouă (#971)",
+              "Încarcă rapid istoricul chatului printr-o conexiune directă sau prin relay, mai departe de 7 zile și cu căutare (#970)"
+            ],
+            "mockups": [
+              "Editarea propriului mesaj"
             ]
           },
           {
             "title": "Înregistrare și citire cu voce tare",
             "items": [
-              "Înregistrarea apelurilor local, ca un singur mix sau câte un fișier pentru fiecare persoană (#860)",
-              "Citirea cu voce tare a chatului și a evenimentelor (#861)"
+              "Înregistrează apelurile local, ca un singur mix sau un fișier pentru fiecare persoană (#860)",
+              "Citește chatul și evenimentele cu voce tare (#861)"
+            ],
+            "mockups": [
+              "Pornirea unei înregistrări din meniu",
+              "Citirea cu voce tare în setări"
             ]
           },
           {
             "title": "Jocuri și pluginuri",
             "items": [
-              "Pluginuri Mumble de la terți prin API-ul de pluginuri al Mumble (#869)",
-              "Audio pozițional cu vizualizator și scurtătură de tastatură, ieșit din beta (#868)",
-              "Overlay în jocurile pe ecran complet exclusiv pe Windows și pe macOS (#864)"
+              "Pluginuri Mumble de la terți prin API-ul de pluginuri al Mumble, fiecare doar după ce îl permiți (#869)",
+              "Audio pozițional cu vizualizator și scurtături (#868)"
+            ],
+            "mockups": [
+              "Unde stau ceilalți în joc"
             ]
           },
           {
             "title": "Pentru administratori și scripturi",
             "items": [
-              "Gestionarea token-urilor de acces pentru fiecare server (#870)",
+              "Gestionează token-urile de acces pentru fiecare server (#870)",
               "Acțiuni definite de server, în meniuri (#867)",
-              "Controlul Mumcord din scripturi, prin linia de comandă și D-Bus (#865)"
+              "Ban doar pe certificat sau doar pe adresa IP, pe servere Mumble 1.6 (#963)",
+              "O notificare pentru administratori când serverul lor rulează un Mumbot sau mumpeer învechit (#962)",
+              "Controlează Mumcord din scripturi, prin linie de comandă și D-Bus (#865)"
+            ],
+            "mockups": [
+              "Acțiunile unui bot în meniul persoanei"
             ]
           }
         ]
@@ -3420,12 +3549,14 @@
       {
         "id": "epic-future",
         "title": "Idei pentru mai târziu",
-        "summary": "Idei fără un epic planificat: căutare de GIF-uri, filtre pentru cameră ca plugin-uri și o verificare de malware pentru fișierele partajate.",
+        "summary": "Idei fără un epic planificat: căutare de GIF-uri, filtre pentru cameră ca pluginuri, verificarea malware pentru fișierele partajate și suprapunerea și în jocurile pe ecran complet. Reducerea volumului altor aplicații cât timp vorbesc oamenii este planificată pentru 0.12.0.",
         "items": [
           "Căutare de GIF-uri fără ca aplicația să conțină o cheie API pe care oricine ar putea-o extrage",
           "Variantele sunt un mic serviciu releu sau propria ta cheie; se decide mai târziu",
           "Filtre pentru cameră ca plugin-uri: pălării, bărbi, ochelari și stickere. Urmărirea feței rulează pe PC-ul tău, plugin-ul nu vede niciodată imaginea camerei tale, iar ceilalți nu au nevoie de plugin",
-          "Un plugin oficial „Verificare malware”: caută suma de control a fișierelor partajate la un serviciu de malware și blochează descărcările periculoase. Mumcord în sine nu contactează niciodată un astfel de serviciu"
+          "Un plugin oficial „Verificare malware”: caută suma de control a fișierelor partajate la un serviciu de malware și blochează descărcările periculoase. Mumcord în sine nu contactează niciodată un astfel de serviciu",
+          "Suprapunere în jocurile pe ecran complet exclusiv, pe Windows și macOS (#864)",
+          "Reducerea volumului altor aplicații cât timp vorbesc oamenii, planificată pentru 0.12.0 (#866)"
         ]
       }
     ],
@@ -4111,11 +4242,12 @@
     },
     "history": {
       "title": "Istoric",
-      "body": "Păstrează chatul canalelor alese de tine și îl dă utilizatorilor Mumcord care au lipsit. Ca un client Mumcord online non-stop.",
+      "body": "Păstrează chatul canalelor alese de tine și îl dă utilizatorilor Mumcord care au lipsit. Ca un client Mumcord online non-stop; după o pauză, recuperează ce a ratat.",
       "points": [
-        "Orice canale vrei, de la 1 la 7 zile",
+        "Orice canale vrei, cât timp vrei, chiar și pentru totdeauna",
         "Niciodată mesajele private",
-        "Răspunde la sincronizarea istoricului din Mumcord ca un client obișnuit"
+        "Din Mumcord 0.11, cu căutare, imagini și mesaje editate sau șterse",
+        "Rapid prin relay sau conexiune directă, 500 de mesaje pe pagină"
       ]
     },
     "plugins": {
@@ -4168,8 +4300,12 @@
             "body": "O persoană trimite o singură dată, iar releul transmite mai departe tuturor spectatorilor, fără să citească nimic. Asta acoperă partajarea ecranului și camerele: până la 18 camere în același timp, fiecare cu cel mult 2500 kbit/s upload, și până la 25 de spectatori per transmisie. Datele de plugin merg și ele, dar sunt oprite implicit și au cea mai mică prioritate."
           },
           {
+            "title": "Istoric de chat în câteva secunde",
+            "body": "Din mumpeer 0.4 și Mumcord 0.11, utilizatorii Mumcord preiau istoricul mai vechi al chatului prin relay, unii de la alții sau de la botul de istoric: 500 de mesaje pe pagină, în loc de câțiva kiloocteți pe secundă prin serverul Mumble. Un singur bot de istoric poate servi mulți oameni deodată."
+          },
+          {
             "title": "Tu decizi ce e permis",
-            "body": "În secțiunea `[uses]` pornești sau oprești pe rând imaginile, fișierele, partajarea ecranului, camera și datele de plugin. Există și limite pentru lățimea de bandă, sesiuni și transmisii."
+            "body": "În secțiunea `[uses]` pornești sau oprești pe rând imaginile, fișierele, partajarea ecranului, camera, istoricul chatului și datele pluginurilor. Există și limite pentru lățime de bandă, sesiuni și broadcasturi."
           }
         ],
         "listTitle": "Ce poate vedea operatorul",
@@ -4509,7 +4645,7 @@
     "outroBody": "Mumcord și clientul oficial vorbesc același protocol. Serverul tău rămâne cum e, iar releul este opțional: o comunitate care rulează mumpeer cu botul de releu primește în plus fișiere, mai mulți spectatori și adrese IP ascunse.",
     "download": "Descarcă Mumcord",
     "relay": "Configurează mumpeer",
-    "asOf": "La data versiunilor Mumcord 0.9, mumpeer 0.3 și Mumble 1.5.",
+    "asOf": "La data versiunilor Mumcord 0.11.0, mumpeer 0.4 și Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4556,17 +4692,22 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Ascultarea vocii unui canal fără a intra în el",
-            "note": "Mumble are ascultători de canal. Mumcord îi arată deja, iar cu 0.11.0 poate asculta și el însuși."
+            "note": "Mumble are ascultători de canal. Mumcord din 0.11.0, cu volum pentru fiecare canal care poate scădea cât timp vorbește canalul tău."
           },
           {
             "id": "recording-conversations",
             "feature": "Înregistrarea conversațiilor",
-            "note": "Mumble are un recorder multicanal încorporat. Mumcord primește înregistrare în 0.11.0."
+            "note": "Mumble are un înregistrator multicanal încorporat. Mumcord din 0.11.0, într-un singur fișier sau câte un fișier pe persoană, doar pe computerul tău."
           },
           {
             "id": "always-transmit",
             "feature": "Transmitere mereu",
             "note": "Modul „Continuu” din Mumble, numit „Mereu pornit” în Mumcord din 0.10.0."
+          },
+          {
+            "id": "keep-other-applications-out-of-the-mic",
+            "feature": "Sunetul altor aplicații rămâne în afara microfonului",
+            "note": "Muzica, videoclipurile și jocurile de pe computerul tău nu ajung la ceilalți, nici fără căști. Din 0.11.0, beta."
           }
         ]
       },
@@ -4607,7 +4748,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Istoricul chatului de dinainte să intri",
-            "note": "Utilizatorii Mumcord transmit până la 7 zile de istoric al canalului. Istoricul complet pentru cei care au lipsit are nevoie de botul de istoric din Mumbot, separat de releu."
+            "note": "Utilizatorii Mumcord și botul de istoric al Mumbot transmit istoricul canalului, din 0.11.0 fără limita de 7 zile și cu căutare. Prin conexiune directă sau prin relay ajunge în secunde în loc de minute."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4617,7 +4758,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Text-to-speech pentru mesaje",
-            "note": "Mumcord primește text-to-speech în 0.11.0."
+            "note": "Mumcord din 0.11.0, cu motorul vocal al sistemului tău, fără serviciu în cloud, inclusiv evenimentele."
+          },
+          {
+            "id": "edit-and-delete-your-own-messages",
+            "feature": "Editarea și ștergerea propriilor mesaje",
+            "note": "Din 0.11.0, timp de 24 de ore. Cei care au fost offline văd mai târziu versiunea nouă. Clienții oficiali văd doar prima versiune."
           }
         ]
       },
@@ -4699,7 +4845,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Audio pozițional în jocuri",
-            "note": "Mumcord folosește Mumble Link și pluginurile oficiale de jocuri ale Mumble (beta)."
+            "note": "Mumcord folosește Mumble Link și pluginurile oficiale Mumble pentru jocuri (beta), din 0.11.0 cu o hartă a pozițiilor și scurtături."
           },
           {
             "id": "in-game-overlay",
@@ -4709,7 +4855,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Pluginuri Mumble",
-            "note": "Pluginuri native, mai ales pentru audio pozițional în jocuri. Mumcord folosește pluginurile oficiale de jocuri ale Mumble (beta)."
+            "note": "Pluginuri native, fără sandbox. Mumcord le încarcă din 0.11.0 (beta), fiecare doar după acordul tău și cu un comutator pentru fiecare drept."
           },
           {
             "id": "mumcord-plugins",
@@ -4725,6 +4871,11 @@
             "id": "large-plugin-game-data",
             "feature": "Date mari de pluginuri și jocuri",
             "note": "Fără releu, doar mesaje mici prin serverul Mumble; cu el, până la 64 KB pe mesaj, criptat end-to-end."
+          },
+          {
+            "id": "control-from-scripts",
+            "feature": "Control din scripturi (linie de comandă, D-Bus)",
+            "note": "De exemplu push-to-talk de la un Stream Deck. Mumcord din 0.11.0, cu comenzile clientului oficial, doar local."
           }
         ]
       },
@@ -4757,6 +4908,21 @@
             "id": "access-tokens-per-server",
             "feature": "Token-uri de acces pentru fiecare server",
             "note": "Mumcord le păstrează în stocarea securizată a sistemului tău, din 0.10.0."
+          },
+          {
+            "id": "ban-by-certificate-or-ip-address-alone",
+            "feature": "Ban doar pe certificat sau doar pe adresa IP",
+            "note": "Necesită Mumble 1.6 și funcționează doar pe servere Mumble 1.6. Mumcord din 0.11.0."
+          },
+          {
+            "id": "server-defined-actions-in-the-menus",
+            "feature": "Acțiuni definite de servere și boți, în meniuri",
+            "note": "Mumcord le afișează la „Acțiuni server” din 0.11.0."
+          },
+          {
+            "id": "notice-about-outdated-mumbot-and-mumpeer",
+            "feature": "Notificare când Mumbot sau mumpeer sunt învechite",
+            "note": "Doar pentru adminii serverului, din 0.11.0."
           }
         ]
       },
@@ -4790,7 +4956,7 @@
           {
             "id": "works-with-any-standard-mumble-server",
             "feature": "Funcționează cu orice server Mumble standard",
-            "note": "Utilizatorii Mumcord și cei ai Mumble oficial vorbesc și scriu împreună."
+            "note": "Utilizatorii Mumcord și ai Mumble oficial vorbesc și chatuiesc împreună. Mumcord rulează deja și pe servere Mumble 1.6."
           }
         ]
       }

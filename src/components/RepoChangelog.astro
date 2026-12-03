@@ -1,0 +1,65 @@
+---
+// A companion repo's CHANGELOG.md on its tool page: the newest versions open, older ones folded.
+import Entry from "./RepoChangelogEntry.astro";
+import { LANG_INFO, type Lang } from "../i18n";
+import { getRepoChangelog, repoChangelogText } from "../lib/repo-changelog";
+
+interface Props {
+  lang: Lang;
+  repo: string;
+  name: string;
+  /** How many versions stay open; the rest go behind "Older versions". */
+  open?: number;
+}
+const { lang, repo, name, open = 3 } = Astro.props;
+const t = repoChangelogText(lang);
+const entries = await getRepoChangelog(repo);
+const dateFmt = new Intl.DateTimeFormat(LANG_INFO[lang].intl, { dateStyle: "long", timeZone: "UTC" });
+const shown = entries.slice(0, open);
+const older = entries.slice(open);
+---
+
+{
+  entries.length > 0 && (
+    <section class="rp-section" id="changelog" aria-labelledby="repo-cl-h">
+      <h2 id="repo-cl-h" data-reveal>
+        {t.title}
+      </h2>
+      <p class="rp-section-body" data-reveal>
+        {t.intro.replace("{name}", name)} {t.english}
+      </p>
+      <ol class="cl-list repo-cl">
+        {shown.map((e) => (
+          <Entry e={e} t={t} repo={repo} dateFmt={dateFmt} />
+        ))}
+      </ol>
+      {older.length > 0 && (
+        <details class="repo-cl-older" data-reveal>
+          <summary>
+            {t.older} ({older.length})
+          </summary>
+          <ol class="cl-list repo-cl">
+            {older.map((e) => (
+              <Entry e={e} t={t} repo={repo} dateFmt={dateFmt} />
+            ))}
+          </ol>
+        </details>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .repo-cl-older {
+    margin-top: 8px;
+  }
+  .repo-cl-older > summary {
+    cursor: pointer;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 12px 0;
+  }
+  .repo-cl-older > summary:hover {
+    color: var(--text);
+  }
+</style>

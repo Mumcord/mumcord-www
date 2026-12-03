@@ -711,7 +711,7 @@
       "reqTitle": "Requisiti di sistema",
       "req": {
         "windows": [
-          "Windows 10 o 11, 64 bit",
+          "Windows 10 o 11, 64 bit, un processore con SSE4.2 (Intel Core i, AMD da Bulldozer)",
           "WebView2: incluso in Windows 11, l’installer lo scarica su Windows 10"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Firmata e notarizzata da Apple"
         ],
         "linux": [
-          "x86_64 o ARM64, X11 e Wayland",
+          "x86_64 con SSE4.2 oppure ARM64, X11 e Wayland",
           "WebKitGTK 4.1 e un portachiavi Secret Service (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,12 @@
             "id": "package-repository",
             "title": "Repository di pacchetti per Linux e FreeBSD",
             "body": "Un repository firmato per APT, DNF, zypper, pacman e pkg di FreeBSD: lo aggiungi una volta, e ogni versione stabile arriva con il normale aggiornamento di sistema. Lo script di installazione può configurarlo, e la finestra di aggiornamento mostra poi il comando giusto."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Avviso sui componenti obsoleti",
+            "body": "Gli admin di un server vedono quando il suo Mumbot o mumpeer è obsoleto: un avviso discreto con un link alle note di rilascio e «Aggiornamento disponibile» nelle informazioni del server. Gli altri non vedono nulla.",
+            "alt": "Avviso «Aggiornamenti disponibili» con le versioni in esecuzione e più recenti di Mumbot e mumpeer"
           }
         ]
       },
@@ -1031,7 +1037,7 @@
           {
             "id": "kick-ban",
             "title": "Espelli e banna",
-            "body": "Il menu Amministrazione di una persona offre “Espelli…” e “Banna…”, con un motivo. I ban durano 1 ora, 1 giorno, 7 giorni, 30 giorni, per sempre o fino a una data, su certificato e indirizzo IP. Solo con il permesso sul canale principale.",
+            "body": "Il menu Admin di una persona offre «Espelli…» e «Banna…», con un motivo. I ban durano 1 ora, 1 giorno, 7 giorni, 30 giorni, per sempre o fino a una data, sul certificato e sull'indirizzo IP; sui server Mumble 1.6 anche solo su uno dei due. Solo con il permesso sul canale root.",
             "alt": "La finestra per bannare una persona"
           },
           {
@@ -1098,6 +1104,18 @@
             "id": "previous-channel",
             "title": "Ritorno al canale precedente",
             "body": "Torna al canale in cui eri prima, con una scorciatoia o dal menu del server, anche se qualcuno ti ha spostato."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Ascoltare un canale",
+            "body": "Senti le voci di un altro canale senza entrarci; la tua voce resta nel tuo canale. Ogni canale ha un proprio volume fino a 150 % e, se vuoi, si abbassa quando qualcuno parla nel tuo canale.",
+            "alt": "Albero dei canali con il popover «In ascolto su Raid»: cursore del volume e «Abbassa mentre parla il mio canale»"
+          },
+          {
+            "id": "server-actions",
+            "title": "Azioni del server",
+            "body": "Le voci che gli script del server aggiungono ai menu della persona, del canale e del server compaiono in «Azioni del server», come nel client ufficiale. I messaggi del server stesso appaiono nella chat come «Server».",
+            "alt": "Menu del canale con la sezione «Azioni del server»"
           }
         ]
       },
@@ -1267,6 +1285,24 @@
             "id": "notifications-per-kind",
             "title": "Notifiche per tipo",
             "body": "Per i nuovi messaggi e per ogni tipo di attività scegli Off, In-app, Sistema o Entrambe, nelle Impostazioni e già nella procedura guidata."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Modificare ed eliminare messaggi",
+            "body": "Modifica o elimina i tuoi messaggi per 24 ore, anche con la freccia su in un campo messaggio vuoto. Chi era offline riceve la modifica più tardi tramite la cronologia.",
+            "alt": "Chat con un messaggio in modifica e messaggi eliminati"
+          },
+          {
+            "id": "chat-search",
+            "title": "Cercare nella chat",
+            "body": "La lente nell'intestazione della chat cerca nei canali e nelle chat private sul tuo dispositivo, con le parole evidenziate. In un canale Mumcord può interrogare anche la cronologia del bot della cronologia.",
+            "alt": "Chat con il pannello di ricerca e i risultati evidenziati"
+          },
+          {
+            "id": "read-aloud",
+            "title": "Lettura ad alta voce",
+            "body": "Mumcord legge i nuovi messaggi e, se vuoi, eventi come gli ingressi, con una voce del tuo sistema, senza servizi cloud. Con uno screen reader attivo legge ogni messaggio una sola volta.",
+            "alt": "Scheda delle impostazioni «Lettura ad alta voce» con voce, velocità e volume"
           }
         ]
       },
@@ -1372,6 +1408,18 @@
             "id": "always-on",
             "title": "Modalità vocale “Sempre attivo”",
             "body": "Accanto all'attivazione vocale e al push-to-talk, “Sempre attivo” trasmette il microfono in continuazione, come “Continua” di Mumble. Silenziarti interrompe comunque la trasmissione."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Rimuovere l'audio delle altre app",
+            "body": "Musica, video e giochi dai tuoi altoparlanti restano fuori dal microfono, anche senza cuffie. Un solo interruttore, subito sotto la cancellazione dell'eco.",
+            "alt": "Impostazioni vocali con l'interruttore «Rimuovi anche l'audio delle altre app»"
+          },
+          {
+            "id": "recording",
+            "title": "Registrare le chiamate",
+            "body": "Registra il canale in cui ti trovi, solo sul tuo computer: in un unico file (Opus o WAV) oppure un file per persona per un podcast. Pulsante di registrazione nella barra vocale, nel menu vocale o con una scorciatoia.",
+            "alt": "Finestra «Registra questa chiamata» con modalità, formato e cartella"
           }
         ]
       },
@@ -1382,8 +1430,8 @@
           {
             "id": "positional",
             "title": "Audio posizionale",
-            "body": "Le voci delle persone nello stesso gioco arrivano dalla loro direzione e si abbassano con la distanza. Tramite Mumble Link o i plugin di gioco ufficiali di Mumble, ciascuno con il proprio interruttore; un'icona “3D” mostra chi invia le posizioni.",
-            "alt": "Impostazioni, audio posizionale con distanze e plugin di gioco"
+            "body": "Le voci delle persone nello stesso gioco arrivano dalla loro direzione e si abbassano con la distanza. Tramite Mumble Link o i plugin di gioco ufficiali di Mumble, ciascuno con un proprio interruttore; un'icona «3D» mostra chi invia le posizioni. Dalla 0.11.0 una mappa mostra dove si trovano gli altri e delle scorciatoie attivano l'audio posizionale nel gioco.",
+            "alt": "Visualizzatore dell'audio posizionale: una mappa delle persone nel gioco e un elenco con direzione e distanza"
           },
           {
             "id": "in-game-overlay",
@@ -1405,7 +1453,7 @@
           {
             "id": "history",
             "title": "Cronologia della chat condivisa",
-            "body": "I client Mumcord si passano fino a 7 giorni di cronologia del canale, così puoi leggere cosa è stato scritto prima che entrassi. Mai i messaggi privati, e si può disattivare.",
+            "body": "I client Mumcord e il bot della cronologia di Mumbot si passano la cronologia dei canali, così puoi leggere cosa è stato scritto prima del tuo arrivo, pagina per pagina e senza limite di 7 giorni. Con una connessione diretta o tramite il relay, 500 messaggi arrivano in circa un secondo. Mai i messaggi privati, si può disattivare.",
             "alt": "Chat con messaggi dalla cronologia di un altro utente Mumcord"
           },
           {
@@ -1661,6 +1709,12 @@
             "title": "Link ai plugin come schede",
             "body": "Un link a un plugin ufficiale nella chat mostra una scheda con icona, nome e breve descrizione. Da lì installi il plugin, lo apri o ne vedi i dettagli.",
             "alt": "Scheda di un link a un plugin nella chat con il pulsante Installa"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Plugin Mumble di terze parti",
+            "body": "I plugin del client Mumble ufficiale funzionano anche in Mumcord, solo da un file che scegli tu e dopo il tuo consenso. Ogni permesso ha un proprio interruttore; i plugin dei giochi girano in un processo a parte.",
+            "alt": "Elenco dei plugin Mumble con avviso e interruttori"
           }
         ]
       },
@@ -1786,12 +1840,63 @@
             "id": "klingon",
             "title": "Klingon, per divertimento",
             "body": "Se vuoi, passa Mumcord a tlhIngan Hol, in trascrizione latina. Mumcord non lo sceglie mai da solo in base alla lingua del sistema. Le correzioni di chi parla klingon sono benvenute."
+          },
+          {
+            "id": "remote-control",
+            "title": "Controllo remoto da script",
+            "body": "mumcord rpc mute, starttalking, status e gli altri comandi del client ufficiale controllano Mumcord da una scorciatoia o da uno Stream Deck; su Linux e FreeBSD anche tramite D-Bus. Solo in locale, e solo se lo permetti.",
+            "alt": "Scheda delle impostazioni «Controllo remoto» con interruttori, riga di comando e stato D-Bus"
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Ascolta altri canali, registra le chiamate, fai leggere i messaggi ad alta voce, modifica i tuoi messaggi, cerca nella chat e usa plugin Mumble di terze parti.",
+      "summary": "La 0.11.0 recupera quasi tutto ciò in cui il client ufficiale era ancora avanti: ascoltare altri canali, registrare le chiamate, lettura ad alta voce, plugin Mumble di terze parti, controllo remoto da script e azioni del server nei menu. In più puoi modificare ed eliminare i tuoi messaggi, e la cronologia della chat arriva più indietro, più in fretta e si può cercare.",
+      "groups": [
+        {
+          "title": "Novità",
+          "items": [
+            "Ascolta un altro canale senza entrarci (#873): «Ascolta canale» nel menu contestuale o il pulsante «Ascolta» accanto al nome del canale. La tua voce va comunque solo nel tuo canale; un orecchio nell'elenco dei canali mostra chi stai ascoltando.",
+            "Ogni canale che ascolti ha un proprio volume da 0 a 150 % e, se vuoi, si abbassa quando qualcuno parla nel tuo canale (#863).",
+            "Registra le chiamate, solo sul tuo computer (#860): dal pulsante di registrazione nella barra vocale, dal menu vocale o con una scorciatoia. In un unico file (Opus o WAV) oppure un file per persona, per esempio per un podcast.",
+            "Lettura ad alta voce (#861): Mumcord legge i nuovi messaggi e, se vuoi, eventi come gli ingressi, con una voce del tuo sistema, senza servizi cloud. Si imposta in Chat e notifiche e nelle impostazioni rapide; con uno screen reader attivo, Mumcord legge ogni messaggio una sola volta.",
+            "Modifica ed elimina i tuoi messaggi (#971), per 24 ore, contrassegnati da «(modificato)». Chi era offline riceve le modifiche più tardi tramite la cronologia.",
+            "«Carica messaggi precedenti» ora va indietro senza il limite di 7 giorni (#970). Tra due utenti Mumcord la cronologia arriva dalla connessione diretta o dal relay: 500 messaggi in circa un secondo, con le immagini subito dopo.",
+            "Cerca nella chat (#970): la lente nell'intestazione della chat cerca nei canali e nelle chat private sul tuo dispositivo e, in un canale, se vuoi anche nella cronologia del bot della cronologia. I messaggi eliminati non tornano mai tramite la cronologia.",
+            "Plugin Mumble di terze parti (beta, #869): in Impostazioni → Plugin, solo da un file che scegli tu e solo dopo il tuo consenso. Ogni permesso, come agire al posto tuo o accedere all'audio, ha un proprio interruttore ed è disattivato dopo l'installazione.",
+            "Visualizzatore audio posizionale (beta, #868): una mappa mostra dove si trovano intorno a te, nel gioco, le persone che senti. Due nuove scorciatoie attivano l'audio posizionale e aprono il visualizzatore.",
+            "«Rimuovi anche l'audio delle altre app» (beta, #900): musica, video e giochi dai tuoi altoparlanti restano fuori dal microfono. L'interruttore è in Impostazioni → Voce, subito sotto la cancellazione dell'eco.",
+            "Gli admin vengono a sapere quando il Mumbot o il mumpeer del loro server è obsoleto (#962): un avviso discreto con un link alle note di rilascio e la nuova riga «Versione di Mumbot» nelle informazioni del server.",
+            "Sui server Mumble 1.6 la finestra del ban stabilisce cosa copre un ban: certificato e indirizzo IP, solo indirizzo IP o solo certificato (#963).",
+            "Voci di menu dal server (#867): ciò che gli script del server aggiungono ai menu della persona, del canale e del server compare in «Azioni del server». I messaggi del server stesso appaiono nella chat come «Server».",
+            "Controllo remoto da script (#865): mumcord rpc mute, starttalking e gli altri comandi del client ufficiale, più show, hide e status. Su Linux e FreeBSD anche tramite D-Bus, per esempio per il push-to-talk su Wayland. Solo in locale, e solo se lo permetti."
+          ]
+        },
+        {
+          "title": "Migliorato",
+          "items": [
+            "Sui processori Intel e AMD Mumcord ora richiede SSE4.2: Intel Core i dal 2008, AMD da Bulldozer (2011). Intel Core 2, AMD Phenom II e Athlon II non sono più supportati.",
+            "I plugin dei giochi girano in un processo a parte, quindi un plugin difettoso non può più chiudere Mumcord (#869). I plugin che avevi attivato continuano a funzionare senza chiedere nulla.",
+            "Linux: l'icona di riserva nell'area di notifica non usa più la libreria AppIndicator, ormai deprecata (#822).",
+            "SDK dei plugin 0.11 con Bovnar 2.2. I plugin esistenti non richiedono modifiche."
+          ]
+        },
+        {
+          "title": "Corretto",
+          "items": [
+            "Windows: Mumcord non va più in crash pochi secondi dopo l'avvio di una condivisione dello schermo (#931). Grazie a @Opllat per la segnalazione e a @timothysu per la correzione.",
+            "La cronologia non mostra più i messaggi due volte quando l'orologio dell'altra persona è sbagliato.",
+            "Un grido dall'esterno verso un canale che ascolti ora si sente.",
+            "Condividere una cartella subito dopo l'avvio non fallisce più.",
+            "L'elenco dei ban non mostra più un indirizzo IP inventato per i ban solo sul certificato (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Il klingon come lingua dell’interfaccia e un messaggio chiaro quando un server Mumble 1.6 non lascia entrare nessuno.",
@@ -3321,39 +3426,63 @@
       {
         "id": "epic-4.2",
         "title": "Tutto ciò che fa Mumble",
-        "summary": "Mumcord recupera ciò che il client ufficiale fa da tempo. La 0.10.0 porta l'inizio: trasmettere sempre, token di accesso per ogni server, ritorno al canale precedente e dimenticare i silenziamenti locali all'avvio. La 0.11.0 segue con l'ascolto di un canale, la registrazione delle chiamate, la lettura dei messaggi ad alta voce, i plugin Mumble di terze parti e l'audio posizionale fuori dalla beta.",
+        "summary": "Mumcord recupera ciò che il client ufficiale fa da tempo. La 0.10.0 ha portato l'inizio: trasmettere sempre, token di accesso per server, tornare al canale precedente e dimenticare i silenziamenti locali all'avvio. La 0.11.0 porta l'ascolto di un canale, la registrazione delle chiamate, la lettura dei messaggi ad alta voce, i plugin Mumble di terze parti e un visualizzatore audio posizionale. In più la modifica e l'eliminazione dei tuoi messaggi e una cronologia della chat veloce senza il limite di 7 giorni.",
         "groups": [
           {
             "title": "Ascoltare e parlare",
             "items": [
-              "Ascolta un altro canale senza entrarvi, con un volume per ogni canale (#873, #863)",
+              "Ascolta un altro canale senza entrarci, con un volume per canale (#873, #863)",
               "Trasmettere sempre come modalità vocale a sé (#862)",
-              "Abbassare le altre applicazioni mentre le persone parlano (#866)",
               "Una scorciatoia per tornare al canale precedente (#871)",
-              "Cancellare i silenziamenti locali all’avvio, se vuoi (#872)"
+              "Cancella i muti locali all’avvio, se vuoi (#872)",
+              "Il suono delle altre applicazioni resta fuori dal microfono, anche senza cuffie (#900)"
+            ],
+            "mockups": [
+              "Ascoltare un canale, con un suo volume"
             ]
           },
           {
-            "title": "Registrare e leggere ad alta voce",
+            "title": "Chat e cronologia",
             "items": [
-              "Registrare le chiamate in locale, come un unico mixaggio o un file per persona (#860)",
-              "Far leggere ad alta voce chat ed eventi (#861)"
+              "Modifica ed elimina i tuoi messaggi; chi era offline vede la nuova versione più tardi (#971)",
+              "Carica la cronologia della chat in fretta con una connessione diretta o tramite il relay, oltre i 7 giorni e con ricerca (#970)"
+            ],
+            "mockups": [
+              "Modificare un proprio messaggio"
+            ]
+          },
+          {
+            "title": "Registrazione e lettura ad alta voce",
+            "items": [
+              "Registra le chiamate in locale, in un unico mix o un file per persona (#860)",
+              "Fai leggere ad alta voce chat ed eventi (#861)"
+            ],
+            "mockups": [
+              "Avviare una registrazione dal menu",
+              "La lettura ad alta voce nelle impostazioni"
             ]
           },
           {
             "title": "Giochi e plugin",
             "items": [
-              "Plugin di terze parti per Mumble tramite l’API dei plugin di Mumble (#869)",
-              "Audio posizionale con un visualizzatore e una scorciatoia, fuori dalla beta (#868)",
-              "Overlay nei giochi a schermo intero esclusivo su Windows e su macOS (#864)"
+              "Plugin Mumble di terze parti tramite l’API dei plugin di Mumble, ciascuno solo dopo il tuo consenso (#869)",
+              "Audio posizionale con visualizzatore e scorciatoie (#868)"
+            ],
+            "mockups": [
+              "Dove si trovano gli altri nel gioco"
             ]
           },
           {
             "title": "Per admin e script",
             "items": [
-              "Gestire i token di accesso per ogni server (#870)",
+              "Gestisci i token di accesso per server (#870)",
               "Azioni definite dal server, nei menu (#867)",
-              "Controllare Mumcord da script, con la riga di comando e D-Bus (#865)"
+              "Banna solo il certificato o solo l’indirizzo IP sui server Mumble 1.6 (#963)",
+              "Un avviso per gli admin quando il loro server usa un Mumbot o mumpeer obsoleto (#962)",
+              "Controlla Mumcord da script, da riga di comando e D-Bus (#865)"
+            ],
+            "mockups": [
+              "Le azioni di un bot nel menu della persona"
             ]
           }
         ]
@@ -3420,12 +3549,14 @@
       {
         "id": "epic-future",
         "title": "Idee per dopo",
-        "summary": "Idee senza un epic pianificato: ricerca GIF, filtri della fotocamera come plugin e un controllo antimalware per i file condivisi.",
+        "summary": "Idee senza un epic pianificato: ricerca di GIF, filtri per la fotocamera come plugin, un controllo malware per i file condivisi e l’overlay anche nei giochi a schermo intero. Abbassare le altre applicazioni mentre le persone parlano è previsto per 0.12.0.",
         "items": [
           "Ricerca GIF senza includere nell'app una chiave API che chiunque potrebbe estrarre",
           "Le opzioni sono un piccolo servizio relay o una tua chiave; da decidere più avanti",
           "Filtri della fotocamera come plugin: cappelli, barbe, occhiali e adesivi. Il tracciamento del viso gira sul tuo PC, il plugin non vede mai l'immagine della tua fotocamera e gli altri non hanno bisogno di nessun plugin",
-          "Un plugin ufficiale «Controllo malware»: cerca il checksum dei file condivisi presso un servizio antimalware e blocca i download pericolosi. Mumcord stesso non contatta mai un servizio del genere"
+          "Un plugin ufficiale «Controllo malware»: cerca il checksum dei file condivisi presso un servizio antimalware e blocca i download pericolosi. Mumcord stesso non contatta mai un servizio del genere",
+          "Overlay nei giochi a schermo intero esclusivo su Windows e macOS (#864)",
+          "Abbassare le altre applicazioni mentre le persone parlano, previsto per 0.12.0 (#866)"
         ]
       }
     ],
@@ -4111,11 +4242,12 @@
     },
     "history": {
       "title": "Cronologia",
-      "body": "Conserva la chat dei canali che scegli e la consegna agli utenti di Mumcord che erano assenti. Come un client Mumcord online giorno e notte.",
+      "body": "Conserva la chat dei canali che scegli e la consegna agli utenti di Mumcord che erano assenti. Come un client Mumcord online giorno e notte; dopo una pausa recupera ciò che ha perso.",
       "points": [
-        "I canali che vuoi, da 1 a 7 giorni",
+        "I canali che vuoi, per quanto tempo vuoi, anche per sempre",
         "Mai i messaggi privati",
-        "Risponde alla sincronizzazione della cronologia di Mumcord come un client normale"
+        "Da Mumcord 0.11 con ricerca, immagini e messaggi modificati o eliminati",
+        "Veloce tramite il relay o una connessione diretta, 500 messaggi per pagina"
       ]
     },
     "plugins": {
@@ -4168,8 +4300,12 @@
             "body": "Una persona invia una sola volta e il relay inoltra a tutti gli spettatori senza leggere nulla. Vale per la condivisione dello schermo e le fotocamere: fino a 18 fotocamere contemporaneamente, ciascuna con al massimo 2500 kbit/s di upload, e fino a 25 spettatori per trasmissione. Funzionano anche i dati dei plugin, ma sono disattivati per impostazione predefinita e hanno la priorità più bassa."
           },
           {
+            "title": "Cronologia della chat in pochi secondi",
+            "body": "Da mumpeer 0.4 e Mumcord 0.11 gli utenti Mumcord recuperano la cronologia più vecchia della chat tramite il relay, l'uno dall'altro o dal bot della cronologia: 500 messaggi per pagina invece di pochi kilobyte al secondo tramite il server Mumble. Un solo bot della cronologia può servire molte persone insieme."
+          },
+          {
             "title": "Decidi tu cosa è consentito",
-            "body": "Nella sezione `[uses]` attivi o disattivi uno per uno immagini, file, condivisione dello schermo, fotocamera e dati dei plugin. Ci sono anche limiti per banda, sessioni e trasmissioni."
+            "body": "Nella sezione `[uses]` attivi o disattivi uno per uno immagini, file, condivisione dello schermo, webcam, cronologia della chat e dati dei plugin. Ci sono anche limiti per banda, sessioni e broadcast."
           }
         ],
         "listTitle": "Cosa può vedere l’operatore",
@@ -4509,7 +4645,7 @@
     "outroBody": "Mumcord e il client ufficiale parlano lo stesso protocollo. Il tuo server resta com'è e il relay è facoltativo: una community che usa mumpeer con il bot relay ottiene in più file, più spettatori e indirizzi IP nascosti.",
     "download": "Scarica Mumcord",
     "relay": "Configura mumpeer",
-    "asOf": "Aggiornato a Mumcord 0.9, mumpeer 0.3 e Mumble 1.5.",
+    "asOf": "Aggiornato a Mumcord 0.11.0, mumpeer 0.4 e Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4555,18 +4691,23 @@
           },
           {
             "id": "listen-to-a-channel-s-voice-without-join",
-            "feature": "Ascoltare la voce di un canale senza entrarvi",
-            "note": "I listener di canale di Mumble. Mumcord mostra già i listener e con la 0.11.0 sa anche ascoltare."
+            "feature": "Ascoltare la voce di un canale senza entrarci",
+            "note": "I listener di canale di Mumble. Mumcord dalla 0.11.0, con un volume per canale che può abbassarsi quando parla il tuo canale."
           },
           {
             "id": "recording-conversations",
-            "feature": "Registrazione delle conversazioni",
-            "note": "Mumble ha un registratore multicanale integrato. Mumcord avrà la registrazione con la 0.11.0."
+            "feature": "Registrare le conversazioni",
+            "note": "Mumble ha un registratore multicanale integrato. Mumcord dalla 0.11.0, in un unico file o un file per persona, solo sul tuo computer."
           },
           {
             "id": "always-transmit",
             "feature": "Trasmettere sempre",
             "note": "La modalità “Continua” di Mumble, in Mumcord chiamata “Sempre attivo” dalla 0.10.0."
+          },
+          {
+            "id": "keep-other-applications-out-of-the-mic",
+            "feature": "Tenere il suono delle altre applicazioni fuori dal microfono",
+            "note": "Musica, video e giochi sul tuo computer non arrivano agli altri, anche senza cuffie. Dalla 0.11.0, beta."
           }
         ]
       },
@@ -4607,7 +4748,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Cronologia della chat precedente al tuo ingresso",
-            "note": "Gli utenti Mumcord trasmettono fino a 7 giorni di cronologia del canale. La cronologia completa per chi era assente richiede il bot della cronologia di Mumbot, separato dal relay."
+            "note": "Gli utenti Mumcord e il bot della cronologia di Mumbot si passano la cronologia dei canali, dalla 0.11.0 senza il limite di 7 giorni e con la ricerca. Con una connessione diretta o tramite il relay arriva in secondi invece che in minuti."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4617,7 +4758,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Sintesi vocale per i messaggi",
-            "note": "Mumcord avrà la sintesi vocale con la 0.11.0."
+            "note": "Mumcord dalla 0.11.0, con il motore vocale del tuo sistema, senza servizi cloud, eventi inclusi."
+          },
+          {
+            "id": "edit-and-delete-your-own-messages",
+            "feature": "Modificare ed eliminare i propri messaggi",
+            "note": "Dalla 0.11.0, per 24 ore. Chi era offline vede la nuova versione più tardi. I client ufficiali vedono solo la prima versione."
           }
         ]
       },
@@ -4699,7 +4845,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Audio posizionale nei giochi",
-            "note": "Mumcord usa Mumble Link e i plugin di gioco ufficiali di Mumble (beta)."
+            "note": "Mumcord usa Mumble Link e i plugin di gioco ufficiali di Mumble (beta), dalla 0.11.0 con una mappa delle posizioni e scorciatoie."
           },
           {
             "id": "in-game-overlay",
@@ -4708,8 +4854,8 @@
           },
           {
             "id": "mumble-plugins",
-            "feature": "Plugin di Mumble",
-            "note": "Plugin nativi, soprattutto per l'audio posizionale nei giochi. Mumcord usa i plugin di gioco ufficiali di Mumble (beta)."
+            "feature": "Plugin Mumble",
+            "note": "Plugin nativi senza sandbox. Mumcord li carica dalla 0.11.0 (beta), ciascuno solo dopo il tuo consenso e con un interruttore per permesso."
           },
           {
             "id": "mumcord-plugins",
@@ -4725,6 +4871,11 @@
             "id": "large-plugin-game-data",
             "feature": "Grandi quantità di dati di gioco dei plugin",
             "note": "Senza relay, solo piccoli messaggi tramite il server Mumble; con il relay fino a 64 KB per messaggio, cifrati end-to-end."
+          },
+          {
+            "id": "control-from-scripts",
+            "feature": "Controllo da script (riga di comando, D-Bus)",
+            "note": "Per esempio il push-to-talk da uno Stream Deck. Mumcord dalla 0.11.0, con i comandi del client ufficiale, solo in locale."
           }
         ]
       },
@@ -4757,6 +4908,21 @@
             "id": "access-tokens-per-server",
             "feature": "Token di accesso per ogni server",
             "note": "Mumcord li conserva nell'archivio sicuro del sistema, dalla 0.10.0."
+          },
+          {
+            "id": "ban-by-certificate-or-ip-address-alone",
+            "feature": "Bannare solo il certificato o solo l’indirizzo IP",
+            "note": "Richiede Mumble 1.6 e funziona solo sui server Mumble 1.6. Mumcord dalla 0.11.0."
+          },
+          {
+            "id": "server-defined-actions-in-the-menus",
+            "feature": "Azioni definite da server e bot, nei menu",
+            "note": "Mumcord li mostra in «Azioni del server» dalla 0.11.0."
+          },
+          {
+            "id": "notice-about-outdated-mumbot-and-mumpeer",
+            "feature": "Avviso quando Mumbot o mumpeer sono obsoleti",
+            "note": "Solo per gli admin del server, dalla 0.11.0."
           }
         ]
       },
@@ -4790,7 +4956,7 @@
           {
             "id": "works-with-any-standard-mumble-server",
             "feature": "Funziona con qualsiasi server Mumble standard",
-            "note": "Gli utenti Mumcord e Mumble ufficiale parlano e chattano insieme."
+            "note": "Chi usa Mumcord e Mumble ufficiale parla e chatta insieme. Mumcord funziona già anche sui server Mumble 1.6."
           }
         ]
       }

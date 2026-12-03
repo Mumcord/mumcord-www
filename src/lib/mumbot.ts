@@ -169,7 +169,8 @@ export const MUMBOT_CODE = {
   -d '{"file": "jingle.mp3"}'`,
   history: `[history]
 channels = ["*"]
-retention_days = 7`,
+retention_days = 365
+link = "relay"`,
   plugins: `[[plugins.announce]]
 id = "dice"
 min = "1.0.0"
@@ -227,11 +228,12 @@ const source: Record<"de" | "en", MumbotPage> = {
     },
     history: {
       title: "Verlauf",
-      body: "Hebt den Chat der gewählten Kanäle auf und gibt ihn an Mumcord-Nutzer weiter, die weg waren. Wie ein Mumcord-Client, der rund um die Uhr online ist.",
+      body: "Hebt den Chat der gewählten Kanäle auf und gibt ihn an Mumcord-Nutzer weiter, die weg waren. Wie ein Mumcord-Client, der rund um die Uhr online ist; nach einer Pause holt er nach, was er verpasst hat.",
       points: [
-        "Kanäle frei wählbar, 1 bis 7 Tage",
+        "Kanäle frei wählbar, so lange du willst, auch für immer",
         "Private Nachrichten nie",
-        "Antwortet auf Mumcords Verlaufs-Abgleich wie ein normaler Client",
+        "Ab Mumcord 0.11 mit Suche, Bildern und bearbeiteten oder gelöschten Nachrichten",
+        "Schnell über das Relay oder eine direkte Verbindung, 500 Nachrichten pro Seite",
       ],
     },
     plugins: {
@@ -428,11 +430,12 @@ const source: Record<"de" | "en", MumbotPage> = {
     },
     history: {
       title: "History",
-      body: "Keeps the chat of the channels you choose and hands it to Mumcord users who were away. Like a Mumcord client that is online around the clock.",
+      body: "Keeps the chat of the channels you choose and hands it to Mumcord users who were away. Like a Mumcord client that is online around the clock; after a break it catches up on what it missed.",
       points: [
-        "Any channels you like, 1 to 7 days",
+        "Any channels you like, for as long as you want, even forever",
         "Never private messages",
-        "Answers Mumcord's history sync like a normal client",
+        "From Mumcord 0.11 with search, pictures and edited or deleted messages",
+        "Fast over the relay or a direct connection, 500 messages per page",
       ],
     },
     plugins: {

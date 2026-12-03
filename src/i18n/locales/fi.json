@@ -711,7 +711,7 @@
       "reqTitle": "Järjestelmävaatimukset",
       "req": {
         "windows": [
-          "Windows 10 tai 11, 64-bittinen",
+          "Windows 10 tai 11, 64-bittinen, prosessori SSE4.2:lla (Intel Core i, AMD Bulldozerista alkaen)",
           "WebView2: sisäänrakennettu Windows 11:ssä, asennusohjelma hakee sen Windows 10:ssä"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Applen allekirjoittama ja notarisoima"
         ],
         "linux": [
-          "x86_64 tai ARM64, X11 ja Wayland",
+          "x86_64 SSE4.2:lla tai ARM64, X11 ja Wayland",
           "WebKitGTK 4.1 ja Secret Service -avainnippu (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,12 @@
             "id": "package-repository",
             "title": "Pakettivarasto Linuxille ja FreeBSD:lle",
             "body": "Allekirjoitettu varasto APT:lle, DNF:lle, zypperille, pacmanille ja FreeBSD:n pkg:lle: lisäät sen kerran, ja jokainen vakaa julkaisu tulee tavallisen järjestelmäpäivityksen mukana. Asennusskripti osaa määrittää sen, ja päivitysikkuna näyttää sitten vastaavan komennon."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Ilmoitus vanhentuneista apuohjelmista",
+            "body": "Palvelimen ylläpitäjät näkevät, kun sen Mumbot tai mumpeer on vanhentunut: hillitty ilmoitus, jossa on linkki julkaisutietoihin, ja ”Päivitys saatavilla” palvelimen tiedoissa. Muut eivät näe mitään.",
+            "alt": "”Päivityksiä saatavilla” -ilmoitus, jossa näkyvät Mumbotin ja mumpeerin käynnissä oleva ja uusin versio"
           }
         ]
       },
@@ -1031,7 +1037,7 @@
           {
             "id": "kick-ban",
             "title": "Potkiminen ja porttikielto",
-            "body": "Henkilön Ylläpito-valikko tarjoaa kohdat ”Potkaise…” ja ”Anna porttikielto…”, syyn kanssa. Porttikiellot kestävät 1 tunnin, 1 päivän, 7 päivää, 30 päivää, ikuisesti tai tiettyyn päivään asti, varmenteen ja IP-osoitteen mukaan. Vain juurikanavan oikeudella.",
+            "body": "Henkilön Ylläpito-valikko tarjoaa kohdat ”Potkaise…” ja ”Anna porttikielto…”, syyn kanssa. Porttikiellot kestävät 1 tunnin, 1 päivän, 7 päivää, 30 päivää, ikuisesti tai tiettyyn päivään asti, varmenteen ja IP-osoitteen mukaan; Mumble 1.6 -palvelimilla vain jommankumman mukaan. Vain juurikanavan oikeudella.",
             "alt": "Valintaikkuna henkilön porttikiellolle"
           },
           {
@@ -1098,6 +1104,18 @@
             "id": "previous-channel",
             "title": "Paluu edelliselle kanavalle",
             "body": "Hyppää takaisin kanavalle, jolla olit ennen, pikanäppäimellä tai palvelinvalikosta, vaikka joku olisi siirtänyt sinut."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Kuuntele kanavaa",
+            "body": "Kuule toisen kanavan äänet liittymättä siihen; äänesi pysyy omalla kanavallasi. Jokaisella kanavalla on oma äänenvoimakkuutensa 150 %:iin asti ja halutessasi se hiljenee, kun joku kanavallasi puhuu.",
+            "alt": "Kanavapuu ja ”Kuunnellaan kanavaa Raid” -ponnahdusikkuna: äänenvoimakkuuden liukusäädin ja ”Hiljennä, kun kanavani puhuu”"
+          },
+          {
+            "id": "server-actions",
+            "title": "Palvelimen toiminnot",
+            "body": "Palvelimen skriptien henkilö-, kanava- ja palvelinvalikkoihin lisäämät kohdat näkyvät kohdassa ”Palvelimen toiminnot”, kuten virallisessa asiakkaassa. Palvelimen omat viestit näkyvät chatissa nimellä ”Server”.",
+            "alt": "Kanavavalikko ja ”Palvelimen toiminnot” -osio"
           }
         ]
       },
@@ -1267,6 +1285,24 @@
             "id": "notifications-per-kind",
             "title": "Ilmoitukset lajeittain",
             "body": "Uusille viesteille ja jokaiselle toiminnan lajille valitset Pois, Sovelluksessa, Järjestelmä tai Molemmat, asetuksissa ja jo käyttöönottoavustajassa."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Muokkaa ja poista viestejä",
+            "body": "Muokkaa tai poista omia viestejäsi 24 tunnin ajan, myös ylänuolella tyhjässä viestikentässä. Offline-tilassa olleet saavat muutoksen myöhemmin historian kautta.",
+            "alt": "Chat, jossa viestiä muokataan, ja poistettuja viestejä"
+          },
+          {
+            "id": "chat-search",
+            "title": "Hae chatista",
+            "body": "Chatin otsikon suurennuslasi hakee kanavista ja yksityischateista laitteellasi, sanat korostettuina. Kanavassa Mumcord voi kysyä myös historiabotin historiaa.",
+            "alt": "Chat, jossa on hakupaneeli ja korostetut osumat"
+          },
+          {
+            "id": "read-aloud",
+            "title": "Ääneen lukeminen",
+            "body": "Mumcord lukee uudet viestit ja halutessasi tapahtumat, kuten liittymiset, järjestelmäsi äänellä, ilman pilvipalvelua. Kun ruudunlukija on käynnissä, se lukee jokaisen viestin vain kerran.",
+            "alt": "”Ääneen lukeminen” -asetuskortti: ääni, nopeus ja äänenvoimakkuus"
           }
         ]
       },
@@ -1372,6 +1408,18 @@
             "id": "always-on",
             "title": "Puhetila ”Aina päällä”",
             "body": "Puheaktivoinnin ja push-to-talkin rinnalla ”Aina päällä” lähettää mikrofoniasi koko ajan, kuten Mumblen ”Jatkuva”. Itsesi mykistäminen lopettaa edelleen lähetyksen."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Poista muiden sovellusten ääni",
+            "body": "Kaiuttimistasi tuleva musiikki, videot ja pelit pysyvät pois mikrofonistasi, myös ilman kuulokkeita. Yksi kytkin heti kaiunpoiston alla.",
+            "alt": "Ääniasetukset ja ”Poista myös muiden sovellusten ääni” -kytkin"
+          },
+          {
+            "id": "recording",
+            "title": "Nauhoita puheluita",
+            "body": "Nauhoita kanava, jolla olet, vain omalla tietokoneellasi: yhtenä tiedostona (Opus tai WAV) tai yhtenä tiedostona henkilöä kohti podcastia varten. Nauhoituspainike ääniriviltä, äänivalikosta tai pikanäppäimellä.",
+            "alt": "”Nauhoita tämä puhelu” -ikkuna: tila, muoto ja kansio"
           }
         ]
       },
@@ -1382,8 +1430,8 @@
           {
             "id": "positional",
             "title": "Sijaintiääni",
-            "body": "Samassa pelissä olevien äänet kuuluvat heidän suunnastaan ja hiljenevät etäisyyden kasvaessa. Mumble Linkin tai Mumblen virallisten pelilisäosien kautta, kullakin oma kytkin; ”3D”-kuvake näyttää, kuka lähettää sijaintia.",
-            "alt": "Asetukset, sijaintiääni etäisyyksineen ja pelilisäosineen"
+            "body": "Samassa pelissä olevien äänet kuuluvat heidän suunnastaan ja hiljenevät etäisyyden kasvaessa. Mumble Linkin tai Mumblen virallisten pelilisäosien kautta, kullakin oma kytkin; ”3D”-kuvake näyttää, kuka lähettää sijaintia. Versiosta 0.11.0 lähtien kartta näyttää, missä muut ovat, ja pikanäppäimet kytkevät sijaintiäänen päälle ja pois pelissä.",
+            "alt": "Sijaintiäänen katselin: kartta pelin henkilöistä sekä luettelo suunnasta ja etäisyydestä"
           },
           {
             "id": "in-game-overlay",
@@ -1405,7 +1453,7 @@
           {
             "id": "history",
             "title": "Jaettu chat-historia",
-            "body": "Mumcord-sovellukset välittävät jopa 7 päivän kanavahistorian, joten voit lukea, mitä kirjoitettiin ennen kuin liityit. Ei koskaan yksityisviestejä, ja sen voi kytkeä pois.",
+            "body": "Mumcord-asiakkaat ja Mumbotin historiabotti välittävät kanavahistoriaa, joten voit lukea, mitä kirjoitettiin ennen kuin liityit, sivu kerrallaan ja ilman 7 päivän rajaa. Suoran yhteyden tai releen kautta 500 viestiä saapuu noin sekunnissa. Ei koskaan yksityisviestejä, ja sen voi kytkeä pois.",
             "alt": "Chat, jossa viestejä toisen Mumcordin käyttäjän historiasta"
           },
           {
@@ -1661,6 +1709,12 @@
             "title": "Lisäosalinkit korteiksi",
             "body": "Chatissa oleva linkki viralliseen lisäosaan näyttää kortin, jossa on kuvake, nimi ja lyhyt kuvaus. Siitä asennat lisäosan, avaat sen tai katsot sen tiedot.",
             "alt": "Lisäosalinkin kortti chatissa Asenna-painikkeella"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Kolmansien osapuolten Mumble-lisäosat",
+            "body": "Virallisen Mumble-asiakkaan lisäosat toimivat myös Mumcordissa, vain valitsemastasi tiedostosta ja suostumuksesi jälkeen. Jokaisella oikeudella on oma kytkimensä; pelilisäosat toimivat omassa prosessissaan.",
+            "alt": "Mumble-lisäosien luettelo varoituksella ja kytkimillä"
           }
         ]
       },
@@ -1786,12 +1840,63 @@
             "id": "klingon",
             "title": "Klingon huvin vuoksi",
             "body": "Jos haluat, vaihda Mumcord kielelle tlhIngan Hol latinalaisella translitteraatiolla. Mumcord ei koskaan valitse sitä itse järjestelmän kielen perusteella. Klingonin puhujien korjaukset ovat tervetulleita."
+          },
+          {
+            "id": "remote-control",
+            "title": "Etäohjaus skripteistä",
+            "body": "mumcord rpc mute, starttalking, status ja viralliselta asiakkaalta tutut muut komennot ohjaavat Mumcordia pikanäppäimestä tai Stream Deckistä; Linuxissa ja FreeBSD:ssä myös D-Busin kautta. Vain paikallisesti ja vain kun sallit sen.",
+            "alt": "”Etäohjaus”-asetuskortti: kytkimet sekä komentorivi ja D-Bus-tila"
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Kuuntele muita kanavia, nauhoita puheluita, lue ääneen, muokkaa viestejäsi, hae chatista ja käytä kolmansien osapuolten Mumble-lisäosia.",
+      "summary": "0.11.0 kuroo umpeen lähes kaiken, mikä virallisella asiakkaalla oli edellä: muiden kanavien kuuntelu, puheluiden nauhoitus, ääneen lukeminen, kolmansien osapuolten Mumble-lisäosat, etäohjaus skripteistä ja palvelimen toiminnot valikoissa. Lisäksi voit muokata ja poistaa omia viestejäsi, ja chat-historia yltää kauemmas taaksepäin, saapuu nopeammin ja on haettavissa.",
+      "groups": [
+        {
+          "title": "Uutta",
+          "items": [
+            "Kuuntele toista kanavaa liittymättä siihen (#873): ”Kuuntele kanavaa” hiiren oikean painikkeen valikossa tai ”Kuuntele”-painike kanavan nimen vieressä. Äänesi menee yhä vain omalle kanavallesi; kanavaluettelon korva näyttää, ketä kuuntelet.",
+            "Jokaisella kuuntelemallasi kanavalla on oma äänenvoimakkuutensa 0–150 % ja halutessasi se hiljenee, kun joku kanavallasi puhuu (#863).",
+            "Nauhoita puheluita, vain omalla tietokoneellasi (#860): ääniriville, äänivalikosta tai pikanäppäimellä. Yhtenä tiedostona (Opus tai WAV) tai yhtenä tiedostona henkilöä kohti, esimerkiksi podcastia varten.",
+            "Ääneen lukeminen (#861): Mumcord lukee uudet viestit ja halutessasi tapahtumat, kuten liittymiset, järjestelmäsi äänellä, ilman pilvipalvelua. Asetukset kohdassa Chat ja ilmoitukset sekä pika-asetuksissa; kun ruudunlukija on käynnissä, Mumcord lukee jokaisen viestin vain kerran.",
+            "Muokkaa ja poista omia viestejäsi (#971) enintään 24 tunnin ajan, merkittynä ”(muokattu)”. Offline-tilassa olleet saavat muutokset myöhemmin historian kautta.",
+            "”Lataa aiemmat viestit” selaa nyt taaksepäin ilman 7 päivän rajaa (#970). Kahden Mumcord-käyttäjän välillä historia tulee suoran yhteyden tai releen kautta: 500 viestiä noin sekunnissa, kuvat heti perässä.",
+            "Hae chatista (#970): chatin otsikon suurennuslasi hakee kanavista ja yksityischateista laitteellasi, ja kanavassa halutessasi myös historiabotin historiasta. Poistetut viestit eivät koskaan palaa historian kautta.",
+            "Kolmansien osapuolten Mumble-lisäosat (beta, #869): kohdassa Asetukset → Lisäosat, vain valitsemastasi tiedostosta ja vain suostumuksesi jälkeen. Jokaisella oikeudella, kuten toimiminen puolestasi tai äänen käyttö, on oma kytkimensä, ja se on asennuksen jälkeen pois päältä.",
+            "Sijaintiäänen katselin (beta, #868): kartta näyttää, missä kuulemasi ihmiset ovat ympärilläsi pelissä. Kaksi uutta pikanäppäintä kytkee sijaintiäänen päälle ja pois ja avaa katselimen.",
+            "”Poista myös muiden sovellusten ääni” (beta, #900): kaiuttimistasi tuleva musiikki, videot ja pelit pysyvät pois mikrofonistasi. Kytkin on kohdassa Asetukset → Ääni, heti kaiunpoiston alla.",
+            "Ylläpitäjät saavat tiedon, kun palvelimensa Mumbot tai mumpeer on vanhentunut (#962): hillitty ilmoitus, jossa on linkki julkaisutietoihin, sekä uusi ”Mumbotin versio” -rivi palvelimen tiedoissa.",
+            "Mumble 1.6 -palvelimilla porttikieltodialogi määrää, mitä porttikielto koskee: varmenne ja IP-osoite, vain IP-osoite tai vain varmenne (#963).",
+            "Valikkokohdat palvelimelta (#867): mitä palvelimen skriptit lisäävät henkilö-, kanava- ja palvelinvalikkoihin, näkyy kohdassa ”Palvelimen toiminnot”. Palvelimen omat viestit näkyvät chatissa nimellä ”Server”.",
+            "Etäohjaus skripteistä (#865): mumcord rpc mute, starttalking ja viralliselta asiakkaalta tutut muut komennot sekä show, hide ja status. Linuxissa ja FreeBSD:ssä myös D-Busin kautta, esimerkiksi push-to-talkia varten Waylandissa. Vain paikallisesti ja vain kun sallit sen."
+          ]
+        },
+        {
+          "title": "Parannettu",
+          "items": [
+            "Intel- ja AMD-prosessoreilla Mumcord vaatii nyt SSE4.2:n: Intel Core i vuodesta 2008, AMD Bulldozerista (2011) alkaen. Intel Core 2, AMD Phenom II ja Athlon II eivät ole enää tuettuja.",
+            "Pelilisäosat toimivat omassa prosessissaan, joten viallinen lisäosa ei voi enää sulkea Mumcordia (#869). Käyttöön ottamasi lisäosat toimivat edelleen ilman kysymystä.",
+            "Linux: ilmaisinalueen varakuvake ei enää käytä vanhentunutta AppIndicator-kirjastoa (#822).",
+            "Lisäosien SDK 0.11 ja Bovnar 2.2. Nykyisiä lisäosia ei tarvitse muuttaa."
+          ]
+        },
+        {
+          "title": "Korjattu",
+          "items": [
+            "Windows: Mumcord ei enää kaadu muutama sekunti näytönjaon alkamisen jälkeen (#931). Kiitos @Opllatille raportista ja @timothysulle korjauksesta.",
+            "Historia ei enää näytä viestejä kahdesti, kun toisen henkilön kello on väärässä.",
+            "Ulkopuolelta kuuntelemallesi kanavalle huudettu kuuluu nyt.",
+            "Kansion jakaminen heti käynnistyksen jälkeen ei enää epäonnistu.",
+            "Porttikieltoluettelo ei enää näytä keksittyä IP-osoitetta vain varmenteeseen kohdistuville porttikielloille (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingon käyttöliittymän kielenä ja selkeä viesti, kun Mumble 1.6 -palvelin ei päästä ketään sisään.",
@@ -3320,40 +3425,64 @@
       },
       {
         "id": "epic-4.2",
-        "title": "Kaikki, mitä Mumble tekee",
-        "summary": "Mumcord kirii kiinni sen, minkä virallinen asiakas on tehnyt jo pitkään. 0.10.0 tuo alun: aina lähettäminen, pääsytunnisteet palvelimittain, paluu edelliselle kanavalle ja paikallisten mykistysten unohtaminen käynnistyksessä. 0.11.0 jatkaa kanavan kuuntelulla, puheluiden tallennuksella, viestien lukemisella ääneen, kolmansien osapuolten Mumble-lisäosilla ja paikallisella äänellä pois betasta.",
+        "title": "Kaikki, mitä Mumble osaa",
+        "summary": "Mumcord kuroo umpeen sen, mitä virallinen asiakas on tehnyt jo pitkään. 0.10.0 toi alun: aina lähetys, käyttötunnisteet palvelinkohtaisesti, paluu edelliselle kanavalle ja paikallisten mykistysten unohtaminen käynnistyksessä. 0.11.0 tuo kanavan kuuntelun, puheluiden nauhoituksen, viestien ääneen lukemisen, kolmansien osapuolten Mumble-lisäosat ja sijaintiäänen katselimen. Lisäksi tulevat omien viestien muokkaus ja poisto sekä nopea chat-historia ilman 7 päivän rajaa.",
         "groups": [
           {
-            "title": "Kuuntelu ja puhuminen",
+            "title": "Kuuntelu ja puhe",
             "items": [
               "Kuuntele toista kanavaa liittymättä siihen, kanavakohtaisella äänenvoimakkuudella (#873, #863)",
-              "Lähetä aina omana puhetilanaan (#862)",
-              "Muiden sovellusten hiljentäminen, kun ihmiset puhuvat (#866)",
+              "Aina lähettäminen omana puhetilanaan (#862)",
               "Pikanäppäin takaisin edelliselle kanavalle (#871)",
-              "Paikallisten mykistysten tyhjennys käynnistyksessä, jos haluat (#872)"
+              "Tyhjennä paikalliset mykistykset käynnistyessä, jos haluat (#872)",
+              "Muiden sovellusten äänet pysyvät poissa mikrofonista, myös ilman kuulokkeita (#900)"
+            ],
+            "mockups": [
+              "Kanavan kuuntelu omalla äänenvoimakkuudella"
+            ]
+          },
+          {
+            "title": "Chat ja historia",
+            "items": [
+              "Muokkaa ja poista omia viestejäsi; offline-tilassa olleet näkevät uuden version myöhemmin (#971)",
+              "Lataa chat-historia nopeasti suoran yhteyden tai relayn kautta, yli 7 päivän takaa ja haulla (#970)"
+            ],
+            "mockups": [
+              "Oman viestin muokkaus"
             ]
           },
           {
             "title": "Tallennus ja ääneen lukeminen",
             "items": [
-              "Puheluiden tallennus paikallisesti, yhtenä miksauksena tai yhtenä tiedostona henkilöä kohden (#860)",
-              "Keskustelun ja tapahtumien lukeminen ääneen (#861)"
+              "Tallenna puhelut paikallisesti, yhtenä miksauksena tai yhtenä tiedostona per henkilö (#860)",
+              "Lue chat ja tapahtumat ääneen (#861)"
+            ],
+            "mockups": [
+              "Tallennuksen aloitus valikosta",
+              "Ääneen lukeminen asetuksissa"
             ]
           },
           {
             "title": "Pelit ja lisäosat",
             "items": [
-              "Kolmansien osapuolten Mumble-lisäosat Mumblen lisäosarajapinnan kautta (#869)",
-              "Paikkaan perustuva ääni katselimella ja pikanäppäimellä, pois beetasta (#868)",
-              "Overlay yksinomaisen koko näytön peleissä Windowsissa ja macOS:ssa (#864)"
+              "Kolmansien osapuolten Mumble-lisäosat Mumblen lisäosarajapinnan kautta, kukin vasta kun sallit sen (#869)",
+              "Sijaintiääni katselimella ja pikanäppäimillä (#868)"
+            ],
+            "mockups": [
+              "Missä muut seisovat pelissä"
             ]
           },
           {
             "title": "Ylläpitäjille ja skripteille",
             "items": [
-              "Käyttöoikeustunnisteiden hallinta palvelinkohtaisesti (#870)",
+              "Hallitse pääsytunnisteita palvelimittain (#870)",
               "Palvelimen määrittelemät toiminnot valikoissa (#867)",
-              "Mumcordin ohjaus skripteistä, komentorivin ja D-Busin kautta (#865)"
+              "Porttikielto vain varmenteelle tai vain IP-osoitteelle Mumble 1.6 -palvelimilla (#963)",
+              "Ilmoitus ylläpitäjille, kun heidän palvelimellaan on vanhentunut Mumbot tai mumpeer (#962)",
+              "Ohjaa Mumcordia skripteistä komentorivin ja D-Busin kautta (#865)"
+            ],
+            "mockups": [
+              "Botin toiminnot henkilövalikossa"
             ]
           }
         ]
@@ -3420,12 +3549,14 @@
       {
         "id": "epic-future",
         "title": "Ideoita myöhemmäksi",
-        "summary": "Ideoita ilman suunniteltua epicia: GIF-haku, kamerasuodattimet lisäosina ja jaettujen tiedostojen haittaohjelmatarkistus.",
+        "summary": "Ideoita ilman suunniteltua epiciä: GIF-haku, kameran suodattimet lisäosina, haittaohjelmatarkistus jaetuille tiedostoille ja overlay myös koko näytön peleissä. Muiden sovellusten hiljentäminen puhuttaessa on suunniteltu versioon 0.12.0.",
         "items": [
           "GIF-haku ilman, että sovelluksen mukana toimitetaan API-avain, jonka kuka tahansa voisi kaivaa esiin",
           "Vaihtoehtoina pieni välityspalvelu tai oma avain; päätetään myöhemmin",
           "Kamerasuodattimet lisäosina: hatut, parrat, lasit ja tarrat. Kasvojen seuranta toimii tietokoneellasi, lisäosa ei koskaan näe kamerakuvaasi, eikä muiden tarvitse lisäosaa",
-          "Virallinen \"Haittaohjelmatarkistus\"-lisäosa: se hakee jaettujen tiedostojen tarkistussumman haittaohjelmapalvelusta ja estää vaaralliset lataukset. Mumcord itse ei koskaan ota yhteyttä tällaiseen palveluun"
+          "Virallinen \"Haittaohjelmatarkistus\"-lisäosa: se hakee jaettujen tiedostojen tarkistussumman haittaohjelmapalvelusta ja estää vaaralliset lataukset. Mumcord itse ei koskaan ota yhteyttä tällaiseen palveluun",
+          "Overlay yksinomaisen koko näytön peleissä Windowsilla ja macOS:llä (#864)",
+          "Hiljennä muut sovellukset, kun ihmiset puhuvat, suunniteltu versioon 0.12.0 (#866)"
         ]
       }
     ],
@@ -4111,11 +4242,12 @@
     },
     "history": {
       "title": "Historia",
-      "body": "Säilyttää valitsemiesi kanavien keskustelun ja antaa sen Mumcordin käyttäjille, jotka olivat poissa. Kuin Mumcord-asiakas, joka on verkossa ympäri vuorokauden.",
+      "body": "Säilyttää valitsemiesi kanavien keskustelun ja antaa sen Mumcordin käyttäjille, jotka olivat poissa. Kuin Mumcord-asiakas, joka on verkossa ympäri vuorokauden; tauon jälkeen se kuroo kiinni, mitä jäi väliin.",
       "points": [
-        "Mitkä tahansa kanavat, 1–7 päivää",
+        "Mitkä tahansa kanavat, niin pitkään kuin haluat, jopa ikuisesti",
         "Ei koskaan yksityisviestejä",
-        "Vastaa Mumcordin historian synkronointiin kuin tavallinen asiakas"
+        "Mumcordista 0.11 alkaen haulla, kuvilla sekä muokatuilla tai poistetuilla viesteillä",
+        "Nopea releen tai suoran yhteyden kautta, 500 viestiä sivulla"
       ]
     },
     "plugins": {
@@ -4168,8 +4300,12 @@
             "body": "Yksi henkilö lähettää kerran, ja välityspalvelin välittää sen kaikille katsojille lukematta sitä. Tämä koskee näytön jakoa ja kameroita: jopa 18 kameraa yhtä aikaa, kukin enintään 2500 kbit/s lähetyksellä, ja jopa 25 katsojaa lähetystä kohden. Lisäosadata toimii myös, mutta on oletuksena pois päältä ja sillä on alhaisin prioriteetti."
           },
           {
+            "title": "Chat-historia sekunneissa",
+            "body": "Mumpeerista 0.4 ja Mumcordista 0.11 alkaen Mumcordin käyttäjät hakevat vanhempaa chat-historiaa releen kautta, toisiltaan tai historiabotilta: 500 viestiä sivulla muutaman kilotavun sekuntinopeuden sijaan Mumble-palvelimen kautta. Yksi historiabotti voi palvella montaa ihmistä yhtä aikaa."
+          },
+          {
             "title": "Sinä päätät, mikä on sallittua",
-            "body": "Osiossa `[uses]` kytket kuvat, tiedostot, näytön jaon, kameran ja lisäosadatan päälle tai pois yksitellen. Lisäksi on rajoja kaistalle, istunnoille ja lähetyksille."
+            "body": "`[uses]`-osiossa kytket kuvat, tiedostot, näytönjaon, kameran, chat-historian ja lisäosien tiedot päälle tai pois yksitellen. Mukana on myös rajat kaistanleveydelle, istunnoille ja yleislähetyksille."
           }
         ],
         "listTitle": "Mitä ylläpitäjä voi nähdä",
@@ -4508,7 +4644,7 @@
     "outroBody": "Mumcord ja virallinen asiakas puhuvat samaa protokollaa. Palvelimesi pysyy ennallaan, ja rele on valinnainen: yhteisö, joka ajaa mumpeeriä rele-botin kanssa, saa lisäksi tiedostot, enemmän katsojia ja piilotetut IP-osoitteet.",
     "download": "Lataa Mumcord",
     "relay": "Ota mumpeer käyttöön",
-    "asOf": "Tilanne: Mumcord 0.9, mumpeer 0.3 ja Mumble 1.5.",
+    "asOf": "Tilanne: Mumcord 0.11.0, mumpeer 0.4 ja Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4555,17 +4691,22 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Kanavan puheen kuuntelu liittymättä siihen",
-            "note": "Mumblen kanavakuuntelijat. Mumcord näyttää kuuntelijat jo nyt ja osaa kuunnella itse versiosta 0.11.0 alkaen."
+            "note": "Mumblen kanavakuuntelijat. Mumcordissa versiosta 0.11.0 lähtien, kanavakohtaisella äänenvoimakkuudella, joka voi laskea, kun kanavasi puhuu."
           },
           {
             "id": "recording-conversations",
             "feature": "Keskustelujen tallennus",
-            "note": "Mumblessa on sisäänrakennettu monikanavatallennin. Mumcord saa tallennuksen versiossa 0.11.0."
+            "note": "Mumblessa on sisäänrakennettu monikanavanauhuri. Mumcordissa versiosta 0.11.0 lähtien, yhtenä tiedostona tai yhtenä tiedostona henkilöä kohti, vain tietokoneellasi."
           },
           {
             "id": "always-transmit",
             "feature": "Aina lähettäminen",
             "note": "Mumblen ”Jatkuva”-tila, jota Mumcordissa kutsutaan ”Aina päällä” versiosta 0.10.0 lähtien."
+          },
+          {
+            "id": "keep-other-applications-out-of-the-mic",
+            "feature": "Pidä muiden sovellusten äänet poissa mikrofonista",
+            "note": "Tietokoneesi musiikki, videot ja pelit eivät kuulu muille, myös ilman kuulokkeita. Versiosta 0.11.0 lähtien, beta."
           }
         ]
       },
@@ -4606,7 +4747,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Chat-historia ajalta ennen liittymistäsi",
-            "note": "Mumcord-käyttäjät välittävät jopa 7 päivän kanavahistorian. Koko historia poissaolleille vaatii Mumbotin historiabotin, joka on erillään releestä."
+            "note": "Mumcord-käyttäjät ja Mumbotin historiabotti välittävät kanavahistoriaa, versiosta 0.11.0 lähtien ilman 7 päivän rajaa ja haulla. Suoran yhteyden tai releen kautta se saapuu sekunneissa minuuttien sijaan."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4615,8 +4756,13 @@
           },
           {
             "id": "text-to-speech-for-messages",
-            "feature": "Viestien tekstistä puheeksi -toiminto",
-            "note": "Mumcord saa tekstistä puheeksi -toiminnon versiossa 0.11.0."
+            "feature": "Viestien tekstistä puheeksi",
+            "note": "Mumcordissa versiosta 0.11.0 lähtien, järjestelmäsi puhesyntetisaattorilla, ilman pilvipalvelua, tapahtumat mukaan lukien."
+          },
+          {
+            "id": "edit-and-delete-your-own-messages",
+            "feature": "Omien viestien muokkaus ja poisto",
+            "note": "Versiosta 0.11.0 lähtien, 24 tunnin ajan. Offline-tilassa olleet näkevät uuden version myöhemmin. Viralliset asiakkaat näkevät vain ensimmäisen version."
           }
         ]
       },
@@ -4698,7 +4844,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Paikkaan perustuva ääni peleissä",
-            "note": "Mumcord käyttää Mumble Linkiä ja Mumblen virallisia pelilisäosia (beeta)."
+            "note": "Mumcord käyttää Mumble Linkiä ja Mumblen virallisia pelilisäosia (beta), versiosta 0.11.0 lähtien sijaintien kartalla ja pikanäppäimillä."
           },
           {
             "id": "in-game-overlay",
@@ -4708,7 +4854,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumblen lisäosat",
-            "note": "Natiivit lisäosat, lähinnä paikkaan perustuvaan ääneen peleissä. Mumcord käyttää Mumblen virallisia pelilisäosia (beta)."
+            "note": "Natiivit lisäosat ilman hiekkalaatikkoa. Mumcord lataa ne versiosta 0.11.0 lähtien (beta), kunkin vasta suostumuksesi jälkeen ja oikeuskohtaisella kytkimellä."
           },
           {
             "id": "mumcord-plugins",
@@ -4724,6 +4870,11 @@
             "id": "large-plugin-game-data",
             "feature": "Lisäosien suuret pelidatat",
             "note": "Ilman relettä vain pieniä viestejä Mumble-palvelimen kautta; releellä jopa 64 kt viestiä kohti, päästä päähän salattuna."
+          },
+          {
+            "id": "control-from-scripts",
+            "feature": "Ohjaus skripteistä (komentorivi, D-Bus)",
+            "note": "Esimerkiksi push-to-talk Stream Deckistä. Mumcordissa versiosta 0.11.0 lähtien, virallisen asiakkaan komennoilla, vain paikallisesti."
           }
         ]
       },
@@ -4756,6 +4907,21 @@
             "id": "access-tokens-per-server",
             "feature": "Pääsytunnisteet palvelimittain",
             "note": "Mumcord säilyttää ne järjestelmäsi suojatussa tallennustilassa versiosta 0.10.0 lähtien."
+          },
+          {
+            "id": "ban-by-certificate-or-ip-address-alone",
+            "feature": "Porttikielto vain varmenteelle tai vain IP-osoitteelle",
+            "note": "Vaatii Mumble 1.6:n ja toimii vain Mumble 1.6 -palvelimilla. Mumcordissa versiosta 0.11.0 lähtien."
+          },
+          {
+            "id": "server-defined-actions-in-the-menus",
+            "feature": "Palvelinten ja bottien määrittelemät toiminnot valikoissa",
+            "note": "Mumcord näyttää ne kohdassa ”Palvelimen toiminnot” versiosta 0.11.0 lähtien."
+          },
+          {
+            "id": "notice-about-outdated-mumbot-and-mumpeer",
+            "feature": "Ilmoitus, kun Mumbot tai mumpeer on vanhentunut",
+            "note": "Vain palvelimen ylläpitäjille, versiosta 0.11.0 lähtien."
           }
         ]
       },
@@ -4788,8 +4954,8 @@
           },
           {
             "id": "works-with-any-standard-mumble-server",
-            "feature": "Toimii millä tahansa tavallisella Mumble-palvelimella",
-            "note": "Mumcordin ja virallisen Mumblen käyttäjät puhuvat ja keskustelevat yhdessä."
+            "feature": "Toimii kaikkien tavallisten Mumble-palvelimien kanssa",
+            "note": "Mumcord- ja Mumble-käyttäjät puhuvat ja keskustelevat yhdessä. Mumcord toimii jo myös Mumble 1.6 -palvelimilla."
           }
         ]
       }

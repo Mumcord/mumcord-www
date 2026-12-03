@@ -711,7 +711,7 @@
       "reqTitle": "Zahtjevi sustava",
       "req": {
         "windows": [
-          "Windows 10 ili 11, 64-bitni",
+          "Windows 10 ili 11, 64-bitni, procesor sa SSE4.2 (Intel Core i, AMD od Bulldozera)",
           "WebView2: u Windows 11 je ugrađen, u Windows 10 ga preuzima instalacijski program"
         ],
         "macos": [
@@ -719,7 +719,7 @@
           "Potpisana i ovjerena kod Applea"
         ],
         "linux": [
-          "x86_64 ili ARM64, X11 i Wayland",
+          "x86_64 sa SSE4.2 ili ARM64, X11 i Wayland",
           "WebKitGTK 4.1 i privjesak ključeva Secret Service (GNOME Keyring, KWallet)"
         ]
       },
@@ -938,6 +938,12 @@
             "id": "package-repository",
             "title": "Repozitorij paketa za Linux i FreeBSD",
             "body": "Potpisani repozitorij za APT, DNF, zypper, pacman i FreeBSD-ov pkg: dodaš ga jednom, a svako stabilno izdanje stiže uobičajenim ažuriranjem sustava. Instalacijska skripta ga može postaviti, a dijalog za ažuriranje tada prikazuje odgovarajuću naredbu."
+          },
+          {
+            "id": "companion-updates",
+            "title": "Obavijest o zastarjelim pratiteljima",
+            "body": "Administratori poslužitelja vide kada je njegov Mumbot ili mumpeer zastario: diskretna obavijest s poveznicom na bilješke o izdanju i „Dostupno je ažuriranje“ u podacima o poslužitelju. Ostali ne vide ništa.",
+            "alt": "Obavijest „Dostupna su ažuriranja” s pokrenutom i najnovijom verzijom Mumbota i mumpeera"
           }
         ]
       },
@@ -1031,7 +1037,7 @@
           {
             "id": "kick-ban",
             "title": "Izbacivanje i zabrana",
-            "body": "Izbornik Administracija neke osobe nudi „Izbaci…“ i „Zabrani…“, s razlogom. Zabrane traju 1 sat, 1 dan, 7 dana, 30 dana, zauvijek ili do datuma, po certifikatu i IP adresi. Samo s pravom na korijenskom kanalu.",
+            "body": "Administratorski izbornik osobe nudi „Izbaci…“ i „Zabrani…“, s razlogom. Zabrane traju 1 sat, 1 dan, 7 dana, 30 dana, zauvijek ili do datuma, na certifikat i IP adresu; na poslužiteljima s Mumble 1.6 samo na jedno od to dvoje. Samo uz pravo na korijenskom kanalu.",
             "alt": "Dijalog za zabranu osobe"
           },
           {
@@ -1098,6 +1104,18 @@
             "id": "previous-channel",
             "title": "Povratak u prethodni kanal",
             "body": "Skoči natrag u kanal u kojem si bio prije, tipkovničkim prečacem ili iz izbornika poslužitelja, čak i kad te je netko premjestio."
+          },
+          {
+            "id": "listen-channel",
+            "title": "Slušanje kanala",
+            "body": "Čujte glasove drugog kanala bez ulaska u njega; vaš glas ostaje u vašem kanalu. Svaki kanal ima vlastitu glasnoću do 150 % i, ako želite, utišava se dok netko u vašem kanalu govori.",
+            "alt": "Stablo kanala s skočnim prozorom „Slušanje: Raid”: klizač glasnoće i „Stišaj dok govori moj kanal”"
+          },
+          {
+            "id": "server-actions",
+            "title": "Radnje s poslužitelja",
+            "body": "Stavke koje skripte poslužitelja dodaju u izbornike osobe, kanala i poslužitelja prikazuju se pod „Radnje poslužitelja“, kao u službenom klijentu. Poruke samog poslužitelja u chatu se prikazuju kao „Poslužitelj“.",
+            "alt": "Izbornik kanala s odjeljkom „Radnje s poslužitelja”"
           }
         ]
       },
@@ -1267,6 +1285,24 @@
             "id": "notifications-per-kind",
             "title": "Obavijesti po vrsti",
             "body": "Za nove poruke i svaku vrstu aktivnosti biraš Isključeno, U aplikaciji, Sustav ili Oboje, u Postavkama i već u čarobnjaku za postavljanje."
+          },
+          {
+            "id": "edit-messages",
+            "title": "Uređivanje i brisanje poruka",
+            "body": "Vlastite poruke možete 24 sata uređivati ili brisati, i strelicom prema gore u praznom polju poruke. Osobe koje su bile offline promjenu dobivaju kasnije putem povijesti.",
+            "alt": "Chat s porukom koja se uređuje i izbrisanim porukama"
+          },
+          {
+            "id": "chat-search",
+            "title": "Pretraživanje chata",
+            "body": "Povećalo u zaglavlju chata pretražuje kanale i privatne chatove na vašem uređaju, pronađene riječi su istaknute. U kanalu Mumcord može pitati i povijest bota povijesti.",
+            "alt": "Chat s pločom za pretraživanje i istaknutim pogocima"
+          },
+          {
+            "id": "read-aloud",
+            "title": "Čitanje naglas",
+            "body": "Mumcord čita nove poruke i, ako želite, događaje poput pridruživanja, glasom iz sustava, bez usluge u oblaku. Dok radi čitač zaslona, svaku poruku pročita samo jednom.",
+            "alt": "Kartica postavki „Čitanje naglas” s glasom, brzinom i glasnoćom"
           }
         ]
       },
@@ -1372,6 +1408,18 @@
             "id": "always-on",
             "title": "Govorni način „Uvijek uključeno”",
             "body": "Uz glasovnu aktivaciju i push-to-talk, „Uvijek uključeno” šalje tvoj mikrofon cijelo vrijeme, kao „Continuous” u Mumbleu. Utišavanje mikrofona i dalje prekida slanje."
+          },
+          {
+            "id": "other-apps-sound",
+            "title": "Uklanjanje zvuka drugih aplikacija",
+            "body": "Glazba, videozapisi i igre iz vaših zvučnika ne ulaze u mikrofon, čak ni bez slušalica. Jedan prekidač odmah ispod poništavanja jeke.",
+            "alt": "Postavke glasa s prekidačem „Ukloni i zvuk drugih aplikacija”"
+          },
+          {
+            "id": "recording",
+            "title": "Snimanje poziva",
+            "body": "Snimite kanal u kojem ste, samo na svom računalu: kao jednu datoteku (Opus ili WAV) ili jednu datoteku po osobi za podcast. Gumb za snimanje u glasovnoj traci, u glasovnom izborniku ili prečacem.",
+            "alt": "Dijalog „Snimi ovaj poziv” s načinom, formatom i mapom"
           }
         ]
       },
@@ -1382,8 +1430,8 @@
           {
             "id": "positional",
             "title": "Pozicijski zvuk",
-            "body": "Glasovi ljudi u istoj igri dolaze iz njihova smjera i tiši su s udaljenošću. Preko Mumble Linka ili službenih Mumbleovih dodataka za igre, svaki s vlastitim prekidačem; ikona „3D” pokazuje tko šalje položaje.",
-            "alt": "Postavke, pozicijski zvuk s udaljenostima i dodacima za igre"
+            "body": "Glasovi osoba u istoj igri dolaze iz njihova smjera i s udaljenošću postaju tiši. Preko Mumble Linka ili službenih dodataka za igre Mumblea, svaki s vlastitim prekidačem; ikona „3D“ pokazuje tko šalje položaje. Od verzije 0.11.0 karta pokazuje gdje stoje drugi, a prečaci u igri uključuju pozicijski zvuk.",
+            "alt": "Preglednik pozicijskog zvuka: karta osoba u igri i popis sa smjerom i udaljenošću"
           },
           {
             "id": "in-game-overlay",
@@ -1405,7 +1453,7 @@
           {
             "id": "history",
             "title": "Zajednička povijest chata",
-            "body": "Mumcord klijenti prosljeđuju do 7 dana povijesti kanala pa možeš pročitati što je napisano prije nego što si ušao. Nikad privatne poruke, može se isključiti.",
+            "body": "Mumcord klijenti i bot povijesti Mumbota prosljeđuju povijest kanala pa možete pročitati što je napisano prije vašeg pridruživanja, stranicu po stranicu i bez ograničenja od 7 dana. Izravnom vezom ili preko releja 500 poruka stiže za otprilike sekundu. Nikad privatne poruke, može se isključiti.",
             "alt": "Chat s porukama iz povijesti drugog korisnika Mumcorda"
           },
           {
@@ -1661,6 +1709,12 @@
             "title": "Poveznice na dodatke kao kartice",
             "body": "Poveznica na službeni dodatak u chatu prikazuje karticu s ikonom, imenom i kratkim opisom. Odatle dodatak instaliraš, otvaraš ili pregledavaš njegove pojedinosti.",
             "alt": "Kartica poveznice na dodatak u chatu s gumbom Instaliraj"
+          },
+          {
+            "id": "mumble-plugins",
+            "title": "Dodaci trećih strana za Mumble",
+            "body": "Dodaci za službeni Mumble klijent rade i u Mumcordu, samo iz datoteke koju odaberete i nakon vašeg pristanka. Svako pravo ima vlastiti prekidač; dodaci za igre rade u vlastitom procesu.",
+            "alt": "Popis dodataka za Mumble s upozorenjem i prekidačima"
           }
         ]
       },
@@ -1786,12 +1840,63 @@
             "id": "klingon",
             "title": "Klingonski za zabavu",
             "body": "Ako želiš, prebaci Mumcord na tlhIngan Hol, u latiničnoj transkripciji. Mumcord ga nikad ne odabire sam prema jeziku sustava. Ispravci govornika klingonskog dobrodošli su."
+          },
+          {
+            "id": "remote-control",
+            "title": "Daljinsko upravljanje iz skripti",
+            "body": "mumcord rpc mute, starttalking, status i druge naredbe službenog klijenta upravljaju Mumcordom prečacem ili Stream Deckom; na Linuxu i FreeBSD-u i preko D-Bus. Samo lokalno i samo ako to dopustite.",
+            "alt": "Kartica postavki „Daljinsko upravljanje” s prekidačima te naredbenim retkom i stanjem D-Busa"
           }
         ]
       }
     ]
   },
   "changelog": [
+    {
+      "version": "0.11.0",
+      "teaser": "Slušajte druge kanale, snimajte pozive, neka se poruke čitaju naglas, uređujte svoje poruke, pretražujte chat i koristite dodatke trećih strana za Mumble.",
+      "summary": "Verzija 0.11.0 sustiže gotovo sve što je službeni klijent dosad imao naprijed: slušanje drugih kanala, snimanje poziva, čitanje naglas, dodatke trećih strana za Mumble, daljinsko upravljanje iz skripti i radnje poslužitelja u izbornicima. Povrh toga možete uređivati i brisati vlastite poruke, a povijest chata seže dalje u prošlost, stiže brže i može se pretraživati.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Slušanje drugog kanala bez ulaska u njega (#873): „Slušaj kanal“ u izborniku desnog klika ili gumb „Slušaj“ pokraj naziva kanala. Vaš glas i dalje ide samo u vaš kanal; uho u popisu kanala pokazuje koje kanale slušate.",
+            "Svaki kanal koji slušate ima vlastitu glasnoću od 0 do 150 % i, ako želite, utišava se dok netko u vašem kanalu govori (#863).",
+            "Snimanje poziva, samo na vašem računalu (#860): gumbom za snimanje u glasovnoj traci, iz glasovnog izbornika ili prečacem. Kao jedna datoteka (Opus ili WAV) ili jedna datoteka po osobi, na primjer za podcast.",
+            "Čitanje naglas (#861): Mumcord čita nove poruke i, ako želite, događaje poput pridruživanja, glasom iz sustava, bez usluge u oblaku. Postavlja se u Chat i obavijesti te u brzim postavkama; dok radi čitač zaslona, Mumcord svaku poruku pročita samo jednom.",
+            "Uređivanje i brisanje vlastitih poruka (#971) do 24 sata, uređene poruke označene su s „(uređeno)“. Osobe koje su bile offline promjene dobivaju kasnije putem povijesti.",
+            "„Učitaj starije poruke“ sada lista unatrag bez ograničenja od 7 dana (#970). Između dva korisnika Mumcorda povijest stiže izravnom vezom ili preko releja: 500 poruka za otprilike sekundu, slike odmah nakon toga.",
+            "Pretraživanje chata (#970): povećalo u zaglavlju chata pretražuje kanale i privatne chatove na vašem uređaju, a u kanalu, ako želite, i povijest bota povijesti. Izbrisane poruke se putem povijesti nikad ne vraćaju.",
+            "Dodaci trećih strana za Mumble (beta, #869): u Postavke → Dodaci, samo iz datoteke koju odaberete i tek nakon vašeg pristanka. Svako pravo, na primjer djelovanje u vaše ime ili pristup zvuku, ima vlastiti prekidač i nakon instalacije je isključeno.",
+            "Preglednik pozicijskog zvuka (beta, #868): karta pokazuje gdje u igri oko vas stoje osobe koje čujete. Dva nova prečaca uključuju pozicijski zvuk i otvaraju preglednik.",
+            "„Ukloni i zvuk drugih aplikacija“ (beta, #900): glazba, videozapisi i igre iz vaših zvučnika ne ulaze u mikrofon. Prekidač je u Postavke → Glas, odmah ispod poništavanja jeke.",
+            "Administratori saznaju da je Mumbot ili mumpeer na njihovu poslužitelju zastario (#962): diskretna obavijest s poveznicom na bilješke o izdanju i novi redak „Verzija Mumbota“ u podacima o poslužitelju.",
+            "Na poslužiteljima s Mumble 1.6 dijalog zabrane određuje što zabrana obuhvaća: certifikat i IP adresu, samo IP adresu ili samo certifikat (#963).",
+            "Stavke izbornika s poslužitelja (#867): ono što skripte poslužitelja dodaju u izbornike osobe, kanala i poslužitelja prikazuje se pod „Radnje poslužitelja“. Poruke samog poslužitelja u chatu se prikazuju kao „Poslužitelj“.",
+            "Daljinsko upravljanje iz skripti (#865): mumcord rpc mute, starttalking i druge naredbe službenog klijenta, uz show, hide i status. Na Linuxu i FreeBSD-u i preko D-Bus, na primjer za push-to-talk na Waylandu. Samo lokalno i samo ako to dopustite."
+          ]
+        },
+        {
+          "title": "Poboljšano",
+          "items": [
+            "Na Intelovim i AMD-ovim procesorima Mumcord sada zahtijeva SSE4.2: Intel Core i od 2008., AMD od Bulldozera (2011.). Intel Core 2, AMD Phenom II i Athlon II više nisu podržani.",
+            "Dodaci za igre rade u vlastitom procesu pa neispravan dodatak više ne može zatvoriti Mumcord (#869). Dodaci koje ste imali uključene rade dalje bez pitanja.",
+            "Linux: rezervna ikona u traci više ne koristi zastarjelu biblioteku AppIndicator (#822).",
+            "Plugin SDK 0.11 s Bovnar 2.2. Postojeći dodaci ne trebaju izmjene."
+          ]
+        },
+        {
+          "title": "Popravljeno",
+          "items": [
+            "Windows: Mumcord se više ne ruši nekoliko sekundi nakon početka dijeljenja zaslona (#931). Hvala @Opllat na prijavi i @timothysu na ispravku.",
+            "Povijest više ne prikazuje poruke dvaput kad druga osoba ima krivo postavljen sat.",
+            "Vika izvana u kanal koji slušate sada se čuje.",
+            "Dijeljenje mape odmah nakon pokretanja više ne zakazuje.",
+            "Popis zabrana više ne prikazuje izmišljenu IP adresu kod zabrana samo na certifikat (#963)."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.10.1",
       "teaser": "Klingonski kao jezik sučelja i jasna poruka kad Mumble 1.6 poslužitelj nikoga ne pušta unutra.",
@@ -3320,32 +3425,51 @@
       },
       {
         "id": "epic-4.2",
-        "title": "Sve što Mumble radi",
-        "summary": "Mumcord sustiže ono što službeni klijent odavno radi. Verzija 0.10.0 donosi početak: uvijek odašiljanje, pristupni tokeni po poslužitelju, povratak u prethodni kanal i zaboravljanje lokalnih utišavanja pri pokretanju. Verzija 0.11.0 slijedi sa slušanjem kanala, snimanjem poziva, čitanjem poruka naglas, Mumble dodacima trećih strana i pozicijskim zvukom izvan bete.",
+        "title": "Sve što Mumble može",
+        "summary": "Mumcord sustiže ono što službeni klijent odavno radi. Verzija 0.10.0 donijela je početak: uvijek odašiljanje, pristupne tokene po poslužitelju, povratak u prethodni kanal i zaboravljanje lokalnih utišavanja pri pokretanju. Verzija 0.11.0 donosi slušanje kanala, snimanje poziva, čitanje poruka naglas, dodatke trećih strana za Mumble i preglednik pozicijskog zvuka. Povrh toga uređivanje i brisanje vlastitih poruka te brzu povijest chata bez ograničenja od 7 dana.",
         "groups": [
           {
             "title": "Slušanje i govor",
             "items": [
-              "Slušaj drugi kanal bez ulaska u njega, s jačinom zvuka za svaki kanal (#873, #863)",
-              "Uvijek odašiljanje kao zaseban glasovni način (#862)",
-              "Stišavanje drugih aplikacija dok ljudi govore (#866)",
-              "Tipkovnički prečac za povratak u prethodni kanal (#871)",
-              "Brisanje lokalnih utišavanja pri pokretanju, ako želiš (#872)"
+              "Slušanje drugog kanala bez ulaska u njega, s glasnoćom po kanalu (#873, #863)",
+              "Stalno slanje glasa kao zaseban glasovni način (#862)",
+              "Prečac za povratak u prethodni kanal (#871)",
+              "Brisanje lokalnih utišavanja pri pokretanju, ako želiš (#872)",
+              "Zvuk drugih aplikacija ne ulazi u mikrofon, čak ni bez slušalica (#900)"
+            ],
+            "mockups": [
+              "Slušanje kanala s vlastitom glasnoćom"
+            ]
+          },
+          {
+            "title": "Chat i povijest",
+            "items": [
+              "Uređivanje i brisanje vlastitih poruka; tko je bio offline, novu verziju vidi kasnije (#971)",
+              "Brzo učitavanje povijesti chata izravnom vezom ili preko releja, dalje od 7 dana i s pretraživanjem (#970)"
+            ],
+            "mockups": [
+              "Uređivanje vlastite poruke"
             ]
           },
           {
             "title": "Snimanje i čitanje naglas",
             "items": [
               "Lokalno snimanje poziva, kao jedan zajednički miks ili jedna datoteka po osobi (#860)",
-              "Naglas čitanje chata i događaja (#861)"
+              "Čitanje chata i događaja naglas (#861)"
+            ],
+            "mockups": [
+              "Pokretanje snimanja iz izbornika",
+              "Čitanje naglas u postavkama"
             ]
           },
           {
             "title": "Igre i dodaci",
             "items": [
-              "Mumble dodaci trećih strana preko Mumbleova API-ja za dodatke (#869)",
-              "Pozicijski zvuk s pregledom i tipkovničkim prečacem, izvan bete (#868)",
-              "Overlay u igrama na cijelom zaslonu u ekskluzivnom načinu na Windowsu i na macOS-u (#864)"
+              "Mumble dodaci trećih strana preko Mumbleova API-ja za dodatke, svaki tek nakon tvog dopuštenja (#869)",
+              "Pozicijski zvuk s preglednikom i prečacima (#868)"
+            ],
+            "mockups": [
+              "Gdje u igri stoje ostali"
             ]
           },
           {
@@ -3353,7 +3477,12 @@
             "items": [
               "Upravljanje pristupnim tokenima po poslužitelju (#870)",
               "Radnje koje definira poslužitelj, u izbornicima (#867)",
+              "Zabrana samo certifikata ili samo IP adrese na poslužiteljima Mumble 1.6 (#963)",
+              "Obavijest za administratore kad njihov poslužitelj koristi zastarjeli Mumbot ili mumpeer (#962)",
               "Upravljanje Mumcordom iz skripti, naredbenim retkom i preko D-Busa (#865)"
+            ],
+            "mockups": [
+              "Radnje bota u izborniku osobe"
             ]
           }
         ]
@@ -3420,12 +3549,14 @@
       {
         "id": "epic-future",
         "title": "Ideje za kasnije",
-        "summary": "Ideje bez planiranog epica: pretraživanje GIF-ova, filtri za kameru kao dodaci i provjera zlonamjernog softvera za dijeljene datoteke.",
+        "summary": "Ideje bez planiranog epa: traženje GIF-ova, filtri kamere kao dodaci, provjera zlonamjernog softvera u dijeljenim datotekama i preklop i u igrama preko cijelog zaslona. Stišavanje drugih aplikacija dok ljudi govore planirano je za 0.12.0.",
         "items": [
           "Pretraživanje GIF-ova bez API ključa u aplikaciji koji bi svatko mogao izvući",
           "Opcije su mali relay servis ili tvoj vlastiti ključ; odlučit će se kasnije",
           "Filtri za kameru kao dodaci: šeširi, brade, naočale i naljepnice. Praćenje lica radi na tvom računalu, dodatak nikad ne vidi sliku tvoje kamere, a ostali ne trebaju dodatak",
-          "Službeni dodatak „Provjera zlonamjernog softvera”: traži kontrolni zbroj dijeljenih datoteka u servisu za zlonamjerni softver i blokira opasna preuzimanja. Sam Mumcord nikad ne kontaktira takav servis"
+          "Službeni dodatak „Provjera zlonamjernog softvera”: traži kontrolni zbroj dijeljenih datoteka u servisu za zlonamjerni softver i blokira opasna preuzimanja. Sam Mumcord nikad ne kontaktira takav servis",
+          "Preklop u igrama u ekskluzivnom načinu cijelog zaslona na Windowsima i macOS-u (#864)",
+          "Stišavanje drugih aplikacija dok ljudi govore, planirano za 0.12.0 (#866)"
         ]
       }
     ],
@@ -4111,11 +4242,12 @@
     },
     "history": {
       "title": "Povijest",
-      "body": "Čuva chat kanala koje odabereš i predaje ga korisnicima Mumcorda koji su bili odsutni. Kao Mumcord klijent koji je online cijeli dan.",
+      "body": "Čuva chat kanala koje odabereš i predaje ga korisnicima Mumcorda koji su bili odsutni. Kao Mumcord klijent koji je online cijeli dan; nakon stanke sustigne što je propustio.",
       "points": [
-        "Bilo koji kanali, 1 do 7 dana",
+        "Bilo koji kanali, koliko god želiš, čak i zauvijek",
         "Nikada privatne poruke",
-        "Odgovara na Mumcordovu sinkronizaciju povijesti kao običan klijent"
+        "Od Mumcorda 0.11 s pretraživanjem, slikama te uređenim ili izbrisanim porukama",
+        "Brzo preko releja ili izravne veze, 500 poruka po stranici"
       ]
     },
     "plugins": {
@@ -4168,8 +4300,12 @@
             "body": "Jedna osoba šalje jednom, a relay prosljeđuje svim gledateljima, ne čitajući ništa. To vrijedi za dijeljenje zaslona i kamere: do 18 kamera istodobno, svaka s najviše 2500 kbit/s slanja, i do 25 gledatelja po prijenosu. Podaci dodataka također rade, ali su zadano isključeni i imaju najniži prioritet."
           },
           {
+            "title": "Povijest chata u nekoliko sekundi",
+            "body": "Od mumpeer 0.4 i Mumcorda 0.11 korisnici Mumcorda stariju povijest chata dohvaćaju preko releja, jedni od drugih ili od bota povijesti: 500 poruka po stranici umjesto nekoliko kilobajta u sekundi preko Mumble poslužitelja. Jedan bot povijesti može posluživati mnogo ljudi istodobno."
+          },
+          {
             "title": "Ti odlučuješ što je dopušteno",
-            "body": "U odjeljku `[uses]` uključuješ ili isključuješ slike, datoteke, dijeljenje zaslona, kameru i podatke dodataka jedno po jedno. Uz to postoje ograničenja za propusnost, sesije i prijenose."
+            "body": "U odjeljku `[uses]` slike, datoteke, dijeljenje zaslona, kameru, povijest chata i podatke dodataka uključujete i isključujete jedno po jedno. Postoje i ograničenja za propusnost, sesije i emitiranja."
           }
         ],
         "listTitle": "Što operator može vidjeti",
@@ -4509,7 +4645,7 @@
     "outroBody": "Mumcord i službeni klijent govore isti protokol. Tvoj poslužitelj ostaje kakav jest, a relay je neobavezan: zajednica koja pokreće mumpeer s relay botom dobiva datoteke, više gledatelja i skrivene IP adrese povrh toga.",
     "download": "Preuzmi Mumcord",
     "relay": "Postavi mumpeer",
-    "asOf": "Od Mumcorda 0.9, mumpeera 0.3 i Mumblea 1.5.",
+    "asOf": "Stanje za Mumcord 0.11.0, mumpeer 0.4 i Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4556,17 +4692,22 @@
           {
             "id": "listen-to-a-channel-s-voice-without-join",
             "feature": "Slušanje glasa kanala bez ulaska u njega",
-            "note": "Mumbleovi slušatelji kanala. Mumcord već prikazuje slušatelje, a s 0.11.0 i sam može slušati."
+            "note": "Mumble ima slušatelje kanala. Mumcord od verzije 0.11.0, s glasnoćom po kanalu koja se može smanjiti dok govori vaš kanal."
           },
           {
             "id": "recording-conversations",
             "feature": "Snimanje razgovora",
-            "note": "Mumble ima ugrađeni višekanalni snimač. Mumcord dobiva snimanje s 0.11.0."
+            "note": "Mumble ima ugrađen višekanalni snimač. Mumcord od verzije 0.11.0, kao jedna datoteka ili jedna datoteka po osobi, samo na vašem računalu."
           },
           {
             "id": "always-transmit",
             "feature": "Uvijek odašiljanje",
             "note": "Mumbleov način „Continuous”, u Mumcordu od verzije 0.10.0 zvan „Uvijek uključeno”."
+          },
+          {
+            "id": "keep-other-applications-out-of-the-mic",
+            "feature": "Zvuk drugih aplikacija izvan mikrofona",
+            "note": "Glazba, videozapisi i igre na vašem računalu ne dopiru do drugih, čak ni bez slušalica. Od verzije 0.11.0, beta."
           }
         ]
       },
@@ -4607,7 +4748,7 @@
           {
             "id": "chat-history-from-before-you-joined",
             "feature": "Povijest chata od prije tvog dolaska",
-            "note": "Mumcord korisnici prenose do 7 dana povijesti kanala. Potpuna povijest za one koji su bili odsutni traži Mumbotov bot za povijest, odvojen od relaya."
+            "note": "Korisnici Mumcorda i bot povijesti Mumbota prosljeđuju povijest kanala, od verzije 0.11.0 bez ograničenja od 7 dana i s pretraživanjem. Izravnom vezom ili preko releja stiže za nekoliko sekundi umjesto minuta."
           },
           {
             "id": "private-conversations-kept-across-sessio",
@@ -4617,7 +4758,12 @@
           {
             "id": "text-to-speech-for-messages",
             "feature": "Pretvaranje poruka u govor",
-            "note": "Mumcord dobiva pretvaranje teksta u govor s 0.11.0."
+            "note": "Mumcord od verzije 0.11.0, s govornim modulom vašeg sustava, bez usluge u oblaku, uključujući događaje."
+          },
+          {
+            "id": "edit-and-delete-your-own-messages",
+            "feature": "Uređivanje i brisanje vlastitih poruka",
+            "note": "Od verzije 0.11.0, 24 sata. Osobe koje su bile offline novu verziju vide kasnije. Službeni klijenti vide samo prvu verziju."
           }
         ]
       },
@@ -4699,7 +4845,7 @@
           {
             "id": "positional-audio-in-games",
             "feature": "Pozicijski zvuk u igrama",
-            "note": "Mumcord koristi Mumble Link i Mumbleove službene dodatke za igre (beta)."
+            "note": "Mumcord koristi Mumble Link i službene dodatke za igre Mumblea (beta), od verzije 0.11.0 s kartom položaja i prečacima."
           },
           {
             "id": "in-game-overlay",
@@ -4709,7 +4855,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble dodaci",
-            "note": "Nativni dodaci, uglavnom za pozicijski zvuk u igrama. Mumcord koristi Mumbleove službene dodatke za igre (beta)."
+            "note": "Izvorni dodaci bez sandboxa. Mumcord ih učitava od verzije 0.11.0 (beta), svaki tek nakon vašeg pristanka i s prekidačem za svako pravo."
           },
           {
             "id": "mumcord-plugins",
@@ -4725,6 +4871,11 @@
             "id": "large-plugin-game-data",
             "feature": "Veliki podaci igara iz dodataka",
             "note": "Bez relaya samo male poruke preko Mumble poslužitelja; s njim do 64 KB po poruci, end-to-end šifrirano."
+          },
+          {
+            "id": "control-from-scripts",
+            "feature": "Upravljanje iz skripti (naredbeni redak, D-Bus)",
+            "note": "Na primjer push-to-talk sa Stream Decka. Mumcord od verzije 0.11.0, s naredbama službenog klijenta, samo lokalno."
           }
         ]
       },
@@ -4757,6 +4908,21 @@
             "id": "access-tokens-per-server",
             "feature": "Pristupni tokeni po poslužitelju",
             "note": "Mumcord ih čuva u sigurnoj pohrani tvog sustava, od verzije 0.10.0."
+          },
+          {
+            "id": "ban-by-certificate-or-ip-address-alone",
+            "feature": "Zabrana samo certifikata ili samo IP adrese",
+            "note": "Zahtijeva Mumble 1.6 i radi samo na poslužiteljima s Mumble 1.6. Mumcord od verzije 0.11.0."
+          },
+          {
+            "id": "server-defined-actions-in-the-menus",
+            "feature": "Radnje koje definiraju poslužitelji i botovi, u izbornicima",
+            "note": "Mumcord ih prikazuje pod „Radnje poslužitelja“ od verzije 0.11.0."
+          },
+          {
+            "id": "notice-about-outdated-mumbot-and-mumpeer",
+            "feature": "Obavijest o zastarjelom Mumbotu i mumpeeru",
+            "note": "Samo za administratore poslužitelja, od verzije 0.11.0."
           }
         ]
       },
@@ -4789,8 +4955,8 @@
           },
           {
             "id": "works-with-any-standard-mumble-server",
-            "feature": "Radi s bilo kojim standardnim Mumble poslužiteljem",
-            "note": "Mumcord i službeni Mumble korisnici zajedno pričaju i chatuju."
+            "feature": "Radi sa svakim standardnim Mumble poslužiteljem",
+            "note": "Korisnici Mumcorda i službenog Mumblea zajedno govore i chataju. Mumcord već radi i na poslužiteljima Mumble 1.6."
           }
         ]
       }

@@ -405,10 +405,10 @@ export const en: Dict = {
     brewBody: "A cask on the Mac, a formula with the AppImage on Linux that brings everything it needs, GStreamer for YouTube, Twitch and H.264 included. Updates come with brew upgrade or through the app's own auto-update.",
     reqTitle: "System requirements",
     req: {
-      windows: ["Windows 10 or 11, 64-bit", "WebView2: built into Windows 11, the installer fetches it on Windows 10"],
+      windows: ["Windows 10 or 11, 64-bit, a processor with SSE4.2 (Intel Core i, AMD from Bulldozer)", "WebView2: built into Windows 11, the installer fetches it on Windows 10"],
       macos: ["A native build each for Apple Silicon and Intel", "Signed and notarized by Apple"],
-      linux: ["x86_64 or ARM64, X11 and Wayland", "WebKitGTK 4.1 and a Secret Service keyring (GNOME Keyring, KWallet)"],
-      freebsd: ["FreeBSD 15.x, amd64, X11", "Intel graphics need drm-66-kmod, real-time audio needs the realtime group"],
+      linux: ["x86_64 with SSE4.2 or ARM64, X11 and Wayland", "WebKitGTK 4.1 and a Secret Service keyring (GNOME Keyring, KWallet)"],
+      freebsd: ["FreeBSD 15.x, amd64 with SSE4.2, X11", "Intel graphics need drm-66-kmod, real-time audio needs the realtime group"],
     },
     verifyTitle: "Check what you download",
     verify: {
