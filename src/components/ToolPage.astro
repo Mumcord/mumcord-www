@@ -5,6 +5,7 @@ import CopyButton from "./CopyButton.astro";
 import mumpeerIcon from "../assets/tools/mumpeer.png";
 import mumquizIcon from "../assets/tools/mumquiz.png";
 import PeopleList from "./PeopleList.astro";
+import RepoChangelog from "./RepoChangelog.astro";
 import { highlight, langOf } from "../lib/highlight";
 import { dicts, type Lang } from "../i18n";
 import { getRepoContributors } from "../lib/contributors";
@@ -101,6 +102,8 @@ import Arrow from "./Arrow.astro";
     <p class="rp-section-body" data-reveal set:html={md(p.startNote)} />
     {p.credit && <p class="tool-credit" data-reveal>{p.credit}</p>}
   </section>
+
+  {tool === "mumpeer" && <RepoChangelog lang={lang} repo={TOOL_REPO[tool]} name="mumpeer" />}
 
   {
     people.length > 0 && (
