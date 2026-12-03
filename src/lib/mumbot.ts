@@ -1,9 +1,7 @@
 // Mumbot, the bots for Mumble servers in their own repo. Content of the Mumbot page, following
-// the Mumbot README, its specs/roadmap.md and the open issues (Epic 2); the release comes from
-// the GitHub API at build time like Mumcord's.
+// the Mumbot README; the release comes from the GitHub API at build time like Mumcord's.
 import { localized } from "../i18n";
 import { bundles } from "../i18n/locales";
-import type { Status } from "./roadmap";
 import { atLeast, MUMBOT_MODULES_FROM } from "./compose";
 import { isCandidate } from "./release";
 
@@ -105,24 +103,12 @@ export async function getMumbotVersion(): Promise<string> {
   return (await getMumbotRelease())?.version ?? "0.1.0";
 }
 
-export interface BotEpic {
-  id: string;
-  tag: string;
-  title: string;
-  status: Status;
-  version?: string;
-  summary: string;
-  items: string[];
-  /** Items already built on main (indexes into items), ticked off on the page. */
-  done?: number[];
-}
-
 export interface MumbotPage {
   title: string;
   description: string;
   label: string;
   intro: string;
-  toc: { bots: string; download: string; roadmap: string };
+  toc: { bots: string; download: string };
   botsTitle: string;
   botsBody: string;
   webhook: { title: string; body: string; points: string[] };
@@ -141,10 +127,6 @@ export interface MumbotPage {
   prerelease: string;
   copy: string;
   copied: string;
-  roadmapTitle: string;
-  roadmapBody: string;
-  status: Record<Status, string>;
-  epics: BotEpic[];
   ideaTitle: string;
   ideaBody: string;
   idea: string;
@@ -193,7 +175,7 @@ const source: Record<"de" | "en", MumbotPage> = {
     label: "Bots für Mumble",
     intro:
       "Mumbot meldet sich wie ein Mensch mit eigenem Zertifikat an. Deshalb läuft er auf jedem normalen Mumble-Server, ohne Plugin und ohne Änderung an der Serverkonfiguration. Aus der Familie von Mumcord, Open Source unter AGPL-3.0.",
-    toc: { bots: "Die Bots", download: "Download", roadmap: "Roadmap" },
+    toc: { bots: "Die Bots", download: "Download" },
     botsTitle: "Ein Bot, fünf Module",
     botsBody: "Mumbot ist ein Programm aus Modulen, für Linux, Windows, macOS und als Docker-Image. Wähle die Module, die du brauchst: Sie laufen zusammen als ein Bot mit einer Verbindung. Der Test-Bot steckt in einem eigenen Build.",
     webhook: {
@@ -265,123 +247,6 @@ const source: Record<"de" | "en", MumbotPage> = {
     prerelease: "Vorabversion",
     copy: "Kopieren",
     copied: "Kopiert",
-    roadmapTitle: "Roadmap",
-    roadmapBody: "Mumbot wird wie Mumcord in Epics gebaut. Epic 2 ist ein Vorschlag aus den offenen Issues und wird noch genau geplant.",
-    status: { done: "fertig", now: "in Arbeit", planned: "als Nächstes", later: "später" },
-    epics: [
-      {
-        id: "epic-0",
-        tag: "Epic 0",
-        title: "Test-Bot",
-        status: "done",
-        version: "0.1.0",
-        summary: "Der geskriptete Bot aus Mumcords Tests, jetzt als eigenes Programm.",
-        items: [
-          "Chat, Status, Rechte und Moderation, Warten auf Bedingungen und ein Skript-Modus",
-          "Sprache abspielen, aufnehmen und Pegel prüfen, mit Opus wie in Mumcord",
-          "Lasttest mit bis zu 1000 Nutzern auf einem lokalen Testserver",
-        ],
-      },
-      {
-        id: "epic-1",
-        tag: "Epic 1",
-        title: "Webhook-Bot",
-        status: "done",
-        version: "0.1.0",
-        summary: "Nachrichten von außen in einen Mumble-Kanal.",
-        items: [
-          "HTTP-API mit API-Schlüsseln und erlaubten Kanälen pro Schlüssel",
-          "Markdown, Kanal-Passwörter, Wiederverbinden und Rate-Limit",
-          "Programme für Linux, Windows und macOS und ein Docker-Image",
-          "Seit 0.1.1: Docker-Compose-Beispiele und eine Doku zu Konfiguration, Kommandozeile, HTTP-API und Sicherheit",
-        ],
-      },
-      {
-        id: "epic-2",
-        tag: "Epic 2",
-        title: "Module, Musik und Verlauf",
-        status: "done",
-        version: "0.2.0",
-        summary: "Aus einem Bot wird ein Baukasten.",
-        items: [
-          "Module: per Konfiguration oder Kommandozeile wählen, welche Bots laufen, in einem Programm und einem Image",
-          "Musik-Bot: MP3s oder Links per HTTP schicken, der Bot spielt sie mit Warteschlange im Sprachkanal",
-          "Verlaufs-Bot: speichert den Chat der Kanäle, die er sehen darf, und gibt ihn an Mumcord-Nutzer weiter, die offline waren. Private Nachrichten nie",
-          "Nachrichtenkarten: Der Webhook schickt Alarme mit Titel, Statusfarbe, Graph und Link, die Mumcord als Karte zeigt",
-          "Bitrate für Sprache und Musik einstellbar, nie über dem Limit des Servers",
-          "Peer-Modul: meldet die Nutzer des Servers bei einem mumpeer-Relay an und teilt Mumcord mit, dass es das Relay gibt",
-        ],
-        done: [0, 1, 2, 3, 4, 5],
-      },
-      {
-        id: "0.2.1",
-        tag: "0.2.1",
-        title: "Relay sicherer",
-        status: "now",
-        version: "0.2.1",
-        summary: "Nach einer Sicherheitsprüfung des Relays: wer Tokens bekommt, wie lange und wie viele.",
-        items: [
-          "Relay-Tokens nur für registrierte Nutzer, auf Wunsch auch für Gäste",
-          "Wer den Server verlässt, verliert den Relay-Zugang, und zwar erst mit seiner letzten Sitzung",
-          "Limits pro Zertifikat für Token-Anfragen und offene Verbindungen",
-          "Sicherere Konfiguration: kein unverschlüsseltes HTTP zu einem Relay auf einem anderen Rechner, Secrets streng geprüft",
-        ],
-      },
-      {
-        id: "0.3.0",
-        tag: "0.3.0",
-        title: "Plugins",
-        status: "now",
-        version: "0.3.0",
-        summary: "Bereit für Mumcord-Plugins.",
-        items: [
-          "Ein Plugins-Modul kündigt Mumcord-Clients bis zu 8 Plugins an, die die Community nutzt",
-          "Die Liste wird beim Start geprüft, eine geänderte nach einem Neustart erneut angekündigt",
-        ],
-      },
-      {
-        id: "0.4.0",
-        tag: "0.4.0",
-        title: "Der Bot stellt sich vor",
-        status: "now",
-        version: "0.4.0",
-        summary: "Mumcord erkennt, dass ein Bot kein Mensch ist.",
-        items: [
-          "Jedes Modul beantwortet Mumcords Hallo: dass es ein Bot ist, welcher und welche Module laufen",
-          "Nur an diesen Client, höchstens alle 10 Sekunden",
-        ],
-      },
-      {
-        id: "0.5.0",
-        tag: "0.5.0",
-        title: "Kameras und Gruppen",
-        status: "now",
-        version: "0.5.0",
-        summary: "Der Relay-Bot kann jetzt Kameras, Plugin-Daten und Gruppen.",
-        items: [
-          "Kameras über das Relay, standardmäßig bis zu 9 pro Kanal; Bildschirm und Kamera laufen zusammen",
-          "Plugin-Daten für Mumcord-Plugins, bis zu 8 Sender pro Kanal",
-          "Relay-Tokens nur für Mitglieder bestimmter Mumble-Gruppen",
-          "Der Chatverlauf gesperrter Kanäle geht nur noch an Leute, die drin sind",
-          "Der Bot setzt sein Avatar-Bild aus einer https-Adresse oder aus base64",
-          "Mumble und Mumcord zeigen „Mumbot 0.x.y“ als Client, Musik-Bots erscheinen in ihrem Kanal",
-        ],
-      },
-      {
-        id: "later",
-        tag: "Danach",
-        title: "Ideen",
-        status: "later",
-        summary: "Noch nicht geplant, aber vorgemerkt.",
-        items: [
-          "Ein Bot, der Chat liest und auf Befehle antwortet",
-          "Sprachausgabe oder Warntöne im Kanal",
-          "Ein Bot für mehrere Server oder mit mehreren Identitäten",
-          "Flüstern und private Nachrichten, Schlüssel ohne Neustart tauschen, eingebautes TLS",
-          "Das Zertifikat des Servers beim ersten Kontakt merken und Änderungen ablehnen",
-        ],
-      },
-    ],
     ideaTitle: "Idee für einen Bot?",
     ideaBody: "Wünsche landen in den Issues von Mumbot auf GitHub.",
     idea: "Idee vorschlagen",
@@ -395,7 +260,7 @@ const source: Record<"de" | "en", MumbotPage> = {
     label: "Bots for Mumble",
     intro:
       "Mumbot logs in like a person, with its own certificate. That's why it runs on any standard Mumble server, with no plugin and no change to the server config. From the Mumcord family, open source under AGPL-3.0.",
-    toc: { bots: "The bots", download: "Download", roadmap: "Roadmap" },
+    toc: { bots: "The bots", download: "Download" },
     botsTitle: "One bot, five modules",
     botsBody: "Mumbot is one program built from modules, for Linux, Windows, macOS and as a Docker image. Pick the modules you need: they run together as one bot with one connection. The test bot lives in a build of its own.",
     webhook: {
@@ -467,123 +332,6 @@ const source: Record<"de" | "en", MumbotPage> = {
     prerelease: "Pre-release",
     copy: "Copy",
     copied: "Copied",
-    roadmapTitle: "Roadmap",
-    roadmapBody: "Like Mumcord, Mumbot is built in epics. Epic 2 is a proposal from the open issues and still gets planned in detail.",
-    status: { done: "done", now: "in progress", planned: "up next", later: "later" },
-    epics: [
-      {
-        id: "epic-0",
-        tag: "Epic 0",
-        title: "Test bot",
-        status: "done",
-        version: "0.1.0",
-        summary: "The scripted bot from Mumcord's tests, now a program of its own.",
-        items: [
-          "Chat, state, permissions and moderation, waiting for conditions and a script mode",
-          "Play, record and check the level of voice, with Opus as in Mumcord",
-          "Load test with up to 1000 users on a local test server",
-        ],
-      },
-      {
-        id: "epic-1",
-        tag: "Epic 1",
-        title: "Webhook bot",
-        status: "done",
-        version: "0.1.0",
-        summary: "Messages from outside into a Mumble channel.",
-        items: [
-          "HTTP API with API keys and allowed channels per key",
-          "Markdown, channel passwords, reconnects and a rate limit",
-          "Programs for Linux, Windows and macOS and a Docker image",
-          "Since 0.1.1: Docker Compose examples and docs for the config, command line, HTTP API and security",
-        ],
-      },
-      {
-        id: "epic-2",
-        tag: "Epic 2",
-        title: "Modules, music and history",
-        status: "done",
-        version: "0.2.0",
-        summary: "One bot becomes a toolkit.",
-        items: [
-          "Modules: pick which bots run in the config or on the command line, in one program and one image",
-          "Music bot: send MP3s or links over HTTP, and the bot plays them in the voice channel with a queue",
-          "History bot: keeps the chat of the channels it may see and hands it to Mumcord users who were offline. Never private messages",
-          "Message cards: the webhook sends alerts with a title, status colour, graph and link that Mumcord shows as a card",
-          "Adjustable bitrate for speech and music, never above the server's limit",
-          "Peer module: registers the server's users with a mumpeer relay and tells Mumcord the relay exists",
-        ],
-        done: [0, 1, 2, 3, 4, 5],
-      },
-      {
-        id: "0.2.1",
-        tag: "0.2.1",
-        title: "A safer relay",
-        status: "now",
-        version: "0.2.1",
-        summary: "After a security review of the relay: who gets tokens, for how long and how many.",
-        items: [
-          "Relay tokens for registered users only, guests too if you like",
-          "Leaving the server ends relay access, but only with the last session",
-          "Per-certificate limits for token requests and open connections",
-          "Safer config: no plain HTTP to a relay on another machine, secrets checked strictly",
-        ],
-      },
-      {
-        id: "0.3.0",
-        tag: "0.3.0",
-        title: "Plugins",
-        status: "now",
-        version: "0.3.0",
-        summary: "Ready for Mumcord plugins.",
-        items: [
-          "A plugins module announces up to 8 plugins the community uses to Mumcord clients",
-          "The list is checked at start, and a changed list is announced again after a restart",
-        ],
-      },
-      {
-        id: "0.4.0",
-        tag: "0.4.0",
-        title: "The bot says hello",
-        status: "now",
-        version: "0.4.0",
-        summary: "Mumcord can tell a bot from a person.",
-        items: [
-          "Every module answers a Mumcord client's hello: that it is a bot, which one and which modules it runs",
-          "Only to that client, at most once every 10 seconds",
-        ],
-      },
-      {
-        id: "0.5.0",
-        tag: "0.5.0",
-        title: "Cameras and groups",
-        status: "now",
-        version: "0.5.0",
-        summary: "The relay bot now handles cameras, plugin data and groups.",
-        items: [
-          "Cameras through the relay, up to 9 per channel by default; screen and camera run together",
-          "Plugin data for Mumcord plugins, up to 8 senders per channel",
-          "Relay tokens only for members of chosen Mumble groups",
-          "The chat history of locked channels only goes to people inside them",
-          "The bot sets its avatar from an https URL or base64",
-          "Mumble and Mumcord show “Mumbot 0.x.y” as the client, music bots appear in their channel",
-        ],
-      },
-      {
-        id: "later",
-        tag: "Beyond",
-        title: "Ideas",
-        status: "later",
-        summary: "Not planned yet, but noted.",
-        items: [
-          "A bot that reads chat and answers commands",
-          "Text-to-speech or alert sounds in a channel",
-          "One bot for several servers or with several identities",
-          "Whispers and private messages, swapping keys without a restart, built-in TLS",
-          "Remember the server's certificate on first contact and refuse a changed one",
-        ],
-      },
-    ],
     ideaTitle: "An idea for a bot?",
     ideaBody: "Wishes go into Mumbot's issues on GitHub.",
     idea: "Suggest an idea",
@@ -593,22 +341,9 @@ const source: Record<"de" | "en", MumbotPage> = {
 };
 
 /** The words of the Mumbot page in one extra language (see i18n/bundle.ts). */
-export type MumbotText = Omit<MumbotPage, "epics" | "platforms"> & {
-  epics: { id: string; tag?: string; title: string; summary: string; items: string[] }[];
-};
+export type MumbotText = Omit<MumbotPage, "platforms">;
 
-// Words from the translation; ids, tags, statuses and versions from English.
-const mergeMumbot = (en: MumbotPage, tr: MumbotText | undefined): MumbotPage => {
-  if (!tr) return en;
-  const { epics: _epics, ...words } = tr;
-  return {
-    ...en,
-    ...words,
-    epics: en.epics.map((e) => {
-      const te = tr.epics.find((x) => x.id === e.id);
-      return te ? { ...e, tag: te.tag ?? e.tag, title: te.title, summary: te.summary, items: te.items } : e;
-    }),
-  };
-};
+// Words from the translation over English.
+const mergeMumbot = (en: MumbotPage, tr: MumbotText | undefined): MumbotPage => (tr ? { ...en, ...tr } : en);
 
 export const mumbotPage = localized(source, (l) => mergeMumbot(source.en, bundles[l]?.mumbot));
