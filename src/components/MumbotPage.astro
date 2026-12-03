@@ -35,7 +35,6 @@ const botChangelog = await getRepoChangelog(MUMBOT_REPO);
 const people = await getRepoContributors("Mumcord/mumbot");
 const version = release?.version ?? "latest";
 // A stage counts as done once the release of its version is out.
-const stages = p.epics.map((s) => (s.version && release && atLeast(release.version, s.version) ? { ...s, status: "done" as const } : s));
 const platforms: BotPlatform[] = ["linux", "linuxArm", "windows", "macos"];
 const glyph = (k: BotPlatform) => PLATFORM_GLYPHS[k === "linuxArm" ? "linux" : k];
 // `code` in the texts becomes <code>; everything else is escaped.
@@ -70,7 +69,6 @@ import Arrow from "./Arrow.astro";
     <nav class="fp-toc" aria-label={p.title} data-reveal>
       <a href="#bots">{p.toc.bots}</a>
       <a href="#download">{p.toc.download}</a>
-      <a href="#roadmap">{p.toc.roadmap}</a>
       {botChangelog.length > 0 && <a href="#changelog">{repoChangelogText(lang).title}</a>}
     </nav>
   </header>
@@ -156,41 +154,6 @@ import Arrow from "./Arrow.astro";
         <a class="text-link" href={release.checksums.url} rel="noopener">{p.checksums} (SHA256SUMS)<Arrow /></a>
       </p>
     )}
-  </section>
-
-  <section class="rp-section" id="roadmap" aria-labelledby="mb-roadmap-h">
-    <h2 id="mb-roadmap-h" data-reveal>{p.roadmapTitle}</h2>
-    <p class="rp-section-body" data-reveal>{p.roadmapBody}</p>
-    <ol class="rp-stages">
-      {
-        stages.map((s) => (
-          <li class="rp-stage" id={`mumbot-${s.id}`} data-status={s.status} data-reveal>
-            <div class="rp-side">
-              <p class="tl-tag">{s.tag}</p>
-              <p class="rp-status">
-                <span class="rp-dot" aria-hidden="true" />
-                {p.status[s.status]}
-                {s.version && <span class="rp-version">v{s.version}</span>}
-              </p>
-            </div>
-            <div class="rp-main">
-              <h3>
-                <a href={`#mumbot-${s.id}`}>{s.title}</a>
-              </h3>
-              <p class="rp-summary">{s.summary}</p>
-              <ul>
-                {s.items.map((i, j) => (
-                  <li class:list={[{ "is-done": s.done?.includes(j) }]}>
-                    {s.done?.includes(j) && <span class="sr-only">{p.status.done}: </span>}
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))
-      }
-    </ol>
   </section>
 
   <RepoChangelog lang={lang} repo={MUMBOT_REPO} name="Mumbot" />
