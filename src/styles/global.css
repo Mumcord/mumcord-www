@@ -8866,3 +8866,72 @@ th.cmp-ours {
   font-size: 0.75rem;
   overflow-wrap: anywhere;
 }
+
+/* ── 2026 redesign: the home page's look on every page ─────────────────────── */
+:root {
+  --radius: 28px;
+}
+body {
+  background:
+    radial-gradient(1200px 640px at 80% -160px, rgb(58 42 166 / 0.7), transparent 65%) no-repeat,
+    var(--bg);
+}
+/* Page titles and section titles: Archivo, expanded, black, in capitals. */
+.h2,
+main h1,
+main h2:not(.dl-title) {
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+.h2 {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  max-width: 18ch;
+}
+.rp-section > h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+}
+/* The small line above a title is a peach tag, not a monospace eyebrow. */
+.label {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: #2a1406;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+}
+.label::after {
+  display: none;
+}
+/* Buttons: solid peach instead of the peach-to-pink gradient. */
+.btn {
+  font-weight: 700;
+}
+.btn-primary,
+.btn-glow,
+.btn-small.btn-glow:hover {
+  background: var(--peach);
+  color: #2a1406;
+}
+/* The changelog's group labels stay small monospace capitals. */
+main .cl-group h2 {
+  font-family: var(--font-mono);
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+@media (max-width: 600px) {
+  .h2,
+  main h1,
+  main h2:not(.dl-title) {
+    font-stretch: 108%;
+  }
+}

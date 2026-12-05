@@ -57,7 +57,7 @@ const tools = [
       <h1 id="hp-title">{h.hero.title}</h1>
       <p class="hp-lead">{h.hero.lead}</p>
       <div class="hp-cta">
-        <a class="hp-btn hp-btn-main" href={routes.download[lang]}>
+        <a class="hp-btn hp-btn-main" href={routes.download[lang]} data-aaron-hero-target>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"></path></svg>
           {h.hero.download}
         </a>
@@ -65,14 +65,16 @@ const tools = [
       </div>
       {meta && <p class="hp-meta">{meta}</p>}
     </div>
-    <div class="hp-stage" data-aaron-hero-target>
+    <div class="hp-stage">
       <div class="hp-monitor">
         <Picture src={shot("main-dark")} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 620px, 92vw" alt={h.hero.shotAlt} loading="eager" fetchpriority="high" />
       </div>
       <ul class="hp-chips" aria-label={h.hero.title}>
         {h.hero.chips.map((c, i) => <li class={`hp-chip hp-chip-${i + 1}`}>{c}</li>)}
       </ul>
-      <Aaron id="home" role="hero" class="hp-aaron" />
+      <Aaron id="home" role="hero" class="hp-aaron">
+        <span class="aaron-say" aria-hidden="true"><b>Aaron</b> {t.hero.talking}<span class="aaron-bars"><i></i><i></i><i></i><i></i></span></span>
+      </Aaron>
     </div>
   </div>
 </section>
@@ -246,7 +248,7 @@ const tools = [
       <h2 id="hp-final">{h.final.title}</h2>
       <p>{h.final.body}</p>
       <div class="hp-cta">
-        <a class="hp-btn hp-btn-peach" href={routes.download[lang]}>{h.hero.download}</a>
+        <a class="hp-btn hp-btn-peach" href={routes.download[lang]} data-aaron-target>{h.hero.download}</a>
         <a class="hp-btn hp-btn-ghost" href={REPO_URL} rel="noopener">{h.final.source}</a>
       </div>
       <Aaron id="final" role="download" class="hp-aaron-final" />
