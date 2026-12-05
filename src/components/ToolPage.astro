@@ -28,35 +28,68 @@ const icon = { mumpeer: mumpeerIcon, mumquiz: mumquizIcon }[tool];
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 import Arrow from "./Arrow.astro";
+import { Picture } from "astro:assets";
+import relayShot from "../assets/shots/relay-settings-privacy-dark.png";
+import { featuresPage } from "../lib/features";
+import "../styles/pages/server-tools.css";
+// mumpeer gets the relay setting in Mumcord as its hero picture; mumquiz has no fitting
+// screenshot, so its icon sits large in a gradient well.
+const heroShot = tool === "mumpeer" ? relayShot : undefined;
+const heroAlt = heroShot
+  ? (featuresPage[lang].groups.flatMap((x) => x.features).find((f) => f.shot === "relay-settings-privacy-dark")?.alt ?? p.title)
+  : "";
 ---
 
-<article class="wrap mumbot-page">
-  <header class="rp-head mb-head">
-    <Image class="tool-hero-icon" src={icon} alt="" width={96} height={96} loading="eager" data-reveal />
-    <p class="label" data-reveal>{t.label}</p>
-    <h1 class="h2" data-reveal>{p.title}</h1>
-    <p class="body" data-reveal>{p.lead}</p>
-    <p class="mb-release" data-reveal>
-      {
-        release ? (
-          <>
-            <span class="live-dot" aria-hidden="true" />
-            <a href={release.url} rel="noopener">
-              {t.release}: v{release.version}
-            </a>
-          </>
-        ) : (
-          <span>{t.noRelease}</span>
-        )
-      }
-    </p>
+<article class="st mumbot-page">
+  <header class="st-hero">
+    <div class="st-wrap st-hero-grid">
+      <div class="st-hero-text">
+        <p class="label" data-reveal>{t.label}</p>
+        <h1 data-reveal>{p.title}</h1>
+        <p class="st-lead" data-reveal>{p.lead}</p>
+        <p class="st-cta" data-reveal>
+          <a class="st-btn st-btn-peach" href="#start">{p.startTitle}</a>
+          <a class="st-btn st-btn-ghost" href={repo} rel="noopener">{t.source}</a>
+        </p>
+        <p class="st-meta" data-reveal>
+          {
+            release ? (
+              <>
+                <span class="live-dot" aria-hidden="true" />
+                <a href={release.url} rel="noopener">
+                  {t.release}: v{release.version}
+                </a>
+              </>
+            ) : (
+              <span>{t.noRelease}</span>
+            )
+          }
+        </p>
+      </div>
+      <div class="st-stage" data-reveal>
+        {
+          heroShot ? (
+            <>
+              <div class="st-well st-t1">
+                <Picture src={heroShot} formats={["avif", "webp"]} widths={[560, 900, 1200]} sizes="(min-width: 900px) 640px, 92vw" alt={heroAlt} loading="eager" />
+              </div>
+              <Image class="st-stage-icon" src={icon} alt="" width={96} height={96} loading="eager" />
+            </>
+          ) : (
+            <div class="st-well st-well-icon st-t2">
+              <Image src={icon} alt="" width={220} height={220} loading="eager" />
+            </div>
+          )
+        }
+      </div>
+    </div>
   </header>
 
-  <section class="rp-section" aria-label={p.title}>
-    <div class="tool-features">
+  <section class="st-band st-band-peach" aria-label={p.title}>
+    <div class="st-wrap st-cols">
       {
         p.features.map((f) => (
-          <section class="mb-bot" data-reveal>
+          <section data-reveal>
             <h2>{f.title}</h2>
             <p set:html={md(f.body)} />
           </section>
@@ -65,11 +98,13 @@ import Arrow from "./Arrow.astro";
     </div>
   </section>
 
-  <section class="rp-section" aria-labelledby="tool-list-h">
-    <h2 id="tool-list-h" data-reveal>{p.listTitle}</h2>
+  <section class="st-wrap st-sec" aria-labelledby="tool-list-h">
+    <div class="st-head st-head-wide">
+      <h2 id="tool-list-h" data-reveal>{p.listTitle}</h2>
+    </div>
     {
       terms ? (
-        <dl class="tool-terms" data-reveal>
+        <dl class="st-table" data-reveal>
           {p.list.map((x, i) => (
             <div>
               <dt>
@@ -80,7 +115,7 @@ import Arrow from "./Arrow.astro";
           ))}
         </dl>
       ) : (
-        <ul class="tool-list" data-reveal>
+        <ul class="st-table st-table-list" data-reveal>
           {p.list.map((x) => (
             <li>{x}</li>
           ))}
@@ -89,36 +124,44 @@ import Arrow from "./Arrow.astro";
     }
   </section>
 
-  <section class="rp-section" id="start" aria-labelledby="tool-start-h">
-    <h2 id="tool-start-h" data-reveal>{p.startTitle}</h2>
-    <p class="rp-section-body" data-reveal set:html={md(p.startBody)} />
-    <figure class="code" data-reveal>
-      <figcaption>
-        <span>{file}</span>
-        <CopyButton label={t.copy} copied={t.copied} class="is-quiet" />
-      </figcaption>
-      <pre><code set:html={highlight(code, langOf(file))} /></pre>
-    </figure>
-    <p class="rp-section-body" data-reveal set:html={md(p.startNote)} />
-    {p.credit && <p class="tool-credit" data-reveal>{p.credit}</p>}
+  <section class="st-wrap st-sec st-sec-tight" id="start" aria-labelledby="tool-start-h">
+    <div class="st-head">
+      <h2 id="tool-start-h" data-reveal>{p.startTitle}</h2>
+      <p data-reveal set:html={md(p.startBody)} />
+    </div>
+    <div class="st-panel st-start" data-reveal>
+      <figure class="code">
+        <figcaption>
+          <span>{file}</span>
+          <CopyButton label={t.copy} copied={t.copied} class="is-quiet" />
+        </figcaption>
+        <pre><code set:html={highlight(code, langOf(file))} /></pre>
+      </figure>
+      <p set:html={md(p.startNote)} />
+      {p.credit && <p class="st-credit">{p.credit}</p>}
+    </div>
   </section>
 
   {tool === "mumpeer" && <RepoChangelog lang={lang} repo={TOOL_REPO[tool]} name="mumpeer" />}
 
   {
     people.length > 0 && (
-      <section class="rp-section" id="contributors" aria-labelledby="tool-people-h">
-        <h2 id="tool-people-h" data-reveal>{dicts[lang].contributors.toolTitle}</h2>
+      <section class="st-wrap st-sec st-people" id="contributors" aria-labelledby="tool-people-h">
+        <div class="st-head st-head-wide">
+          <h2 id="tool-people-h" data-reveal>{dicts[lang].contributors.toolTitle}</h2>
+        </div>
         <PeopleList lang={lang} people={people} />
       </section>
     )
   }
 
-  <section class="fp-ask" data-reveal>
-    <p class="fp-actions">
-      <a class="btn btn-small" href={repo} rel="noopener">{t.source}</a>
-      <a class="text-link" href={`${repo}#readme`} rel="noopener">{t.readme}<Arrow /></a>
-      <a class="text-link" href={`${repo}/issues`} rel="noopener">{t.issues}<Arrow /></a>
-    </p>
-  </section>
+  <div class="st-wrap">
+    <section class="st-ask st-ask-only" aria-label={t.source} data-reveal>
+      <p class="st-actions">
+        <a class="st-btn st-btn-main" href={repo} rel="noopener">{t.source}</a>
+        <a class="text-link" href={`${repo}#readme`} rel="noopener">{t.readme}<Arrow /></a>
+        <a class="text-link" href={`${repo}/issues`} rel="noopener">{t.issues}<Arrow /></a>
+      </p>
+    </section>
+  </div>
 </article>

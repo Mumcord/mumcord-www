@@ -34,6 +34,7 @@ import {
   type PluginId,
 } from "../lib/plugins";
 import "../styles/plugins.css";
+import "../styles/pages/plugins.css";
 
 interface Props {
   lang: Lang;
@@ -85,7 +86,8 @@ import Arrow from "./Arrow.astro";
 
 <article class="plg">
 
-  <header class="wrap plg-hero">
+  <header class="plg-top">
+  <div class="plg-wrap plg-hero">
     <div class="plg-hero-text">
       <p class="plg-badge" data-reveal><span class="live-dot" aria-hidden="true"></span>{p.badge}</p>
       <h1 class="plg-title" data-reveal>{p.title}</h1>
@@ -96,7 +98,8 @@ import Arrow from "./Arrow.astro";
         <a class="btn btn-ghost" href="#develop">{p.ctaDev}</a>
       </p>
     </div>
-    <div class="plg-orbit" aria-hidden="true" data-reveal style={`--n:${PLUGIN_IDS.length}`}>
+    <div class="plg-well plg-hero-well" data-reveal>
+    <div class="plg-orbit" aria-hidden="true" style={`--n:${PLUGIN_IDS.length}`}>
       <div class="plg-ring plg-ring-1"></div>
       <div class="plg-ring plg-ring-2"></div>
       <div class="plg-core"><Image src={mumcordIcon} alt="" width={96} height={96} loading="eager" /></div>
@@ -108,9 +111,11 @@ import Arrow from "./Arrow.astro";
         ))
       }
     </div>
+    </div>
+  </div>
   </header>
 
-  <section class="wrap plg-section" id="plugins" aria-labelledby="plg-list-h">
+  <section class="plg-wrap plg-section" id="plugins" aria-labelledby="plg-list-h">
     <div class="plg-head">
       <h2 id="plg-list-h" class="h2" data-reveal>{p.listTitle}</h2>
       <p class="body" data-reveal>{p.listBody}</p>
@@ -118,11 +123,11 @@ import Arrow from "./Arrow.astro";
 
     <div class="plg-bento">
       {
-        PLUGIN_IDS.map((id) => {
+        PLUGIN_IDS.map((id, i) => {
           const x = p.plugins[id];
           const soon = PLUGIN_SOON[id];
           return (
-            <section class:list={["plg-card", `plg-card-${id}`, span[id] && `is-${span[id]}`, { "is-soon": soon }]} aria-labelledby={`plg-${id}`} data-reveal>
+            <section class:list={["plg-card", `plg-card-${id}`, `plg-tone-${(i % 3) + 1}`, span[id] && `is-${span[id]}`, { "is-soon": soon, "is-flip": i % 2 === 1 }]} aria-labelledby={`plg-${id}`} data-reveal>
               <div class="plg-card-text">
                 <div class="plg-card-head">
                   {icons[id] ? (
@@ -358,7 +363,7 @@ import Arrow from "./Arrow.astro";
     </p>
   </section>
 
-  <section class="wrap plg-section plg-gallery" id="screenshots" aria-labelledby="plg-gallery-h" data-mode="dark">
+  <section class="plg-wrap plg-section plg-gallery" id="screenshots" aria-labelledby="plg-gallery-h" data-mode="dark">
     <div class="plg-head plg-gallery-head">
       <div>
         <p class="label" data-reveal>{p.galleryLabel}</p>
@@ -393,7 +398,7 @@ import Arrow from "./Arrow.astro";
     </ul>
   </section>
 
-  <section class="wrap plg-section" aria-labelledby="plg-bridge-h">
+  <section class="plg-wrap plg-section" aria-labelledby="plg-bridge-h">
     <div class="plg-head">
       <h2 id="plg-bridge-h" class="h2" data-reveal>{p.bridgeTitle}</h2>
       <p class="body" data-reveal>{p.bridgeBody}</p>
@@ -434,7 +439,7 @@ import Arrow from "./Arrow.astro";
     <p class="plg-note" data-reveal>{p.bridgeNote}</p>
   </section>
 
-  <section class="wrap plg-section" aria-labelledby="plg-install-h">
+  <section class="plg-wrap plg-section" aria-labelledby="plg-install-h">
     <div class="plg-install">
       <div>
         <h2 id="plg-install-h" class="h2" data-reveal>{p.installTitle}</h2>
@@ -486,7 +491,8 @@ import Arrow from "./Arrow.astro";
     </div>
   </section>
 
-  <section class="wrap plg-section" aria-labelledby="plg-safe-h">
+  <section class="plg-safe-band" aria-labelledby="plg-safe-h">
+    <div class="plg-wrap">
     <div class="plg-head">
       <h2 id="plg-safe-h" class="h2" data-reveal>{p.safeTitle}</h2>
       <p class="body" data-reveal>{p.safeBody}</p>
@@ -504,10 +510,11 @@ import Arrow from "./Arrow.astro";
         ))
       }
     </div>
+    </div>
   </section>
 
   <section class="plg-dev" id="develop" aria-labelledby="plg-dev-h">
-    <div class="wrap">
+    <div class="plg-wrap">
       <div class="plg-dev-grid">
         <div>
           <p class="label" data-reveal>{p.devLabel}</p>
@@ -607,14 +614,14 @@ import Arrow from "./Arrow.astro";
 
   {
     people.length > 0 && (
-      <section class="wrap plg-section" aria-labelledby="plg-people-h">
+      <section class="plg-wrap plg-section" aria-labelledby="plg-people-h">
         <h2 id="plg-people-h" class="h2" data-reveal>{p.peopleTitle}</h2>
         <PeopleList lang={lang} people={people} />
       </section>
     )
   }
 
-  <section class="wrap plg-end" data-reveal>
+  <section class="plg-wrap plg-end" data-reveal>
     <h2 class="h2">{p.endTitle}</h2>
     <p class="body">{p.endBody}</p>
     <a class="btn btn-primary btn-glow" href={PLUGINS_REPO_URL} rel="noopener">{p.endRepo}</a>

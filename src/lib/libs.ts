@@ -65,7 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
   hwcodecRun: { file: "Terminal", code: `cargo run --example detect\ncargo run --release --example encode_decode` },
   protocolInstall: {
     file: "Cargo.toml",
-    code: `[dependencies]\nmumble-client-protocol = "0.3"\ntokio = { version = "1", features = ["full"] }`,
+    code: `[dependencies]\nmumble-client-protocol = "0.4"\ntokio = { version = "1", features = ["full"] }`,
   },
   protocolConnect: {
     file: "src/main.rs",
@@ -401,7 +401,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "kompatibilitaet",
             title: "Kompatibilität",
             blocks: [
-              { p: "Die Bibliothek spricht mit normalen, unveränderten Mumble-Servern und ist live gegen Mumble 1.5, 1.4 und 1.3 getestet. Was einen neueren Server braucht, etwa Kanälen zuhören oder Plugin-Daten, lehnt sie auf älteren mit einem Fehler ab. Seit 0.2 kennt sie auch, was das Mumble-1.6-Protokoll neu mitbringt. Das sind die Absage eines Servers, der gerade keine neuen Verbindungen annimmt, getrennte Bann-Angaben für Zertifikat und Adresse und die laufende Paketstatistik. Seit 0.3 empfängt sie die Menüeinträge, die ein Server festlegt (Context Actions), und löst sie aus." },
+              { p: "Die Bibliothek spricht mit normalen, unveränderten Mumble-Servern und ist live gegen Mumble 1.5, 1.4 und 1.3 getestet. Was einen neueren Server braucht, etwa Kanälen zuhören oder Plugin-Daten, lehnt sie auf älteren mit einem Fehler ab. Seit 0.2 kennt sie auch, was das Mumble-1.6-Protokoll neu mitbringt. Das sind die Absage eines Servers, der gerade keine neuen Verbindungen annimmt, getrennte Bann-Angaben für Zertifikat und Adresse und die laufende Paketstatistik. Seit 0.3 empfängt sie die Menüeinträge, die ein Server festlegt (Context Actions), und löst sie aus. Seit 0.4 markiert sie Sprache als Echtzeit-Verkehr (DSCP EF), wie der originale Mumble-Client. Router und WLAN schicken sie dann vor großen Downloads durch." },
             ],
           },
           {
@@ -660,7 +660,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "compatibility",
             title: "Compatibility",
             blocks: [
-              { p: "The library talks to standard, unmodified Mumble servers and is tested live against Mumble 1.5, 1.4 and 1.3. Features that need a newer server, such as channel listening or plugin data, are refused with an error on older ones. Since 0.2 it also handles what the Mumble 1.6 protocol added. That's the refusal from a server that isn't taking new connections, separate ban fields for certificate and address, and the rolling packet statistics. Since 0.3 it receives the menu entries a server defines (context actions) and triggers them." },
+              { p: "The library talks to standard, unmodified Mumble servers and is tested live against Mumble 1.5, 1.4 and 1.3. Features that need a newer server, such as channel listening or plugin data, are refused with an error on older ones. Since 0.2 it also handles what the Mumble 1.6 protocol added. That's the refusal from a server that isn't taking new connections, separate ban fields for certificate and address, and the rolling packet statistics. Since 0.3 it receives the menu entries a server defines (context actions) and triggers them. Since 0.4 it marks voice as real-time traffic (DSCP EF), as the original Mumble client does, so routers and Wi-Fi send it ahead of large downloads." },
             ],
           },
           {

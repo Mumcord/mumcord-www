@@ -6,6 +6,7 @@ import { getReleases } from "../lib/release";
 import { BUG_URL, IDEA_URL } from "../lib/features";
 import overlayShot from "../assets/shots/overlay-window.png";
 import ingameShot from "../assets/shots/settings-09b-overlay-ingame-dark.png";
+import settingsShot from "../assets/shots/settings-09-overlay-dark.png";
 
 interface Props {
   lang: Lang;
@@ -29,155 +30,517 @@ const mark: Record<Support, string> = { yes: "✓", later: "◷", no: "–" };
 import Arrow from "./Arrow.astro";
 ---
 
-<article class="wrap games-page">
-  <header class="rp-head gp-head">
-    <p class="label" data-reveal>{g.label}</p>
-    <h1 class="h2" data-reveal>{g.title}</h1>
-    <p class="body" data-reveal>{g.intro}</p>
-    <nav class="fp-toc" aria-label={g.title} data-reveal>
-      <a href="#overlay">{g.toc.overlay}</a>
-      <a href="#tested">{g.toc.tested}</a>
-      <a href="#blocked">{g.toc.blocked}</a>
-      <a href="#positional">{g.toc.positional}</a>
-    </nav>
+<article class="games-page">
+  <header class="gx-hero">
+    <div class="gx-wrap gx-hero-grid">
+      <div>
+        <p class="label" data-reveal>{g.label}</p>
+        <h1 data-reveal>{g.title}</h1>
+        <p class="gx-lead" data-reveal>{g.intro}</p>
+        <nav class="gx-toc" aria-label={g.title} data-reveal>
+          <a href="#overlay">{g.toc.overlay}</a>
+          <a href="#tested">{g.toc.tested}</a>
+          <a href="#blocked">{g.toc.blocked}</a>
+          <a href="#positional">{g.toc.positional}</a>
+        </nav>
+      </div>
+      <div class="gx-stage" data-reveal>
+        <div class="gx-monitor">
+          <Picture src={ingameShot} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 640px, 92vw" alt="" loading="eager" />
+        </div>
+        <figure class="gx-overlay">
+          <Picture src={overlayShot} formats={["avif", "webp"]} widths={[300]} sizes="200px" alt="" loading="eager" />
+        </figure>
+      </div>
+    </div>
   </header>
 
-  <section class="gp-section" id="overlay" aria-labelledby="overlay-h">
-    <div class="gp-split">
-      <div>
+  <section class="gx-section" id="overlay" aria-labelledby="overlay-h">
+    <div class="gx-wrap">
+      <div class="gx-head">
         <h2 id="overlay-h" data-reveal>{g.overlayTitle}</h2>
-        <p class="gp-lead" data-reveal>{overlayBody}</p>
+        <p data-reveal>{overlayBody}</p>
       </div>
-      <figure class="gp-shot gp-shot-small" data-reveal>
-        <Picture src={overlayShot} formats={["avif", "webp"]} widths={[300]} sizes="300px" alt="" />
-      </figure>
-    </div>
-
-    <div class="gp-table-wrap" data-reveal>
-      <table class="gp-table">
-        <thead>
-          <tr>
-            <th scope="col">{g.feature}</th>
-            {platforms.map((p) => <th scope="col">{p.name}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {
-            rows.map((row) => (
-              <tr>
-                <th scope="row">
-                  <span class="gp-row-title">{row.title}</span>
-                  {row.note && <span class="gp-row-note">{row.note}</span>}
-                </th>
-                {platforms.map((p) => (
-                  <td data-label={p.name}>
-                    <span class="gp-pill" data-support={row[p.key]}>
-                      <span aria-hidden="true">{mark[row[p.key]]}</span>
-                      {g.support[row[p.key]]}
-                    </span>
-                  </td>
-                ))}
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
-    </div>
-    {
-      !nextOut && (
-        <p class="gp-warning" role="note" data-reveal>
-          <span aria-hidden="true">!</span>
-          {g.overlayWarning}
-        </p>
-      )
-    }
-  </section>
-
-  <section class="gp-section" id="tested" aria-labelledby="tested-h">
-    <h2 id="tested-h" data-reveal>{g.testedTitle}</h2>
-    <p class="gp-lead" data-reveal>{g.testedBody}</p>
-    <ul class="gp-chips" data-reveal>
-      {g.tested.map((t) => <li><span class="gp-chip-dot" aria-hidden="true" />{t}<span class="gp-chip-os">Linux</span></li>)}
-    </ul>
-    {
-      g.notWorking.length > 0 && (
-        <>
-          <h3 class="gp-sub" data-reveal>{g.notWorkingTitle}</h3>
-          <ul class="gp-chips gp-chips-bad" data-reveal>
-            {g.notWorking.map((t) => <li><span class="gp-chip-dot" aria-hidden="true" />{t}<span class="gp-chip-os">Linux</span></li>)}
-          </ul>
-        </>
-      )
-    }
-    <p class="gp-fine" data-reveal>{g.testedAsk} <a class="text-link" href={IDEA_URL} rel="noopener">{g.ask}</a></p>
-  </section>
-
-  <section class="gp-section" id="blocked" aria-labelledby="blocked-h">
-    <div class="gp-split">
-      <div>
-        <h2 id="blocked-h" data-reveal>{g.blockedTitle}</h2>
-        <p class="gp-lead" data-reveal>{blockedBody}</p>
+      <div class="gp-table-wrap gx-table" data-reveal>
+        <table class="gp-table">
+          <thead>
+            <tr>
+              <th scope="col">{g.feature}</th>
+              {platforms.map((p) => <th scope="col">{p.name}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map((row) => (
+                <tr>
+                  <th scope="row">
+                    <span class="gp-row-title">{row.title}</span>
+                    {row.note && <span class="gp-row-note">{row.note}</span>}
+                  </th>
+                  {platforms.map((p) => (
+                    <td data-label={p.name}>
+                      <span class="gp-pill" data-support={row[p.key]}>
+                        <span aria-hidden="true">{mark[row[p.key]]}</span>
+                        {g.support[row[p.key]]}
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
-      <figure class="gp-shot" data-reveal>
-        <Picture src={ingameShot} formats={["avif", "webp"]} widths={[720, 1440]} sizes="(min-width: 920px) 480px, 92vw" alt="" />
-      </figure>
-    </div>
-    <ul class="gp-blocked">
       {
-        blocked.map((b) => (
-          <li data-reveal>
-            <p class="gp-ac">
-              {g.antiCheat}: <b>{b.antiCheat}</b>
-            </p>
-            <h3>{b.name}</h3>
-            <p>{b.reason}</p>
-            <a class="gp-source" href={b.source} rel="noopener">
-              {g.sourceLabel} ↗
-            </a>
-          </li>
-        ))
+        !nextOut && (
+          <p class="gp-warning gx-warning" role="note" data-reveal>
+            <span aria-hidden="true">!</span>
+            {g.overlayWarning}
+          </p>
+        )
       }
-    </ul>
-  </section>
-
-  <section class="gp-section" id="positional" aria-labelledby="positional-h">
-    <h2 id="positional-h" data-reveal>{g.positionalTitle}</h2>
-    <p class="gp-lead" data-reveal>{g.positionalBody}</p>
-    <div class="gp-ways">
-      <div class="gp-way" data-reveal>
-        <h3>{g.linkTitle}</h3>
-        <p>{g.linkBody}</p>
-        <p class="gp-os">
-          {platforms.map((p) => <span>{p.name}</span>)}
-        </p>
-      </div>
-      <div class="gp-way" data-reveal>
-        <h3>{g.pluginsTitle}</h3>
-        <p>{g.pluginsBody}</p>
-        <p class="gp-os"><span>Windows</span><span>Linux</span></p>
-      </div>
     </div>
-    <ul class="gp-plugins" data-reveal>
-      {
-        g.plugins.map((p) => (
-          <li>
-            {p.name}
-            {p.note && <span>{p.note}</span>}
-          </li>
-        ))
-      }
-    </ul>
-    <p class="gp-fine" data-reveal>
-      {g.pluginsNote} <a class="text-link" href={PLUGINS_URL} rel="noopener">{g.pluginsSource}</a>
-    </p>
   </section>
 
-  <section class="fp-ask" aria-labelledby="gp-ask-h" data-reveal>
-    <h2 id="gp-ask-h">{g.askTitle}</h2>
-    <p>{g.askBody}</p>
-    <p class="fp-actions">
-      <a class="btn btn-small" href={IDEA_URL} rel="noopener">{g.ask}</a>
-      <a class="text-link" href={BUG_URL} rel="noopener">{g.bug}<Arrow /></a>
-    </p>
+  <section class="gx-section" id="tested" aria-labelledby="tested-h">
+    <div class="gx-wrap">
+      <div class="gx-head">
+        <h2 id="tested-h" data-reveal>{g.testedTitle}</h2>
+        <p data-reveal>{g.testedBody}</p>
+      </div>
+      <div class="gx-panel" data-reveal>
+        <ul class="gp-chips gx-chips">
+          {g.tested.map((t) => <li><span class="gp-chip-dot" aria-hidden="true" />{t}<span class="gp-chip-os">Linux</span></li>)}
+        </ul>
+        {
+          g.notWorking.length > 0 && (
+            <>
+              <h3 class="gx-sub">{g.notWorkingTitle}</h3>
+              <ul class="gp-chips gp-chips-bad gx-chips">
+                {g.notWorking.map((t) => <li><span class="gp-chip-dot" aria-hidden="true" />{t}<span class="gp-chip-os">Linux</span></li>)}
+              </ul>
+            </>
+          )
+        }
+      </div>
+      <p class="gx-fine" data-reveal>{g.testedAsk} <a class="text-link" href={IDEA_URL} rel="noopener">{g.ask}</a></p>
+    </div>
   </section>
+
+  <section class="gx-band" id="blocked" aria-labelledby="blocked-h">
+    <div class="gx-wrap">
+      <div class="gx-band-top">
+        <div>
+          <h2 id="blocked-h" data-reveal>{g.blockedTitle}</h2>
+          <p data-reveal>{blockedBody}</p>
+        </div>
+        <figure class="gx-band-shot" data-reveal>
+          <Picture src={settingsShot} formats={["avif", "webp"]} widths={[720, 1440]} sizes="(min-width: 860px) 560px, 92vw" alt="" />
+        </figure>
+      </div>
+      <ul class="gx-blocked">
+        {
+          blocked.map((b) => (
+            <li data-reveal>
+              <div>
+                <h3>{b.name}</h3>
+                <p class="gx-ac">
+                  {g.antiCheat}: <b>{b.antiCheat}</b>
+                </p>
+              </div>
+              <p>{b.reason}</p>
+              <a class="gx-source" href={b.source} rel="noopener">
+                {g.sourceLabel} ↗
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="gx-section" id="positional" aria-labelledby="positional-h">
+    <div class="gx-wrap">
+      <div class="gx-head">
+        <h2 id="positional-h" data-reveal>{g.positionalTitle}</h2>
+        <p data-reveal>{g.positionalBody}</p>
+      </div>
+      <div class="gx-ways">
+        <div class="gx-way" data-reveal>
+          <h3>{g.linkTitle}</h3>
+          <p>{g.linkBody}</p>
+          <p class="gx-os">
+            {platforms.map((p) => <span>{p.name}</span>)}
+          </p>
+        </div>
+        <div class="gx-way" data-reveal>
+          <h3>{g.pluginsTitle}</h3>
+          <p>{g.pluginsBody}</p>
+          <p class="gx-os"><span>Windows</span><span>Linux</span></p>
+        </div>
+      </div>
+      <ul class="gx-plugins" data-reveal>
+        {
+          g.plugins.map((p) => (
+            <li>
+              {p.name}
+              {p.note && <span>{p.note}</span>}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="gx-fine" data-reveal>
+        {g.pluginsNote} <a class="text-link" href={PLUGINS_URL} rel="noopener">{g.pluginsSource}</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="gx-wrap">
+    <section class="fp-ask" aria-labelledby="gp-ask-h" data-reveal>
+      <h2 id="gp-ask-h">{g.askTitle}</h2>
+      <p>{g.askBody}</p>
+      <p class="fp-actions">
+        <a class="btn btn-small" href={IDEA_URL} rel="noopener">{g.ask}</a>
+        <a class="text-link" href={BUG_URL} rel="noopener">{g.bug}<Arrow /></a>
+      </p>
+    </section>
+  </div>
 </article>
+
+<style>
+  .gx-wrap {
+    max-width: 1488px;
+    margin: 0 auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .games-page h1,
+  .games-page h2 {
+    margin: 0;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .games-page h2 {
+    font-size: clamp(24px, 4vw + 8px, 56px);
+  }
+  .games-page h3 {
+    margin: 0;
+  }
+  /* hero */
+  .gx-hero {
+    padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 88px);
+    background:
+      linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+      radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
+      radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
+  }
+  .gx-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .gx-lead {
+    margin: 22px 0 0;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+    max-width: 34em;
+  }
+  .gx-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .gx-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    background: var(--bg-3);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .gx-toc a:first-child {
+    background: var(--peach);
+    color: #2a1406;
+  }
+  .gx-toc a:hover {
+    transform: translateY(-2px);
+  }
+  .gx-stage {
+    position: relative;
+    padding: 0 clamp(24px, 6vw, 90px) 40px 0;
+  }
+  .gx-monitor {
+    border: 12px solid #0b0826;
+    border-bottom-width: 26px;
+    border-radius: 20px;
+    background: #0b0826;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .gx-monitor :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .gx-overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: clamp(120px, 15vw, 210px);
+    margin: 0;
+    padding: clamp(10px, 1.4vw, 18px);
+    border-radius: 20px;
+    background: linear-gradient(140deg, #ff6fae, #7a3cff);
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.7);
+  }
+  .gx-overlay :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  /* sections */
+  .gx-section {
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .gx-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 20px 56px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .gx-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+  .gx-fine {
+    margin: 22px 0 0;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 60em;
+  }
+  /* overlay table */
+  .gx-table {
+    margin-top: 0;
+    border: 0;
+    border-radius: 28px;
+    padding: 6px clamp(6px, 1.4vw, 18px);
+  }
+  .gx-table :global(.gp-table th),
+  .gx-table :global(.gp-table td) {
+    padding: 20px 18px;
+  }
+  .gx-table :global(.gp-table thead th) {
+    font: 700 0.95rem var(--font-body);
+    letter-spacing: 0;
+    color: var(--text);
+    background: none;
+  }
+  .gx-table :global(.gp-row-title) {
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .gx-table :global(.gp-row-note) {
+    line-height: 1.5;
+  }
+  .gx-table :global(.gp-pill) {
+    font: 700 0.85rem var(--font-body);
+    padding: 6px 14px;
+  }
+  .gx-warning {
+    margin-top: 20px;
+    padding: 20px 24px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--peach);
+    color: #2a1406;
+    font-weight: 600;
+  }
+  .gx-warning span {
+    background: #2a1406;
+    color: var(--peach);
+  }
+  /* tested games: a clean list in one panel */
+  .gx-panel {
+    background: var(--bg-2);
+    border-radius: 28px;
+    padding: clamp(20px, 3vw, 40px);
+  }
+  .gx-chips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 0 32px;
+    margin: 0;
+  }
+  .gx-chips li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 2px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: none;
+    font-size: 1.0625rem;
+  }
+  .gx-chips :global(.gp-chip-dot) {
+    flex: none;
+  }
+  .gx-chips :global(.gp-chip-os) {
+    margin-left: auto;
+    font: 600 0.8rem var(--font-body);
+  }
+  .gx-sub {
+    margin-top: 32px !important;
+    margin-bottom: 4px !important;
+    font-size: 1.2rem;
+  }
+  /* blocked: the peach band */
+  .gx-band {
+    background: var(--peach);
+    color: #2a1406;
+    padding-block: clamp(56px, 7vw, 104px);
+    margin-block: clamp(24px, 3vw, 40px);
+  }
+  .gx-band-top {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 28px clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .gx-band-top p {
+    margin: 20px 0 0;
+    font-size: 1.0625rem;
+  }
+  .gx-band-shot {
+    margin: 0;
+  }
+  .gx-band-shot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 30px 60px -24px rgb(42 20 6 / 0.55);
+  }
+  .gx-blocked {
+    margin: clamp(36px, 5vw, 64px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .gx-blocked li {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) auto;
+    gap: 10px 32px;
+    align-items: start;
+    padding: 22px 0;
+    border-top: 2px solid rgb(42 20 6 / 0.85);
+  }
+  .gx-blocked li:last-child {
+    border-bottom: 2px solid rgb(42 20 6 / 0.85);
+  }
+  .gx-blocked h3 {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .gx-blocked p {
+    margin: 0;
+  }
+  .gx-ac {
+    margin-top: 6px !important;
+    font-size: 0.9rem;
+  }
+  .gx-source {
+    color: #2a1406;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  /* positional audio */
+  .gx-ways {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .gx-way {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    background: var(--bg-2);
+    border-radius: 28px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+  .gx-way h3 {
+    font-size: 1.4rem;
+  }
+  .gx-way p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .gx-os {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gx-os span {
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--peach);
+    color: var(--peach);
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .gx-plugins {
+    columns: 3 260px;
+    column-gap: 32px;
+    margin: 20px 0 0;
+    padding: clamp(14px, 2vw, 28px) clamp(20px, 3vw, 40px);
+    list-style: none;
+    background: var(--bg-2);
+    border-radius: 28px;
+  }
+  .gx-plugins li {
+    break-inside: avoid;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 600;
+  }
+  .gx-plugins li span {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 400;
+  }
+  @media (max-width: 860px) {
+    .gx-hero-grid,
+    .gx-head,
+    .gx-band-top,
+    .gx-ways {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .gx-blocked li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .gx-table {
+      padding: 0;
+    }
+    .gx-table :global(.gp-table th),
+    .gx-table :global(.gp-table td) {
+      padding: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gx-toc a {
+      transition: none;
+    }
+  }
+</style>

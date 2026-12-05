@@ -17,14 +17,20 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 ---
 
-<section class="wrap dlp-section pr" id="repository" aria-labelledby="pr-title">
-  <div class="pr-head" data-reveal>
-    <h2 id="pr-title" class="dlp-h">{t.title}</h2>
-    <span class="pill pill-new">{t.badge}</span>
+<section class="dlp-section pr" id="repository" aria-labelledby="pr-title">
+  <div class="dlp-wrap dlp-head" data-reveal>
+    <div class="pr-head">
+      <span class="pr-pill">{t.badge}</span>
+      <h2 id="pr-title" class="dlp-h">{t.title}</h2>
+    </div>
+    <div class="pr-intro">
+      <p class="dlp-lead" set:html={md(t.lead)} />
+      <p class="pr-note">{t.stableOnly}</p>
+    </div>
   </div>
-  <p class="dlp-lead" data-reveal set:html={md(t.lead)} />
-  <p class="pr-note" data-reveal>{t.stableOnly}</p>
 
+  <div class="pr-band">
+  <div class="dlp-wrap">
   <div class="one-line pr-script" data-reveal>
     <div class="one-line-head">
       <h3>{t.scriptTitle}</h3>
@@ -46,7 +52,10 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
       ))
     }
   </div>
+  </div>
+  </div>
 
+  <div class="dlp-wrap">
   <div class="pr-grid">
     <div class="pr-manual" data-reveal>
       <h3>{t.manualTitle}</h3>
@@ -107,6 +116,7 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
         <p class="pr-note" set:html={md(t.removeScript)} />
       </div>
     </aside>
+  </div>
   </div>
 </section>
 

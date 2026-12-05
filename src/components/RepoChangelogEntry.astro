@@ -47,3 +47,62 @@ const id = e.unreleased ? "changelog-next" : `changelog-v${e.version}`;
     )}
   </div>
 </li>
+
+<style>
+  /* Inside the rounded panel of RepoChangelog: fine rules between versions, peach tags for the groups. */
+  .cl-entry {
+    padding-block: clamp(26px, 3vw, 40px);
+    border-top: 1px solid var(--line);
+  }
+  .cl-entry:first-child {
+    border-top: 0;
+  }
+  .cl-version {
+    font-stretch: 125%;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    font-size: clamp(2rem, 3.6vw, 2.8rem);
+  }
+  .cl-date {
+    margin: 10px 0 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .cl-main {
+    max-width: 76ch;
+    min-width: 0;
+  }
+  .cl-group + .cl-group {
+    margin-top: 28px;
+  }
+  .cl-group h3 {
+    display: inline-flex;
+    margin: 0 0 10px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: #2a1406;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .cl-group li {
+    padding: 10px 0 10px 22px;
+    border-bottom: 0;
+    overflow-wrap: anywhere;
+  }
+  .cl-group li + li {
+    border-top: 1px solid var(--line);
+  }
+  .cl-group li::before {
+    background: var(--peach);
+    width: 8px;
+    height: 8px;
+  }
+  .cl-links {
+    margin-top: 22px;
+  }
+</style>

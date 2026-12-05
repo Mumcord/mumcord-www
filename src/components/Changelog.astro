@@ -1,5 +1,9 @@
 ---
+import { Picture } from "astro:assets";
 import { dicts, routes, type Lang, LANG_INFO } from "../i18n";
+import { featuresPage } from "../lib/features";
+import updaterShot from "../assets/shots/updater-available-dark.png";
+import "../styles/pages/changelog.css";
 import { changelog, issueLinks } from "../lib/changelog";
 import { getReleases, RELEASES_URL } from "../lib/release";
 
@@ -20,16 +24,37 @@ const extra = releases
 const entries = [...written, ...extra].sort((a, b) =>
   b.version.localeCompare(a.version, "en", { numeric: true }),
 );
+// The newest published release, for the hero button; the page marks it with CSS (see changelog.css)
+// so that releases the client script adds on top later take the mark over.
+const latest = entries.find((e) => e.release);
+const updaterAlt = featuresPage[lang].groups.flatMap((g) => g.features).find((f) => f.shot === "updater-available-dark")?.alt ?? "";
+const latestLabel = JSON.stringify(dicts[lang].download.latest);
 import Arrow from "./Arrow.astro";
 ---
 
-<article class="wrap changelog" data-cl data-lang={lang} data-released={t.released} data-download={t.download} data-download-href={download} data-github={t.onGithub} data-known={t.known} data-auto-note={t.autoNote} data-intl={LANG_INFO[lang].intl}>
-  <header class="changelog-head">
-    <p class="label" data-reveal>{t.label}</p>
-    <h1 class="h2" data-reveal>{t.title}</h1>
-    <p class="body" data-reveal>{t.intro}</p>
+<article class="clx" style={`--cl-latest: ${latestLabel}`} data-cl data-lang={lang} data-released={t.released} data-download={t.download} data-download-href={download} data-github={t.onGithub} data-known={t.known} data-auto-note={t.autoNote} data-intl={LANG_INFO[lang].intl}>
+  <header class="clx-hero">
+    <div class="clx-wrap clx-hero-grid">
+      <div class="clx-hero-text">
+        <p class="label" data-reveal>{t.label}</p>
+        <h1 class="clx-title" data-reveal>{t.title}</h1>
+        <p class="clx-lead" data-reveal>{t.intro}</p>
+        <div class="clx-cta" data-reveal>
+          {latest && (
+            <a class="clx-btn clx-btn-main" href={`#v${latest.version}`}>v{latest.version}</a>
+          )}
+          <a class="clx-btn clx-btn-ghost" href={download}>{t.download}</a>
+        </div>
+      </div>
+      {updaterAlt && (
+        <div class="clx-monitor" data-reveal>
+          <Picture src={updaterShot} formats={["avif", "webp"]} widths={[640, 960, 1280]} sizes="(min-width: 900px) 620px, 92vw" alt={updaterAlt} loading="eager" />
+        </div>
+      )}
+    </div>
   </header>
 
+  <div class="clx-wrap">
   <ol class="cl-list">
     {
       entries.map((e) => (
@@ -86,4 +111,5 @@ import Arrow from "./Arrow.astro";
       ))
     }
   </ol>
+  </div>
 </article>

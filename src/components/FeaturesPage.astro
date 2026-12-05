@@ -29,101 +29,171 @@ const newest = versions[versions.length - 1];
 // Only the two newest versions get a filter; older ones are part of the basics by now.
 const filterVersions = versions.slice(-2);
 const newestCount = all.filter((x) => x.since && minor(x.since) === newest).length;
-// Shots first: the first one in a group gets the wide card, the others medium cards, text-only ones small cards.
-const ordered = (list: Feature[]) => [...withShot(list), ...textOnly(list)];
-const size = (x: Feature, i: number) => (!x.shot ? "sm" : i === 0 ? "lg" : "md");
-const pad = (n: number) => String(n).padStart(2, "0");
+// Per group: the first feature with a shot is a wide panel, the other shots big cards, text-only ones a list.
+const tones = ["t1", "t2", "t3"] as const;
+const tone = (gi: number, i: number) => tones[(gi + i) % 3];
+const home = homeText[lang];
 // Full-size WebP for the lightbox, so a click doesn't load the original PNG.
 const full = new Map<string, string>();
 for (const g of f.groups)
   for (const x of withShot(g.features))
     if (!full.has(x.shot!)) full.set(x.shot!, (await getImage({ src: shot(x.shot!), format: "webp", width: 2400, quality: 82 })).src);
 import Arrow from "./Arrow.astro";
+import { homeText } from "../lib/home";
 ---
 
-<article class="features-page">
-  <header class="wrap fp-head">
-    <p class="label" data-reveal>{f.label}</p>
-    <h1 class="fp-title" data-reveal>{f.title}</h1>
-    <p class="body" data-reveal>{f.intro}</p>
-    <p class="fp-actions" data-reveal>
-      <a class="btn btn-small btn-glow" href={IDEA_URL} rel="noopener">{f.idea}</a>
-      <a class="text-link" href={BUG_URL} rel="noopener">{f.bug}<Arrow /></a>
-      <a class="text-link" href={routes.compare[lang]}>{dicts[lang].menu.compare.title}<Arrow /></a>
-    </p>
-    <dl class="fp-stats" data-reveal>
-      <div><dt>{f.statFeatures}</dt><dd>{all.length}</dd></div>
-      <div><dt>{f.statAreas}</dt><dd>{f.groups.length}</dd></div>
-      <div><dt>{released.has(newest) ? f.statNew : f.comingIn} {newest}</dt><dd>{newestCount}</dd></div>
-      <div><dt>{f.statPlatforms}</dt><dd>4</dd></div>
-    </dl>
+
+<article class="features-page fx">
+  <header class="fx-hero">
+    <div class="fx-wrap fx-hero-grid">
+      <div class="fx-hero-text">
+        <p class="label" data-reveal>{f.label}</p>
+        <h1 class="fx-title" data-reveal>{f.title}</h1>
+        <p class="fx-lead" data-reveal>{f.intro}</p>
+        <p class="fx-actions" data-reveal>
+          <a class="btn btn-small btn-glow" href={IDEA_URL} rel="noopener">{f.idea}</a>
+          <a class="text-link" href={BUG_URL} rel="noopener">{f.bug}<Arrow /></a>
+          <a class="text-link" href={routes.compare[lang]}>{dicts[lang].menu.compare.title}<Arrow /></a>
+        </p>
+        <dl class="fx-stats" data-reveal>
+          <div><dt>{f.statFeatures}</dt><dd>{all.length}</dd></div>
+          <div><dt>{f.statAreas}</dt><dd>{f.groups.length}</dd></div>
+          <div><dt>{released.has(newest) ? f.statNew : f.comingIn} {newest}</dt><dd>{newestCount}</dd></div>
+          <div><dt>{f.statPlatforms}</dt><dd>4</dd></div>
+        </dl>
+      </div>
+      <div class="fx-stage" data-reveal>
+        <div class="fx-monitor">
+          <Picture src={shot("main-dark")} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 640px, 92vw" alt={home.hero.shotAlt} loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
   </header>
 
-  <div class="fp-bar" data-fp-bar>
-    <div class="wrap fp-bar-inner">
-      <div class="fp-filter" role="group" aria-label={f.filterLabel} data-filter-bar>
-        <span class="fp-row-label" aria-hidden="true">{f.filterLabel}</span>
-        <button type="button" aria-pressed="true" data-filter="all">{f.filterAll}</button>
-        {filterVersions.map((v) => <button type="button" aria-pressed="false" data-filter={`v${v}`}>{cap(sinceLabel(v))}</button>)}
+  <div class="fp-bar fx-bar" data-fp-bar>
+    <div class="fx-wrap">
+      <div class="fp-bar-inner">
+        <div class="fp-filter" role="group" aria-label={f.filterLabel} data-filter-bar>
+          <span class="fp-row-label" aria-hidden="true">{f.filterLabel}</span>
+          <button type="button" aria-pressed="true" data-filter="all">{f.filterAll}</button>
+          {filterVersions.map((v) => <button type="button" aria-pressed="false" data-filter={`v${v}`}>{cap(sinceLabel(v))}</button>)}
+        </div>
+        <nav class="fp-toc" aria-label={f.contents} data-toc>
+          <span class="fp-row-label" aria-hidden="true">{f.jump}</span>
+          {f.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+        </nav>
       </div>
-      <nav class="fp-toc" aria-label={f.contents} data-toc>
-        <span class="fp-row-label" aria-hidden="true">{f.jump}</span>
-        {f.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
-      </nav>
     </div>
   </div>
 
-  <div class="wrap">
+  <div class="fx-wrap fx-groups">
     {
-      f.groups.map((g, gi) => (
-        <section class="fp-group" id={g.id} aria-labelledby={`${g.id}-h`} data-feature-group>
-          <header class="fp-group-head" data-reveal>
-            <span class="fp-group-num" aria-hidden="true">{pad(gi + 1)}</span>
-            <h2 id={`${g.id}-h`}>{g.title}</h2>
-            <span class="fp-group-count">{g.features.length} {f.count}</span>
-          </header>
-          <div class="fp-bento">
-            {ordered(g.features).map((x, i) => (
-              <article class={`fp-card fp-card-${size(x, i)}`} id={x.id} data-feature data-since={x.since && minor(x.since)} data-reveal>
-                {x.shot && (
-                  <a class="fp-media" href={full.get(x.shot)} aria-label={`${f.zoom}: ${x.alt}`} data-lightbox data-caption={x.title} data-alt={x.alt}>
-                    <Picture src={shot(x.shot)} formats={["avif", "webp"]} widths={[640, 1100, 1600]} sizes={size(x, i) === "lg" ? "(min-width: 960px) 760px, 92vw" : "(min-width: 960px) 560px, 92vw"} alt={x.alt ?? ""} />
-                    <span class="fp-zoom" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
-                    </span>
-                  </a>
-                )}
-                <div class="fp-body">
-                  {(x.since || x.beta) && (
-                    <p class="fp-pills">
-                      {x.since && <span class:list={["pill", { "pill-new": minor(x.since) === newest }]}>{sinceLabel(x.since)}</span>}
-                      {x.beta && <span class="pill pill-beta">{f.beta}</span>}
+      f.groups.map((g, gi) => {
+        const shotList = withShot(g.features);
+        const [lead, ...cards] = shotList;
+        const rest = textOnly(g.features);
+        const fresh = g.features.filter((x) => x.since && minor(x.since) === newest).length;
+        return (
+          <section class="fx-group" id={g.id} aria-labelledby={`${g.id}-h`} data-feature-group>
+            <header class="fx-head" data-reveal>
+              <h2 id={`${g.id}-h`}>{g.title}</h2>
+              <p class="fx-count">
+                <b>{g.features.length}</b> {f.count}
+                {fresh > 0 && <span class="fx-pill">{fresh} · {sinceLabel(newest)}</span>}
+              </p>
+            </header>
+
+            {lead && (
+              <article class:list={["fx-panel", { "fx-flip": gi % 2 === 1 }]} id={lead.id} data-feature data-since={lead.since && minor(lead.since)} data-reveal>
+                <a class={`fx-shot fx-${tone(gi, 0)}`} href={full.get(lead.shot!)} aria-label={`${f.zoom}: ${lead.alt}`} data-lightbox data-caption={lead.title} data-alt={lead.alt}>
+                  <Picture src={shot(lead.shot!)} formats={["avif", "webp"]} widths={[640, 1100, 1600]} sizes="(min-width: 900px) 820px, 92vw" alt={lead.alt ?? ""} />
+                  <span class="fx-zoom" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                  </span>
+                </a>
+                <div class="fx-text">
+                  {(lead.since || lead.beta) && (
+                    <p class="fx-pills">
+                      {lead.since && <span class:list={["fx-pill", { "fx-pill-line": minor(lead.since) !== newest }]}>{sinceLabel(lead.since)}</span>}
+                      {lead.beta && <span class="fx-pill fx-pill-line">{f.beta}</span>}
                     </p>
                   )}
                   <h3>
-                    <a href={`#${x.id}`}>{x.title}</a>
+                    <a href={`#${lead.id}`}>{lead.title}</a>
                   </h3>
-                  <p>{x.body}</p>
+                  <p>{lead.body}</p>
                 </div>
               </article>
-            ))}
-          </div>
-        </section>
-      ))
+            )}
+
+            {cards.length > 0 && (
+              <div class="fx-cards">
+                {cards.map((x, i) => (
+                  <article class="fx-card" id={x.id} data-feature data-since={x.since && minor(x.since)} data-reveal>
+                    <a class={`fx-card-img fx-${tone(gi, i + 1)}`} href={full.get(x.shot!)} aria-label={`${f.zoom}: ${x.alt}`} data-lightbox data-caption={x.title} data-alt={x.alt}>
+                      <Picture src={shot(x.shot!)} formats={["avif", "webp"]} widths={[480, 800, 1100]} sizes="(min-width: 1100px) 460px, (min-width: 680px) 46vw, 92vw" alt={x.alt ?? ""} />
+                      <span class="fx-zoom" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
+                      </span>
+                    </a>
+                    <div class="fx-card-body">
+                      {(x.since || x.beta) && (
+                        <p class="fx-pills">
+                          {x.since && <span class:list={["fx-pill", { "fx-pill-line": minor(x.since) !== newest }]}>{sinceLabel(x.since)}</span>}
+                          {x.beta && <span class="fx-pill fx-pill-line">{f.beta}</span>}
+                        </p>
+                      )}
+                      <h3>
+                        <a href={`#${x.id}`}>{x.title}</a>
+                      </h3>
+                      <p>{x.body}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {rest.length > 0 && (
+              <ul class="fx-list">
+                {rest.map((x) => (
+                  <li class="fx-item" id={x.id} data-feature data-since={x.since && minor(x.since)} data-reveal>
+                    <div class="fx-item-head">
+                      <h3>
+                        <a href={`#${x.id}`}>{x.title}</a>
+                      </h3>
+                      {(x.since || x.beta) && (
+                        <p class="fx-pills">
+                          {x.since && <span class:list={["fx-pill", { "fx-pill-line": minor(x.since) !== newest }]}>{sinceLabel(x.since)}</span>}
+                          {x.beta && <span class="fx-pill fx-pill-line">{f.beta}</span>}
+                        </p>
+                      )}
+                    </div>
+                    <p>{x.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        );
+      })
     }
 
-    <p class="fp-empty" data-filter-empty hidden>{f.filterEmpty}</p>
-
-    <section class="fp-ask" aria-labelledby="ask-h" data-reveal>
-      <h2 id="ask-h">{f.askTitle}</h2>
-      <p>{f.askBody}</p>
-      <p class="fp-actions">
-        <a class="btn btn-small" href={IDEA_URL} rel="noopener">{f.idea}</a>
-        <a class="btn btn-small btn-ghost" href={BUG_URL} rel="noopener">{f.bug}</a>
-      </p>
-      <p class="fp-note">{f.bugNote}</p>
-    </section>
+    <p class="fx-empty" data-filter-empty hidden>{f.filterEmpty}</p>
   </div>
+
+  <section class="fx-ask" aria-labelledby="ask-h" data-reveal>
+    <div class="fx-wrap fx-ask-grid">
+      <h2 id="ask-h">{f.askTitle}</h2>
+      <div class="fx-ask-text">
+        <p>{f.askBody}</p>
+        <p class="fx-actions">
+          <a class="btn btn-small fx-btn-dark" href={IDEA_URL} rel="noopener">{f.idea}</a>
+          <a class="btn btn-small fx-btn-line" href={BUG_URL} rel="noopener">{f.bug}</a>
+        </p>
+        <p class="fx-note">{f.bugNote}</p>
+      </div>
+    </div>
+  </section>
 
   <dialog class="lightbox" data-lightbox-dialog aria-label={f.zoom}>
     <figure>
@@ -135,3 +205,518 @@ import Arrow from "./Arrow.astro";
     <button type="button" class="lb-btn lb-next" data-lightbox-next aria-label={f.next}>›</button>
   </dialog>
 </article>
+
+<style>
+  .fx {
+    padding-bottom: 0;
+  }
+  .fx-wrap {
+    max-width: 1488px;
+    margin: 0 auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .fx h2,
+  .fx h3 {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+    margin: 0;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .fx h2 {
+    font-size: clamp(30px, 4vw, 56px);
+  }
+  .fx h3 {
+    font-size: clamp(19px, 1.6vw, 22px);
+    line-height: 1.08;
+  }
+  .fx h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .fx h3 a:hover {
+    color: var(--peach);
+  }
+  .fx p {
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+  .fx-card,
+  .fx-item,
+  .fx-text,
+  .fx-card-body {
+    min-width: 0;
+  }
+  .fx-card-body p,
+  .fx-item p,
+  .fx-text p {
+    overflow-wrap: anywhere;
+  }
+
+  /* hero */
+  .fx-hero {
+    padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 5vw, 72px);
+  }
+  .fx-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .fx-title {
+    margin: 0;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .fx-lead {
+    margin-top: 22px !important;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+    max-width: 34em;
+  }
+  .fx-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 28px !important;
+  }
+  .fx-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 36px 0 0;
+  }
+  .fx-stats div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 6px;
+    padding: 16px 16px 14px;
+    border-radius: 20px;
+    background: var(--bg-2);
+    min-width: 0;
+  }
+  .fx-stats dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: clamp(28px, 2.6vw, 40px);
+    line-height: 1;
+    color: var(--peach);
+  }
+  .fx-stats dt {
+    font-size: 13px;
+    line-height: 1.3;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .fx-stage {
+    padding-bottom: 40px;
+  }
+  .fx-monitor {
+    position: relative;
+    border: 12px solid #0b0826;
+    border-bottom-width: 26px;
+    border-radius: 20px;
+    background: #0b0826;
+    box-shadow:
+      0 40px 80px -30px rgb(0 0 0 / 0.7),
+      0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .fx-monitor :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .fx-monitor::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -62px;
+    width: 34%;
+    height: 36px;
+    transform: translateX(-50%);
+    background: linear-gradient(#0b0826, #07051a);
+    clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  }
+
+  /* sticky filter and jump bar */
+  .fx-bar {
+    margin-top: 0;
+  }
+  .fx-bar :global(.fp-bar-inner) {
+    border-radius: 999px;
+    padding: 8px 10px;
+    background: rgb(28 22 74 / 0.96);
+    backdrop-filter: blur(8px);
+  }
+  .fx-bar :global(.fp-row-label) {
+    font: 700 0.8125rem var(--font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--muted);
+  }
+  .fx-bar :global(.fp-filter button[aria-pressed="true"]) {
+    background: var(--peach);
+    border-color: var(--peach);
+    color: #2a1406;
+  }
+
+  /* groups */
+  .fx-groups {
+    padding-bottom: clamp(64px, 8vw, 120px);
+  }
+  .fx-group {
+    padding-top: clamp(64px, 8vw, 120px);
+    scroll-margin-top: 110px;
+    display: grid;
+    gap: 20px;
+  }
+  .fx-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 16px 56px;
+    align-items: end;
+    margin-bottom: 16px;
+  }
+  .fx-count {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 12px;
+    justify-content: flex-end;
+    text-align: right;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  @media (max-width: 860px) {
+    .fx-count {
+      justify-content: flex-start;
+      text-align: left;
+    }
+  }
+  .fx-count b {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1;
+    color: var(--text);
+  }
+  .fx-count .fx-pill {
+    align-self: center;
+  }
+  .fx-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fx-pill {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: #2a1406;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .fx-pill-line {
+    background: none;
+    color: var(--peach);
+    box-shadow: inset 0 0 0 1.5px var(--peach);
+  }
+
+  /* wells */
+  .fx-t1 {
+    background: linear-gradient(140deg, #ff6fae, #7a3cff);
+  }
+  .fx-t2 {
+    background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+  }
+  .fx-t3 {
+    background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+  }
+  .fx-shot,
+  .fx-card-img {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 20px;
+    cursor: zoom-in;
+  }
+  .fx-shot :global(picture),
+  .fx-card-img :global(picture) {
+    display: contents;
+  }
+  .fx-shot :global(img),
+  .fx-card-img :global(img) {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
+    transition: transform 0.3s;
+  }
+  .fx-shot:hover :global(img),
+  .fx-card-img:hover :global(img) {
+    transform: scale(1.015);
+  }
+  .fx-zoom {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgb(11 8 38 / 0.75);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .fx-zoom svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .fx-shot:hover .fx-zoom,
+  .fx-shot:focus-visible .fx-zoom,
+  .fx-card-img:hover .fx-zoom,
+  .fx-card-img:focus-visible .fx-zoom {
+    opacity: 1;
+  }
+
+  /* the lead panel */
+  .fx-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    background: var(--bg-2);
+    border-radius: 28px;
+    padding: clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px);
+    scroll-margin-top: 110px;
+  }
+  .fx-panel.fx-flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px);
+  }
+  .fx-flip .fx-shot {
+    order: 2;
+  }
+  .fx-shot {
+    padding: clamp(20px, 3.4vw, 48px);
+  }
+  .fx-shot :global(img) {
+    max-height: 560px;
+  }
+  .fx-text {
+    display: grid;
+    gap: 16px;
+    align-content: center;
+    padding-block: clamp(8px, 2vw, 24px);
+  }
+  .fx-text h3 {
+    font-size: clamp(24px, 2.4vw, 34px);
+    line-height: 1;
+  }
+  .fx-text p:not(.fx-pills) {
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  /* the screenshot cards */
+  .fx-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .fx-card {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--bg-2);
+    border-radius: 28px;
+    padding: 12px;
+    scroll-margin-top: 110px;
+  }
+  .fx-card-img {
+    aspect-ratio: 4 / 3;
+    padding: clamp(16px, 2vw, 26px);
+  }
+  .fx-card-img :global(img) {
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .fx-card-body {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    padding: 18px 14px 14px;
+  }
+  .fx-card-body p:not(.fx-pills) {
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+
+  /* text-only features: a calm list */
+  .fx-list {
+    list-style: none;
+    margin: 0;
+    padding: clamp(8px, 1.4vw, 16px) clamp(20px, 3vw, 40px);
+    background: var(--bg-2);
+    border-radius: 28px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(28px, 4vw, 56px);
+  }
+  .fx-item {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 20px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 110px;
+  }
+  .fx-item-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .fx-item > p {
+    color: var(--muted);
+    font-size: 15.5px;
+    max-width: 44em;
+  }
+  /* Filtering leaves no empty boxes behind. */
+  .fx-cards:not(:has([data-feature]:not([hidden]))),
+  .fx-list:not(:has([data-feature]:not([hidden]))) {
+    display: none;
+  }
+  .fx [data-feature][hidden] {
+    display: none;
+  }
+  .fx-panel:target,
+  .fx-card:target,
+  .fx-item:target {
+    outline: 2px solid var(--peach);
+    outline-offset: 4px;
+  }
+  .fx-item:target {
+    outline-offset: 0;
+    border-radius: 12px;
+  }
+  .fx-empty {
+    padding-top: clamp(48px, 6vw, 80px);
+    color: var(--muted);
+    font-size: 18px;
+  }
+
+  /* ask: the peach band */
+  .fx-ask {
+    background: var(--peach);
+    color: #2a1406;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .fx-ask-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px 56px;
+    align-items: end;
+  }
+  .fx-ask h2 {
+    color: #2a1406;
+  }
+  .fx-ask-text {
+    display: grid;
+    gap: 18px;
+  }
+  .fx-ask-text > p:first-child {
+    font-size: 19px;
+  }
+  .fx-ask .fx-actions {
+    margin-top: 4px !important;
+  }
+  .fx-btn-dark {
+    background: #2a1406;
+    color: var(--peach);
+  }
+  .fx-btn-line {
+    background: none;
+    color: #2a1406;
+    box-shadow: inset 0 0 0 1.5px #2a1406;
+  }
+  .fx-note {
+    font-size: 14px;
+    color: #5a3418;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fx-shot :global(img),
+    .fx-card-img :global(img) {
+      transition: none;
+    }
+  }
+  @media (max-width: 1100px) {
+    .fx-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fx-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .fx-hero-grid,
+    .fx-head,
+    .fx-ask-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .fx-panel,
+    .fx-panel.fx-flip {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px 14px 24px;
+    }
+    .fx-flip .fx-shot {
+      order: 0;
+    }
+    .fx-text {
+      padding-inline: 10px;
+    }
+    .fx-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .fx-stage {
+      margin: 0 6px;
+    }
+  }
+  @media (max-width: 640px) {
+    .fx h2,
+    .fx h3 {
+      font-stretch: 108%;
+    }
+    .fx-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .fx-bar :global(.fp-bar-inner) {
+      border-radius: 22px;
+    }
+  }
+</style>

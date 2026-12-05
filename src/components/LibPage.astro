@@ -23,49 +23,65 @@ const others = LIB_IDS.filter((x) => x !== lib);
 // `code` in the texts becomes <code>; everything else is escaped.
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+// The install snippet (first code block of the first section) also sits in the page head.
+const installBlock = p.sections[0]?.blocks.find((b) => "code" in b);
+const install = installBlock && "code" in installBlock ? LIB_CODE[installBlock.code] : undefined;
+const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const)[lib];
 ---
 
-<article class="wrap mumbot-page lib-page">
-  <header class="rp-head mb-head">
-    <span class="lib-hero-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" /></svg>
-    </span>
-    <p class="label" data-reveal>{t.label} · Rust</p>
-    <h1 class="h2" data-reveal>{p.title}</h1>
-    <p class="body" data-reveal>{p.lead}</p>
-    <p class="mb-release" data-reveal>
-      {
-        release ? (
-          <>
-            <span class="live-dot" aria-hidden="true" />
-            <a href={release.url} rel="noopener">
-              {t.release}: v{release.version}
-            </a>
-          </>
-        ) : (
-          <span>{t.noRelease}</span>
-        )
-      }
-    </p>
-    <ul class="lib-facts" data-reveal>
-      <li><span>crate</span><code>{meta.crate}</code></li>
-      <li><span>{t.license}</span>{meta.license}</li>
-      <li><span>MSRV</span>{meta.msrv}</li>
-    </ul>
-    <p class="fp-actions" data-reveal>
-      {/* crates.io and docs.rs exist only once the crate is published, which comes with its first release. */}
-      {release && <a class="btn btn-small btn-glow" href={links.docs} rel="noopener">{t.docsRs}</a>}
-      {release && <a class="text-link" href={links.crates} rel="noopener">{t.crates}<Arrow /></a>}
-      <a class:list={release ? "text-link" : "btn btn-small btn-glow"} href={links.repo} rel="noopener">GitHub<Arrow /></a>
-    </p>
-    <p class="lib-status" data-reveal>{p.status}</p>
+<article class="lp">
+  <header class="lp-wrap lp-hero">
+    <div class="lp-hero-text">
+      <p class="label" data-reveal>{t.label} · Rust</p>
+      <h1 data-reveal>{p.title}</h1>
+      <p class="lp-lead" data-reveal>{p.lead}</p>
+      <p class="lp-cta" data-reveal>
+        {/* crates.io and docs.rs exist only once the crate is published, which comes with its first release. */}
+        {release && <a class="btn btn-glow" href={links.docs} rel="noopener">{t.docsRs}</a>}
+        {release && <a class="btn lp-ghost" href={links.crates} rel="noopener">{t.crates}<Arrow /></a>}
+        <a class:list={release ? "btn lp-ghost" : "btn btn-glow"} href={links.repo} rel="noopener">GitHub<Arrow /></a>
+      </p>
+      <p class="lp-release" data-reveal>
+        {
+          release ? (
+            <>
+              <span class="live-dot" aria-hidden="true" />
+              <a href={release.url} rel="noopener">
+                {t.release}: v{release.version}
+              </a>
+            </>
+          ) : (
+            <span>{t.noRelease}</span>
+          )
+        }
+      </p>
+      <ul class="lp-facts" data-reveal>
+        <li><span>crate</span><code>{meta.crate}</code></li>
+        <li><span>{t.license}</span>{meta.license}</li>
+        <li><span>MSRV</span>{meta.msrv}</li>
+      </ul>
+      <p class="lp-status" data-reveal>{p.status}</p>
+    </div>
+    {
+      install && (
+        <div class:list={["lp-well", tint]} data-reveal>
+          <figure class="code lp-code lp-install">
+            <figcaption>
+              <span>{install.file}</span>
+              <CopyButton label={t.copy} copied={t.copied} class="is-quiet" />
+            </figcaption>
+            <pre><code set:html={highlight(install.code, langOf(install.file))} /></pre>
+          </figure>
+        </div>
+      )
+    }
   </header>
 
-  <section class="rp-section" aria-label={p.title}>
-    <div class="tool-features">
+  <section class="lp-band" aria-label={p.title}>
+    <div class="lp-wrap lp-band-cols">
       {
         p.highlights.map((f) => (
-          <section class="mb-bot" data-reveal>
+          <section data-reveal>
             <h2>{f.title}</h2>
             <p set:html={md(f.body)} />
           </section>
@@ -74,44 +90,44 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
     </div>
   </section>
 
-  <div class="lib-doc">
-    <nav class="lib-toc" aria-label={t.contents}>
-      <p class="fp-row-label">{t.contents}</p>
+  <div class="lp-wrap lp-doc">
+    <nav class="lp-toc" aria-label={t.contents}>
+      <p class="lp-toc-label">{t.contents}</p>
       <ol>
         {p.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}
       </ol>
     </nav>
-    <div class="lib-sections">
+    <div class="lp-sections">
       {
         p.sections.map((s) => (
-          <section class="rp-section lib-section" id={s.id} aria-labelledby={`${s.id}-h`}>
+          <section class="lp-section" id={s.id} aria-labelledby={`${s.id}-h`}>
             <h2 id={`${s.id}-h`} data-reveal>
               <a href={`#${s.id}`}>{s.title}</a>
             </h2>
             {s.blocks.map((b) =>
               "p" in b ? (
-                <p class="rp-section-body" data-reveal set:html={md(b.p)} />
+                <p class="lp-p" data-reveal set:html={md(b.p)} />
               ) : "code" in b ? (
                 <>
-                  <figure class="code" data-reveal>
+                  <figure class="code lp-code" data-reveal>
                     <figcaption>
                       <span>{LIB_CODE[b.code].file}</span>
                       <CopyButton label={t.copy} copied={t.copied} class="is-quiet" />
                     </figcaption>
                     <pre><code set:html={highlight(LIB_CODE[b.code].code, langOf(LIB_CODE[b.code].file))} /></pre>
                   </figure>
-                  {b.note && <p class="rp-section-body lib-note" data-reveal set:html={md(b.note)} />}
-                  {!release && b.beforeRelease && <p class="rp-section-body lib-note" data-reveal set:html={md(b.beforeRelease)} />}
+                  {b.note && <p class="lp-p lp-note" data-reveal set:html={md(b.note)} />}
+                  {!release && b.beforeRelease && <p class="lp-p lp-note" data-reveal set:html={md(b.beforeRelease)} />}
                 </>
               ) : "list" in b ? (
-                <ul class="tool-list" data-reveal>
+                <ul class="lp-list" data-reveal>
                   {b.list.map((x) => (
                     <li set:html={md(x)} />
                   ))}
                 </ul>
               ) : "table" in b ? (
-                <div class="lib-table-wrap" data-reveal>
-                  <table class="dlp-table lib-table">
+                <div class="lp-table-wrap" data-reveal>
+                  <table class="lp-table">
                     <thead>
                       <tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr>
                     </thead>
@@ -125,7 +141,7 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
                   </table>
                 </div>
               ) : (
-                <dl class="tool-terms lib-terms" data-reveal>
+                <dl class="lp-terms" data-reveal>
                   {b.terms.map(([k, v]) => (
                     <div>
                       <dt>
@@ -145,24 +161,23 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 
   {
     people.length > 0 && (
-      <section class="rp-section" id="contributors" aria-labelledby="lib-people-h">
+      <section class="lp-wrap lp-block" id="contributors" aria-labelledby="lib-people-h">
         <h2 id="lib-people-h" data-reveal>{dicts[lang].contributors.toolTitle}</h2>
         <PeopleList lang={lang} people={people} />
       </section>
     )
   }
 
-  <section class="rp-section" aria-labelledby="lib-also-h">
+  <section class="lp-wrap lp-block" aria-labelledby="lib-also-h">
     <h2 id="lib-also-h" data-reveal>{t.alsoTitle}</h2>
-    <ul class="lib-also" data-reveal>
+    <ul class="lp-also" data-reveal>
       {
         others.map((o) => (
           <li>
-            <a class="nav-card" href={routes[LIB_PAGE[o]][lang]}>
-              <span class="nav-card-text">
-                <b>{t.pages[o].title}</b>
-                <span>{t.pages[o].menu}</span>
-              </span>
+            <a href={routes[LIB_PAGE[o]][lang]}>
+              <b>{t.pages[o].title}</b>
+              <span>{t.pages[o].menu}</span>
+              <Arrow />
             </a>
           </li>
         ))
@@ -170,11 +185,452 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
     </ul>
   </section>
 
-  <section class="fp-ask" data-reveal>
-    <p class="fp-actions">
-      <a class="btn btn-small" href={links.repo} rel="noopener">{t.source}</a>
-      <a class="text-link" href={links.changelog} rel="noopener">{t.changelog}<Arrow /></a>
-      <a class="text-link" href={links.issues} rel="noopener">{t.issues}<Arrow /></a>
+  <div class="lp-wrap">
+    <p class="lp-ask" data-reveal>
+      <a class="btn btn-glow" href={links.repo} rel="noopener">{t.source}</a>
+      <a class="btn lp-ghost" href={links.changelog} rel="noopener">{t.changelog}<Arrow /></a>
+      <a class="btn lp-ghost" href={links.issues} rel="noopener">{t.issues}<Arrow /></a>
     </p>
-  </section>
+  </div>
 </article>
+
+<style>
+  .lp {
+    --lp-gap: clamp(64px, 8vw, 120px);
+  }
+  .lp-wrap {
+    max-width: 1488px;
+    margin-inline: auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .lp :global(p) {
+    margin: 0;
+  }
+  .lp h1 {
+    hyphens: auto;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  /* head: title, lead and links left; the install snippet in a gradient well right */
+  .lp-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+    padding-block: clamp(40px, 6vw, 88px) clamp(48px, 6vw, 88px);
+  }
+  .lp-lead {
+    margin-top: 22px !important;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+    max-width: 34em;
+  }
+  .lp-cta,
+  .lp-ask {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .lp-cta {
+    margin-top: 32px !important;
+  }
+  .lp :global(.btn) {
+    height: auto;
+    min-height: 52px;
+    padding-block: 10px;
+  }
+  .lp-ghost {
+    background: var(--bg-3);
+    color: var(--text);
+  }
+  .lp-ghost:hover {
+    background: rgb(246 240 232 / 0.14);
+  }
+  .lp-release {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 22px !important;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .lp-release a {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .lp-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 15px;
+  }
+  .lp-facts li {
+    display: inline-flex;
+    gap: 8px;
+    align-items: baseline;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--bg-2);
+  }
+  .lp-facts span {
+    color: var(--muted);
+  }
+  .lp-facts code {
+    font: 600 0.95em var(--font-mono);
+    color: var(--peach);
+  }
+  .lp-status {
+    margin-top: 16px !important;
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 40em;
+  }
+  .lp-well {
+    border-radius: 28px;
+    padding: clamp(20px, 3.4vw, 48px);
+    display: grid;
+    min-width: 0;
+  }
+  .lp-t1 {
+    background: linear-gradient(140deg, #ff6fae, #7a3cff);
+  }
+  .lp-t2 {
+    background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+  }
+  .lp-t3 {
+    background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+  }
+  .lp-install {
+    margin: 0;
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
+  }
+  .lp-install pre {
+    font-size: clamp(15px, 1.4vw, 18px) !important;
+    padding: 22px 24px !important;
+  }
+  /* code everywhere: large and readable */
+  .lp-code {
+    border-radius: 18px;
+    background: #0a0720;
+  }
+  .lp-code figcaption {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .lp-code pre {
+    font-size: 15px;
+    line-height: 1.65;
+    padding: 18px 20px;
+  }
+  /* the highlights: one peach band, columns with a rule on top */
+  .lp-band {
+    background: var(--peach);
+    color: #2a1406;
+    padding-block: clamp(48px, 6vw, 88px);
+  }
+  .lp-band-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(28px, 3vw, 44px) 28px;
+  }
+  .lp-band-cols > section {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    border-top: 3px solid #2a1406;
+    padding-top: 18px;
+    min-width: 0;
+  }
+  .lp-band h2 {
+    font-size: clamp(19px, 1.7vw, 23px);
+    line-height: 1.08;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    color: #2a1406;
+  }
+  .lp-band p {
+    font-size: 16px;
+  }
+  .lp-band :global(code) {
+    font: 0.9em var(--font-mono);
+    background: rgb(42 20 6 / 0.1);
+    padding: 2px 6px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+  /* docs: contents left, every section a panel */
+  .lp-doc {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 40px);
+    align-items: start;
+    padding-top: var(--lp-gap);
+  }
+  .lp-toc {
+    position: sticky;
+    top: 96px;
+    padding: 20px 12px;
+    border-radius: 22px;
+    background: var(--bg-2);
+  }
+  .lp-toc-label {
+    padding: 0 10px 8px;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .lp-toc ol {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lp-toc a {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 15px;
+    text-decoration: none;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .lp-toc a:hover {
+    color: var(--text);
+    background: var(--bg-3);
+  }
+  .lp-sections {
+    display: grid;
+    gap: clamp(20px, 2.4vw, 32px);
+    min-width: 0;
+  }
+  .lp-section {
+    min-width: 0;
+    scroll-margin-top: 96px;
+    padding: clamp(24px, 3.6vw, 52px);
+    border-radius: 28px;
+    background: var(--bg-2);
+  }
+  .lp-section h2 {
+    font-size: clamp(26px, 3vw, 42px);
+    margin: 0 0 8px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
+  .lp-section h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .lp-p {
+    max-width: 68ch;
+    margin-top: 14px !important;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .lp-p :global(code),
+  .lp-list :global(code),
+  .lp-terms :global(dd code),
+  .lp-table :global(code) {
+    font: 0.9em var(--font-mono);
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+  .lp-note {
+    font-size: 15px;
+  }
+  .lp-section .lp-code {
+    margin: 22px 0 0;
+  }
+  .lp-list {
+    display: grid;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 72ch;
+    color: var(--muted);
+    font-size: 17px;
+  }
+  .lp-list li {
+    position: relative;
+    padding-left: 22px;
+  }
+  .lp-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 9px;
+    height: 9px;
+    margin-top: 0.62em;
+    border-radius: 50%;
+    background: var(--peach);
+  }
+  /* tables and term lists: a darker rounded container with fine rules */
+  .lp-table-wrap,
+  .lp-terms {
+    margin: 22px 0 0;
+    border-radius: 18px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+  }
+  .lp-table-wrap {
+    overflow-x: auto;
+  }
+  .lp-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .lp-table th,
+  .lp-table td {
+    padding: 13px 18px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+  }
+  .lp-table thead th {
+    border-top: 0;
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--text);
+    background: rgb(246 240 232 / 0.04);
+  }
+  .lp-table tbody th {
+    font-weight: 600;
+    color: var(--text);
+  }
+  .lp-table td {
+    color: var(--muted);
+  }
+  .lp-table td:not(:last-child),
+  .lp-table thead th:not(:first-child):not(:last-child) {
+    text-align: center;
+  }
+  .lp-terms {
+    display: grid;
+    padding: 0;
+  }
+  .lp-terms div {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 18px;
+    align-items: baseline;
+    padding: 14px 18px;
+  }
+  .lp-terms div + div {
+    border-top: 1px solid var(--line);
+  }
+  .lp-terms dt code {
+    font: 600 14px var(--font-mono);
+    color: var(--peach);
+    overflow-wrap: anywhere;
+  }
+  .lp-terms dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 16px;
+  }
+  /* contributors, the other libraries, the closing links */
+  .lp-block {
+    padding-top: var(--lp-gap);
+  }
+  .lp-block > h2 {
+    font-size: clamp(30px, 4vw, 56px);
+    margin: 0 0 32px;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .lp-also {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .lp-also a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+    align-items: center;
+    padding: 24px 28px;
+    border-radius: 24px;
+    background: var(--bg-2);
+    color: var(--text);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+  .lp-also a:hover {
+    background: var(--bg-3);
+  }
+  .lp-also b {
+    font-size: 19px;
+    overflow-wrap: anywhere;
+  }
+  .lp-also span {
+    grid-column: 1;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .lp-also :global(.ico-arrow) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    color: var(--peach);
+    font-size: 22px;
+  }
+  .lp-ask {
+    margin-top: var(--lp-gap) !important;
+    padding: clamp(24px, 4vw, 44px);
+    border-radius: 28px;
+    background: var(--bg-2);
+  }
+  @media (max-width: 1060px) {
+    .lp-band-cols {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .lp-doc {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lp-toc {
+      position: static;
+    }
+    .lp-toc ol {
+      display: flex;
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 860px) {
+    .lp-hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .lp-band-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lp-terms div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+    .lp-section {
+      padding: 22px 18px;
+    }
+    .lp-p,
+    .lp-list {
+      font-size: 16px;
+    }
+    .lp-code pre {
+      font-size: 14px;
+      padding: 16px;
+    }
+    .lp-install pre {
+      font-size: 14px !important;
+    }
+  }
+</style>

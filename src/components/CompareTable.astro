@@ -67,3 +67,130 @@ const groups = only
     }
   </table>
 </div>
+
+<style>
+  /* A rounded panel; the two own columns (Mumcord, mumpeer) sit on a peach-tinted strip. */
+  .cmp-wrap {
+    margin: 0;
+    border: 0;
+    border-radius: 28px;
+    background: var(--bg-2);
+    padding: clamp(8px, 1.6vw, 20px);
+  }
+  .cmp-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .cmp-table thead th {
+    position: static;
+    padding: 22px 12px 18px;
+    background: transparent;
+    border-bottom: 0;
+  }
+  .cmp-table thead th.cmp-ours {
+    background: rgb(255 176 138 / 0.13);
+  }
+  .cmp-table thead th.cmp-ours:nth-child(3) {
+    border-top-left-radius: 18px;
+  }
+  .cmp-table thead th.cmp-ours:nth-child(4) {
+    border-top-right-radius: 18px;
+  }
+  .cmp-col-name {
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(15px, 1.3vw, 19px);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+    overflow-wrap: break-word;
+  }
+  .cmp-table thead th.cmp-ours .cmp-col-name {
+    background: none;
+    color: var(--peach);
+  }
+  .cmp-col-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .cmp-table tbody tr:not(.cmp-group) {
+    border-top: 0;
+  }
+  .cmp-table tbody tr:not(.cmp-group) > * {
+    border-top: 1px solid var(--line);
+  }
+  .cmp-table tbody tr:not(.cmp-group):hover > * {
+    background-color: rgb(246 240 232 / 0.03);
+  }
+  .cmp-table tbody tr:not(.cmp-group):hover > td.cmp-ours {
+    background-color: rgb(255 176 138 / 0.1);
+  }
+  td.cmp-ours,
+  th.cmp-ours {
+    background: rgb(255 176 138 / 0.06);
+  }
+  .cmp-group th {
+    padding: 36px 18px 14px;
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: clamp(16px, 1.4vw, 20px);
+    letter-spacing: 0;
+    line-height: 1.1;
+    color: var(--text);
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  .cmp-table tbody:first-of-type .cmp-group th {
+    padding-top: 26px;
+  }
+  .cmp-table tbody th[scope="row"] {
+    padding: 15px 18px;
+  }
+  .cmp-feature {
+    font-weight: 600;
+  }
+  .cmp-note {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .cmp-cell {
+    padding: 15px 10px;
+  }
+  .cmp-compact {
+    margin-top: 32px;
+  }
+  @media (max-width: 640px) {
+    .cmp-wrap {
+      padding: 6px;
+      border-radius: 20px;
+    }
+    .cmp-table thead th {
+      padding: 14px 3px;
+    }
+    .cmp-table col:not(.cmp-col-feature) {
+      width: 62px;
+    }
+    .cmp-col-name {
+      font-size: 10px;
+      font-stretch: 100%;
+      letter-spacing: 0;
+    }
+    .cmp-group th {
+      padding: 28px 10px 10px 14px;
+      font-size: 15px;
+      font-stretch: 100%;
+    }
+    .cmp-table tbody th[scope="row"] {
+      padding: 12px 8px 12px 12px;
+    }
+    .cmp-note {
+      font-size: 13px;
+    }
+    .cmp-cell {
+      padding: 12px 3px;
+    }
+  }
+</style>

@@ -1,0 +1,264 @@
+/* Changelog page (Changelog.astro), in the home page's look. Not scoped: the client script in
+   src/scripts/releases.ts adds entries, groups and links with the same classes at runtime. */
+.clx-wrap {
+  max-width: 1488px;
+  margin: 0 auto;
+  padding-inline: max(4vw, 16px);
+}
+.clx-hero {
+  padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 88px);
+  background:
+    linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+    radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
+    radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
+  overflow: hidden;
+}
+.clx-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.clx-hero-text {
+  container-type: inline-size;
+}
+/* Sized to its column, so a long title word still fits (the global rule caps it too). */
+main h1.clx-title:not(#_) {
+  font-size: min(4.4rem, 10cqi) !important;
+  margin: 0;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.clx-lead {
+  margin: 22px 0 0;
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--muted);
+  max-width: 34em;
+}
+.clx-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+.clx-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.clx-btn:hover {
+  transform: translateY(-2px);
+}
+.clx-btn-main {
+  background: var(--text);
+  color: var(--bg);
+}
+.clx-btn-ghost {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.clx-monitor {
+  border: 12px solid #0b0826;
+  border-radius: 20px;
+  background: #0b0826;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.clx-monitor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+/* The list: every version is one panel. */
+.clx .cl-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: clamp(20px, 2.6vw, 32px);
+}
+.clx .cl-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 24px clamp(28px, 4vw, 64px);
+  padding: clamp(24px, 3.4vw, 48px);
+  border: 0;
+  border-radius: 28px;
+  background: var(--bg-2);
+  scroll-margin-top: 96px;
+}
+.clx .cl-side {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  container-type: inline-size;
+}
+.clx .cl-version {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: min(3.4rem, 17cqi);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.clx .cl-version:hover {
+  color: var(--peach);
+}
+.clx .cl-date {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--muted);
+}
+.clx .cl-date time {
+  display: block;
+  color: var(--text);
+  font-weight: 700;
+}
+.clx .cl-main {
+  max-width: 76ch;
+  min-width: 0;
+}
+.clx .cl-summary {
+  margin: 0;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--text);
+}
+/* Groups: a clear title and a comfortable list with fine rules. */
+.clx .cl-group {
+  margin-top: 32px;
+}
+main .clx .cl-group h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-body);
+  font-stretch: 100%;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1.3;
+  text-transform: none;
+  color: var(--peach);
+}
+.clx .cl-group li {
+  padding: 12px 0 12px 24px;
+  line-height: 1.55;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: break-word;
+}
+.clx .cl-group li:last-child {
+  border-bottom: 0;
+}
+.clx .cl-group li::before {
+  left: 2px;
+  top: calc(12px + 0.5em);
+  width: 9px;
+  height: 9px;
+  background: var(--peach);
+}
+.clx .cl-known li::before {
+  background: none;
+  border: 1.5px solid var(--faint);
+}
+.clx .cl-group a {
+  color: var(--text);
+}
+.clx .cl-auto {
+  margin: 24px 0 0;
+  font-size: 14px;
+  color: var(--faint);
+}
+.clx .cl-notes {
+  margin: 20px 0 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--muted);
+}
+.clx .cl-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin: 32px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.clx .cl-links .btn {
+  background: var(--peach);
+  color: #2a1406;
+}
+.clx .cl-note {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+
+/* Announced but not out yet: an outlined panel. */
+.clx .cl-entry[data-cl-upcoming] {
+  background: transparent;
+  border: 2px dashed var(--line-strong);
+}
+.clx .cl-entry[data-cl-upcoming] .cl-version {
+  color: var(--muted);
+}
+
+/* The newest published release (the first entry that isn't upcoming) stands out. */
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) {
+  background:
+    radial-gradient(900px 420px at 0% 0%, rgb(122 60 255 / 0.45), transparent 70%),
+    radial-gradient(700px 380px at 100% 100%, rgb(255 111 174 / 0.22), transparent 70%),
+    var(--bg-3);
+  box-shadow: 0 0 0 2px var(--peach), 0 40px 80px -40px rgb(0 0 0 / 0.7);
+}
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) .cl-side::before {
+  content: var(--cl-latest);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: #2a1406;
+  font-size: 13px;
+  font-weight: 800;
+}
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) .cl-version {
+  font-size: min(4.6rem, 20cqi);
+}
+
+@media (max-width: 900px) {
+  .clx-hero-grid,
+  .clx .cl-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .clx .cl-side {
+    position: static;
+  }
+}
+@media (max-width: 600px) {
+  .clx .cl-entry {
+    border-radius: 22px;
+  }
+  .clx .cl-version {
+    font-stretch: 108%;
+  }
+  .clx .cl-entry {
+    padding: 22px 18px;
+  }
+}

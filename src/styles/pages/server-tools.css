@@ -1,0 +1,819 @@
+/* The pages for people who run servers: /server, /mumbot, /mumpeer, /mumquiz.
+   The home page's look (Home.astro, hp-*): hero with a picture, two-column section heads,
+   big rounded panels, gradient wells, peach and cream bands. Everything lives under .st. */
+
+.st {
+  padding: 0;
+}
+.st-wrap {
+  max-width: 1488px;
+  margin: 0 auto;
+  padding-inline: max(4vw, 16px);
+}
+.st :is(h2, h3) {
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.st h1 {
+  margin: 0;
+  max-width: none;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+/* Hero size as on the home page; a hyphenated word breaks only at its own hyphen. */
+main .st h1 {
+  font-size: clamp(34px, 4.3vw, 62px) !important;
+}
+.st h1 .nowrap {
+  hyphens: manual;
+}
+.st :is(.st-step-main, .st-card) > h3 {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  font-size: clamp(20px, 1.8vw, 24px);
+  margin: 0;
+}
+
+/* ── hero ─────────────────────────────────────────────────────────────── */
+.st-hero {
+  padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px);
+}
+.st-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.st-hero-text > .label {
+  margin-bottom: 20px;
+}
+.st-lead {
+  margin: 22px 0 0;
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--muted);
+  max-width: 34em;
+}
+.st-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.st-meta a {
+  color: var(--text);
+  font-weight: 700;
+}
+.st-icon {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 22px;
+  border-radius: 20px;
+  box-shadow: 0 18px 48px -18px rgb(0 0 0 / 0.5);
+}
+
+/* buttons, as on the home page */
+.st-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 32px 0 0;
+}
+.st-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+.st-btn:hover {
+  transform: translateY(-2px);
+}
+.st-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.st-btn-main {
+  background: var(--text);
+  color: var(--bg);
+}
+.st-btn-peach {
+  background: var(--peach);
+  color: #2a1406;
+}
+.st-btn-ghost {
+  background: var(--bg-3);
+  color: var(--text);
+}
+
+/* the picture on the right */
+.st-stage {
+  position: relative;
+}
+.st-monitor {
+  position: relative;
+  margin-bottom: 56px;
+  border: 12px solid #0b0826;
+  border-bottom-width: 26px;
+  border-radius: 20px;
+  background: #0b0826;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+.st-monitor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.st-monitor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -62px;
+  width: 34%;
+  height: 36px;
+  transform: translateX(-50%);
+  background: linear-gradient(#0b0826, #07051a);
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+.st-stage-icon {
+  position: absolute;
+  top: -22px;
+  left: -22px;
+  width: clamp(64px, 7vw, 96px);
+  height: auto;
+  border-radius: 22px;
+  box-shadow: 0 20px 40px -14px rgb(0 0 0 / 0.7);
+}
+.st-well {
+  border-radius: 28px;
+  padding: clamp(20px, 3.4vw, 48px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.st-well img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
+}
+.st-well-icon {
+  min-height: clamp(260px, 30vw, 420px);
+}
+.st-well-icon img {
+  width: clamp(140px, 16vw, 220px);
+  border-radius: 44px;
+}
+.st-t1 {
+  background: linear-gradient(140deg, #ff6fae, #7a3cff);
+}
+.st-t2 {
+  background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+}
+.st-t3 {
+  background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+}
+
+/* the little server card over the hero picture on /server */
+.st-server {
+  position: absolute;
+  left: clamp(-40px, -2.4vw, -16px);
+  bottom: clamp(-48px, -3vw, -20px);
+  width: min(270px, 56%);
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #0f0b33;
+  box-shadow: 0 24px 50px -18px rgb(0 0 0 / 0.75);
+  font-size: 14px;
+}
+.st-server p {
+  margin: 0;
+}
+.st-server-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px !important;
+}
+.st-server ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.st-server li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--bg-2);
+}
+.st-server li span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.st-server code {
+  font-size: 13px;
+}
+.st-server-foot {
+  margin-top: 10px !important;
+  color: var(--peach);
+}
+
+/* ── sections ─────────────────────────────────────────────────────────── */
+.st-sec {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.st-head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px 56px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.st-head > h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 56px);
+}
+.st-head > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+.st-head-wide {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 52em;
+}
+.st :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+.st-head code,
+.st-panel p code,
+.st-step-main p code,
+.st-card > p code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bg-3);
+  font-size: 0.9em;
+}
+.st-panel {
+  background: var(--bg-2);
+  border-radius: 28px;
+  padding: clamp(22px, 3.4vw, 48px);
+}
+.st-dots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+.st-dots li {
+  display: flex;
+  gap: 12px;
+}
+.st-dots li::before {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.6em;
+  border-radius: 50%;
+  background: var(--peach);
+}
+
+/* code: large and readable */
+.st .code {
+  margin: 0;
+  border-radius: 18px;
+  background: #0a0720;
+}
+.st .code figcaption {
+  padding: 10px 10px 10px 20px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.st .code pre {
+  padding: 20px 22px;
+  font-size: clamp(0.84rem, 0.95vw, 0.95rem);
+  line-height: 1.7;
+}
+
+/* full-width colour bands */
+.st-band {
+  padding-block: clamp(48px, 6vw, 88px);
+}
+.st-band-peach {
+  background: var(--peach);
+  color: #2a1406;
+}
+.st-band-cream {
+  background: var(--text);
+  color: var(--bg);
+}
+.st-band-peach :not(pre) > code {
+  background: rgb(42 20 6 / 0.1);
+  color: inherit;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* the three facts on /server */
+.st-facts {
+  list-style: none;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.st-facts li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  border-top: 3px solid #2a1406;
+  padding-top: 18px;
+}
+.st-facts strong {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.st-facts span {
+  font-size: 17px;
+}
+
+/* the configurator on /server: a big panel like the others */
+.st-cfg .cfg {
+  margin: clamp(56px, 7vw, 104px) 0 0;
+  border: 0;
+  border-radius: 28px;
+  padding: clamp(22px, 3.4vw, 48px);
+  box-shadow: none;
+}
+.st-cfg .cfg-title {
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(30px, 4vw, 56px);
+  line-height: 0.98;
+}
+.st-cfg .cfg > .body {
+  max-width: 46em;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+/* steps on /server */
+.st-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: clamp(18px, 2vw, 28px);
+}
+.st-step {
+  display: grid;
+  grid-template-columns: clamp(64px, 8vw, 120px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  background: var(--bg-2);
+  border-radius: 28px;
+  padding: clamp(22px, 3.4vw, 48px);
+  scroll-margin-top: 96px;
+}
+.st-num {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.9;
+  color: var(--peach);
+  text-decoration: none;
+}
+.st-step-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.st-step-main > h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+.st-step-main p {
+  margin: 0;
+  max-width: 64em;
+  color: var(--muted);
+}
+.st-step-main :is(p, li) a,
+.st-faq a {
+  color: var(--peach);
+}
+.st-step-main strong {
+  color: var(--text);
+}
+
+/* troubleshooting: one rounded list with fine rules */
+.st-faqs {
+  background: var(--bg-2);
+  border-radius: 28px;
+  padding: 8px clamp(18px, 3vw, 40px);
+}
+.st-faq + .st-faq {
+  border-top: 1px solid var(--line);
+}
+.st-faq summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  list-style: none;
+}
+.st-faq summary::-webkit-details-marker {
+  display: none;
+}
+.st-faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--peach);
+}
+.st-faq[open] summary::after {
+  content: "–";
+}
+.st-faq p {
+  margin: 0 0 24px;
+  color: var(--muted);
+  max-width: 64em;
+}
+
+/* ── tool pages: features in the peach band, bots as cards ────────────── */
+.st-band-head {
+  margin-bottom: clamp(28px, 4vw, 48px);
+}
+.st-band-head > h2 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 56px);
+}
+.st-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 24px;
+}
+.st-cols > section {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  border-top: 3px solid #2a1406;
+  padding-top: 18px;
+}
+.st-cols h2,
+.st-cols h3 {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(19px, 1.6vw, 22px) !important;
+  line-height: 1.08;
+  margin: 0;
+}
+.st-cols p {
+  margin: 0;
+}
+
+.st-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 24px);
+}
+.st-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  background: var(--bg-2);
+  border-radius: 28px;
+  padding: clamp(22px, 3vw, 40px);
+  scroll-margin-top: 96px;
+  min-width: 0;
+}
+.st-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.st-card-dot {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+.st-card > h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  font-size: clamp(22px, 2.2vw, 30px);
+}
+.st-card > p {
+  margin: 0;
+  color: var(--muted);
+}
+.st-card .code {
+  margin-top: auto;
+}
+.st-pill {
+  display: inline-flex;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: #2a1406;
+  font-family: var(--font-body);
+  font-stretch: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+.st-card .text-link {
+  align-self: flex-start;
+}
+
+/* the list/terms section on tool pages: a clean table */
+.st-table {
+  margin: 0;
+  padding: 0 clamp(18px, 3vw, 40px);
+  background: var(--bg-2);
+  border-radius: 28px;
+  list-style: none;
+}
+.st-table > :is(div, li) {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: 8px 32px;
+  padding: 20px 0;
+  align-items: baseline;
+}
+.st-table > li {
+  grid-template-columns: minmax(0, 1fr);
+}
+.st-table > :is(div, li) + :is(div, li) {
+  border-top: 1px solid var(--line);
+}
+.st-table dt,
+.st-table dd {
+  margin: 0;
+}
+.st-table dt code {
+  color: var(--peach);
+  font-size: 1rem;
+}
+.st-table dd {
+  color: var(--muted);
+}
+.st-start {
+  display: grid;
+  gap: 20px;
+}
+.st-start > p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 64em;
+}
+.st-credit {
+  font-size: 15px;
+}
+
+/* download on /mumbot: the cream band, platforms as rows */
+.st-band-cream .st-head > p {
+  color: #3d3470;
+}
+.st-band-cream .st-head code {
+  background: rgb(26 20 64 / 0.08);
+}
+.st-band-cream .text-link {
+  color: var(--bg);
+}
+.st-dl-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+}
+.st-dl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 3px solid var(--bg);
+}
+.st-dl li {
+  border-bottom: 1px solid rgb(26 20 64 / 0.15);
+}
+.st-dl a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: center;
+  padding: 18px 4px;
+  color: var(--bg);
+  text-decoration: none;
+}
+.st-dl a:hover .st-dl-name {
+  text-decoration: underline;
+}
+.st-dl-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+}
+.st-dl-file {
+  grid-column: 1;
+  font-size: 14px;
+  color: #3d3470;
+  overflow-wrap: anywhere;
+}
+.st-dl-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--text);
+}
+.st-docker {
+  display: grid;
+  gap: 14px;
+  background: var(--bg);
+  color: var(--text);
+  border-radius: 28px;
+  padding: clamp(16px, 2.4vw, 28px);
+  min-width: 0;
+}
+.st-docker > p {
+  margin: 0;
+  font-weight: 700;
+}
+.st-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin: 28px 0 0;
+}
+
+/* the closing call to action */
+.st-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px 56px;
+  align-items: center;
+  background: var(--peach);
+  color: #2a1406;
+  border-radius: 28px;
+  padding: clamp(28px, 4vw, 56px);
+}
+.st-ask > h2 {
+  margin: 0;
+  font-size: clamp(28px, 3.4vw, 48px);
+}
+.st-ask p {
+  margin: 0;
+}
+.st-ask .st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 20px;
+}
+.st-ask-only {
+  grid-template-columns: minmax(0, 1fr);
+}
+.st-ask-only .st-actions {
+  margin-top: 0;
+}
+.st-ask .text-link {
+  color: #2a1406;
+}
+.st-ask .st-btn-main {
+  background: #2a1406;
+  color: var(--peach);
+}
+
+/* contributors and changelog sit in panels too */
+.st-people > :not(h2):not(.st-head) {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-btn {
+    transition: none;
+  }
+}
+@media (max-width: 1060px) {
+  .st-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .st-dl-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .st-hero-grid,
+  .st-head,
+  .st-ask {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .st-stage {
+    margin: 10px 6px 0;
+  }
+  .st-server {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin-top: -28px;
+    margin-inline: 18px;
+  }
+  .st-table > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .st :is(.st-step-main, .st-card) > h3 {
+    font-stretch: 108%;
+  }
+  .st-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .st-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .st-stage-icon {
+    top: -14px;
+    left: -6px;
+  }
+  .st-facts strong {
+    font-stretch: 108%;
+  }
+  .st-cfg .cfg {
+    padding: 18px 14px;
+  }
+  .st-cfg .cfg-title {
+    font-stretch: 100%;
+    font-size: min(30px, 7.4vw);
+  }
+  .st-head > h2,
+  .st-band-head > h2,
+  .st-ask > h2 {
+    font-size: min(30px, 8vw);
+  }
+}
