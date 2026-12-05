@@ -232,7 +232,8 @@ const tools = [
     </div>
   </section>
 
-  <section class="hp-wrap hp-open" aria-label={h.open[0].title}>
+  <section class="hp-wrap hp-open-wrap" aria-label={h.open[0].title}>
+    <div class="hp-open">
     {
       h.open.map((o) => (
         <div>
@@ -241,19 +242,9 @@ const tools = [
         </div>
       ))
     }
+      </div>
   </section>
 
-  <section class="hp-final" aria-labelledby="hp-final">
-    <div class="hp-wrap">
-      <h2 id="hp-final">{h.final.title}</h2>
-      <p>{h.final.body}</p>
-      <div class="hp-cta">
-        <a class="hp-btn hp-btn-peach" href={routes.download[lang]} data-aaron-target>{h.hero.download}</a>
-        <a class="hp-btn hp-btn-ghost" href={REPO_URL} rel="noopener">{h.final.source}</a>
-      </div>
-      <Aaron id="final" role="download" class="hp-aaron-final" />
-    </div>
-  </section>
 </div>
 
 <style>
@@ -273,8 +264,8 @@ const tools = [
     line-height: 0.98;
     margin: 0;
     text-wrap: balance;
-    hyphens: manual;
-    overflow-wrap: normal;
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
   .hp-hero h1 {
     font-size: clamp(34px, 4.3vw, 62px);
@@ -775,6 +766,9 @@ const tools = [
     overflow-wrap: anywhere;
   }
   /* open */
+  .hp-open-wrap {
+    padding-bottom: clamp(32px, 5vw, 64px);
+  }
   .hp-open {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -782,8 +776,6 @@ const tools = [
     background: var(--bg-2);
     border-radius: 28px;
     padding: clamp(28px, 4vw, 56px);
-    margin-bottom: clamp(64px, 8vw, 120px);
-    max-width: calc(1488px - 2 * max(4vw, 16px));
   }
   .hp-open > div {
     display: grid;
@@ -797,28 +789,6 @@ const tools = [
     color: var(--muted);
     font-size: 15px;
   }
-  /* final */
-  .hp-final {
-    background: radial-gradient(900px 500px at 50% 100%, #3a2aa6, transparent 70%), #140e3d;
-    padding-top: clamp(72px, 9vw, 140px);
-    text-align: center;
-    overflow: hidden;
-  }
-  .hp-final h2 {
-    font-size: clamp(36px, 6vw, 84px);
-  }
-  .hp-final p {
-    color: var(--muted);
-    margin: 18px auto 0;
-    max-width: 32em;
-  }
-  .hp-final .hp-cta {
-    justify-content: center;
-  }
-  .hp-final :global(.hp-aaron-final) {
-    width: clamp(180px, 22vw, 280px);
-    margin: 40px auto -8px;
-  }
   @media (prefers-reduced-motion: reduce) {
     .hp-btn,
     .hp-tool {
@@ -828,7 +798,6 @@ const tools = [
   @media (max-width: 1060px) {
     .hp-open {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-inline: max(4vw, 16px);
     }
   }
   @media (max-width: 860px) {
