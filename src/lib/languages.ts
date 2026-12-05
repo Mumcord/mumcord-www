@@ -47,8 +47,10 @@ const MAIN: Record<string, string> = {
   Bulgaria: "bg", Czechia: "cs", Denmark: "da", Greece: "el", Cyprus: "el", Estonia: "et", Finland: "fi", Croatia: "hr",
   Hungary: "hu", Lithuania: "lt", Latvia: "lv", MT: "mt", Poland: "pl", Romania: "ro", Moldova: "ro", Slovakia: "sk",
   Slovenia: "sl", Sweden: "sv",
+  // Europe, outside the EU
+  Turkey: "tr", Ukraine: "uk", Norway: "nb", Iceland: "is", Serbia: "sr", "Bosnia and Herz.": "bs",
   // Asia
-  China: "zh", India: "hi",
+  China: "zh", India: "hi", Japan: "ja", "South Korea": "ko", "North Korea": "ko", Taiwan: "zh-tw", HK: "zh-hk",
 };
 
 export interface MapCountry {
