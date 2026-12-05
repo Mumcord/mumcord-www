@@ -7,7 +7,7 @@ export const en: Dict = {
     title: "Mumcord – alternative Mumble client for Windows, macOS, Linux",
     altClient: "alternative Mumble client",
     description:
-      "Mumcord is a free, alternative Mumble client for Windows, macOS and Linux: follow channels, notifications, AI noise suppression, push-to-talk even on Wayland.",
+      "Mumcord is a free, alternative Mumble client for Windows, macOS, Linux and FreeBSD: clear voice, push-to-talk, screen, camera and file sharing. No account.",
   },
   nav: {
     features: "Features",

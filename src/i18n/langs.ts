@@ -1,5 +1,6 @@
 // The site speaks the same languages as the app: the 24 official EU languages (FR-1.36),
-// Simplified Chinese, Hindi and, for fun, Klingon. German lives at the
+// Simplified and Traditional Chinese, Hindi, Turkish, Ukrainian, Norwegian, Icelandic, Serbian,
+// Bosnian, Japanese, Korean and, for fun, Klingon. German lives at the
 // root and English under /en, as before; the other languages get a /<code> prefix with the
 // English page slugs.
 
@@ -30,6 +31,16 @@ export const LANGS = [
   "sv",
   "zh",
   "hi",
+  "tr",
+  "uk",
+  "nb",
+  "is",
+  "sr",
+  "bs",
+  "ja",
+  "ko",
+  "zh-tw",
+  "zh-hk",
   "tlh",
 ] as const;
 
@@ -77,6 +88,16 @@ export const LANG_INFO: Record<Lang, LangInfo> = {
   sv: { name: "Svenska", intl: "sv-SE", og: "sv_SE" },
   zh: { name: "简体中文", intl: "zh-CN", og: "zh_CN", tag: "zh-Hans" },
   hi: { name: "हिन्दी", intl: "hi-IN", og: "hi_IN" },
+  tr: { name: "Türkçe", intl: "tr-TR", og: "tr_TR" },
+  uk: { name: "Українська", intl: "uk-UA", og: "uk_UA" },
+  nb: { name: "Norsk bokmål", intl: "nb-NO", og: "nb_NO" },
+  is: { name: "Íslenska", intl: "is-IS", og: "is_IS" },
+  sr: { name: "Српски", intl: "sr-Cyrl-RS", og: "sr_RS", tag: "sr-Cyrl" },
+  bs: { name: "Bosanski", intl: "bs-BA", og: "bs_BA" },
+  ja: { name: "日本語", intl: "ja-JP", og: "ja_JP" },
+  ko: { name: "한국어", intl: "ko-KR", og: "ko_KR" },
+  "zh-tw": { name: "繁體中文（台灣）", intl: "zh-TW", og: "zh_TW", tag: "zh-Hant-TW" },
+  "zh-hk": { name: "繁體中文（香港）", intl: "zh-HK", og: "zh_HK", tag: "zh-Hant-HK" },
   // Browsers have no Klingon dates or numbers; English formats them.
   tlh: { name: "tlhIngan Hol", intl: "en-GB", og: "tlh", tag: "tlh" },
 };

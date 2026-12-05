@@ -1288,7 +1288,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "sprachen",
-            title: "25 Sprachen, gewechselt ohne Neustart",
+            title: "27 Sprachen, gewechselt ohne Neustart",
             body: "Alle 24 Amtssprachen der EU, von Bulgarisch bis Schwedisch, und seit 0.10.0 vereinfachtes Chinesisch gelten sofort, auch im Tray-Menü. Jede steht in ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler durchgesehen, die übrigen übersetzt das Team: Korrekturen gern als Issue. Bedienung per Tastatur und Screenreader gehört dazu.",
             shot: "settings-07-language-dark",
             alt: "Einstellungen, Bereich Sprache der Oberfläche",
@@ -2652,7 +2652,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "languages",
-            title: "25 languages, switched without restarting",
+            title: "27 languages, switched without restarting",
             body: "All 24 official EU languages, from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese apply at once, the tray menu included. Each is listed in its own name. Italian and Chinese were done or reviewed by native speakers, the rest is translated by the team: corrections are welcome as an issue. Full keyboard and screen reader use come with it.",
             shot: "settings-07-language-dark",
             alt: "Settings, interface language section",

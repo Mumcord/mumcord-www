@@ -1,3 +1,4 @@
+import type { HomeTextBundle } from "../lib/home";
 import type { PackageRepoBundle } from "../lib/package-repo";
 import type { CompareText } from "../lib/compare";
 // The text of one extra language (see langs.ts), in one file under ./locales/<code>.json.
@@ -73,6 +74,8 @@ export interface LocaleBundle {
   compare?: CompareText;
   /** Missing in translations made before the package repository; English fills in. */
   packageRepo?: PackageRepoBundle;
+  /** The home page of the 2026 redesign; English fills in field by field. */
+  home?: HomeTextBundle;
 }
 
 export interface ToolsText extends Partial<Omit<ToolsPage, "pages">> {

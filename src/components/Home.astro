@@ -1,494 +1,883 @@
 ---
-import { pluginsPage, PLUGIN_IDS, type PluginId } from "../lib/plugins";
-import "../styles/plugins.css";
-import plgPoll from "../assets/plugins/poll.png";
-import plgDice from "../assets/plugins/dice.png";
-import plgEcho from "../assets/plugins/echolings.png";
-import plgMusic from "../assets/plugins/mumbot-music.png";
-import plgEve from "../assets/plugins/eve-fit.png";
-import plgSkyloom from "../assets/plugins/skyloom.png";
-import plgWhiteboard from "../assets/plugins/whiteboard.png";
-import { Picture, Image } from "astro:assets";
+// The home page: what a voice client has to get right, what Mumble alone cannot do, privacy,
+// languages, download and the companions for server admins. Texts in src/lib/home.ts.
+import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-import mainDark from "../assets/shots/main-dark.png";
-import icon from "../assets/mumcord-icon.png";
-import Diagram from "./Diagram.astro";
 import Aaron from "./Aaron.astro";
-import Contributors from "./Contributors.astro";
-import CompareTable from "./CompareTable.astro";
-import TestServer from "./TestServer.astro";
-import { comparePage } from "../lib/compare";
-import { wavePath } from "../lib/wave";
-
-import { dicts, routes, type Lang } from "../i18n";
-import { REPO_URL, getLatestRelease, getReleases } from "../lib/release";
-import { tour, allThemes, THEME_COLOR_KEYS } from "../lib/themes";
-import { roadmapPage } from "../lib/roadmap";
+import DownloadSpotlight from "./DownloadSpotlight.astro";
+import { dicts, routes, LANG_INFO, LANGS, type Lang } from "../i18n";
+import { homeText } from "../lib/home";
+import { REPO_URL, getLatestRelease } from "../lib/release";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
+const h = homeText[lang];
 const t = dicts[lang];
 const release = await getLatestRelease();
 
 const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
 const shot = (name: string) => shots[`../assets/shots/${name}.png`].default;
 
-const noisy = wavePath({ seed: 7, width: 600, height: 80, points: 220, noise: 0.85, speech: 0.5 });
-const clean = wavePath({ seed: 7, width: 600, height: 80, points: 220, noise: 0.04, speech: 0.9 });
-const sp = t.spotlight5;
-const s5plugins = [plgPoll, plgDice, plgEcho, plgMusic, plgEve, plgWhiteboard];
-const pl = pluginsPage[lang];
-const hpIcons: Partial<Record<PluginId, ImageMetadata>> = { poll: plgPoll, dice: plgDice, echolings: plgEcho, "mumbot-music": plgMusic, "eve-fit": plgEve, whiteboard: plgWhiteboard };
-// The 0.5.0 tiles: small drawn demos, no screenshots; names stay the same in every language.
-// The epic chips take each epic's status from the roadmap; an epic is done once its release is out.
-const released = new Set((await getReleases()).map((r) => r.version));
-const epicStatus = roadmapPage.en.epics.map((e) => (e.version && released.has(e.version) ? "done" : e.status));
-// The roadmap panel: the first epic that is neither out nor far off, and how many are done.
-const nextIdx = epicStatus.findIndex((st) => st === "now" || st === "planned");
-const nextEpic = nextIdx >= 0 ? roadmapPage[lang].epics[nextIdx] : undefined;
-const doneCount = epicStatus.filter((st) => st === "done").length;
-const nx = t.roadmap.next;
-const cmp = comparePage[lang];
-// The rows the home page shows; the rest is on the comparison page.
-const HOME_COMPARE = [
-  "several-servers-connected-at-once",
-  "read-and-write-in-channels-you-are-not-i",
-  "link-previews-and-youtube-twitch-music-e",
-  "screen-sharing-with-sound",
-  "camera",
-  "file-sharing",
-  "ip-address-hidden-from-other-users",
-  "mumcord-plugins",
-  "works-with-any-standard-mumble-server",
+const dateFmt = new Intl.DateTimeFormat(LANG_INFO[lang].intl, { dateStyle: "long" });
+const meta = release
+  ? h.hero.meta.replace("{version}", release.version).replace("{date}", dateFmt.format(new Date(release.publishedAt)))
+  : "";
+// `code` in a text becomes <code>; everything else is escaped.
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+
+const panels = [
+  { key: "sound", img: "noise-suppression-dark", tone: "t1", isNew: false },
+  { key: "talk", img: "settings-03-voice-dark", tone: "t2", isNew: false },
+  { key: "hear", img: "listen-popover-dark", tone: "t3", isNew: true },
+] as const;
+const more = [
+  { img: "screen-share-viewer-dark", tone: "t2" },
+  { img: "camera-room-dark", tone: "t1" },
+  { img: "file-share-downloading-dark", tone: "t3" },
+] as const;
+const strip = [
+  { img: "ja-main-dark", name: "日本語", code: "ja" },
+  { img: "uk-main-dark", name: "Українська", code: "uk" },
+  { img: "ko-main-dark", name: "한국어", code: "ko" },
 ];
-const tt = t.themesTour;
-const tourColors = tour.map((x) => allThemes.find((th) => th.id === x.theme)?.[x.mode]);
-import Arrow from "./Arrow.astro";
+const names = new Intl.DisplayNames([LANG_INFO[lang].intl], { type: "language", fallback: "none" });
+const tools = [
+  { name: "mumbot", href: routes.mumbot[lang], image: "ghcr.io/mumcord/mumbot" },
+  { name: "mumpeer", href: routes.mumpeer[lang], image: "ghcr.io/mumcord/mumpeer" },
+  { name: "mumquiz", href: routes.mumquiz[lang], image: "ghcr.io/mumcord/mumquiz" },
+];
 ---
 
-<!-- Hero -->
-<section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-grid">
-  <div class="hero-copy">
-    <p class="kicker" data-reveal><span class="live-dot" aria-hidden="true"></span>{release && `v${release.version} · `}{t.hero.kicker}</p>
-    <h1 id="hero-title" class="hero-title">
-      <span class="line" data-reveal>{t.hero.titleA}</span>
-      <span class="line line-b" data-reveal>
-        <span class="hl">
-          {t.hero.titleB}
-          <svg class="squiggle" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M2 14 C 30 2, 50 22, 80 12 S 130 2, 160 12 S 210 22, 240 12 S 290 2, 320 12 S 370 22, 398 10" />
-          </svg>
-        </span>
-      </span>
-    </h1>
-    <p class="hero-lead" data-reveal>{t.hero.lead}</p>
-    <div class="hero-cta" data-reveal>
-      <a class="btn btn-primary" href={routes.download[lang]} data-aaron-hero-target>
-        {t.hero.ctaDownload}
-        <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v11m0 0-4.5-4.5M10 14l4.5-4.5M4 17h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <a class="btn btn-ghost" href={REPO_URL} rel="noopener">{t.hero.ctaSource}</a>
-      <span class="hero-meta">{t.hero.meta}</span>
+<section class="hp-hero" aria-labelledby="hp-title">
+  <div class="hp-wrap hp-hero-grid">
+    <div class="hp-hero-text">
+      <h1 id="hp-title">{h.hero.title}</h1>
+      <p class="hp-lead">{h.hero.lead}</p>
+      <div class="hp-cta">
+        <a class="hp-btn hp-btn-main" href={routes.download[lang]}>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14"></path></svg>
+          {h.hero.download}
+        </a>
+        <a class="hp-btn hp-btn-ghost" href={routes.features[lang]}>{h.hero.more}</a>
+      </div>
+      {meta && <p class="hp-meta">{meta}</p>}
     </div>
-  </div>
-
-  <div class="hero-stage">
-    <figure class="window">
-      <div class="window-bar" aria-hidden="true">
-        <Image src={icon} alt="" width={18} height={18} />
-        <span>Mumcord — Night Owls</span>
-        <i></i><i></i><i></i>
+    <div class="hp-stage" data-aaron-hero-target>
+      <div class="hp-monitor">
+        <Picture src={shot("main-dark")} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 620px, 92vw" alt={h.hero.shotAlt} loading="eager" fetchpriority="high" />
       </div>
-      <div class="window-body">
-        <Picture
-          src={mainDark}
-          formats={["avif", "webp"]}
-          widths={[720, 1200, 1800, 2880]}
-          sizes="(min-width: 1000px) 680px, 94vw"
-          alt={t.hero.shotAlt}
-          loading="eager"
-          fetchpriority="high"
-        />
-      </div>
-    </figure>
-    <Aaron id="hero" role="hero" class="aaron-hero">
-      <span class="aaron-say" aria-hidden="true"><b>Aaron</b> {t.hero.talking}<span class="aaron-bars"><i></i><i></i><i></i><i></i></span></span>
-    </Aaron>
-  </div>
+      <ul class="hp-chips" aria-label={h.hero.title}>
+        {h.hero.chips.map((c, i) => <li class={`hp-chip hp-chip-${i + 1}`}>{c}</li>)}
+      </ul>
+      <Aaron id="home" role="hero" class="hp-aaron" />
+    </div>
   </div>
 </section>
 
-<!-- What only Mumcord does, as small drawn mockups -->
-<TestServer lang={lang} />
-
-<section class="section unique" id="neu" aria-labelledby="unique-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label" data-reveal>{t.unique.label}</p>
-      <h2 id="unique-title" class="h2" data-reveal>{t.unique.title}</h2>
-      <p class="body" data-reveal>{t.unique.body}</p>
-    </div>
-    <div class="uq-grid">
-      <article class="card card-follow" data-reveal>
-        <div class="demo demo-follow" aria-hidden="true" data-follow-demo>
-          <div class="ch"><span class="hash">#</span>Lobby<span class="ch-count">5</span></div>
-          <div class="ch is-followed">
-            <span class="hash">#</span>{t.features.followDemo.channel}
-            <svg class="eye" viewBox="0 0 24 24" width="15" height="15"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>
-            <span class="badge" data-badge>3</span>
-          </div>
-          <div class="ch"><span class="hash">#</span>Squad A<span class="ch-count">2</span></div>
-          <div class="ch dim"><span class="hash">#</span>AFK</div>
-          <div class="toast" data-toast><b>{t.features.followDemo.unread}</b> {t.features.followDemo.message}</div>
-        </div>
-        <h3>{t.features.items[0].title}</h3>
-        <p>{t.unique.follow}</p>
-      </article>
-      <a class="s5-tile mm-tile" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <div class="mm-noise">
-            <div class="mm-noise-row">
-              <span>{t.features.noise.before}</span>
-              <svg viewBox="0 0 600 80" preserveAspectRatio="none"><path d={noisy} /></svg>
+<div class="hp-body">
+  <div class="hp-wrap hp-panels">
+    {
+      panels.map((p, i) => {
+        const s = h[p.key];
+        return (
+          <section class:list={["hp-panel", { "hp-flip": i % 2 === 1 }]} aria-labelledby={`hp-${p.key}`}>
+            <div class={`hp-shot hp-${p.tone}`}>
+              <Picture src={shot(p.img)} formats={["avif", "webp"]} widths={[560, 900, 1300]} sizes="(min-width: 900px) 640px, 92vw" alt={s.alt} />
             </div>
-            <div class="mm-noise-row is-clean">
-              <span>{t.features.noise.after}</span>
-              <svg viewBox="0 0 600 80" preserveAspectRatio="none"><path d={clean} /></svg>
+            <div class="hp-text">
+              {p.isNew && <span class="hp-pill">{h.newIn}</span>}
+              <h2 id={`hp-${p.key}`}>{s.title}</h2>
+              <p>{s.body}</p>
+              <ul>
+                {s.points.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
             </div>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{t.features.items[1].title}</h3>
-          <p>{t.unique.audio}</p>
-        </div>
-      </a>
-      <a class="s5-tile mm-tile" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <ul class="mm-dm">
-            <li class="is-on"><i style="--c: var(--pink)">P</i><span><b>Priya</b><em>Night Owls</em></span><small>Bist du gleich da?</small></li>
-            <li><i style="--c: var(--violet)">J</i><span><b>Jonas</b><em>LAN Party</em></span><small>gg!</small></li>
-            <li><i style="--c: var(--live)">L</i><span><b>Leo</b><em>Raid Server</em></span><small>Link zum Build</small></li>
-          </ul>
-        </div>
-        <div class="s5-text">
-          <h3>{t.unique.tiles.dm.title}</h3>
-          <p>{t.unique.tiles.dm.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile mm-tile" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <div class="mm-embed">
-            <div class="mm-video"><span class="mm-play"></span><b>YouTube</b></div>
-            <div class="mm-side">
-              <div class="mm-img"></div>
-              <div class="mm-audio"><span class="mm-play mm-play-s"></span><i></i></div>
-            </div>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{t.unique.tiles.embeds.title}</h3>
-          <p>{t.unique.tiles.embeds.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile mm-tile" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <div class="mm-file">
-            <div class="mm-msg"><i style="--c: var(--peach)">A</i><b>Alice</b><em>21:04</em></div>
-            <div class="mm-file-card">
-              <span class="mm-file-ico">PDF</span>
-              <span class="mm-file-name"><b>game-night-slides.pdf</b><em>18,4 MB</em></span>
-              <span class="mm-file-dl"><Arrow dir="down" /></span>
-            </div>
-            <div class="mm-file-foot"><span class="mm-ok">✓ SHA-256</span><span class="mm-ip">IP hidden</span></div>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{nx.tiles.files.title}</h3>
-          <p>{nx.tiles.files.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile mm-tile" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <div class="mm-share">
-            <div class="mm-share-screen">
-              <span class="mm-live">LIVE</span>
-              <span class="mm-share-q">4K · 60 fps</span>
-              <i></i><i></i><i></i>
-            </div>
-            <div class="mm-viewers"><i style="--c: var(--peach)"></i><i style="--c: var(--violet)"></i><i style="--c: var(--live)"></i><i style="--c: var(--pink)"></i><span>+20</span></div>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{nx.tiles.share.title}</h3>
-          <p>{nx.tiles.share.body}</p>
-        </div>
-      </a>
-      <a class="nx-tile nx-camera" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo nx-demo" aria-hidden="true">
-          <div class="d7-grid">
-            <span style="--c: var(--peach); --h: 28"><i /><b>Maya</b></span>
-            <span class="is-talk" style="--c: var(--violet); --h: 250"><i /><b>Jonas</b></span>
-            <span style="--c: var(--live); --h: 160"><i /><b>Priya</b></span>
-            <span style="--c: var(--pink); --h: 330"><i /><b>Leo</b><em>LIVE</em></span>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{nx.tiles.camera.title}</h3>
-          <p>{nx.tiles.camera.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile mm-tile" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <div class="mm-watch">
-            <div class="mm-screen"><span class="mm-play"></span><span class="mm-sync">sync</span></div>
-            <div class="mm-bar"><i></i></div>
-            <div class="mm-viewers"><i style="--c: var(--peach)"></i><i style="--c: var(--violet)"></i><i style="--c: var(--live)"></i><i style="--c: var(--pink)"></i><span>+3</span></div>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{t.unique.tiles.watch.title}</h3>
-          <p>{t.unique.tiles.watch.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile s5-plugins" href={routes.plugins[lang]} data-reveal>
-        <div class="s5-demo" aria-hidden="true">
-          <div class="d5-plugins">
-            {s5plugins.map((ic, i) => <span style={`--i: ${i}`}><Image src={ic} alt="" width={64} height={64} /></span>)}
-          </div>
-          <div class="d5-poll">
-            <i style="--w: 50%" /><i style="--w: 100%" /><i style="--w: 25%" />
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{t.unique.tiles.plugins.title}</h3>
-          <p>{t.unique.tiles.plugins.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile mm-tile" href={routes.mumbot[lang]} data-reveal>
-        <div class="s5-demo mm-demo" aria-hidden="true">
-          <div class="mm-bot">
-            <div class="mm-bot-head"><i>M</i><b>Mumbot</b><span>BOT</span></div>
-            <code>/play lofi beats</code>
-            <div class="mm-now"><span class="mm-play mm-play-s"></span><span>Lofi Beats · 2:14</span><i></i></div>
-          </div>
-        </div>
-        <div class="s5-text">
-          <h3>{t.unique.tiles.bots.title}</h3>
-          <p>{t.unique.tiles.bots.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile s5-relay" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo" aria-hidden="true">
-                <svg class="d5-relay" viewBox="0 0 320 120" aria-hidden="true">
-                  <path class="d5-direct" d="M60 92 H260" />
-                  <path class="d5-arc" d="M60 92 C60 30 110 24 160 24 C210 24 260 30 260 92" />
-                  <circle cx="60" cy="92" r="16" fill="var(--peach)" />
-                  <circle cx="260" cy="92" r="16" fill="var(--violet)" />
-                  <circle cx="160" cy="24" r="20" fill="#f6f0e8" />
-                  <rect x="151" y="21" width="18" height="13" rx="3" fill="#1d0f5c" />
-                  <path d="M155 21 v-4 a5 5 0 0 1 10 0 v4" fill="none" stroke="#1d0f5c" stroke-width="3" />
-                </svg>
-                <span class="d5-pill">IP hidden</span>
-        </div>
-        <div class="s5-text">
-          <h3>{sp.tiles.relay.title}</h3>
-          <p>{sp.tiles.relay.body}</p>
-        </div>
-      </a>
-      <a class="s5-tile s5-notifications" href={routes.features[lang]} data-reveal>
-        <div class="s5-demo" aria-hidden="true">
-                <div class="d5-bell"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15ZM10 20a2 2 0 0 0 4 0" /></svg><b>3</b></div>
-                <ul class="d5-notes">
-                  <li><i style="--c: var(--pink)" /><span><b>Priya</b> @Maya</span><em>Raid Night</em></li>
-                  <li><i style="--c: var(--violet)" /><span><b>Jonas</b> ↩ 20:00?</span><em>LAN Party</em></li>
-                  <li><i style="--c: var(--live)" /><span><b>Leo</b> → #lobby</span><em>Night Owls</em></li>
-                </ul>
-        </div>
-        <div class="s5-text">
-          <h3>{sp.tiles.notifications.title}</h3>
-          <p>{sp.tiles.notifications.body}</p>
-        </div>
-      </a>
-    </div>
-    <p class="s5-more" data-reveal>
-      <a class="btn btn-small" href={routes.features[lang]}>{sp.features}</a>
-      <a class="text-link" href={routes.changelog[lang]}>{sp.changelog}<Arrow /></a>
-    </p>
+          </section>
+        );
+      })
+    }
   </div>
-</section>
 
-<!-- Themes: a stack of screenshots, flipped through while scrolling -->
-<section class="section hp-plugins" id="plugins" aria-labelledby="hp-plugins-title">
-  <div class="wrap">
-    <div class="hp-plugins-top">
+  <section class="hp-any" aria-labelledby="hp-any">
+    <div class="hp-wrap">
+      <div class="hp-any-top">
+        <h2 id="hp-any">{h.any.title}</h2>
+        <p>{h.any.body}</p>
+      </div>
+      <div class="hp-any-cols">
+        {
+          h.any.cols.map((c) => (
+            <div>
+              <h3>{c.title}</h3>
+              <p set:html={md(c.body)} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="hp-wrap hp-more" aria-labelledby="hp-more">
+    <div class="hp-head">
+      <h2 id="hp-more">{h.more.title}</h2>
+      <p>{h.more.body}</p>
+    </div>
+    <div class="hp-cards">
+      {
+        more.map((m, i) => (
+          <article class="hp-card">
+            <div class={`hp-card-img hp-${m.tone}`}>
+              <Picture src={shot(m.img)} formats={["avif", "webp"]} widths={[420, 760]} sizes="(min-width: 900px) 380px, 92vw" alt={h.more.alts[i]} />
+            </div>
+            <div class="hp-card-body">
+              <span class="hp-tag">{h.more.tag}</span>
+              <h3>{h.more.cards[i].title}</h3>
+              <p>{h.more.cards[i].body}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="hp-note">{h.more.note}</p>
+  </section>
+
+  <section class="hp-privacy" aria-labelledby="hp-privacy">
+    <div class="hp-wrap hp-privacy-grid">
       <div>
-        <p class="plg-badge" data-reveal><span class="live-dot" aria-hidden="true"></span>{pl.badge}</p>
-        <h2 id="hp-plugins-title" class="plg-title hp-plugins-title" data-reveal>{pl.title}</h2>
-        <p class="body" data-reveal>{pl.intro}</p>
-        <ul class="plg-pills" data-reveal>{pl.pills.map((x) => <li>{x}</li>)}</ul>
-        <p class="plg-cta" data-reveal>
-          <a class="btn btn-primary btn-glow" href={routes.plugins[lang]}>{pl.ctaPlugins}</a>
-          <a class="btn btn-ghost" href={`${routes.plugins[lang]}#develop`}>{pl.ctaDev}</a>
-        </p>
-      </div>
-      <div class="plg-orbit" aria-hidden="true" data-reveal style={`--n:${s5plugins.length}`}>
-        <div class="plg-ring plg-ring-1"></div>
-        <div class="plg-ring plg-ring-2"></div>
-        <div class="plg-core"><Image src={icon} alt="" width={96} height={96} /></div>
-        {s5plugins.map((ic, i) => (
-          <div class="plg-sat" style={`--i:${i}`}>
-            <Image src={ic} alt="" width={88} height={88} />
-          </div>
-        ))}
-      </div>
-    </div>
-    <ul class="hp-plugins-list">
-      {PLUGIN_IDS.map((id, i) => (
-        <li data-reveal style={`--i:${i}`}>
-          <a href={`${routes.plugins[lang]}#plugins`}>
-            {hpIcons[id] ? (
-              <Image src={hpIcons[id]!} alt="" width={56} height={56} />
-            ) : (
-              <svg class="plg-icon-eve" viewBox="0 0 56 56" aria-hidden="true">
-                <path d="M28 6 47 17v22L28 50 9 39V17L28 6Z" />
-                <path d="M28 15 39 21.5v13L28 41l-11-6.5v-13L28 15Z" />
-                <path d="M28 15v26M17 21.5l22 13M39 21.5l-22 13" />
-              </svg>
-            )}
-            <b>{pl.plugins[id].name}</b>
-            <span set:html={pl.plugins[id].tagline.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/`([^`]+)`/g, "<code>$1</code>")} />
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class="th-tour" aria-labelledby="th-tour-title" data-theme-tour style={`--n: ${tour.length}`}>
-  <div class="th-tour-sticky">
-    <div class="wrap th-tour-inner">
-      <div class="th-tour-copy">
-        <p class="label">{tt.label}</p>
-        <h2 id="th-tour-title" class="h2">{tt.title}</h2>
-        <p class="body">{tt.body}</p>
-        <ol class="th-tour-names" aria-hidden="true">
+        <h2 id="hp-privacy">{h.privacy.title}</h2>
+        <p class="hp-lead2">{h.privacy.lead}</p>
+        <div class="hp-facts">
           {
-            tour.map((x, i) => (
-              <li data-tour-name={i}>
-                <b>{x.name}</b>
-                {tourColors[i] && (
-                  <span class="th-tour-swatches">
-                    {THEME_COLOR_KEYS.map((k) => (
-                      <i style={`background: ${tourColors[i]![k]}`} />
-                    ))}
-                  </span>
-                )}
-              </li>
+            h.privacy.facts.map((f) => (
+              <div>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
             ))
           }
-        </ol>
-        <p class="th-tour-dots" aria-hidden="true">{tour.map((_, i) => <span data-tour-dot={i} />)}</p>
-        <a class="btn btn-small btn-glow" href={routes.themes[lang]}>{tt.cta}<Arrow /></a>
-      </div>
-      <div class="th-stack" aria-hidden="true">
-        {
-          tour.map((x, i) => (
-            <figure class="th-stack-card" style={`--i: ${i}; z-index: ${tour.length - i}`}>
-              <Picture src={shot(x.shot)} formats={["avif", "webp"]} widths={[640, 1100, 1600]} sizes="(min-width: 980px) 640px, 90vw" alt="" loading={i < 2 ? "eager" : "lazy"} />
-              <figcaption>{x.name}</figcaption>
-            </figure>
-          ))
-        }
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- How it works -->
-<section class="section how" id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label" data-reveal>{t.how.label}</p>
-      <h2 id="how-title" class="h2" data-reveal>{t.how.title}</h2>
-      <p class="body" data-reveal>{t.how.body}</p>
-    </div>
-
-    <div class="diagram" data-reveal>
-      <Diagram lang={lang} />
-    </div>
-
-    <div class="how-bottom">
-      <div class="link-demo" data-reveal>
-        <div class="addressbar" aria-hidden="true">
-          <span class="lock">⟶</span>
-          <span class="typed" data-type="mumble://voice.night-owls.example/Gaming/Squad%20A"></span><span class="caret"></span>
         </div>
-        <h3>{t.how.linkTitle}</h3>
-        <p>{t.how.linkBody}</p>
       </div>
-      <dl class="facts">
-        {
-          t.how.facts.map((f) => (
-            <div data-reveal>
-              <dt>{f.k}</dt>
-              <dd>{f.v}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <figure class="hp-pshot">
+        <Picture src={shot("relay-settings-privacy-dark")} formats={["avif", "webp"]} widths={[560]} sizes="(min-width: 900px) 460px, 92vw" alt={h.privacy.alt} />
+        <figcaption>{h.privacy.caption}</figcaption>
+      </figure>
     </div>
-    <a class="server-cta" href={`${routes.server[lang]}#configurator`} data-reveal>
-      <span class="server-cta-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9M13 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0" /></svg>
-      </span>
-      <span class="server-cta-text">
-        <b>{t.serverCta.title}</b>
-        <span>{t.serverCta.body}</span>
-      </span>
-      <span class="btn btn-small">{t.serverCta.button}<Arrow /></span>
-    </a>
-  </div>
-</section>
+  </section>
 
-
-<!-- Comparison: a short table against the official client, the whole one on its own page -->
-<section class="section hp-compare" id="vergleich" aria-labelledby="hp-compare-title">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="label" data-reveal>{cmp.label}</p>
-      <h2 id="hp-compare-title" class="h2" data-reveal>{cmp.title}</h2>
-      <p class="body" data-reveal>{cmp.intro}</p>
+  <section class="hp-wrap hp-langs" aria-labelledby="hp-langs">
+    <div class="hp-head">
+      <h2 id="hp-langs">{h.langs.title}</h2>
+      <p>{h.langs.body}</p>
     </div>
-    <CompareTable lang={lang} only={HOME_COMPARE} />
-    <p class="roadmap-more" data-reveal>
-      <a class="btn btn-small" href={routes.compare[lang]}>{dicts[lang].menu.compare.title}<Arrow /></a>
-      <span>{cmp.asOf}</span>
-    </p>
-  </div>
-</section>
+    <ul class="hp-lang-list">
+      {
+        LANGS.map((l) => (
+          <li>
+            <a href={routes.home[l]} lang={LANG_INFO[l].tag ?? l} hreflang={LANG_INFO[l].tag ?? l}>
+              {LANG_INFO[l].name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="hp-strip">
+      {
+        strip.map((s) => (
+          <figure>
+            <Picture src={shot(s.img)} formats={["avif", "webp"]} widths={[420, 760]} sizes="(min-width: 900px) 380px, 92vw" alt={`Mumcord, ${s.name}`} />
+            <figcaption>
+              <span lang={s.code}>{s.name}</span> {names.of(s.code)}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
 
-<!-- Roadmap: one panel with the next epic and how many are done -->
-<section class="section hp-road" id="roadmap" aria-labelledby="roadmap-title">
-  <div class="wrap">
-    <a class="hp-road-panel" href={nextEpic ? `${routes.roadmap[lang]}/${nextEpic.id}` : routes.roadmap[lang]} data-reveal>
-      <span class="hp-road-text">
-        <span class="label" id="roadmap-title">{t.roadmap.label}</span>
-        {nextEpic && (
-          <b>
-            {nextEpic.tag} · {nextEpic.title}
-            <em>{roadmapPage[lang].status[epicStatus[nextIdx]]}</em>
-          </b>
-        )}
-        <span class="hp-road-meter" aria-hidden="true"><span style={`width: ${Math.round((doneCount / epicStatus.length) * 100)}%`} /></span>
-        <span class="hp-road-count">{doneCount}/{epicStatus.length} · {roadmapPage[lang].status.done}</span>
-      </span>
-      <span class="btn btn-small">{t.roadmap.all}<Arrow /></span>
-    </a>
-  </div>
-</section>
+  <section class="hp-dl" id="download" aria-labelledby="hp-dl">
+    <div class="hp-wrap">
+      <div class="hp-head hp-head-wide">
+        <h2 id="hp-dl">{h.download.title}</h2>
+        <p>{h.download.body}</p>
+      </div>
+      <DownloadSpotlight lang={lang} release={release} />
+      <p class="hp-note">
+        {h.download.note} <a href={routes.download[lang]}>{h.download.all}</a>
+      </p>
+    </div>
+  </section>
 
-<Contributors lang={lang} />
+  <section class="hp-wrap hp-admins" aria-labelledby="hp-admins">
+    <div class="hp-head">
+      <h2 id="hp-admins">{h.admins.title}</h2>
+      <p>{h.admins.body}</p>
+    </div>
+    <div class="hp-tools">
+      {
+        tools.map((x, i) => (
+          <a class={`hp-tool hp-tool-${i + 1}`} href={x.href}>
+            <h3>{x.name}</h3>
+            <p>{h.admins.tools[i]}</p>
+            <code>{x.image}</code>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="hp-wrap hp-open" aria-label={h.open[0].title}>
+    {
+      h.open.map((o) => (
+        <div>
+          <h3>{o.title}</h3>
+          <p>{o.body}</p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="hp-final" aria-labelledby="hp-final">
+    <div class="hp-wrap">
+      <h2 id="hp-final">{h.final.title}</h2>
+      <p>{h.final.body}</p>
+      <div class="hp-cta">
+        <a class="hp-btn hp-btn-peach" href={routes.download[lang]}>{h.hero.download}</a>
+        <a class="hp-btn hp-btn-ghost" href={REPO_URL} rel="noopener">{h.final.source}</a>
+      </div>
+      <Aaron id="final" role="download" class="hp-aaron-final" />
+    </div>
+  </section>
+</div>
+
+<style>
+  .hp-wrap {
+    max-width: 1488px;
+    margin: 0 auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .hp-hero h1,
+  .hp-body h2,
+  .hp-body h3 {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+    margin: 0;
+    text-wrap: balance;
+    hyphens: manual;
+    overflow-wrap: normal;
+  }
+  .hp-hero h1 {
+    font-size: clamp(34px, 4.3vw, 62px);
+  }
+  .hp-body h2 {
+    font-size: clamp(30px, 4vw, 56px);
+  }
+  .hp-body h3 {
+    font-size: clamp(20px, 1.8vw, 24px);
+    line-height: 1.08;
+  }
+  .hp-body p {
+    margin: 0;
+  }
+  /* buttons */
+  .hp-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .hp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform 0.15s;
+  }
+  .hp-btn:hover {
+    transform: translateY(-2px);
+  }
+  .hp-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hp-btn-main {
+    background: var(--text);
+    color: var(--bg);
+  }
+  .hp-btn-peach {
+    background: var(--peach);
+    color: #2a1406;
+  }
+  .hp-btn-ghost {
+    background: var(--bg-3);
+    color: var(--text);
+  }
+  /* hero */
+  .hp-hero {
+    position: relative;
+    padding: clamp(40px, 6vw, 88px) 0 clamp(56px, 7vw, 104px);
+    background:
+      linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+      radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
+      radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%),
+      var(--bg);
+    overflow: hidden;
+  }
+  .hp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .hp-lead {
+    margin-top: 22px;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+    max-width: 34em;
+  }
+  .hp-meta {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .hp-stage {
+    position: relative;
+    padding-bottom: 56px;
+  }
+  .hp-monitor {
+    position: relative;
+    border: 12px solid #0b0826;
+    border-bottom-width: 26px;
+    border-radius: 20px;
+    background: #0b0826;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .hp-monitor :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .hp-monitor::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -62px;
+    width: 34%;
+    height: 36px;
+    transform: translateX(-50%);
+    background: linear-gradient(#0b0826, #07051a);
+    clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+  }
+  .hp-chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .hp-chip {
+    position: absolute;
+    background: #0f0b33;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.6);
+    white-space: nowrap;
+  }
+  .hp-chip::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 10px;
+    border-radius: 50%;
+    background: var(--peach);
+    vertical-align: 1px;
+  }
+  .hp-chip-1 {
+    top: -18px;
+    right: -10px;
+  }
+  .hp-chip-2 {
+    top: 40%;
+    right: -26px;
+  }
+  .hp-chip-3 {
+    bottom: 64px;
+    right: 14%;
+  }
+  .hp-stage :global(.hp-aaron) {
+    position: absolute;
+    left: -13%;
+    bottom: -18px;
+    width: clamp(150px, 19vw, 250px);
+  }
+  /* panels */
+  .hp-panels {
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+    padding-block: clamp(64px, 8vw, 120px) clamp(48px, 6vw, 96px);
+  }
+  .hp-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+    background: var(--bg-2);
+    border-radius: 28px;
+    padding: clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px);
+  }
+  .hp-panel.hp-flip {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px);
+  }
+  .hp-flip .hp-shot {
+    order: 2;
+  }
+  .hp-shot {
+    border-radius: 20px;
+    padding: clamp(20px, 3.4vw, 48px);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .hp-shot :global(img),
+  .hp-card-img :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
+  }
+  .hp-t1 {
+    background: linear-gradient(140deg, #ff6fae, #7a3cff);
+  }
+  .hp-t2 {
+    background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+  }
+  .hp-t3 {
+    background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+  }
+  .hp-text {
+    display: grid;
+    gap: 16px;
+    padding-block: clamp(8px, 2vw, 24px);
+  }
+  .hp-text p,
+  .hp-head p,
+  .hp-card-body p,
+  .hp-note {
+    color: var(--muted);
+  }
+  .hp-text ul {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .hp-text li {
+    display: flex;
+    gap: 10px;
+  }
+  .hp-text li::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: var(--peach);
+  }
+  .hp-pill {
+    justify-self: start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--peach);
+    color: #2a1406;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  /* any server */
+  .hp-any {
+    background: var(--peach);
+    color: #2a1406;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .hp-any .hp-wrap {
+    display: grid;
+    gap: clamp(28px, 4vw, 56px);
+  }
+  .hp-any-top {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 20px 56px;
+    align-items: end;
+  }
+  .hp-any-top p {
+    font-size: 19px;
+  }
+  .hp-any-cols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .hp-any-cols > div {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    border-top: 3px solid #2a1406;
+    padding-top: 18px;
+  }
+  .hp-any :global(code) {
+    background: rgb(42 20 6 / 0.1);
+    padding: 2px 6px;
+    border-radius: 6px;
+    overflow-wrap: anywhere;
+  }
+  /* shared section head */
+  .hp-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 20px 56px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .hp-head-wide {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 46em;
+  }
+  .hp-note {
+    margin-top: 22px;
+    font-size: 15px;
+    max-width: 60em;
+  }
+  .hp-note a {
+    color: var(--peach);
+  }
+  /* more than mumble */
+  .hp-more {
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  .hp-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .hp-card {
+    background: var(--bg-2);
+    border-radius: 28px;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .hp-card-img {
+    padding: 22px 22px 0;
+    display: flex;
+    align-items: flex-end;
+    min-height: 230px;
+  }
+  .hp-card-img :global(img) {
+    border-radius: 12px 12px 0 0;
+  }
+  .hp-card-body {
+    padding: 24px 26px 28px;
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .hp-tag {
+    justify-self: start;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1.5px solid var(--peach);
+    color: var(--peach);
+  }
+  /* privacy */
+  .hp-privacy {
+    background: var(--text);
+    color: var(--bg);
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  .hp-privacy-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .hp-lead2 {
+    font-size: 19px;
+    margin-top: 18px;
+    max-width: 34em;
+    color: #3d3470;
+  }
+  .hp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 32px;
+    margin-top: 36px;
+  }
+  .hp-facts > div {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    border-top: 3px solid var(--bg);
+    padding-top: 14px;
+  }
+  .hp-facts h3 {
+    font-size: 18px;
+  }
+  .hp-facts p {
+    font-size: 16px;
+    color: #3d3470;
+  }
+  .hp-pshot {
+    margin: 0;
+    background: var(--bg);
+    border-radius: 28px;
+    padding: clamp(18px, 2.4vw, 32px);
+    display: grid;
+    gap: 16px;
+  }
+  .hp-pshot :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+  .hp-pshot figcaption {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  /* languages */
+  .hp-langs {
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  .hp-lang-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .hp-lang-list a {
+    display: inline-block;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .hp-lang-list a:hover {
+    border-color: var(--peach);
+  }
+  .hp-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 40px;
+  }
+  .hp-strip figure {
+    margin: 0;
+    background: var(--bg-2);
+    border-radius: 20px;
+    padding: 12px;
+  }
+  .hp-strip :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+  }
+  .hp-strip figcaption {
+    padding: 10px 4px 2px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .hp-strip figcaption span {
+    color: var(--text);
+    font-weight: 700;
+  }
+  /* download */
+  .hp-dl {
+    background: #140e3d;
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  /* admins */
+  .hp-admins {
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  .hp-tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .hp-tool {
+    border-radius: 22px;
+    padding: 28px;
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .hp-tool:hover {
+    transform: translateY(-3px);
+  }
+  .hp-tool-1 {
+    background: var(--lilac);
+    color: var(--bg);
+  }
+  .hp-tool-2 {
+    background: #7ff2c9;
+    color: #0c2a21;
+  }
+  .hp-tool-3 {
+    background: var(--peach);
+    color: #2a1406;
+  }
+  .hp-tool h3 {
+    font-size: 26px;
+  }
+  .hp-tool code {
+    display: block;
+    background: rgb(0 0 0 / 0.1);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  /* open */
+  .hp-open {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+    background: var(--bg-2);
+    border-radius: 28px;
+    padding: clamp(28px, 4vw, 56px);
+    margin-bottom: clamp(64px, 8vw, 120px);
+    max-width: calc(1488px - 2 * max(4vw, 16px));
+  }
+  .hp-open > div {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .hp-open h3 {
+    font-size: 20px;
+  }
+  .hp-open p {
+    color: var(--muted);
+    font-size: 15px;
+  }
+  /* final */
+  .hp-final {
+    background: radial-gradient(900px 500px at 50% 100%, #3a2aa6, transparent 70%), #140e3d;
+    padding-top: clamp(72px, 9vw, 140px);
+    text-align: center;
+    overflow: hidden;
+  }
+  .hp-final h2 {
+    font-size: clamp(36px, 6vw, 84px);
+  }
+  .hp-final p {
+    color: var(--muted);
+    margin: 18px auto 0;
+    max-width: 32em;
+  }
+  .hp-final .hp-cta {
+    justify-content: center;
+  }
+  .hp-final :global(.hp-aaron-final) {
+    width: clamp(180px, 22vw, 280px);
+    margin: 40px auto -8px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-btn,
+    .hp-tool {
+      transition: none;
+    }
+  }
+  @media (max-width: 1060px) {
+    .hp-open {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-inline: max(4vw, 16px);
+    }
+  }
+  @media (max-width: 860px) {
+    .hp-hero-grid,
+    .hp-any-top,
+    .hp-head,
+    .hp-privacy-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hp-panel,
+    .hp-panel.hp-flip {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px 14px 28px;
+    }
+    .hp-flip .hp-shot {
+      order: 0;
+    }
+    .hp-text {
+      padding-inline: 14px;
+    }
+    .hp-cards,
+    .hp-tools,
+    .hp-strip,
+    .hp-any-cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hp-stage {
+      margin: 10px 6px 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .hp-hero h1,
+    .hp-body h2,
+    .hp-body h3 {
+      font-stretch: 108%;
+    }
+    .hp-facts,
+    .hp-open {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hp-chip {
+      display: none;
+    }
+    .hp-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .hp-stage :global(.hp-aaron) {
+      width: 120px;
+      bottom: -22px;
+      left: -4%;
+    }
+  }
+</style>
