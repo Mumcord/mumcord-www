@@ -562,6 +562,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "Pop-up einer neuen Nachricht in der App",
           },
           {
+            id: "notification-click",
+            title: "Vom Pop-up direkt zur Nachricht",
+            body: "Klickst du auf eine Systembenachrichtigung, kommt Mumcord nach vorn, auch aus dem Tray oder hinter anderen Fenstern hervor. Es öffnet den Kanal oder privaten Chat, scrollt zur Nachricht und hebt sie hervor. Das klappt unter Windows, macOS und Linux.",
+            since: "0.12.0",
+          },
+          {
             id: "read-aloud",
             title: "Vorlesen",
             body: "Mumcord liest dir neue Nachrichten vor, auf Wunsch auch Ereignisse wie Beitritte. Dafür nimmt es eine Stimme deines Systems, kein Cloud-Dienst. Läuft ein Screenreader, wird jede Nachricht nur einmal gelesen.",
@@ -600,6 +606,22 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "history-search-local-dark",
             alt: "Chat mit dem Suchfeld und markierten Treffern",
             since: "0.11.0",
+          },
+          {
+            id: "emoji-picker",
+            title: "Emoji-Auswahl",
+            body: "Der Emoji-Knopf im Eingabefeld öffnet die Auswahl. Du suchst in deiner Sprache, englische Namen gehen immer auch, und die Hautfarbe stellst du einmal für alles ein. Tippst du : und zwei Buchstaben, kommen gleich Vorschläge (:thu → 👍). Mumcord bringt die Noto-Emoji mit, deshalb sehen sie unter Windows, macOS und Linux gleich aus, auch ohne Farb-Emoji-Schrift.",
+            shot: "emoji-picker-dark",
+            alt: "Chat mit geöffneter Emoji-Auswahl: Suchfeld, Kategorien, zuletzt verwendete Emoji und Hautfarben",
+            since: "0.12.0",
+          },
+          {
+            id: "reactions",
+            title: "Reaktionen",
+            body: "Reagier mit einem Emoji auf eine Nachricht, im Kanal oder im privaten Chat. Die Reaktionen stehen als Chips darunter, und wenn du drüberfährst, siehst du, wer reagiert hat. Benachrichtigt wird dabei niemand. Wer offline war, bekommt sie über den Verlauf nach. Pro Nachricht gehen bis zu 20 verschiedene Emoji, 10 pro Person, und Mumble-Nutzer sehen davon nichts.",
+            shot: "reactions-chips-dark",
+            alt: "Chat mit Reaktions-Chips unter zwei Nachrichten",
+            since: "0.12.0",
           },
           {
             id: "willkommen",
@@ -772,11 +794,19 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "other-apps-sound",
             title: "Ton anderer Programme rausfiltern",
-            body: "Musik, Videos und Spiele aus deinen Lautsprechern landen nicht in deinem Mikrofon, auch ohne Kopfhörer. Das ist ein Schalter direkt unter der Echounterdrückung.",
+            body: "Musik, Videos und Spiele aus deinen Lautsprechern landen nicht in deinem Mikrofon, auch ohne Kopfhörer. Das ist ein Schalter direkt unter der Echounterdrückung. Bisher geht das unter Linux mit PipeWire, mit 0.12.0 auch unter Windows 10 und 11 und ab macOS 14.2.",
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Spracheinstellungen mit dem Schalter „Auch Ton anderer Programme entfernen“",
             since: "0.11.0",
             beta: true,
+          },
+          {
+            id: "other-apps-ducking",
+            title: "Andere Programme leiser, wenn jemand redet",
+            body: "Redet jemand in deinem Sprachkanal, werden Musik, Spiele und Browser leiser und kommen danach sanft zurück, wie beim offiziellen Mumble-Client. Wie leise, stellst du selbst ein, und Apps, die immer ihre Lautstärke behalten sollen, setzt du auf eine Liste. Geht unter Linux mit PipeWire oder PulseAudio und unter Windows. macOS lässt das nicht zu.",
+            shot: "28-other-apps-settings-dark",
+            alt: "Einstellungskarte „Andere Anwendungen“ mit Schalter, gesenkter Lautstärke und der Liste „Diese Apps nie leiser stellen“",
+            since: "0.12.0",
           },
           {
             id: "musik",
@@ -1152,7 +1182,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Mumble-Plugins von Dritten",
-            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess.",
+            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Mit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst.",
             shot: "mumble-plugins-list-dark",
             alt: "Liste der Mumble-Plugins mit Warnhinweis und Schaltern",
             since: "0.11.0",
@@ -1289,7 +1319,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "sprachen",
             title: "27 Sprachen, gewechselt ohne Neustart",
-            body: "Alle 24 Amtssprachen der EU von Bulgarisch bis Schwedisch, seit 0.10.0 auch vereinfachtes Chinesisch. Eine neue Sprache gilt sofort, auch im Tray-Menü, und jede steht unter ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler übersetzt oder durchgesehen, den Rest übersetzen wir selbst. Korrekturen nehmen wir gern als Issue. Bedienung per Tastatur und Screenreader ist mit dabei.",
+            body: "Alle 24 Amtssprachen der EU von Bulgarisch bis Schwedisch, seit 0.10.0 auch vereinfachtes Chinesisch. Eine neue Sprache gilt sofort, auch im Tray-Menü, und jede steht unter ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler übersetzt oder durchgesehen, den Rest übersetzen wir selbst. Korrekturen nehmen wir gern als Issue. Bedienung per Tastatur und Screenreader ist mit dabei. Mit 0.12.0 kommen zehn Sprachen dazu, darunter Japanisch, Koreanisch, Türkisch und Ukrainisch, dann sind's 37.",
             shot: "settings-07-language-dark",
             alt: "Einstellungen, Bereich Sprache der Oberfläche",
           },
@@ -1926,6 +1956,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "In-app pop-up for a new message",
           },
           {
+            id: "notification-click",
+            title: "From notification to message",
+            body: "Click a system notification and Mumcord comes to the front, even from the tray or from behind other windows. It opens the channel or private chat, scrolls to the message and highlights it. Works on Windows, macOS and Linux.",
+            since: "0.12.0",
+          },
+          {
             id: "read-aloud",
             title: "Read aloud",
             body: "Mumcord can read new messages out loud, and events like joins too if you want. It uses a voice from your system, no cloud service. If a screen reader is running, each message is only read once.",
@@ -1964,6 +2000,22 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "history-search-local-dark",
             alt: "Chat with the search panel and highlighted hits",
             since: "0.11.0",
+          },
+          {
+            id: "emoji-picker",
+            title: "Emoji picker",
+            body: "The emoji button in the message field opens the picker. Search in your own language (English names always work too) and set your skin tone once for everything. Type : and two letters and suggestions pop up (:thu → 👍). Mumcord ships the Noto emoji, so they look the same on Windows, macOS and Linux, even without a colour emoji font.",
+            shot: "emoji-picker-dark",
+            alt: "Chat with the emoji picker open: search field, categories, recently used emoji and skin tones",
+            since: "0.12.0",
+          },
+          {
+            id: "reactions",
+            title: "Reactions",
+            body: "React to a message with an emoji, in a channel or a private chat. Reactions sit as chips under the message, and hovering one shows who reacted. Nobody gets notified. If you were offline, they reach you through history sync. A message takes up to 20 different emoji, 10 per person, and Mumble users see none of it.",
+            shot: "reactions-chips-dark",
+            alt: "Chat with reaction chips under two messages",
+            since: "0.12.0",
           },
           {
             id: "welcome",
@@ -2136,11 +2188,19 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "other-apps-sound",
             title: "Keep other apps' sound out",
-            body: "Music, videos and games coming out of your speakers stay out of your mic, even without headphones. It's one switch, right below echo cancellation.",
+            body: "Music, videos and games coming out of your speakers stay out of your mic, even without headphones. It's one switch, right below echo cancellation. So far it works on Linux with PipeWire, and with 0.12.0 also on Windows 10 and 11 and on macOS 14.2 and newer.",
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Voice settings with the “Also remove other apps' sound” switch",
             since: "0.11.0",
             beta: true,
+          },
+          {
+            id: "other-apps-ducking",
+            title: "Other apps quieter while people talk",
+            body: "When someone in your voice channel talks, music, games and browsers get quieter and come back smoothly afterwards, like in the official Mumble client. You set how quiet, and apps that should always keep their volume go on a list. Works on Linux with PipeWire or PulseAudio and on Windows. macOS doesn't allow it.",
+            shot: "28-other-apps-settings-dark",
+            alt: "The “Other applications” settings card with the switch, lowered volume and the “Never lower these apps” list",
+            since: "0.12.0",
           },
           {
             id: "music",
@@ -2516,7 +2576,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Third-party Mumble plugins",
-            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process.",
+            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. With 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord.",
             shot: "mumble-plugins-list-dark",
             alt: "Mumble plugins list with warning and switches",
             since: "0.11.0",
@@ -2653,7 +2713,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "languages",
             title: "27 languages, switched without restarting",
-            body: "All 24 official EU languages from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese too. A new language applies right away, the tray menu included, and each one is listed under its own name. Italian and Chinese were done or reviewed by native speakers, and we translate the rest ourselves. Corrections are welcome as an issue. Full keyboard and screen reader use is part of it.",
+            body: "All 24 official EU languages from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese too. A new language applies right away, the tray menu included, and each one is listed under its own name. Italian and Chinese were done or reviewed by native speakers, and we translate the rest ourselves. Corrections are welcome as an issue. Full keyboard and screen reader use is part of it. 0.12.0 adds ten more, among them Japanese, Korean, Turkish and Ukrainian, for 37 in all.",
             shot: "settings-07-language-dark",
             alt: "Settings, interface language section",
           },

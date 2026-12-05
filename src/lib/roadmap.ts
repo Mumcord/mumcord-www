@@ -680,8 +680,8 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic 4.2",
         title: "Alles, was Mumble kann",
         status: "now",
-        version: "0.11.0",
-        summary: "Hier holt Mumcord nach, was der offizielle Client schon lange kann. Mit 0.10.0 ging's los, mit dauerhaftem Senden, Zugangstokens je Server, einem Sprung zurück in den vorherigen Kanal und der Option, lokale Stummschaltungen beim Start zu vergessen. 0.11.0 bringt Zuhören in anderen Kanälen, Aufnahmen, Vorlesen, Mumble-Plugins von Dritten und eine Ansicht für Positional Audio. Außerdem kannst du eigene Nachrichten bearbeiten und löschen, und der Chatverlauf lädt schnell und ohne 7-Tage-Grenze.",
+        version: "0.12.0",
+        summary: "Hier holt Mumcord nach, was der offizielle Client schon lange kann. Mit 0.10.0 ging's los, mit dauerhaftem Senden, Zugangstokens je Server, einem Sprung zurück in den vorherigen Kanal und der Option, lokale Stummschaltungen beim Start zu vergessen. 0.11.0 bringt Zuhören in anderen Kanälen, Aufnahmen, Vorlesen, Mumble-Plugins von Dritten und eine Ansicht für Positional Audio. Außerdem kannst du eigene Nachrichten bearbeiten und löschen, und der Chatverlauf lädt schnell und ohne 7-Tage-Grenze. 0.12.0 macht andere Programme leiser, während jemand redet, gibt Mumble-Plugins deine Tastendrücke und bringt Emoji und Reaktionen in den Chat.",
         groups: [
           {
             title: "Zuhören und Sprechen",
@@ -743,6 +743,19 @@ const source: Record<"de" | "en", RoadmapPage> = {
             ],
             mockups: [
               { shot: "context-actions-dark", issue: 867, caption: "Aktionen eines Bots im Personenmenü" },
+            ],
+          },
+          {
+            title: "Leiser, Tasten und Emoji",
+            version: "0.12.0",
+            done: [0, 1, 2, 3, 4, 5],
+            items: [
+              "Andere Programme werden leiser, während jemand spricht (#866)",
+              "Der Ton anderer Programme bleibt auch unter Windows und macOS aus dem Mikrofon (#978)",
+              "Mumble-Plugins bekommen deine Tastendrücke, solange das Mumcord-Fenster vorne ist (#980)",
+              "Emoji-Auswahl und Reaktionen auf Nachrichten (#991)",
+              "Ein Klick auf eine Benachrichtigung öffnet die Nachricht (#1006)",
+              "Zehn neue Sprachen, 37 insgesamt",
             ],
           },
         ],
@@ -815,14 +828,13 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic Future",
         title: "Ideen für später",
         status: "later",
-        summary: "Ideen, die noch kein festes Epic haben. GIF-Suche, Kamera-Filter als Plugins, ein Malware-Check für geteilte Dateien und das Overlay auch in Vollbild-Spielen. Andere Programme leiser machen, während jemand spricht, ist für 0.12.0 geplant.",
+        summary: "Ideen, die noch kein festes Epic haben. GIF-Suche, Kamera-Filter als Plugins, ein Malware-Check für geteilte Dateien und das Overlay auch in Vollbild-Spielen.",
         items: [
           "GIF-Suche, ohne einen API-Schlüssel in die App zu packen, den jemand auslesen könnte",
           "Denkbar wäre ein kleiner Vermittlungsdienst oder ein eigener Schlüssel. Das entscheiden wir später",
           "Kamera-Filter als Plugins, mit Hüten, Bärten, Brillen und Stickern. Die Gesichtserkennung läuft auf deinem PC, das Plugin sieht dein Kamerabild nie, und die anderen brauchen kein Plugin",
           "Ein offizielles Plugin „Malware-Check“. Es schlägt die Prüfsumme geteilter Dateien bei einem Malware-Dienst nach und blockt gefährliche Downloads. Mumcord selbst fragt so einen Dienst nicht an",
           "Overlay auch in Vollbild-Spielen unter Windows und auf macOS (#864)",
-          "Andere Programme leiser, während jemand spricht, geplant für 0.12.0 (#866)",
         ],
       },
     ],
@@ -1440,8 +1452,8 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic 4.2",
         title: "Everything Mumble does",
         status: "now",
-        version: "0.11.0",
-        summary: "Catching up on the stuff the official client has done for years. 0.10.0 made the start with always transmit, access tokens per server, jumping back to the previous channel and forgetting local mutes on start. 0.11.0 adds listening to a channel, recording calls, having messages read aloud, third-party Mumble plugins and a positional audio viewer. On top of that you can edit and delete your own messages, and chat history loads fast without the 7-day limit.",
+        version: "0.12.0",
+        summary: "Catching up on the stuff the official client has done for years. 0.10.0 made the start with always transmit, access tokens per server, jumping back to the previous channel and forgetting local mutes on start. 0.11.0 adds listening to a channel, recording calls, having messages read aloud, third-party Mumble plugins and a positional audio viewer. On top of that you can edit and delete your own messages, and chat history loads fast without the 7-day limit. 0.12.0 turns other apps down while people talk, passes your key presses to Mumble plugins and brings emoji and reactions to the chat.",
         groups: [
           {
             title: "Listening and talking",
@@ -1503,6 +1515,19 @@ const source: Record<"de" | "en", RoadmapPage> = {
             ],
             mockups: [
               { shot: "context-actions-dark", issue: 867, caption: "A bot's actions in the person menu" },
+            ],
+          },
+          {
+            title: "Quieter apps, keys and emoji",
+            version: "0.12.0",
+            done: [0, 1, 2, 3, 4, 5],
+            items: [
+              "Other apps get quieter while people talk (#866)",
+              "Other apps' sound stays out of the microphone on Windows and macOS too (#978)",
+              "Mumble plugins get your key presses while the Mumcord window is in front (#980)",
+              "Emoji picker and reactions on messages (#991)",
+              "Clicking a notification opens the message (#1006)",
+              "Ten new languages, 37 in all",
             ],
           },
         ],
@@ -1575,14 +1600,13 @@ const source: Record<"de" | "en", RoadmapPage> = {
         tag: "Epic Future",
         title: "Ideas for later",
         status: "later",
-        summary: "Ideas that don't have an epic yet. GIF search, camera filters as plugins, a malware check for shared files, and the overlay in fullscreen games too. Turning down other apps while people talk is planned for 0.12.0.",
+        summary: "Ideas that don't have an epic yet. GIF search, camera filters as plugins, a malware check for shared files, and the overlay in fullscreen games too.",
         items: [
           "GIF search, without putting an API key in the app that anyone could pull out",
           "That could be a small relay service or your own key. We'll decide later",
           "Camera filters as plugins, like hats, beards, glasses and stickers. Face tracking runs on your PC, the plugin never sees your camera picture, and the others don't need the plugin",
           "An official \"Malware check\" plugin that looks up the checksum of shared files at a malware service and blocks dangerous downloads. Mumcord itself never contacts a service like that",
           "Overlay in exclusive fullscreen games on Windows and on macOS (#864)",
-          "Turn down other apps while people talk, planned for 0.12.0 (#866)",
         ],
       },
     ],

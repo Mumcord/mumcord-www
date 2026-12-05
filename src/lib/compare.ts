@@ -19,6 +19,7 @@ export const COMPARE_CELLS: Record<string, Record<string, Cells>> = {
     "listen-to-a-channel-s-voice-without-join": "yyy",
     "recording-conversations": "yyy",
     "keep-other-applications-out-of-the-mic": "nyy",
+    "lower-other-applications-while-people-t": "yss",
   },
   chat: {
     "text-chat-with-images": "yyy",
@@ -28,6 +29,7 @@ export const COMPARE_CELLS: Record<string, Record<string, Cells>> = {
     "mentions-with-their-own-notification": "nyy",
     "read-and-write-in-channels-you-are-not-i": "nyy",
     "edit-and-delete-your-own-messages": "nyy",
+    "emoji-picker-and-reactions": "nss",
     "chat-history-from-before-you-joined": "npp",
     "private-conversations-kept-across-sessio": "nyy",
     "text-to-speech-for-messages": "yyy",
@@ -139,7 +141,8 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "always-transmit", feature: "Dauerhaft senden", note: "Heißt in Mumble „Kontinuierlich“ und in Mumcord seit 0.10.0 „Immer an“." },
         { id: "listen-to-a-channel-s-voice-without-join", feature: "Einem Kanal zuhören, ohne ihn zu betreten", note: "In Mumble heißt das Channel Listener. Mumcord kann's seit 0.11.0, mit eigener Lautstärke je Kanal, die auf Wunsch leiser wird, während in deinem Kanal jemand spricht." },
         { id: "recording-conversations", feature: "Gespräche aufnehmen", note: "Mumble hat einen Mehrspur-Rekorder eingebaut. Mumcord nimmt seit 0.11.0 auf, als eine Datei oder eine pro Person, und zwar nur auf deinem Computer." },
-        { id: "keep-other-applications-out-of-the-mic", feature: "Ton anderer Programme aus dem Mikrofon halten", note: "Musik, Videos und Spiele auf deinem Rechner hören die anderen nicht mit, auch wenn du ohne Kopfhörer dasitzt. Seit 0.11.0, Beta." },
+        { id: "keep-other-applications-out-of-the-mic", feature: "Ton anderer Programme aus dem Mikrofon halten", note: "Musik, Videos und Spiele auf deinem Rechner hören die anderen nicht mit, auch wenn du ohne Kopfhörer dasitzt. Seit 0.11.0 unter Linux, Beta. Mit 0.12.0 kommen Windows und macOS dazu." },
+        { id: "lower-other-applications-while-people-t", feature: "Andere Programme leiser, während jemand spricht", note: "Im offiziellen Client heißt das „Attenuate other applications“. Mumcord bekommt das mit 0.12.0, unter Linux und Windows. macOS lässt es nicht zu." },
       ] },
       { id: "chat", title: "Chat", rows: [
         { id: "text-chat-with-images", feature: "Text-Chat mit Bildern", note: "In Mumble muss ein Bild unter die Nachrichtengrenze des Servers passen." },
@@ -149,6 +152,7 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "mentions-with-their-own-notification", feature: "@Erwähnungen mit eigener Benachrichtigung", note: "Andere Mumble-Clients sehen nur den Text." },
         { id: "read-and-write-in-channels-you-are-not-i", feature: "In Kanälen lesen und schreiben, in denen du nicht bist", note: "Klick aufs Augen-Symbol, dann folgst du dem Kanal." },
         { id: "edit-and-delete-your-own-messages", feature: "Eigene Nachrichten bearbeiten und löschen", note: "Seit 0.11.0, 24 Stunden lang. Wer offline war, bekommt später die neue Fassung. Offizielle Clients sehen nur die erste." },
+        { id: "emoji-picker-and-reactions", feature: "Emoji-Auswahl und Reaktionen auf Nachrichten", note: "Kommt mit Mumcord 0.12.0, in Kanälen und privaten Chats. Mumble-Nutzer sehen Emoji als normale Zeichen und Reaktionen gar nicht." },
         { id: "chat-history-from-before-you-joined", feature: "Chatverlauf von vor deinem Beitritt", note: "Mumcord-Nutzer und der Verlaufs-Bot von Mumbot reichen den Kanalverlauf weiter. Seit 0.11.0 ohne 7-Tage-Grenze und mit Suche. Über eine direkte Verbindung oder das Relay ist er in Sekunden da statt in Minuten." },
         { id: "private-conversations-kept-across-sessio", feature: "Private Unterhaltungen bleiben erhalten", note: "Liegen nur auf deinem Computer. Pro Server kannst du das abschalten." },
         { id: "text-to-speech-for-messages", feature: "Nachrichten vorlesen lassen", note: "Mumcord seit 0.11.0. Nutzt die Sprachausgabe deines Systems statt eines Cloud-Diensts und liest auch Ereignisse vor." },
@@ -172,7 +176,7 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "plugins", title: "Plugins und Spiele", rows: [
         { id: "positional-audio-in-games", feature: "Positional Audio in Spielen", note: "Mumcord nutzt Mumble Link und Mumbles offizielle Spiel-Plugins (Beta). Seit 0.11.0 gibt's eine Karte mit den Positionen und Tastenkürzel dazu." },
         { id: "in-game-overlay", feature: "Overlay im Spiel", note: "Mumcord nutzt unter Linux einen Vulkan-Layer und unter Windows ein Fenster, durch das du durchklicken kannst. Auf macOS und FreeBSD gibt's das nicht." },
-        { id: "mumble-plugins", feature: "Mumble-Plugins", note: "Native Plugins ohne Sandbox. Mumcord lädt sie seit 0.11.0 (Beta), aber jedes erst, wenn du zustimmst, und jedes Recht hat seinen eigenen Schalter." },
+        { id: "mumble-plugins", feature: "Mumble-Plugins", note: "Native Plugins ohne Sandbox. Mumcord lädt sie seit 0.11.0 (Beta), aber jedes erst, wenn du zustimmst, und jedes Recht hat seinen eigenen Schalter. Mit 0.12.0 bekommen sie auch Tastendrücke, solange das Mumcord-Fenster vorne ist." },
         { id: "mumcord-plugins", feature: "Mumcord-Plugins", note: "Signierte WebAssembly-Plugins in einer Sandbox, mit eigenem Verzeichnis. Da findest du Umfragen, Würfel, Spiele, ein Whiteboard und mehr." },
         { id: "polls-dice-and-mini-games-in-the-channel", feature: "Umfragen, Würfel und Mini-Spiele im Kanal", note: "Läuft über den Mumble-Server. Wer den offiziellen Client hat, stimmt mit !poll ab." },
         { id: "large-plugin-game-data", feature: "Große Spieldaten von Plugins", note: "Ohne Relay gehen nur kleine Nachrichten über den Mumble-Server. Mit Relay sind es bis 64 KB pro Nachricht, Ende-zu-Ende-verschlüsselt." },
@@ -202,7 +206,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord und der offizielle Client sprechen dasselbe Protokoll, an deinem Server änderst du also nichts. Das Relay ist optional. Betreibt eine Community mumpeer mit dem Relay-Bot, kommen Dateien, mehr Zuschauer und verborgene IP-Adressen dazu.",
     download: "Mumcord laden",
     relay: "mumpeer einrichten",
-    asOf: "Stand: Mumcord 0.11.0, mumpeer 0.4 und Mumble 1.5.",
+    asOf: "Stand: Mumcord 0.11.0, mumpeer 0.4 und Mumble 1.5. „Kommt bald“ heißt: geplant für Mumcord 0.12.0.",
   },
   en: {
     title: "Mumble, Mumcord and mumpeer compared",
@@ -229,7 +233,8 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "always-transmit", feature: "Always transmit", note: "Mumble calls it “Continuous”, Mumcord calls it “Always on” (since 0.10.0)." },
         { id: "listen-to-a-channel-s-voice-without-join", feature: "Listen to a channel's voice without joining", note: "Mumble calls these channel listeners. Mumcord has them since 0.11.0, with a volume per channel that can drop while your own channel talks." },
         { id: "recording-conversations", feature: "Recording conversations", note: "Mumble has a multichannel recorder built in. Mumcord records since 0.11.0, as one file or one per person, and only on your computer." },
-        { id: "keep-other-applications-out-of-the-mic", feature: "Keep other applications' sound out of the microphone", note: "Your music, videos and games don't reach the others, even if you're not wearing headphones. Since 0.11.0, beta." },
+        { id: "keep-other-applications-out-of-the-mic", feature: "Keep other applications' sound out of the microphone", note: "Your music, videos and games don't reach the others, even if you're not wearing headphones. Since 0.11.0 on Linux, beta. 0.12.0 adds Windows and macOS." },
+        { id: "lower-other-applications-while-people-t", feature: "Lower other applications while people talk", note: "The official client calls it “attenuate other applications”. Mumcord gets it with 0.12.0, on Linux and Windows. macOS doesn't allow it." },
       ] },
       { id: "chat", title: "Chat", rows: [
         { id: "text-chat-with-images", feature: "Text chat with images", note: "In Mumble an image has to fit under the server's message size limit." },
@@ -239,6 +244,7 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "mentions-with-their-own-notification", feature: "@mentions with their own notification", note: "Other Mumble clients just see the text." },
         { id: "read-and-write-in-channels-you-are-not-i", feature: "Read and write in channels you are not in", note: "Click the eye icon to follow a channel." },
         { id: "edit-and-delete-your-own-messages", feature: "Edit and delete your own messages", note: "Since 0.11.0, for 24 hours. Anyone who was offline gets the new version later. Official clients only see the first one." },
+        { id: "emoji-picker-and-reactions", feature: "Emoji picker and reactions on messages", note: "Coming with Mumcord 0.12.0, in channels and private chats. Mumble users see emoji as plain characters and don't see reactions at all." },
         { id: "chat-history-from-before-you-joined", feature: "Chat history from before you joined", note: "Mumcord users and Mumbot's history bot hand the channel history on. Since 0.11.0 there's no 7-day limit and you can search it. Over a direct connection or the relay it shows up in seconds rather than minutes." },
         { id: "private-conversations-kept-across-sessio", feature: "Private conversations kept across sessions", note: "Stored only on your computer. You can turn this off per server." },
         { id: "text-to-speech-for-messages", feature: "Text-to-speech for messages", note: "Mumcord since 0.11.0. It uses your system's speech engine, not a cloud service, and reads out events too." },
@@ -262,7 +268,7 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "plugins", title: "Plugins & games", rows: [
         { id: "positional-audio-in-games", feature: "Positional audio in games", note: "Mumcord uses Mumble Link and Mumble's official game plugins (beta). Since 0.11.0 there's a map of the positions and hotkeys too." },
         { id: "in-game-overlay", feature: "In-game overlay", note: "Mumcord uses a Vulkan layer on Linux and a click-through window on Windows. Not on macOS or FreeBSD." },
-        { id: "mumble-plugins", feature: "Mumble plugins", note: "Native plugins with no sandbox. Mumcord loads them since 0.11.0 (beta), each one only after you agree, with a switch for every right." },
+        { id: "mumble-plugins", feature: "Mumble plugins", note: "Native plugins with no sandbox. Mumcord loads them since 0.11.0 (beta), each one only after you agree, with a switch for every right. With 0.12.0 they also get key presses while the Mumcord window is in front." },
         { id: "mumcord-plugins", feature: "Mumcord plugins", note: "Signed WebAssembly plugins in a sandbox, with a directory to browse. You'll find polls, dice, games, a whiteboard and more." },
         { id: "polls-dice-and-mini-games-in-the-channel", feature: "Polls, dice and mini-games in the channel", note: "Runs over the Mumble server. People on the official client vote in polls with !poll." },
         { id: "large-plugin-game-data", feature: "Large plugin game data", note: "Without the relay only small messages fit through the Mumble server. With it, up to 64 KB per message, end-to-end encrypted." },
@@ -292,7 +298,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord and the official client speak the same protocol, so your server stays exactly as it is. The relay is optional. If your community runs mumpeer with the relay bot, you get files, more viewers and hidden IP addresses on top.",
     download: "Get Mumcord",
     relay: "Set up mumpeer",
-    asOf: "As of Mumcord 0.11.0, mumpeer 0.4 and Mumble 1.5.",
+    asOf: "As of Mumcord 0.11.0, mumpeer 0.4 and Mumble 1.5. “Coming soon” means planned for Mumcord 0.12.0.",
   },
 };
 
