@@ -5,7 +5,7 @@ export const de = {
     title: "Mumcord – alternativer Mumble-Client für Windows, macOS, Linux",
     altClient: "alternativer Mumble-Client",
     description:
-      "Mumcord ist ein freier, alternativer Mumble-Client für Windows, macOS und Linux: Kanälen folgen, Benachrichtigungen, KI-Rauschunterdrückung, Push-to-Talk.",
+      "Freier, alternativer Mumble-Client für Windows, macOS, Linux und FreeBSD: klare Sprache, Push-to-Talk, Bildschirm, Kamera und Dateien teilen. Ohne Konto.",
   },
   nav: {
     features: "Funktionen",
