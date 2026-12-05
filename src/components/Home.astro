@@ -21,8 +21,7 @@ const release = await getLatestRelease();
 const people = await getContributors();
 const tc = t.contributors;
 const nf = new Intl.NumberFormat(LANG_INFO[lang].intl);
-// Like a group photo: the most commits stand in front and a little bigger.
-const crewSize = (i: number) => (i === 0 ? 176 : i < 3 ? 132 : 100);
+const crewSize = 120;
 
 const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
 const shot = (name: string) => shots[`../assets/shots/${name}.png`].default;
@@ -251,17 +250,17 @@ const tools = [
           </div>
           <ul class="hp-crew-people">
             {people.map((p, i) => (
-              <li class={`hp-crew-tone-${i % 3}`} style={`--s:${crewSize(i)}px`}>
+              <li class={`hp-crew-tone-${i % 3}`} style={`--s:${crewSize}px`}>
                 <a href={p.url} rel="noopener">
                   <span class="hp-crew-ring">
-                    <Image src={p.avatar} alt="" width={crewSize(i)} height={crewSize(i)} densities={[1, 2]} loading="lazy" />
+                    <Image src={p.avatar} alt="" width={crewSize} height={crewSize} densities={[1, 2]} loading="lazy" />
                   </span>
                   <b>@{p.login}</b>
                   <span>{`${nf.format(p.commits)} ${tc.commits}`}</span>
                 </a>
               </li>
             ))}
-            <li class="hp-crew-you" style="--s:100px">
+            <li class="hp-crew-you" style={`--s:${crewSize}px`}>
               <a href={REPO_URL} rel="noopener" aria-label={tc.join}>
                 <span class="hp-crew-ring" aria-hidden="true">+</span>
               </a>
@@ -845,7 +844,7 @@ const tools = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: 28px 26px;
   }
   .hp-crew-people a {
@@ -890,9 +889,6 @@ const tools = [
     font-size: 15px;
     overflow-wrap: anywhere;
   }
-  .hp-crew-people li:first-child b {
-    font-size: 18px;
-  }
   .hp-crew-people a > span:last-child:not(.hp-crew-ring) {
     color: var(--muted);
     font-size: 13px;
@@ -913,9 +909,6 @@ const tools = [
   @media (max-width: 520px) {
     .hp-crew-people li {
       --s: 84px !important;
-    }
-    .hp-crew-people li:first-child {
-      --s: 120px !important;
     }
     .hp-crew-people {
       gap: 22px 4px;
