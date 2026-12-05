@@ -7,7 +7,9 @@ import Aaron from "./Aaron.astro";
 import DownloadSpotlight from "./DownloadSpotlight.astro";
 import { dicts, routes, LANG_INFO, LANGS, type Lang } from "../i18n";
 import { homeText } from "../lib/home";
+import { Image } from "astro:assets";
 import { REPO_URL, getLatestRelease } from "../lib/release";
+import { getContributors } from "../lib/contributors";
 
 interface Props {
   lang: Lang;
@@ -16,6 +18,11 @@ const { lang } = Astro.props;
 const h = homeText[lang];
 const t = dicts[lang];
 const release = await getLatestRelease();
+const people = await getContributors();
+const tc = t.contributors;
+const nf = new Intl.NumberFormat(LANG_INFO[lang].intl);
+// Like a group photo: the most commits stand in front and a little bigger.
+const crewSize = (i: number) => (i === 0 ? 176 : i < 3 ? 132 : 100);
 
 const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
 const shot = (name: string) => shots[`../assets/shots/${name}.png`].default;
@@ -231,6 +238,39 @@ const tools = [
       }
     </div>
   </section>
+
+  {
+    people.length > 0 && (
+      <section class="hp-wrap hp-crew-wrap" id="contributors" aria-labelledby="hp-crew">
+        <div class="hp-crew">
+          <div class="hp-crew-text">
+            <p class="hp-pill">{tc.label}</p>
+            <h2 id="hp-crew">{tc.title}</h2>
+            <p>{tc.body}</p>
+            <a class="hp-btn hp-btn-ghost" href={REPO_URL} rel="noopener">{tc.join} →</a>
+          </div>
+          <ul class="hp-crew-people">
+            {people.map((p, i) => (
+              <li class={`hp-crew-tone-${i % 3}`} style={`--s:${crewSize(i)}px`}>
+                <a href={p.url} rel="noopener">
+                  <span class="hp-crew-ring">
+                    <Image src={p.avatar} alt="" width={crewSize(i)} height={crewSize(i)} densities={[1, 2]} loading="lazy" />
+                  </span>
+                  <b>@{p.login}</b>
+                  <span>{`${nf.format(p.commits)} ${tc.commits}`}</span>
+                </a>
+              </li>
+            ))}
+            <li class="hp-crew-you" style="--s:100px">
+              <a href={REPO_URL} rel="noopener" aria-label={tc.join}>
+                <span class="hp-crew-ring" aria-hidden="true">+</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <section class="hp-wrap hp-open-wrap" aria-label={h.open[0].title}>
     <div class="hp-open">
@@ -764,6 +804,133 @@ const tools = [
     border-radius: 8px;
     font-size: 13px;
     overflow-wrap: anywhere;
+  }
+  /* the people */
+  .hp-crew-wrap {
+    padding-bottom: clamp(48px, 6vw, 96px);
+  }
+  .hp-crew {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px clamp(32px, 5vw, 80px);
+    align-items: center;
+    border-radius: 28px;
+    padding: clamp(28px, 5vw, 72px);
+    background:
+      radial-gradient(520px 420px at 85% 30%, rgb(255 179 138 / 0.22), transparent 70%),
+      radial-gradient(620px 480px at 60% 110%, rgb(124 92 255 / 0.35), transparent 70%),
+      var(--bg-2);
+  }
+  .hp-crew-text {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+  .hp-crew-text h2 {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .hp-crew-text p:not(.hp-pill) {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 34em;
+  }
+  .hp-crew-people {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 28px 26px;
+  }
+  .hp-crew-people a {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    text-decoration: none;
+    color: var(--text);
+    max-width: calc(var(--s) + 40px);
+    text-align: center;
+  }
+  .hp-crew-ring {
+    display: grid;
+    place-items: center;
+    width: var(--s);
+    height: var(--s);
+    padding: 4px;
+    margin-bottom: 8px;
+    border-radius: 50%;
+    background: linear-gradient(140deg, var(--peach), #ff6f91);
+    box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.6);
+    transition: transform 0.2s;
+  }
+  .hp-crew-tone-1 .hp-crew-ring {
+    background: linear-gradient(140deg, #ff8fd8, #7c5cff);
+  }
+  .hp-crew-tone-2 .hp-crew-ring {
+    background: linear-gradient(140deg, #7ff2c9, #4c8dff);
+  }
+  .hp-crew-ring :global(img) {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--bg-2);
+    object-fit: cover;
+    background: var(--bg-3);
+  }
+  .hp-crew-people a:hover .hp-crew-ring {
+    transform: translateY(-4px) rotate(-3deg);
+  }
+  .hp-crew-people b {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .hp-crew-people li:first-child b {
+    font-size: 18px;
+  }
+  .hp-crew-people a > span:last-child:not(.hp-crew-ring) {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .hp-crew-you .hp-crew-ring {
+    background: none;
+    border: 2px dashed var(--line-strong);
+    box-shadow: none;
+    color: var(--peach);
+    font-size: 40px;
+    font-weight: 300;
+  }
+  @media (max-width: 960px) {
+    .hp-crew {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .hp-crew-people li {
+      --s: 84px !important;
+    }
+    .hp-crew-people li:first-child {
+      --s: 120px !important;
+    }
+    .hp-crew-people {
+      gap: 22px 4px;
+    }
+    .hp-crew-people a {
+      max-width: calc(var(--s) + 28px);
+    }
+    .hp-crew-people b {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-crew-ring {
+      transition: none;
+    }
   }
   /* open */
   .hp-open-wrap {
