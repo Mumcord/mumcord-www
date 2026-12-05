@@ -109,9 +109,9 @@ const text: Record<"de" | "en", LanguagesText> = {
   de: {
     label: "Sprachen",
     title: "Mumcord in deiner Sprache",
-    description: "Welche Länder Mumcord in ihrer Hauptsprache nutzen können: Weltkarte und Liste aller Sprachen, mit Stand der Übersetzung.",
+    description: "Welche Länder Mumcord in ihrer Hauptsprache nutzen können. Weltkarte und Liste aller Sprachen, mit dem Stand jeder Übersetzung.",
     intro:
-      "Mumcord und diese Website gibt es in vielen Sprachen. Die Karte zeigt, wo die Hauptsprache eines Landes schon dabei ist und wie gut die Übersetzung geprüft ist.",
+      "Mumcord und diese Website gibt's in vielen Sprachen. Auf der Karte siehst du, wo die Hauptsprache eines Landes schon dabei ist und wie gründlich jemand die Übersetzung geprüft hat.",
     status: { reviewed: "Geprüft", machine: "KI-übersetzt", missing: "Fehlt noch" },
     statusLong: {
       reviewed: "Von Menschen geprüft",
@@ -120,7 +120,7 @@ const text: Record<"de" | "en", LanguagesText> = {
     },
     mapTitle: "Länder nach Hauptsprache",
     mapNote:
-      "Je Land zählt die Amtssprache, die die meisten Menschen dort sprechen. In Ländern mit mehreren großen Sprachen, etwa Belgien, der Schweiz oder Kanada, ist das nur eine davon. Kleine Länder sind als Punkt eingezeichnet.",
+      "Pro Land zählt die Amtssprache, die dort die meisten sprechen. Hat ein Land mehrere große Sprachen, wie Belgien, die Schweiz oder Kanada, ist das eben nur eine davon. Kleine Länder sind ein Punkt.",
     summary: "{reviewed} Länder geprüft, {machine} KI-übersetzt, {missing} fehlen noch.",
     tableTitle: "Alle Sprachen",
     head: { language: "Sprache", code: "Code", status: "Stand", countries: "Länder" },
@@ -130,15 +130,15 @@ const text: Record<"de" | "en", LanguagesText> = {
     notOffered: "Hauptsprache noch nicht übersetzt",
     helpTitle: "Hilf beim Prüfen",
     helpBody:
-      "Du sprichst eine der gelben Sprachen als Muttersprache? Schau dir die Texte an und melde, was holpert. Schon ein paar Korrekturen helfen. Fehlt deine Sprache ganz, wünsch sie dir als Issue.",
+      "Eine der gelben Sprachen ist deine Muttersprache? Lies die Texte durch und sag uns, wo's holpert. Schon ein paar Korrekturen helfen. Fehlt deine Sprache ganz, wünsch sie dir in einem Issue.",
     helpLink: "Issue öffnen",
   },
   en: {
     label: "Languages",
     title: "Mumcord in your language",
-    description: "Which countries can use Mumcord in their main language: a world map and a list of every language, with the state of each translation.",
+    description: "Which countries can use Mumcord in their main language. A world map and a list of every language, with the state of each translation.",
     intro:
-      "Mumcord and this website come in many languages. The map shows where a country's main language is already there and how well its translation has been checked.",
+      "Mumcord and this website come in lots of languages. The map shows where a country's main language is already in, and how carefully its translation has been checked.",
     status: { reviewed: "Reviewed", machine: "AI-translated", missing: "Missing" },
     statusLong: {
       reviewed: "Reviewed by people",
@@ -147,7 +147,7 @@ const text: Record<"de" | "en", LanguagesText> = {
     },
     mapTitle: "Countries by main language",
     mapNote:
-      "Each country counts with the official language most people there speak. Where a country has several large languages, such as Belgium, Switzerland or Canada, that is only one of them. Small countries are drawn as a dot.",
+      "Each country counts with the official language most people there speak. If a country has several big ones, like Belgium, Switzerland or Canada, that's only one of them. Small countries show up as a dot.",
     summary: "{reviewed} countries reviewed, {machine} AI-translated, {missing} still missing.",
     tableTitle: "All languages",
     head: { language: "Language", code: "Code", status: "State", countries: "Countries" },
@@ -157,7 +157,7 @@ const text: Record<"de" | "en", LanguagesText> = {
     notOffered: "Main language not translated yet",
     helpTitle: "Help review",
     helpBody:
-      "Is one of the yellow languages your native language? Look through the texts and report what reads wrong; even a few corrections help. If your language is missing entirely, ask for it in an issue.",
+      "Is one of the yellow languages your native one? Read through the texts and tell us where it sounds off. Even a few corrections help. If your language is missing entirely, ask for it in an issue.",
     helpLink: "Open an issue",
   },
 };

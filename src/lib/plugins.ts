@@ -163,9 +163,9 @@ const en: PluginsPageText = {
   label: "Plugins",
   title: "Small extras for big evenings",
   description:
-    "Mumcord 0.6.0 adds plugins: polls, dice, a pet made of sound and a remote for your music bot. Safe, signed, and no server changes needed.",
+    "Mumcord 0.6.0 brings plugins. Polls, dice, a pet made of sound and a remote for your music bot, safe and signed, with no server changes needed.",
   intro:
-    "Mumcord 0.6.0 adds plugins: small, safe extras on top of voice chat. They run inside Mumcord, need no server changes and work on any standard Mumble server. People on the official Mumble client see a plain text line where it matters and nothing else.",
+    "Since Mumcord 0.6.0 there are plugins, small and safe extras on top of voice chat. They run inside Mumcord and work on any standard Mumble server, so nobody has to touch the server. Friends on the official Mumble client just see a plain text line where it matters, nothing more.",
   badge: "New in Mumcord 0.6.0",
   ctaPlugins: "Meet the plugins",
   ctaDev: "Build your own",
@@ -176,7 +176,7 @@ const en: PluginsPageText = {
   soon: "Coming soon",
   install: "Install in Mumcord",
   pluginPage: "Plugin page",
-  installNote: "The install buttons open the plugin in Mumcord 0.6.0 or newer, where you confirm the install. If nothing opens, the plugin page has the details.",
+  installNote: "The install buttons open the plugin in Mumcord 0.6.0 or newer, and you confirm the install there. If nothing opens, check the plugin page.",
   galleryLabel: "Screenshots",
   galleryTitle: "See them in Mumcord",
   galleryBody: "Straight from Mumcord 0.6.0, in the dark and the light theme.",
@@ -187,7 +187,7 @@ const en: PluginsPageText = {
     permissions: { caption: "Every plugin says up front what it may do.", alt: "Install prompt for EVE fit listing its permissions with Required labels, an optional switch and a box that lists what the plugin never gets." },
     progress: { caption: "Signed packages are checked before they install.", alt: "EVE fit install prompt with a progress bar reading “Checking signature…” above the permission list." },
     poll: { caption: "A poll replaces its chat message with a live card.", alt: "Mumcord chat in which Bob’s poll “Which map tonight?” shows as a card with vote bars: Glacier 2 votes, Harbor and Canyon 0." },
-    vote: { caption: "Vote in the side sheet; everyone sees the count update.", alt: "Poll side sheet open next to the chat with the options and Glacier selected." },
+    vote: { caption: "Vote in the side sheet, and everyone sees the count go up.", alt: "Poll side sheet open next to the chat with the options and Glacier selected." },
     echolings: { caption: "Echolings: a pet that grows while you hang out together.", alt: "Bob’s profile card with his Echoling “Moss”, its bond and streak chips and a “Pat Moss” button; pet badges show next to names in the channel tree." },
     snackrace: { caption: "Race your friends’ Echolings to the snack.", alt: "Snack Race in progress with lanes for You and Bob, the moving snack zone and a Hop! button." },
     eveCard: { caption: "Paste an EVE Online fit and it becomes a neat card.", alt: "Chat card for an Algos fit “Evening Roam” pasted by Carol, with slot chips, drones and cargo counts, and Copy fitting and Open buttons." },
@@ -231,7 +231,7 @@ const en: PluginsPageText = {
       points: [
         "Right-click the bot → “Configure bot”",
         "Now playing, skip, volume, the queue and adding tracks",
-        "Needs a Mumbot on the server: an ordinary Mumble user, no server change",
+        "Needs a Mumbot on the server. It's just an ordinary Mumble user, so no server change",
       ],
     },
     "eve-fit": {
@@ -250,7 +250,7 @@ const en: PluginsPageText = {
         "Pen, highlighter, shapes, arrows, sticky notes and text, with everyone’s cursor and strokes live",
         "Present with a laser pointer while the others follow your view",
         "Export as PNG, SVG, PDF or a board file, or post a picture to the chat",
-        "Travels through the server’s relay; the host decides who may draw",
+        "Travels through the server’s relay, and the host decides who may draw",
       ],
     },
   },
@@ -279,10 +279,10 @@ const en: PluginsPageText = {
   eveCredit: "The fitting view builds on eveship.fit by the EVEShipFit project.",
   bridgeTitle: "Nobody gets left out",
   bridgeBody:
-    "Plugins need no server changes and work on any standard Mumble server. Friends on the official Mumble client see a plain text line where it matters, and nothing else.",
+    "No server changes, and they work on any standard Mumble server. Your friend who still swears by the official Mumble client sees a plain text line where it matters, and nothing else.",
   bridgeMumcord: "In Mumcord",
   bridgeMumble: "In the official Mumble client",
-  bridgeNote: "An illustration: the exact wording comes from each plugin.",
+  bridgeNote: "Just an illustration. The exact wording comes from each plugin.",
   installTitle: "Installed in a minute",
   installBody: "Plugins live in the settings, and you see what each one may do before it’s on your machine.",
   steps: [
@@ -297,15 +297,15 @@ const en: PluginsPageText = {
   safe: {
     sandbox: {
       title: "A strict sandbox",
-      body: "Each plugin is a small WebAssembly program in a strict sandbox. No raw network or file access; Mumcord draws the interface from built-in building blocks.",
+      body: "Each plugin is a small WebAssembly program locked in a strict sandbox. It gets no raw network or file access, and Mumcord draws the interface from its own built-in building blocks.",
     },
     permissions: {
       title: "Permissions you can see",
-      body: "Listed before you install. Optional ones can be turned off any time, and updates that need more wait for your approval.",
+      body: "You see them before you install. Optional ones can be switched off any time, and an update that wants more waits for your okay.",
     },
     signed: {
       title: "Signed, end to end",
-      body: "The registry and every package are signed with minisign, and Mumcord checks them before installing. A kill switch can turn off a bad version everywhere.",
+      body: "The registry and every package are signed with minisign, and Mumcord checks them before installing. If a version turns out bad, a kill switch can turn it off everywhere.",
     },
     server: { title: "No server changes", body: "Works against an unmodified Mumble server. Nothing to install for the admin." },
     off: {
@@ -317,7 +317,7 @@ const en: PluginsPageText = {
   devLabel: "For developers",
   devTitle: "Build your own",
   devBody:
-    "Plugins are written in Rust and compiled to WebAssembly (component model, interface `mumcord:plugin@1.0.0`). The repo holds the template, the docs and the source of every official plugin.",
+    "You write plugins in Rust and compile them to WebAssembly (component model, interface `mumcord:plugin@1.0.0`). The repo has the template, the docs and the source of every official plugin.",
   cliTitle: "One tool for the whole way",
   cli: [
     { cmd: "new", body: "Creates a plugin from the template." },
@@ -351,7 +351,7 @@ const en: PluginsPageText = {
   licenceBody: "Official plugins are AGPL-3.0. The template, the docs and the SDK are Apache-2.0.",
   peopleTitle: "Made by",
   endTitle: "Got an idea for a plugin?",
-  endBody: "Everything is open: the template, the docs and every official plugin.",
+  endBody: "The template, the docs and every official plugin are all open. Have a look.",
   endRepo: "Open the plugin repo",
   copy: "Copy",
   copied: "Copied",
@@ -361,9 +361,9 @@ const de: PluginsPageText = {
   label: "Plugins",
   title: "Kleine Extras für große Abende",
   description:
-    "Mumcord 0.6.0 bringt Plugins: Umfragen, Würfel, ein Wesen aus Klang und eine Fernbedienung für den Musikbot. Sicher, signiert und ohne Änderungen am Server.",
+    "Mumcord 0.6.0 bringt Plugins. Umfragen, Würfel, ein Wesen aus Klang und eine Fernbedienung für den Musikbot, sicher, signiert und ohne Änderungen am Server.",
   intro:
-    "Mumcord 0.6.0 bringt Plugins: kleine, sichere Extras zum Sprachchat. Sie laufen in Mumcord, brauchen keine Änderung am Server und funktionieren auf jedem normalen Mumble-Server. Wer den offiziellen Mumble-Client nutzt, sieht an den passenden Stellen eine schlichte Textzeile und sonst nichts.",
+    "Seit Mumcord 0.6.0 gibt's Plugins, kleine und sichere Extras zum Sprachchat. Sie laufen in Mumcord und funktionieren auf jedem normalen Mumble-Server, am Server muss also niemand was ändern. Wer beim offiziellen Mumble-Client bleibt, sieht an den passenden Stellen eine schlichte Textzeile und sonst nichts.",
   badge: "Neu in Mumcord 0.6.0",
   ctaPlugins: "Die Plugins ansehen",
   ctaDev: "Selbst eins bauen",
@@ -374,7 +374,7 @@ const de: PluginsPageText = {
   soon: "Bald",
   install: "In Mumcord installieren",
   pluginPage: "Plugin-Seite",
-  installNote: "Die Installieren-Knöpfe öffnen das Plugin in Mumcord 0.6.0 oder neuer, dort bestätigst du die Installation. Öffnet sich nichts, findest du alles auf der Plugin-Seite.",
+  installNote: "Die Installieren-Knöpfe öffnen das Plugin in Mumcord 0.6.0 oder neuer, dort bestätigst du die Installation. Tut sich nichts, schau auf die Plugin-Seite.",
   galleryLabel: "Screenshots",
   galleryTitle: "So sehen sie in Mumcord aus",
   galleryBody: "Direkt aus Mumcord 0.6.0, im dunklen und im hellen Theme.",
@@ -429,7 +429,7 @@ const de: PluginsPageText = {
       points: [
         "Rechtsklick auf den Bot → „Bot einrichten“",
         "Was gerade läuft, Überspringen, Lautstärke, Warteschlange und Titel hinzufügen",
-        "Braucht einen Mumbot auf dem Server: ein ganz normaler Mumble-Nutzer, keine Server-Änderung",
+        "Braucht einen Mumbot auf dem Server. Der ist ein ganz normaler Mumble-Nutzer, am Server ändert sich also nichts",
       ],
     },
     "eve-fit": {
@@ -477,10 +477,10 @@ const de: PluginsPageText = {
   eveCredit: "Die Fitting-Ansicht baut auf eveship.fit vom EVEShipFit-Projekt auf.",
   bridgeTitle: "Niemand bleibt außen vor",
   bridgeBody:
-    "Plugins brauchen keine Änderung am Server und laufen auf jedem normalen Mumble-Server. Freunde mit dem offiziellen Mumble-Client sehen an den passenden Stellen eine schlichte Textzeile, sonst nichts.",
+    "Plugins brauchen keine Änderung am Server und laufen auf jedem normalen Mumble-Server. Der Kumpel, der noch auf den offiziellen Mumble-Client schwört, sieht an den passenden Stellen eine schlichte Textzeile und sonst nichts.",
   bridgeMumcord: "In Mumcord",
   bridgeMumble: "Im offiziellen Mumble-Client",
-  bridgeNote: "Eine Illustration: Den genauen Wortlaut bestimmt das jeweilige Plugin.",
+  bridgeNote: "Nur zur Illustration. Den genauen Wortlaut bestimmt jedes Plugin selbst.",
   installTitle: "In einer Minute installiert",
   installBody: "Plugins findest du in den Einstellungen, und du siehst, was eins darf, bevor es auf deinem Rechner landet.",
   steps: [
@@ -495,15 +495,15 @@ const de: PluginsPageText = {
   safe: {
     sandbox: {
       title: "Eine strenge Sandbox",
-      body: "Jedes Plugin ist ein kleines WebAssembly-Programm in einer strengen Sandbox. Kein direkter Netz- oder Dateizugriff; die Oberfläche baut Mumcord aus eigenen Bausteinen.",
+      body: "Jedes Plugin ist ein kleines WebAssembly-Programm, eingesperrt in einer strengen Sandbox. Direkt ins Netz oder an deine Dateien kommt es nicht, und die Oberfläche baut Mumcord aus eigenen Bausteinen.",
     },
     permissions: {
       title: "Berechtigungen, die du siehst",
-      body: "Vor der Installation aufgelistet. Optionale lassen sich jederzeit abschalten, und Updates, die mehr wollen, warten auf dein Okay.",
+      body: "Du siehst sie vor der Installation. Optionale kannst du jederzeit abschalten, und ein Update, das mehr will, wartet auf dein Okay.",
     },
     signed: {
       title: "Durchgehend signiert",
-      body: "Die Registry und jedes Paket sind mit minisign signiert, Mumcord prüft vor der Installation. Ein Notschalter kann eine fehlerhafte Version überall abschalten.",
+      body: "Die Registry und jedes Paket sind mit minisign signiert, und Mumcord prüft das vor der Installation. Geht eine Version schief, kann ein Notschalter sie überall abschalten.",
     },
     server: { title: "Keine Server-Änderung", body: "Läuft gegen einen unveränderten Mumble-Server. Der Admin muss nichts installieren." },
     off: {
@@ -515,7 +515,7 @@ const de: PluginsPageText = {
   devLabel: "Für Entwickler",
   devTitle: "Selbst eins bauen",
   devBody:
-    "Plugins schreibst du in Rust, gebaut wird zu WebAssembly (Component Model, Schnittstelle `mumcord:plugin@1.0.0`). Im Repo liegen die Vorlage, die Doku und der Quellcode aller offiziellen Plugins.",
+    "Plugins schreibst du in Rust und baust sie zu WebAssembly (Component Model, Schnittstelle `mumcord:plugin@1.0.0`). Im Repo liegen die Vorlage, die Doku und der Quellcode aller offiziellen Plugins.",
   cliTitle: "Ein Werkzeug für den ganzen Weg",
   cli: [
     { cmd: "new", body: "Legt ein Plugin aus der Vorlage an." },
@@ -548,7 +548,7 @@ const de: PluginsPageText = {
   licenceBody: "Die offiziellen Plugins stehen unter AGPL-3.0, Vorlage, Doku und SDK unter Apache-2.0.",
   peopleTitle: "Gebaut von",
   endTitle: "Eine Idee für ein Plugin?",
-  endBody: "Alles ist offen: die Vorlage, die Doku und jedes offizielle Plugin.",
+  endBody: "Vorlage, Doku und jedes offizielle Plugin sind offen. Schau rein.",
   endRepo: "Zum Plugin-Repo",
   copy: "Kopieren",
   copied: "Kopiert",
