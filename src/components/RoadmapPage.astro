@@ -38,11 +38,14 @@ const mockupFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/mock
 const mockup = (name: string) => mockupFiles[`../assets/mockups/${name}.png`].default;
 const curMockups = (current?.groups ?? []).flatMap((g) => g.mockups ?? []).slice(0, 3);
 const tones = ["t1", "t2", "t3"];
+// Reactions to click on the epic in work (src/scripts/play.ts). They count nothing: a toy.
+const reactions = ["🚀", "🔥", "👀"];
 import Arrow from "./Arrow.astro";
 ---
 
 <article class="rmx">
   <header class="rx-hero">
+    {[1, 2, 3, 4, 5, 6].map((n) => <span class={`spark rx-spark-${n}`} aria-hidden="true" />)}
     <div class="rx-wrap rx-hero-grid">
       <div class="rx-hero-text">
         <p class="label" data-reveal>{r.label}</p>
@@ -59,28 +62,30 @@ import Arrow from "./Arrow.astro";
           )
         }
       </div>
-      <div class="rx-stats" data-reveal>
-        <div class="rx-ring" style={`--p: ${r.epics.length ? done.length / r.epics.length : 0}`}>
-          <strong>
-            {done.length}<span>/{r.epics.length}</span>
-          </strong>
+      <div class="rx-stage tilt-on" data-reveal>
+        <div class="rx-stats tilt">
+          <div class="rx-ring" style={`--p: ${r.epics.length ? done.length / r.epics.length : 0}`}>
+            <span class="burst">
+              <strong>{done.length}<span>/{r.epics.length}</span></strong>
+            </span>
+          </div>
+          <p class="rx-ring-label">{r.statDone}</p>
+          <ol class="rx-steps" aria-label={`${done.length}/${r.epics.length} ${r.statDone}`}>
+            {
+              r.epics.map((s) => (
+                <li data-status={s === current ? "current" : s.status}>
+                  <a href={href(s)} title={`${s.tag}: ${s.title}`}>
+                    <span aria-hidden="true">{epicNum(s)}</span>
+                    <span class="sr-only">
+                      {s.tag}: {s.title} ({r.status[s.status]})
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
         </div>
-        <p class="rx-ring-label">{r.statDone}</p>
-        <ol class="rx-steps" aria-label={`${done.length}/${r.epics.length} ${r.statDone}`}>
-          {
-            r.epics.map((s) => (
-              <li data-status={s === current ? "current" : s.status}>
-                <a href={href(s)} title={`${s.tag}: ${s.title}`}>
-                  <span aria-hidden="true">{epicNum(s)}</span>
-                  <span class="sr-only">
-                    {s.tag}: {s.title} ({r.status[s.status]})
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-        <p class="rx-count">
+        <p class="rx-count sticker sticker-mint">
           <strong>{releases.length}</strong> {r.statReleases}
         </p>
       </div>
@@ -91,14 +96,16 @@ import Arrow from "./Arrow.astro";
     current && cur && (
       <section class="rx-wrap rx-now-wrap" aria-labelledby="rmx-now-h">
         <div class="rx-now" data-reveal>
+          <span class="spark rx-now-spark-1" aria-hidden="true" />
+          <span class="spark rx-now-spark-2" aria-hidden="true" />
           <div class="rx-now-main">
             <p class="rx-meta">
               <span class="rx-live">
                 <span class="live-dot" aria-hidden="true" />
                 {r.status[current.status]}
               </span>
-              <span>{current.tag}</span>
-              {current.version && <span class="rx-pill">v{current.version}</span>}
+              <span class="sticker" style="--r: -3deg">{current.tag}</span>
+              {current.version && <span class="sticker sticker-mint" style="--r: 2deg">v{current.version}</span>}
             </p>
             <h2 id="rmx-now-h">
               <a href={href(current)}>{current.title}</a>
@@ -110,12 +117,19 @@ import Arrow from "./Arrow.astro";
                 <span>{progressLabel(current)}</span>
               </div>
             )}
-            <p>
+            <div class="rx-now-actions">
               <a class="rx-btn rx-btn-peach" href={href(current)}>
                 {r.epicOpen}
                 <Arrow />
               </a>
-            </p>
+              <div class="rx-react" data-react>
+                {reactions.map((e) => (
+                  <button type="button" aria-pressed="false" aria-label={e} data-emoji={e}>
+                    <span aria-hidden="true">{e}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
           {current.groups && (
             <ul class="rx-groups">
@@ -131,9 +145,9 @@ import Arrow from "./Arrow.astro";
         {curMockups.length > 0 && (
           <ul class="rx-mocks" aria-label={r.mockupsTitle}>
             {curMockups.map((m, i) => (
-              <li>
-                <a class={`rx-well rx-${tones[i % 3]}`} href={href(current)}>
-                  <Picture src={mockup(m.shot)} formats={["avif", "webp"]} widths={[480, 880]} sizes="(min-width: 900px) 440px, 92vw" alt={m.caption} loading="lazy" />
+              <li class="pop">
+                <a class={`rx-well rx-${tones[i % 3]} grain tilt-on`} href={href(current)}>
+                  <Picture class={i % 2 ? "tilt tilt-r" : "tilt"} src={mockup(m.shot)} formats={["avif", "webp"]} widths={[480, 880]} sizes="(min-width: 900px) 440px, 92vw" alt={m.caption} loading="lazy" />
                 </a>
                 <p>{m.caption}</p>
               </li>

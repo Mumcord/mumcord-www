@@ -3,7 +3,7 @@ import { Picture } from "astro:assets";
 import type { Lang } from "../i18n";
 import { gamesPage, blockedGames, PLUGINS_URL, NEXT_VERSION, type Support } from "../lib/games";
 import { getReleases } from "../lib/release";
-import { BUG_URL, IDEA_URL } from "../lib/features";
+import { BUG_URL, IDEA_URL, featuresPage } from "../lib/features";
 import overlayShot from "../assets/shots/overlay-window.png";
 import ingameShot from "../assets/shots/settings-09b-overlay-ingame-dark.png";
 import settingsShot from "../assets/shots/settings-09-overlay-dark.png";
@@ -27,15 +27,24 @@ const platforms = [
   { key: "macos", name: "macOS" },
 ] as const;
 const mark: Record<Support, string> = { yes: "✓", later: "◷", no: "–" };
+// The hero picture is the one the features list shows for the in-game overlay, so it takes that entry's alt.
+const heroAlt = featuresPage[lang].groups.flatMap((x) => x.features).find((x) => x.shot === "settings-09b-overlay-ingame-dark")?.alt ?? "";
+// Play: reactions to click.
+const reactions = [
+  { emoji: "🎮", count: 12 },
+  { emoji: "🎧", count: 7 },
+  { emoji: "🏆", count: 9 },
+];
 import Arrow from "./Arrow.astro";
 ---
 
 <article class="games-page">
   <header class="gx-hero">
+    {[1, 2, 3, 4].map((n) => <span class={`spark gx-spark gx-spark-${n}`} aria-hidden="true" />)}
     <div class="gx-wrap gx-hero-grid">
       <div>
-        <p class="label" data-reveal>{g.label}</p>
-        <h1 data-reveal>{g.title}</h1>
+        <p class="label sticker" data-reveal>{g.label}</p>
+        <h1 class="squiggle" data-reveal>{g.title}</h1>
         <p class="gx-lead" data-reveal>{g.intro}</p>
         <nav class="gx-toc" aria-label={g.title} data-reveal>
           <a href="#overlay">{g.toc.overlay}</a>
@@ -44,13 +53,23 @@ import Arrow from "./Arrow.astro";
           <a href="#positional">{g.toc.positional}</a>
         </nav>
       </div>
-      <div class="gx-stage" data-reveal>
-        <div class="gx-monitor">
-          <Picture src={ingameShot} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 640px, 92vw" alt="" loading="eager" />
+      <div class="gx-stage tilt-on" data-reveal>
+        <span class="spark gx-spark gx-spark-5" aria-hidden="true"></span>
+        <span class="spark gx-spark gx-spark-6" aria-hidden="true"></span>
+        <div class="gx-monitor tilt">
+          <Picture src={ingameShot} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 640px, 92vw" alt={heroAlt} loading="eager" />
         </div>
-        <figure class="gx-overlay">
+        <figure class="gx-overlay grain tilt tilt-r">
           <Picture src={overlayShot} formats={["avif", "webp"]} widths={[300]} sizes="200px" alt="" loading="eager" />
         </figure>
+        <div class="gx-react" data-react>
+          {reactions.map((r) => (
+            <button type="button" class="gx-react-chip" aria-pressed="false" data-emoji={r.emoji} data-count={r.count}>
+              <span aria-hidden="true">{r.emoji}</span>
+              <span class="hp-react-n">{r.count}</span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   </header>
@@ -58,7 +77,7 @@ import Arrow from "./Arrow.astro";
   <section class="gx-section" id="overlay" aria-labelledby="overlay-h">
     <div class="gx-wrap">
       <div class="gx-head">
-        <h2 id="overlay-h" data-reveal>{g.overlayTitle}</h2>
+        <h2 id="overlay-h" class="squiggle" data-reveal>{g.overlayTitle}</h2>
         <p data-reveal>{overlayBody}</p>
       </div>
       <div class="gp-table-wrap gx-table" data-reveal>
@@ -93,7 +112,7 @@ import Arrow from "./Arrow.astro";
       </div>
       {
         !nextOut && (
-          <p class="gp-warning gx-warning" role="note" data-reveal>
+          <p class="gp-warning gx-warning edge" role="note" data-reveal>
             <span aria-hidden="true">!</span>
             {g.overlayWarning}
           </p>
@@ -105,7 +124,7 @@ import Arrow from "./Arrow.astro";
   <section class="gx-section" id="tested" aria-labelledby="tested-h">
     <div class="gx-wrap">
       <div class="gx-head">
-        <h2 id="tested-h" data-reveal>{g.testedTitle}</h2>
+        <h2 id="tested-h" class="squiggle" data-reveal>{g.testedTitle}</h2>
         <p data-reveal>{g.testedBody}</p>
       </div>
       <div class="gx-panel" data-reveal>
@@ -131,11 +150,11 @@ import Arrow from "./Arrow.astro";
     <div class="gx-wrap">
       <div class="gx-band-top">
         <div>
-          <h2 id="blocked-h" data-reveal>{g.blockedTitle}</h2>
+          <h2 id="blocked-h" class="squiggle" data-reveal>{g.blockedTitle}</h2>
           <p data-reveal>{blockedBody}</p>
         </div>
-        <figure class="gx-band-shot" data-reveal>
-          <Picture src={settingsShot} formats={["avif", "webp"]} widths={[720, 1440]} sizes="(min-width: 860px) 560px, 92vw" alt="" />
+        <figure class="gx-band-shot tilt-on" data-reveal>
+          <Picture class="tilt tilt-r" src={settingsShot} formats={["avif", "webp"]} widths={[720, 1440]} sizes="(min-width: 860px) 560px, 92vw" alt="" />
         </figure>
       </div>
       <ul class="gx-blocked">
@@ -162,18 +181,18 @@ import Arrow from "./Arrow.astro";
   <section class="gx-section" id="positional" aria-labelledby="positional-h">
     <div class="gx-wrap">
       <div class="gx-head">
-        <h2 id="positional-h" data-reveal>{g.positionalTitle}</h2>
+        <h2 id="positional-h" class="squiggle" data-reveal>{g.positionalTitle}</h2>
         <p data-reveal>{g.positionalBody}</p>
       </div>
       <div class="gx-ways">
-        <div class="gx-way" data-reveal>
+        <div class="gx-way pop lean">
           <h3>{g.linkTitle}</h3>
           <p>{g.linkBody}</p>
           <p class="gx-os">
             {platforms.map((p) => <span>{p.name}</span>)}
           </p>
         </div>
-        <div class="gx-way" data-reveal>
+        <div class="gx-way pop lean">
           <h3>{g.pluginsTitle}</h3>
           <p>{g.pluginsBody}</p>
           <p class="gx-os"><span>Windows</span><span>Linux</span></p>
@@ -196,8 +215,8 @@ import Arrow from "./Arrow.astro";
   </section>
 
   <div class="gx-wrap">
-    <section class="fp-ask" aria-labelledby="gp-ask-h" data-reveal>
-      <h2 id="gp-ask-h">{g.askTitle}</h2>
+    <section class="fp-ask pop" aria-labelledby="gp-ask-h">
+      <h2 id="gp-ask-h" class="squiggle">{g.askTitle}</h2>
       <p>{g.askBody}</p>
       <p class="fp-actions">
         <a class="btn btn-small" href={IDEA_URL} rel="noopener">{g.ask}</a>
@@ -228,6 +247,8 @@ import Arrow from "./Arrow.astro";
   }
   /* hero */
   .gx-hero {
+    position: relative;
+    overflow: clip;
     padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 88px);
     background:
       linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
@@ -235,6 +256,8 @@ import Arrow from "./Arrow.astro";
       radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
   }
   .gx-hero-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: clamp(28px, 4vw, 64px);
@@ -249,7 +272,7 @@ import Arrow from "./Arrow.astro";
   .gx-toc {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
     margin-top: 32px;
   }
   .gx-toc a {
@@ -262,14 +285,21 @@ import Arrow from "./Arrow.astro";
     color: var(--text);
     font-weight: 700;
     text-decoration: none;
-    transition: transform 0.15s;
+    rotate: -1.5deg;
+    box-shadow: 3px 3px 0 #0b0826;
+    transition: transform 0.15s, rotate 0.15s;
+  }
+  .gx-toc a:nth-child(even) {
+    rotate: 1.2deg;
   }
   .gx-toc a:first-child {
     background: var(--peach);
     color: #2a1406;
+    box-shadow: 3px 3px 0 var(--pink);
   }
   .gx-toc a:hover {
     transform: translateY(-2px);
+    rotate: 0deg;
   }
   .gx-stage {
     position: relative;
@@ -356,6 +386,7 @@ import Arrow from "./Arrow.astro";
     padding: 6px 14px;
   }
   .gx-warning {
+    --edge: #c9622f;
     margin-top: 20px;
     padding: 20px 24px;
     border: 0;
@@ -405,6 +436,7 @@ import Arrow from "./Arrow.astro";
   }
   /* blocked: the peach band */
   .gx-band {
+    --squiggle: #2a1406;
     background: var(--peach);
     color: #2a1406;
     padding-block: clamp(56px, 7vw, 104px);
@@ -486,15 +518,21 @@ import Arrow from "./Arrow.astro";
   .gx-os {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
+    margin-top: 4px !important;
   }
   .gx-os span {
     padding: 4px 12px;
     border-radius: 999px;
-    border: 1.5px solid var(--peach);
-    color: var(--peach);
+    background: var(--peach);
+    color: #2a1406;
     font-size: 13px;
     font-weight: 800;
+    rotate: -2.5deg;
+    box-shadow: 3px 3px 0 var(--pink);
+  }
+  .gx-os span:nth-child(even) {
+    rotate: 2deg;
   }
   .gx-plugins {
     columns: 3 260px;
@@ -538,8 +576,87 @@ import Arrow from "./Arrow.astro";
       padding: 0;
     }
   }
+  /* ── Play: sparkles, a sticker and crooked pictures in the head, drawn lines under the titles.
+     The shared classes come from styles/play.css; here is only what places them on this page. ── */
+  .gx-spark-1 { left: 1.2%; top: 9%; --w: 20px; }
+  .gx-spark-2 { left: 45%; top: 5%; --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+  .gx-spark-3 { left: 30%; bottom: 14px; --w: 12px; --c: var(--text); --t: 3.4s; }
+  .gx-spark-4 { right: 1.6%; top: 16%; --w: 14px; --c: var(--lilac); --t: 5.6s; }
+  .gx-spark-5 { right: calc(clamp(24px, 6vw, 90px) - 18px); top: -24px; z-index: 2; --w: 28px; --c: #ffe27a; --t: 6s; }
+  .gx-spark-6 { left: -25px; bottom: 30%; --w: 18px; --c: var(--pink); --t: 4.6s; }
+  /* global.css still carries an older .squiggle (an absolutely placed svg line): undo it for these titles */
+  .games-page .squiggle {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .fp-ask h2 {
+    margin-bottom: 14px;
+  }
+  .gx-hero .label {
+    padding: 6px 12px;
+    border: 2px solid #120d33;
+    border-radius: 12px;
+  }
+  .gx-overlay {
+    --tilt: 2deg;
+  }
+  /* reactions you can click */
+  .gx-react {
+    position: absolute;
+    inset-inline-start: 3%;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    rotate: 2deg;
+  }
+  .gx-react-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 13px;
+    border: 2px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: #1b1450;
+    color: var(--text);
+    font: 700 15px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0b0826;
+    transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .gx-react-chip:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 0 #0b0826;
+  }
+  .gx-react-chip:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 #0b0826;
+  }
+  .gx-react-chip[aria-pressed="true"] {
+    background: #3a2a2a;
+    border-color: var(--peach);
+    color: var(--peach);
+  }
+  @media (max-width: 860px) {
+    .gx-spark-1,
+    .gx-spark-4,
+    .gx-spark-6 {
+      display: none;
+    }
+    .gx-spark-2 { left: auto; right: 7%; top: 14px; }
+    .gx-spark-5 { top: -16px; --w: 22px; }
+    .gx-react-chip {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .gx-toc a {
+    .gx-toc a,
+    .gx-react-chip {
       transition: none;
     }
   }

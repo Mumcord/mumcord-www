@@ -6,7 +6,7 @@ import { EXTRA_LANGS, LANGS, LANG_INFO, langTag, type Lang } from "./langs";
 export { LANGS, EXTRA_LANGS, LANG_INFO, langTag };
 export type { Lang };
 export type { ExtraLang } from "./langs";
-export type PageId = "home" | "features" | "games" | "themes" | "roadmap" | "changelog" | "download" | "server" | "mumbot" | "plugins" | "mumpeer" | "mumquiz" | "hwcodec" | "protocol" | "bgmatte" | "languages" | "compare" | "imprint" | "privacy";
+export type PageId = "home" | "features" | "games" | "themes" | "roadmap" | "changelog" | "download" | "server" | "mumbot" | "plugins" | "mumpeer" | "mumquiz" | "mobile" | "hwcodec" | "protocol" | "bgmatte" | "languages" | "compare" | "imprint" | "privacy";
 
 /** Builds a per-language record: German and English as given, the others from their translation file. */
 export function localized<T>(base: { de: T; en: T }, extra: (lang: (typeof EXTRA_LANGS)[number]) => T): Record<Lang, T> {
@@ -46,6 +46,7 @@ const base: Record<PageId, { de: string; en: string }> = {
   plugins: { de: "/plugins", en: "/en/plugins" },
   mumpeer: { de: "/mumpeer", en: "/en/mumpeer" },
   mumquiz: { de: "/mumquiz", en: "/en/mumquiz" },
+  mobile: { de: "/mobile", en: "/en/mobile" },
   hwcodec: { de: "/hwcodec", en: "/en/hwcodec" },
   compare: { de: "/vergleich", en: "/en/comparison" },
   bgmatte: { de: "/bgmatte", en: "/en/bgmatte" },

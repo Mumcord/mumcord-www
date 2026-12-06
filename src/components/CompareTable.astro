@@ -1,5 +1,6 @@
 ---
-import type { Lang } from "../i18n";
+import { routes, type Lang } from "../i18n";
+import { mobilePage } from "../lib/mobile";
 import { comparePage, COMPARE_CELLS, COMPARE_FOOT } from "../lib/compare";
 
 interface Props {
@@ -10,6 +11,8 @@ interface Props {
 const { lang, only } = Astro.props;
 const t = comparePage[lang];
 const compact = !!only;
+// Rows whose note ends with a link to the page that tells the whole story.
+const more: Record<string, { href: string; label: string }> = { "android-and-ios": { href: routes.mobile[lang], label: mobilePage[lang].title } };
 const word = { y: t.yes, p: t.partly, s: t.soon, n: t.no } as const;
 type Cell = keyof typeof word;
 const cells = (group: string, row: string) => [...(COMPARE_CELLS[group]?.[row] ?? "nnn")] as Cell[];
@@ -33,8 +36,8 @@ const groups = only
         <td></td>
         {
           t.columns.map((c, i) => (
-            <th scope="col" class:list={{ "cmp-ours": i > 0 }}>
-              <span class="cmp-col-name">{c.name}</span>
+            <th scope="col" class:list={{ "cmp-ours": i > 0, "cmp-star": i === 1 }}>
+              <span class="cmp-col-name">{c.name}{i === 1 && <span class="spark cmp-spark" aria-hidden="true" />}</span>
               <span class="cmp-col-sub">{c.sub}</span>
             </th>
           ))
@@ -51,7 +54,7 @@ const groups = only
             <tr>
               <th scope="row">
                 <span class="cmp-feature">{r.feature}</span>
-                {!compact && r.note && <span class="cmp-note">{COMPARE_FOOT[r.id] && <span class="cmp-foot">* </span>}{r.note}</span>}
+                {!compact && r.note && <span class="cmp-note">{COMPARE_FOOT[r.id] && <span class="cmp-foot">* </span>}{r.note}{more[r.id] && <>{" "}<a href={more[r.id].href}>{more[r.id].label}</a></>}</span>}
               </th>
               {cells(r.group, r.id).map((c, i) => (
                 <td class:list={["cmp-cell", { "cmp-ours": i > 0 }]}>
@@ -109,6 +112,24 @@ const groups = only
     background: none;
     color: var(--peach);
   }
+  /* Mumcord's own column wears its name as a sticker, with a sparkle next to it */
+  .cmp-table thead th.cmp-star .cmp-col-name {
+    position: relative;
+    display: inline-block;
+    padding: 5px 12px 6px;
+    border-radius: 10px;
+    background: var(--peach);
+    color: #2a1406;
+    rotate: -2.5deg;
+    box-shadow: 3px 3px 0 var(--pink);
+  }
+  .cmp-spark {
+    inset-inline-end: -13px;
+    top: -13px;
+    --w: 18px;
+    --c: #7ff2c9;
+    --t: 5.2s;
+  }
   .cmp-col-sub {
     margin-top: 6px;
     font-size: 13px;
@@ -156,6 +177,10 @@ const groups = only
     font-size: 14px;
     color: var(--muted);
   }
+  .cmp-note a {
+    color: var(--text);
+    white-space: nowrap;
+  }
   .cmp-cell {
     padding: 15px 10px;
   }
@@ -177,6 +202,17 @@ const groups = only
       font-size: 10px;
       font-stretch: 100%;
       letter-spacing: 0;
+    }
+    /* a size smaller, so the sticker's padding doesn't widen the column */
+    .cmp-table thead th.cmp-star .cmp-col-name {
+      padding: 3px;
+      font-size: 9px;
+      border-radius: 6px;
+      rotate: -2deg;
+      box-shadow: 2px 2px 0 var(--pink);
+    }
+    .cmp-spark {
+      display: none;
     }
     .cmp-group th {
       padding: 28px 10px 10px 14px;

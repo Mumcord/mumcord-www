@@ -67,14 +67,15 @@ export function limitAddress(address: string): string {
 }
 
 /**
- * Rate limiter that never holds a client address: the key is an HMAC-SHA256 of the address under
- * a random secret. The secret is made when the process starts, lives only in memory and is not
- * written anywhere, so the keys mean nothing outside this process and are gone with it.
+ * Rate limiter that never holds a client address: the key is an HMAC-SHA256 of the address (and
+ * of the scope, when one budget per client and scope is wanted) under a random secret. The secret
+ * is made when the process starts, lives only in memory and is not written anywhere, so the keys
+ * mean nothing outside this process and are gone with it.
  */
 export class AnonymousRateLimiter extends RateLimiter {
   private secret = randomBytes(32);
 
-  check(address: string): number {
-    return super.check(createHmac('sha256', this.secret).update(limitAddress(address)).digest('base64url'));
+  check(address: string, scope = ''): number {
+    return super.check(createHmac('sha256', this.secret).update(`${limitAddress(address)}\n${scope}`).digest('base64url'));
   }
 }

@@ -62,7 +62,7 @@ export interface AppDeps {
   authLog?: (msg: string) => void;
   /** Public release and changelog feed for mumcord.app (`/api/site`); off when not given. */
   siteFeed?: SiteFeed;
-  /** Reaction counter of the home page (`/api/site/reactions`); built on the store's database when not given. */
+  /** Reaction counter of the website's pages (`/api/site/reactions`); built on the store's database when not given. */
   reactions?: Reactions;
   /** Returns the client IP for rate limiting (never stored). */
   getClientIp?: (c: { req: { header(name: string): string | undefined } }, raw: unknown) => string;

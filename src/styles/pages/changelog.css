@@ -11,9 +11,19 @@
     linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
     radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
     radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
+  position: relative;
   overflow: hidden;
 }
+/* Sparkles sit in the head's margins and in the gap between the columns, never on the text. */
+.clx-spark-1 { left: 1.2%; top: 12%; --w: 24px; }
+.clx-spark-2 { left: 36%; top: clamp(10px, 1.8vw, 30px); --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+.clx-spark-3 { left: 45.2%; bottom: clamp(10px, 2.2vw, 36px); --w: 26px; --c: var(--pink); --t: 6s; }
+.clx-spark-4 { right: 1.2%; top: 34%; --w: 20px; --c: var(--lilac); --t: 4.6s; }
+.clx-spark-5 { left: 22%; bottom: clamp(8px, 1.6vw, 26px); --w: 12px; --c: var(--text); --t: 3.4s; }
+.clx-spark-6 { right: 24%; top: clamp(8px, 1.4vw, 22px); --w: 14px; --t: 5.6s; }
 .clx-hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(28px, 4vw, 64px);
@@ -29,6 +39,31 @@ main h1.clx-title:not(#_) {
   hyphens: auto;
   overflow-wrap: break-word;
   text-wrap: balance;
+}
+/* A drawn line under the title: play.css's squiggle, written out here because global.css still
+   has an older rule under the class name .squiggle. */
+.clx-title::after {
+  content: "";
+  display: block;
+  width: min(190px, 70%);
+  height: 16px;
+  margin-top: 0.3em;
+  background: var(--peach);
+  -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .clx-title::after {
+      animation: play-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 30%;
+    }
+  }
+}
+.clx-hero .label {
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 var(--pink);
 }
 .clx-lead {
   margin: 22px 0 0;
@@ -51,18 +86,40 @@ main h1.clx-title:not(#_) {
   font-weight: 700;
   font-size: 17px;
   text-decoration: none;
-  transition: transform 0.15s;
+  /* sinks into its edge when pressed */
+  --edge: #0b0826;
+  box-shadow: 0 5px 0 var(--edge);
+  transition: translate 0.12s, box-shadow 0.12s;
 }
 .clx-btn:hover {
-  transform: translateY(-2px);
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--edge);
+}
+.clx-btn:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 var(--edge);
+  transition-duration: 0.05s;
 }
 .clx-btn-main {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--peach);
+  color: #2a1406;
+  --edge: #c9622f;
 }
 .clx-btn-ghost {
   background: var(--bg-3);
   color: var(--text);
+}
+/* The picture sits a little crooked; the newest version is a badge on its corner. */
+.clx-stage {
+  position: relative;
+}
+.clx-stage .burst {
+  position: absolute;
+  left: calc(-1 * clamp(14px, 2.4vw, 36px));
+  top: -42px;
+  z-index: 2;
+  --w: 112px;
+  font-size: 16px;
 }
 .clx-monitor {
   border: 12px solid #0b0826;
@@ -220,6 +277,18 @@ main .clx .cl-group h2 {
 .clx .cl-entry[data-cl-upcoming] .cl-version {
   color: var(--muted);
 }
+.clx .cl-date .pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 0;
+  background: var(--bg-3);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 var(--pink);
+}
 
 /* The newest published release (the first entry that isn't upcoming) stands out. */
 .clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) {
@@ -227,21 +296,94 @@ main .clx .cl-group h2 {
     radial-gradient(900px 420px at 0% 0%, rgb(122 60 255 / 0.45), transparent 70%),
     radial-gradient(700px 380px at 100% 100%, rgb(255 111 174 / 0.22), transparent 70%),
     var(--bg-3);
-  box-shadow: 0 0 0 2px var(--peach), 0 40px 80px -40px rgb(0 0 0 / 0.7);
+  box-shadow: 0 0 0 2px var(--peach), 0 9px 0 2px #c9622f, 0 48px 80px -40px rgb(0 0 0 / 0.7);
 }
 .clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) .cl-side::before {
+  /* a sticker, like .sticker in play.css */
   content: var(--cl-latest);
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--peach);
-  color: #2a1406;
-  font-size: 13px;
+  padding: 6px 12px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
+  background: #ffe27a;
+  color: #1a0f3d;
+  font-size: 14px;
   font-weight: 800;
+  line-height: 1.2;
+  rotate: -3deg;
+  box-shadow: 4px 4px 0 #0b0826;
+}
+/* two sparkles on its top edge, clear of the text */
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry)::before,
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry)::after {
+  content: "";
+  position: absolute;
+  top: -15px;
+  right: 9%;
+  width: 30px;
+  aspect-ratio: 1;
+  background: #7ff2c9;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: play-twinkle 5s ease-in-out infinite;
+  pointer-events: none;
+}
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry)::after {
+  top: -19px;
+  right: calc(9% + 38px);
+  width: 12px;
+  background: var(--pink);
+  animation-duration: 3.6s;
+}
+/* and reactions to click, like under a message */
+.clx-react {
+  display: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  rotate: -2deg;
+}
+.clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) .clx-react {
+  display: flex;
+}
+.clx-react button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 13px;
+  border: 2px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: #1b1450;
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0b0826;
+  transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.clx-react button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #0b0826;
+}
+.clx-react button:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #0b0826;
+}
+.clx-react button[aria-pressed="true"] {
+  background: #3a2a2a;
+  border-color: var(--peach);
 }
 .clx .cl-entry:not([data-cl-upcoming]):not(.cl-entry:not([data-cl-upcoming]) ~ .cl-entry) .cl-version {
   font-size: min(4.6rem, 20cqi);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .clx .cl-entry::before,
+  .clx .cl-entry::after {
+    animation: none !important;
+  }
+  .clx-btn,
+  .clx-react button {
+    transition: none;
+  }
+}
 @media (max-width: 900px) {
   .clx-hero-grid,
   .clx .cl-entry {
@@ -249,6 +391,21 @@ main .clx .cl-group h2 {
   }
   .clx .cl-side {
     position: static;
+  }
+  /* stacked: half the sparkles, in the head's top and bottom padding */
+  .clx-spark-2,
+  .clx-spark-3,
+  .clx-spark-5 {
+    display: none;
+  }
+  .clx-spark-1 { left: auto; right: 7%; top: 10px; --w: 18px; }
+  .clx-spark-4 { right: auto; left: 8%; top: auto; bottom: 12px; --w: 16px; }
+  .clx-spark-6 { right: auto; left: 14%; top: 16px; --w: 12px; }
+  .clx-stage .burst {
+    left: -4px;
+    top: -20px;
+    --w: 88px;
+    font-size: 12.5px;
   }
 }
 @media (max-width: 600px) {

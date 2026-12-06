@@ -35,8 +35,9 @@
 }
 .plg-badge {
   gap: 8px;
-  padding: 4px 12px;
-  border: 0;
+  padding: 6px 12px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
   background: var(--peach);
   color: #2a1406;
   font-size: 0.8125rem;
@@ -47,7 +48,7 @@
   box-shadow: none;
 }
 .plg-title {
-  margin: 22px 0 0;
+  margin: 26px 0 0;
   font-weight: 900;
   letter-spacing: -0.01em;
 }
@@ -56,11 +57,15 @@
   font-size: clamp(17px, 1.5vw, 20px);
   max-width: 34em;
 }
+.plg-pills {
+  gap: 12px 14px;
+}
 .plg-pills li {
-  padding: 4px 12px;
-  border: 1.5px solid var(--peach);
-  background: none;
-  color: var(--peach);
+  padding: 5px 12px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
+  background: var(--c, var(--peach));
+  color: #1a0f3d;
   font-weight: 800;
 }
 .plg-well {
@@ -291,9 +296,16 @@ div.plg-install .mk-strip {
   border: 0;
   background: #120d33;
 }
-.plg-stack span {
-  border: 0;
-  background: var(--bg-3);
+.plg-stack {
+  gap: 12px;
+}
+.plg-stack span,
+.plg-stack span:first-child,
+.plg-stack span:nth-of-type(2),
+.plg-stack span:last-child {
+  border: 2px solid #1a0f3d;
+  background: var(--c, var(--peach));
+  color: #1a0f3d;
 }
 .plg-code {
   border-radius: 20px;
@@ -409,5 +421,129 @@ div.plg-install .mk-strip {
   }
   .plg-mock {
     padding: 16px;
+  }
+}
+
+/* ── Play: sparkles and stickers in the head, crooked pictures on grainy wells, things to press.
+   The shared classes come from ../play.css; here is only what places them on this page. ── */
+.plg-top {
+  overflow: clip;
+}
+.plg-hero {
+  position: relative;
+  z-index: 1;
+}
+.plg-spark-1 { left: 1.2%; top: 9%; --w: 20px; }
+.plg-spark-2 { left: 45%; top: 5%; --w: 16px; --c: var(--pink); --t: 5.2s; }
+.plg-spark-3 { left: 30%; bottom: 14px; --w: 12px; --c: var(--text); --t: 3.4s; }
+.plg-spark-4 { right: 1.6%; bottom: 12%; --w: 14px; --c: var(--lilac); --t: 5.6s; }
+.plg-spark-5 { right: -16px; top: -20px; z-index: 2; --w: 28px; --c: #7ff2c9; --t: 6s; }
+.plg-spark-6 { left: -24px; bottom: 16%; --w: 18px; --t: 4.6s; }
+.plg-stage {
+  position: relative;
+  min-width: 0;
+}
+/* the version the badge names, on the corner of the well */
+.plg-stage .plg-burst {
+  position: absolute;
+  inset-inline-start: -30px;
+  top: -36px;
+  z-index: 2;
+}
+/* reactions you can click */
+.plg-react {
+  position: absolute;
+  inset-inline-end: 3%;
+  bottom: -18px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  rotate: -2deg;
+}
+.plg-react-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 13px;
+  border: 2px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: #1b1450;
+  color: var(--text);
+  font: 700 15px var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0b0826;
+  transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.plg-react-chip:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #0b0826;
+}
+.plg-react-chip:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #0b0826;
+}
+.plg-react-chip[aria-pressed="true"] {
+  background: #3a2a2a;
+  border-color: var(--peach);
+  color: var(--peach);
+}
+/* tags sit a little crooked on a hard pink shadow */
+.plg .label,
+.plg-card .plg-soon {
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.plg-card .plg-soon {
+  border: 0;
+  background: var(--peach);
+  color: #2a1406;
+  font-family: var(--font-body);
+  font-weight: 800;
+}
+/* the drawn line: dark on the cream band, centred under the last title. global.css still carries an
+   older .squiggle (an absolutely placed svg line), which is undone here for these titles. */
+.plg .squiggle {
+  position: static;
+  width: auto;
+  height: auto;
+}
+.plg-safe-band {
+  --squiggle: #7a3cff;
+}
+.plg-end .squiggle::after {
+  margin-inline: auto;
+}
+/* narrower columns leave less room between the text and the well */
+@media (max-width: 1100px) {
+  .plg-stage .plg-burst {
+    inset-inline-start: -18px;
+    top: -34px;
+  }
+}
+@media (max-width: 860px) {
+  .plg-spark-1,
+  .plg-spark-4,
+  .plg-spark-6 {
+    display: none;
+  }
+  .plg-spark-2 { left: auto; right: 7%; top: 14px; }
+  .plg-spark-5 { right: -8px; top: -14px; --w: 22px; }
+  .plg-stage .plg-burst {
+    inset-inline-start: -8px;
+    top: -14px;
+    --w: 78px;
+    font-size: 13px;
+  }
+  .plg-react-chip {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plg-react-chip {
+    transition: none;
   }
 }

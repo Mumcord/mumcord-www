@@ -2,12 +2,14 @@ import type { APIRoute } from "astro";
 import { routes } from "../i18n";
 import { homeText } from "../lib/home";
 import { getLatestRelease, REPO_URL } from "../lib/release";
+import { getMobileRelease } from "../lib/mobile";
 
 // A short, curated Markdown index for language models (llmstxt.org): what Mumcord is and where
 // the facts live. English pages; every page also exists in German and other languages.
 export const GET: APIRoute = async ({ site }) => {
   const h = homeText.en;
   const r = await getLatestRelease();
+  const phone = await getMobileRelease();
   const u = (p: string) => new URL(p, site).href;
   const link = (name: string, page: keyof typeof routes, note: string) => `- [${name}](${u(routes[page].en)}): ${note}`;
   const body = [
@@ -29,6 +31,13 @@ export const GET: APIRoute = async ({ site }) => {
     link("Roadmap", "roadmap", "planned work by epic"),
     link("Comparison", "compare", "Mumble, Mumcord and Mumcord with the mumpeer relay, feature by feature"),
     link("Languages", "languages", "the languages the app and the website speak, and their review state"),
+    link(
+      "Mumcord for Android and iOS",
+      "mobile",
+      phone
+        ? `the phone app, version ${phone.version}: Android as a signed APK from GitHub releases, iOS through TestFlight, app stores later`
+        : "the phone app, available soon and not released yet: what it does, with screenshots, and how it will be distributed (signed APK on GitHub releases, TestFlight, app stores later)",
+    ),
     "",
     "## Server side (optional)",
     "",

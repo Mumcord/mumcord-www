@@ -171,6 +171,7 @@ import Arrow from "./Arrow.astro";
           </div>
         </div>
 
+        <a class="nav-link" href={routes.mobile[lang]} aria-current={page === "mobile" ? "page" : undefined}>{t.nav.mobile}</a>
         <a class="nav-link" href={routes.server[lang]} aria-current={page === "server" ? "page" : undefined}>{t.nav.server}</a>
 
         <div class="nav-item" data-menu>
@@ -238,3 +239,350 @@ import Arrow from "./Arrow.astro";
     </div>
   </div>
 </header>
+
+<style>
+  /* ── Play: this bar is on every page, so it stays calm until you touch it ── */
+  .site-header {
+    --ink: #1a0f3d;
+    --rim: #120d33;
+    --drop: #0b0826;
+  }
+
+  /* the logo wiggles and stays a little crooked while you point at it */
+  .brand :global(img) {
+    transition:
+      rotate 0.3s var(--ease-out),
+      scale 0.3s var(--ease-out);
+  }
+  .brand:hover :global(img),
+  .brand:focus-visible :global(img) {
+    rotate: -8deg;
+    scale: 1.06;
+    animation: chrome-wiggle 0.7s var(--ease-out);
+  }
+  @keyframes chrome-wiggle {
+    0% { rotate: 0deg; scale: 1; }
+    22% { rotate: -16deg; scale: 1.12; }
+    46% { rotate: 11deg; }
+    70% { rotate: -11deg; }
+    100% { rotate: -8deg; scale: 1.06; }
+  }
+
+  /* the language switcher is a small sticker */
+  .lang-trigger {
+    height: 36px;
+    padding: 0 8px;
+    border: 2px solid var(--drop);
+    border-radius: 11px;
+    background: var(--bg-3);
+    color: var(--text);
+    rotate: 3deg;
+    box-shadow: 3px 3px 0 var(--drop);
+    transition:
+      rotate 0.2s,
+      scale 0.2s,
+      background-color 0.15s,
+      color 0.15s;
+  }
+  .lang-trigger:hover,
+  .lang-trigger:focus-visible,
+  .lang-menu.is-open .lang-trigger {
+    border-color: var(--drop);
+    background: var(--lilac);
+    color: var(--ink);
+    rotate: 0deg;
+    scale: 1.06;
+  }
+  .lang-panel {
+    border: 2px solid var(--line-strong);
+    box-shadow: 7px 7px 0 var(--drop);
+  }
+  .lang-panel-title {
+    width: fit-content;
+    margin: 2px 0 12px 6px;
+    padding: 3px 9px;
+    border: 2px solid var(--rim);
+    border-radius: 9px;
+    background: var(--lilac);
+    color: var(--ink);
+    font-weight: 700;
+    rotate: -2deg;
+    box-shadow: 3px 3px 0 var(--drop);
+  }
+  .lang-panel a:hover .lang-code,
+  .lang-panel a:focus-visible .lang-code {
+    color: var(--peach);
+  }
+  .lang-panel a[aria-current="true"] {
+    background: var(--peach);
+    color: var(--ink);
+    font-weight: 700;
+    rotate: -1.5deg;
+    box-shadow: 3px 3px 0 var(--drop);
+  }
+  .lang-panel a[aria-current="true"] .lang-code {
+    color: var(--ink);
+  }
+
+  .icon-link {
+    transition:
+      color 0.2s,
+      background-color 0.2s,
+      rotate 0.3s var(--ease-spring),
+      scale 0.3s var(--ease-spring);
+  }
+  .icon-link:hover,
+  .icon-link:focus-visible {
+    rotate: -10deg;
+    scale: 1.1;
+  }
+
+  /* what is in a menu: the icon turns into a sticker, the row leans a little */
+  .nav-grid li:nth-child(4n + 2),
+  .nav-list li:nth-child(4n + 2) {
+    --c: #7ff2c9;
+  }
+  .nav-grid li:nth-child(4n + 3),
+  .nav-list li:nth-child(4n + 3) {
+    --c: var(--lilac);
+  }
+  .nav-grid li:nth-child(4n + 4),
+  .nav-list li:nth-child(4n + 4) {
+    --c: #ffe27a;
+  }
+  .nav-icon,
+  .nav-app-icon,
+  .nav-lib-icon {
+    transition:
+      rotate 0.3s var(--ease-spring),
+      scale 0.3s var(--ease-spring),
+      background-color 0.15s,
+      stroke 0.15s,
+      box-shadow 0.15s;
+  }
+  .nav-card:hover .nav-icon,
+  .nav-card:focus-visible .nav-icon,
+  .nav-card[aria-current="page"] .nav-icon,
+  .nav-card:hover .nav-lib-icon,
+  .nav-card:focus-visible .nav-lib-icon,
+  .nav-card[aria-current="page"] .nav-lib-icon {
+    border-color: var(--rim);
+    background: var(--c, var(--peach));
+    stroke: var(--ink);
+    rotate: -6deg;
+    box-shadow: 3px 3px 0 var(--drop);
+  }
+  .nav-card:hover .nav-lib-icon svg,
+  .nav-card:focus-visible .nav-lib-icon svg,
+  .nav-card[aria-current="page"] .nav-lib-icon svg {
+    stroke: var(--ink);
+  }
+  .nav-card:hover :global(img.nav-app-icon),
+  .nav-card:focus-visible :global(img.nav-app-icon),
+  .nav-card[aria-current="page"] :global(img.nav-app-icon) {
+    rotate: -6deg;
+    box-shadow: 3px 3px 0 var(--drop);
+  }
+  .nav-card:hover .nav-icon,
+  .nav-card:hover .nav-lib-icon,
+  .nav-card:hover :global(img.nav-app-icon) {
+    scale: 1.08;
+  }
+  @media (hover: hover) {
+    .nav-card {
+      transition:
+        background-color 0.2s,
+        rotate 0.3s var(--ease-spring);
+    }
+    .nav-card:hover {
+      rotate: -0.8deg;
+    }
+    li:nth-child(even) > .nav-card:hover {
+      rotate: 0.8deg;
+    }
+  }
+
+  /* the newest release: its line is a sticker, the card can be pressed */
+  .nav-feature {
+    box-shadow: 0 5px 0 var(--drop);
+    transition:
+      border-color 0.25s,
+      translate 0.12s,
+      box-shadow 0.12s;
+  }
+  .nav-feature:hover {
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 var(--drop);
+  }
+  .nav-feature:active {
+    translate: 0 5px;
+    box-shadow: 0 0 0 var(--drop);
+  }
+  .nav-feature-kicker {
+    align-self: flex-start;
+    padding: 4px 10px;
+    border: 2px solid var(--rim);
+    border-radius: 10px;
+    background: #ffe27a;
+    color: var(--ink);
+    font-weight: 700;
+    rotate: -2deg;
+    box-shadow: 3px 3px 0 var(--drop);
+  }
+  .nav-feature-dot {
+    flex: none;
+    outline: 2px solid var(--rim);
+  }
+
+  @media (min-width: 941px) {
+    /* a word in the bar becomes a sticker word, like the one in the home headline */
+    .nav-link,
+    .nav-trigger {
+      position: relative;
+      isolation: isolate;
+    }
+    .nav-link::before,
+    .nav-trigger::before {
+      content: "";
+      position: absolute;
+      inset: 4px 2px;
+      z-index: -1;
+      border-radius: 10px;
+      background: var(--peach);
+      box-shadow: 3px 3px 0 var(--pink);
+      rotate: -2.5deg;
+      scale: 0.8;
+      opacity: 0;
+      transition:
+        scale 0.25s var(--ease-spring),
+        opacity 0.12s;
+    }
+    .nav-item:nth-child(even) .nav-trigger::before {
+      rotate: 2deg;
+    }
+    .nav-link[aria-current="page"]::after,
+    .nav-trigger.is-current::after {
+      display: none;
+    }
+    .nav-link[aria-current="page"],
+    .nav-trigger.is-current,
+    .nav-link:hover,
+    .nav-link:focus-visible,
+    .nav-trigger:hover,
+    .nav-trigger:focus-visible,
+    .nav-item.is-open .nav-trigger {
+      color: var(--ink);
+      background: none;
+    }
+    .nav-link[aria-current="page"]::before,
+    .nav-trigger.is-current::before,
+    .nav-link:hover::before,
+    .nav-link:focus-visible::before,
+    .nav-trigger:hover::before,
+    .nav-trigger:focus-visible::before,
+    .nav-item.is-open .nav-trigger::before {
+      scale: 1;
+      opacity: 1;
+    }
+
+    /* menus: a hard shadow instead of a soft one */
+    .nav-panel {
+      border: 2px solid var(--line-strong);
+      box-shadow: 7px 7px 0 var(--drop);
+    }
+    /* The wide menu hangs from the bar's left edge. Centred under its word it left the screen. */
+    .nav-item:has(.nav-panel-wide) {
+      position: static;
+    }
+    .nav-panel-wide {
+      top: 66px;
+      left: max(var(--gutter), (100% - 1180px) / 2);
+      translate: 50% 0;
+      transform-origin: 20% 0;
+    }
+  }
+  @media (hover: hover) and (min-width: 941px) {
+    .nav-item:hover:not(.is-closed) .nav-trigger {
+      color: var(--ink);
+      background: none;
+    }
+    .nav-item:hover:not(.is-closed) .nav-trigger::before {
+      scale: 1;
+      opacity: 1;
+    }
+    .lang-menu:hover:not(.is-closed) .lang-trigger {
+      background: var(--lilac);
+      color: var(--ink);
+      rotate: 0deg;
+      scale: 1.06;
+    }
+  }
+
+  @media (max-width: 940px) {
+    /* the menu button is a sticker too, and the sheet gets the hard shadow */
+    .menu-toggle {
+      height: 36px;
+      border: 2px solid var(--drop);
+      border-radius: 11px;
+      background: var(--bg-3);
+      rotate: -3deg;
+      box-shadow: 3px 3px 0 var(--drop);
+      transition:
+        rotate 0.2s,
+        background-color 0.15s,
+        color 0.15s;
+    }
+    .menu-toggle[aria-expanded="true"] {
+      background: var(--peach);
+      color: var(--ink);
+      rotate: 0deg;
+    }
+    .nav {
+      border-width: 2px;
+      box-shadow: 6px 6px 0 var(--drop);
+    }
+    /* the group names in the sheet are small crooked stickers */
+    .nav-trigger,
+    .nav-item.is-open .nav-trigger {
+      margin: 10px 6px 8px;
+      padding: 3px 9px;
+      border: 2px solid var(--rim);
+      border-radius: 9px;
+      background: var(--peach);
+      color: var(--ink);
+      font-weight: 700;
+      rotate: -2deg;
+      box-shadow: 3px 3px 0 var(--drop);
+    }
+    .nav-item:nth-child(2) .nav-trigger {
+      background: #7ff2c9;
+      rotate: 2deg;
+    }
+    .nav-item:nth-child(4) .nav-trigger {
+      background: var(--lilac);
+    }
+    .nav-trigger.is-current::after {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand :global(img),
+    .lang-trigger,
+    .icon-link,
+    .menu-toggle,
+    .nav-card,
+    .nav-icon,
+    .nav-app-icon,
+    .nav-lib-icon,
+    .nav-feature,
+    .nav-link::before,
+    .nav-trigger::before {
+      transition: none;
+    }
+    .brand:hover :global(img),
+    .brand:focus-visible :global(img) {
+      animation: none;
+    }
+  }
+</style>

@@ -30,6 +30,9 @@ function fitAll() {
 
 fitAll();
 document.fonts?.ready.then(fitAll);
+// Fonts and pictures that arrive later change the widths once more.
+document.fonts?.addEventListener?.("loadingdone", fitAll);
+addEventListener("load", fitAll);
 let raf = 0;
 addEventListener("resize", () => {
   cancelAnimationFrame(raf);

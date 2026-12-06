@@ -74,6 +74,15 @@ const wheel = [
   ...ring("lo", [190, 204]),
   ...ring("rig", [76, 90, 104]),
 ];
+// Play: the version the badge names sits in a burst on the well, with reactions to click below it.
+const since = p.badge.match(/\d+\.\d+(?:\.\d+)?/)?.[0];
+const reactions = [
+  { emoji: "🎲", count: 12 },
+  { emoji: "🎵", count: 7 },
+  { emoji: "🚀", count: 9 },
+];
+const stickerTones = ["", "sticker-mint", "sticker-lilac", "sticker-sun"];
+const stickerTurns = [-3, 2, -2, 3];
 const EVE_STATS: [string, string][] = [
   ["Capacitor", "Stable"],
   ["Offense", "112 dps"],
@@ -87,18 +96,22 @@ import Arrow from "./Arrow.astro";
 <article class="plg">
 
   <header class="plg-top">
+  {[1, 2, 3, 4].map((n) => <span class={`spark plg-spark plg-spark-${n}`} aria-hidden="true" />)}
   <div class="plg-wrap plg-hero">
     <div class="plg-hero-text">
-      <p class="plg-badge" data-reveal><span class="live-dot" aria-hidden="true"></span>{p.badge}</p>
+      <p class="plg-badge sticker" data-reveal><span class="live-dot" aria-hidden="true"></span>{p.badge}</p>
       <h1 class="plg-title" data-reveal>{p.title}</h1>
       <p class="body plg-intro" data-reveal>{p.intro}</p>
-      <ul class="plg-pills" data-reveal>{p.pills.map((x) => <li>{x}</li>)}</ul>
+      <ul class="plg-pills" data-reveal>{p.pills.map((x, i) => <li class:list={["sticker", stickerTones[i % 4]]} style={`--r:${stickerTurns[i % 4]}deg`}>{x}</li>)}</ul>
       <p class="plg-cta" data-reveal>
         <a class="btn btn-primary btn-glow" href="#plugins">{p.ctaPlugins}</a>
         <a class="btn btn-ghost" href="#develop">{p.ctaDev}</a>
       </p>
     </div>
-    <div class="plg-well plg-hero-well" data-reveal>
+    <div class="plg-stage" data-reveal>
+    <span class="spark plg-spark plg-spark-5" aria-hidden="true"></span>
+    <span class="spark plg-spark plg-spark-6" aria-hidden="true"></span>
+    <div class="plg-well plg-hero-well grain">
     <div class="plg-orbit" aria-hidden="true" style={`--n:${PLUGIN_IDS.length}`}>
       <div class="plg-ring plg-ring-1"></div>
       <div class="plg-ring plg-ring-2"></div>
@@ -112,12 +125,22 @@ import Arrow from "./Arrow.astro";
       }
     </div>
     </div>
+    {since && <span class="burst plg-burst">{since}</span>}
+    <div class="plg-react" data-react>
+      {reactions.map((r) => (
+        <button type="button" class="plg-react-chip" aria-pressed="false" data-emoji={r.emoji} data-count={r.count}>
+          <span aria-hidden="true">{r.emoji}</span>
+          <span class="hp-react-n">{r.count}</span>
+        </button>
+      ))}
+    </div>
+    </div>
   </div>
   </header>
 
   <section class="plg-wrap plg-section" id="plugins" aria-labelledby="plg-list-h">
     <div class="plg-head">
-      <h2 id="plg-list-h" class="h2" data-reveal>{p.listTitle}</h2>
+      <h2 id="plg-list-h" class="h2 squiggle" data-reveal>{p.listTitle}</h2>
       <p class="body" data-reveal>{p.listBody}</p>
     </div>
 
@@ -126,8 +149,9 @@ import Arrow from "./Arrow.astro";
         PLUGIN_IDS.map((id, i) => {
           const x = p.plugins[id];
           const soon = PLUGIN_SOON[id];
+          const tilt = i % 2 === 1 ? "tilt tilt-r" : "tilt";
           return (
-            <section class:list={["plg-card", `plg-card-${id}`, `plg-tone-${(i % 3) + 1}`, span[id] && `is-${span[id]}`, { "is-soon": soon, "is-flip": i % 2 === 1 }]} aria-labelledby={`plg-${id}`} data-reveal>
+            <section class:list={["plg-card pop tilt-on", `plg-card-${id}`, `plg-tone-${(i % 3) + 1}`, span[id] && `is-${span[id]}`, { "is-soon": soon, "is-flip": i % 2 === 1 }]} aria-labelledby={`plg-${id}`}>
               <div class="plg-card-text">
                 <div class="plg-card-head">
                   {icons[id] ? (
@@ -168,9 +192,9 @@ import Arrow from "./Arrow.astro";
                 </p>
               </div>
 
-              <div class="plg-mock" aria-hidden="true">
+              <div class="plg-mock grain" aria-hidden="true">
                 {id === "poll" && (
-                  <div class="mk-poll">
+                  <div class:list={["mk-poll", tilt]}>
                     <div class="mk-poll-top">
                       <b>{m.pollQuestion}</b>
                       <span class="mk-live">
@@ -192,7 +216,7 @@ import Arrow from "./Arrow.astro";
                   </div>
                 )}
                 {id === "dice" && (
-                  <div class="mk-dice">
+                  <div class:list={["mk-dice", tilt]}>
                     <p class="mk-cmd">
                       <code>/roll 2d6+3</code>
                     </p>
@@ -220,7 +244,7 @@ import Arrow from "./Arrow.astro";
                   </div>
                 )}
                 {id === "echolings" && (
-                  <div class="mk-echo">
+                  <div class:list={["mk-echo", tilt]}>
                     <div class="mk-echo-stage">
                       <span class="mk-wave" />
                       <span class="mk-wave" style="--d:1.2s" />
@@ -240,7 +264,7 @@ import Arrow from "./Arrow.astro";
                   </div>
                 )}
                 {id === "mumbot-music" && (
-                  <div class="mk-music">
+                  <div class:list={["mk-music", tilt]}>
                     <div class="mk-menu">
                       <span class="mk-menu-user">
                         <i />
@@ -289,7 +313,7 @@ import Arrow from "./Arrow.astro";
                   </div>
                 )}
                 {id === "eve-fit" && (
-                  <div class="mk-eve">
+                  <div class:list={["mk-eve", tilt]}>
                     <pre class="mk-eft">
                       {eft.map((l) => (
                         <span>{l || " "}</span>
@@ -339,7 +363,7 @@ import Arrow from "./Arrow.astro";
                   </div>
                 )}
                 {id === "whiteboard" && (
-                  <svg class="mk-board" viewBox="0 0 480 220" role="presentation">
+                  <svg class:list={["mk-board", tilt]} viewBox="0 0 480 220" role="presentation">
                     <rect x="1" y="1" width="478" height="218" rx="14" fill="var(--bg-2)" stroke="var(--line)" />
                     <path d="M40 150c30-60 70-80 110-50s60 40 100-10" fill="none" stroke="var(--violet)" stroke-width="5" stroke-linecap="round" />
                     <rect x="280" y="40" width="80" height="54" rx="6" fill="none" stroke="var(--pink)" stroke-width="4" />
@@ -367,7 +391,7 @@ import Arrow from "./Arrow.astro";
     <div class="plg-head plg-gallery-head">
       <div>
         <p class="label" data-reveal>{p.galleryLabel}</p>
-        <h2 id="plg-gallery-h" class="h2" data-reveal>{p.galleryTitle}</h2>
+        <h2 id="plg-gallery-h" class="h2 squiggle" data-reveal>{p.galleryTitle}</h2>
         <p class="body" data-reveal>{p.galleryBody}</p>
       </div>
       <div class="plg-modes" role="group" aria-label={p.galleryLabel} data-reveal>
@@ -378,7 +402,7 @@ import Arrow from "./Arrow.astro";
     <ul class="plg-shots">
       {
         PLUGIN_SHOTS.map((s, i) => (
-          <li class:list={["plg-shot", `plg-shot-${s.key}`]} data-reveal style={`--i:${i % 3}`}>
+          <li class:list={["plg-shot pop lean", `plg-shot-${s.key}`]} style={`--i:${i % 3}`}>
             <figure>
               <div class="plg-shot-frame">
                 <a href={shot(`${s.shot}-dark`).src} class="plg-shot-dark">
@@ -400,7 +424,7 @@ import Arrow from "./Arrow.astro";
 
   <section class="plg-wrap plg-section" aria-labelledby="plg-bridge-h">
     <div class="plg-head">
-      <h2 id="plg-bridge-h" class="h2" data-reveal>{p.bridgeTitle}</h2>
+      <h2 id="plg-bridge-h" class="h2 squiggle" data-reveal>{p.bridgeTitle}</h2>
       <p class="body" data-reveal>{p.bridgeBody}</p>
     </div>
     <div class="plg-bridge" data-reveal>
@@ -442,7 +466,7 @@ import Arrow from "./Arrow.astro";
   <section class="plg-wrap plg-section" aria-labelledby="plg-install-h">
     <div class="plg-install">
       <div>
-        <h2 id="plg-install-h" class="h2" data-reveal>{p.installTitle}</h2>
+        <h2 id="plg-install-h" class="h2 squiggle" data-reveal>{p.installTitle}</h2>
         <p class="body" data-reveal>{p.installBody}</p>
         <ol class="plg-steps">
           {
@@ -458,7 +482,7 @@ import Arrow from "./Arrow.astro";
           }
         </ol>
       </div>
-      <div class="mk-sidebar" aria-hidden="true" data-reveal>
+      <div class="mk-sidebar grain" aria-hidden="true" data-reveal>
         <div class="mk-tree">
           {
             p.stripChannels.map((c, i) => (
@@ -494,7 +518,7 @@ import Arrow from "./Arrow.astro";
   <section class="plg-safe-band" aria-labelledby="plg-safe-h">
     <div class="plg-wrap">
     <div class="plg-head">
-      <h2 id="plg-safe-h" class="h2" data-reveal>{p.safeTitle}</h2>
+      <h2 id="plg-safe-h" class="h2 squiggle" data-reveal>{p.safeTitle}</h2>
       <p class="body" data-reveal>{p.safeBody}</p>
     </div>
     <div class="plg-safe">
@@ -518,14 +542,14 @@ import Arrow from "./Arrow.astro";
       <div class="plg-dev-grid">
         <div>
           <p class="label" data-reveal>{p.devLabel}</p>
-          <h2 id="plg-dev-h" class="h2" data-reveal>{p.devTitle}</h2>
+          <h2 id="plg-dev-h" class="h2 squiggle" data-reveal>{p.devTitle}</h2>
           <p class="body" data-reveal set:html={md(p.devBody)} />
           <div class="plg-stack" data-reveal aria-hidden="true">
-            <span>Rust</span>
+            <span class="sticker" style="--r:-3deg">Rust</span>
             <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-            <span>WebAssembly</span>
+            <span class="sticker sticker-lilac" style="--r:2deg">WebAssembly</span>
             <svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-            <span>Mumcord</span>
+            <span class="sticker sticker-mint" style="--r:-2deg">Mumcord</span>
           </div>
         </div>
         <figure class="code plg-code" data-reveal>
@@ -615,14 +639,14 @@ import Arrow from "./Arrow.astro";
   {
     people.length > 0 && (
       <section class="plg-wrap plg-section" aria-labelledby="plg-people-h">
-        <h2 id="plg-people-h" class="h2" data-reveal>{p.peopleTitle}</h2>
+        <h2 id="plg-people-h" class="h2 squiggle" data-reveal>{p.peopleTitle}</h2>
         <PeopleList lang={lang} people={people} />
       </section>
     )
   }
 
   <section class="plg-wrap plg-end" data-reveal>
-    <h2 class="h2">{p.endTitle}</h2>
+    <h2 class="h2 squiggle">{p.endTitle}</h2>
     <p class="body">{p.endBody}</p>
     <a class="btn btn-primary btn-glow" href={PLUGINS_REPO_URL} rel="noopener">{p.endRepo}</a>
   </section>

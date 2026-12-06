@@ -817,3 +817,336 @@ main .st h1 {
     font-size: min(30px, 8vw);
   }
 }
+
+/* ── Play: the home page's playful layer (src/styles/play.css) on every page built from .st parts ──
+   Code blocks, tables, the configurator and troubleshooting stay straight on purpose. */
+
+/* hero: sparkles sit behind the text and the picture, and nothing pokes out sideways */
+.st-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.st-hero > .spark {
+  z-index: -1;
+}
+.st-spark-1 { left: 1.3%; top: 15%; --w: 22px; }
+.st-spark-2 { left: 38%; top: clamp(10px, 1.6vw, 26px); --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+.st-spark-3 { left: calc(46% - 14px); top: 62%; --w: 28px; --c: var(--pink); --t: 6s; }
+/* on /server the card hangs into the gap at the bottom, so the spark between the columns goes up */
+.guide .st-spark-3 { top: 26%; }
+.st-spark-4 { right: 1.3%; bottom: 13%; --w: 20px; --c: var(--lilac); --t: 4.6s; }
+.st-spark-5 { left: 27%; bottom: clamp(12px, 2vw, 30px); --w: 12px; --c: var(--text); --t: 3.4s; }
+.st-spark-6 { right: 30%; top: clamp(8px, 1.4vw, 22px); --w: 14px; --t: 5.6s; }
+/* A hero that brings no .spark of its own gets four drawn by its own boxes. */
+.st-hero:not(:has(> .spark))::before,
+.st-hero:not(:has(> .spark))::after,
+.st-hero:not(:has(> .spark)) > .st-hero-grid::before,
+.st-hero:not(:has(> .spark)) > .st-hero-grid::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: var(--w, 20px);
+  aspect-ratio: 1;
+  background: var(--c, var(--peach));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: play-twinkle var(--t, 4s) ease-in-out infinite;
+  pointer-events: none;
+}
+.st-hero:not(:has(> .spark))::before { left: 1.3%; top: 15%; --w: 22px; }
+.st-hero:not(:has(> .spark))::after { right: 1.3%; bottom: 13%; --w: 20px; --c: var(--lilac); --t: 4.6s; }
+.st-hero:not(:has(> .spark)) > .st-hero-grid::before { left: calc(46% - 14px); top: 62%; --w: 28px; --c: var(--pink); --t: 6s; }
+.st-hero:not(:has(> .spark)) > .st-hero-grid::after { right: 30%; top: clamp(8px, 1.4vw, 22px); --w: 14px; --t: 5.6s; }
+
+/* the label over the title is a tag: a little crooked, with the hard pink shadow */
+.st-hero-text > .label,
+.st-pill {
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.st-meta .sticker {
+  color: #1a0f3d;
+  font-weight: 800;
+}
+.st-meta .sticker .live-dot {
+  box-shadow: 0 0 0 2px #120d33;
+}
+
+/* buttons sink into their edge */
+.st-btn {
+  --edge: #0b0826;
+  box-shadow: 0 5px 0 var(--edge);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.st-btn:hover {
+  transform: none;
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--edge);
+}
+.st-btn:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 var(--edge);
+  transition-duration: 0.05s;
+}
+.st-btn-peach,
+.st-ask .st-btn-main {
+  --edge: #c9622f;
+}
+
+/* the picture: grain on the gradient well, the screenshot a little crooked until you point at it */
+.st-well {
+  position: relative;
+}
+.st-well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/grain.svg");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.st-well > * {
+  position: relative;
+  z-index: 1;
+}
+.st-well img {
+  transform: rotate(var(--tilt, -1.4deg));
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.st-well:is(.st-t2, .st-t3) {
+  --tilt: 1.4deg;
+}
+.st-well:hover img,
+.st-stage:hover .st-well img {
+  transform: rotate(0deg) scale(1.02);
+}
+/* what overlaps the picture's corners are stickers: the tool's icon, the server card, the version */
+.st-stage-icon {
+  z-index: 2;
+  rotate: -4deg;
+  transition: rotate 0.25s, scale 0.25s;
+}
+.st-stage:hover .st-stage-icon {
+  rotate: 0deg;
+  scale: 1.06;
+}
+.st-server {
+  z-index: 2;
+  border: 2px solid #120d33;
+  rotate: -2deg;
+  box-shadow: 6px 6px 0 #0b0826;
+  transition: rotate 0.25s;
+}
+.st-stage:hover .st-server {
+  rotate: 0deg;
+}
+.st-burst {
+  position: absolute;
+  right: clamp(-30px, -1.8vw, -8px);
+  top: -40px;
+  z-index: 2;
+  --r: 10deg;
+  font-size: 16px;
+}
+/* reactions you can click (src/scripts/play.ts) */
+.st-react {
+  position: absolute;
+  right: 3%;
+  bottom: -20px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  rotate: -2deg;
+}
+.st-monitor ~ .st-react {
+  right: 1%;
+  bottom: 0;
+}
+.st-react-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 13px;
+  border: 2px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: #1b1450;
+  color: var(--text);
+  font: 700 15px var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0b0826;
+  transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+/* no number until somebody clicks: the chip is just its emoji */
+.st-react-chip .hp-react-n:empty {
+  display: none;
+}
+.st-react-chip:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #0b0826;
+}
+.st-react-chip:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #0b0826;
+}
+.st-react-chip[aria-pressed="true"] {
+  background: #3a2a2a;
+  border-color: var(--peach);
+  color: var(--peach);
+}
+
+/* a drawn line under the section titles */
+.st-hero-text > h1::after,
+.st-head > h2::after,
+.st-ask > h2::after {
+  content: "";
+  display: block;
+  width: min(190px, 70%);
+  height: 16px;
+  margin-top: 0.3em;
+  background: var(--squiggle, var(--peach));
+  -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+}
+.st-band-peach,
+.st-ask {
+  --squiggle: #2a1406;
+}
+.st-band-cream {
+  --squiggle: #7a3cff;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .st-head > h2::after,
+    .st-ask > h2::after {
+      animation: play-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 30%;
+    }
+  }
+}
+
+/* the three facts on /server are stickers */
+.st-facts {
+  gap: clamp(20px, 2.6vw, 36px);
+}
+.st-facts li {
+  border: 2px solid #120d33;
+  border-radius: 22px;
+  padding: 22px 24px 24px;
+  background: var(--c, #7ff2c9);
+  color: #1a0f3d;
+  rotate: var(--r, -2deg);
+  box-shadow: 6px 6px 0 #0b0826;
+  transition: rotate 0.2s, transform 0.2s;
+}
+.st-facts li:nth-child(3n + 2) { --c: var(--lilac); --r: 1.5deg; }
+.st-facts li:nth-child(3n) { --c: #ffe27a; --r: -1.5deg; }
+.st-facts li:hover {
+  rotate: 0deg;
+  transform: scale(1.03);
+}
+
+/* step numbers are stickers too, in four colours in turn */
+.st-num {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.16em 0.22em 0.1em;
+  border: 2px solid #120d33;
+  border-radius: 14px;
+  background: var(--c, var(--peach));
+  color: #1a0f3d;
+  font-size: clamp(30px, 3.4vw, 50px);
+  line-height: 1;
+  rotate: var(--r, -3deg);
+  box-shadow: 4px 4px 0 #0b0826;
+  transition: rotate 0.2s, scale 0.2s;
+}
+:is(.st-step, .st-card):nth-child(4n + 2) > .st-num { --c: #7ff2c9; --r: 3deg; }
+:is(.st-step, .st-card):nth-child(4n + 3) > .st-num { --c: var(--lilac); --r: -2deg; }
+:is(.st-step, .st-card):nth-child(4n) > .st-num { --c: #ffe27a; --r: 2.5deg; }
+:is(.st-step, .st-card):hover > .st-num {
+  rotate: 0deg;
+  scale: 1.06;
+}
+
+/* the coloured square on a bot's card */
+.st-card-dot {
+  border: 2px solid #120d33;
+  rotate: -4deg;
+  box-shadow: 3px 3px 0 #0b0826;
+  transition: rotate 0.25s, scale 0.25s;
+}
+.st-card:nth-child(even) > .st-card-dot {
+  rotate: 4deg;
+}
+.st-card:hover > .st-card-dot {
+  rotate: 0deg;
+  scale: 1.1;
+}
+
+/* the arrow of a download row dips when you point at the row */
+.st-dl-arrow {
+  transition: translate 0.2s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.st-dl a:hover .st-dl-arrow {
+  translate: 0 4px;
+}
+
+/* the closing block stands on a solid edge */
+.st-ask {
+  box-shadow: 0 8px 0 #c9622f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-hero::before,
+  .st-hero::after,
+  .st-hero-grid::before,
+  .st-hero-grid::after {
+    animation: none !important;
+  }
+  .st-btn,
+  .st-well img,
+  .st-stage-icon,
+  .st-server,
+  .st-react-chip,
+  .st-facts li,
+  .st-num,
+  .st-card-dot,
+  .st-dl-arrow {
+    transition: none;
+  }
+}
+@media (max-width: 860px) {
+  .st-spark-2,
+  .st-spark-3,
+  .st-spark-5 {
+    display: none;
+  }
+  .st-hero:not(:has(> .spark)) > .st-hero-grid::before,
+  .st-hero:not(:has(> .spark)) > .st-hero-grid::after {
+    display: none;
+  }
+  .st-spark-1 { left: 46%; top: 10px; --w: 16px; }
+  .st-spark-6 { right: 7%; top: 18px; --w: 12px; }
+  .st-spark-4 { right: auto; left: 8%; bottom: 14px; }
+  .st-hero:not(:has(> .spark))::before { left: 46%; top: 10px; --w: 16px; }
+  .st-hero:not(:has(> .spark))::after { right: auto; left: 8%; bottom: 14px; }
+  .st-burst {
+    right: -8px;
+    top: -34px;
+    --w: 78px;
+    font-size: 13px;
+  }
+  .st-react-chip {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}

@@ -6,8 +6,10 @@ import type { ImageMetadata } from "astro";
 import Aaron from "./Aaron.astro";
 import DownloadSpotlight from "./DownloadSpotlight.astro";
 import TestServer from "./TestServer.astro";
+import Phone from "./Phone.astro";
 import { dicts, routes, LANG_INFO, LANGS, type Lang } from "../i18n";
 import { homeText } from "../lib/home";
+import { mobilePage, mobileTeaser } from "../lib/mobile";
 import { Image } from "astro:assets";
 import { REPO_URL, getLatestRelease } from "../lib/release";
 import { getContributors } from "../lib/contributors";
@@ -19,6 +21,8 @@ const { lang } = Astro.props;
 const h = homeText[lang];
 const t = dicts[lang];
 const release = await getLatestRelease();
+// Three phones for the teaser of the phone app.
+const phones = mobileTeaser(lang);
 const people = await getContributors();
 const tc = t.contributors;
 const nf = new Intl.NumberFormat(LANG_INFO[lang].intl);
@@ -37,9 +41,9 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 // The headline may mark one word with <em>; it becomes the highlighted sticker word.
 const heroTitle = esc(h.hero.title).replace(/&lt;(\/?)em&gt;/g, "<$1em>");
 const heroTitlePlain = h.hero.title.replace(/<[^>]+>/g, "");
-// A flag in front of each language: the country in the language's locale (Klingon has none).
-// The files in public/flags come from the flag-icons project (MIT).
-const flag = (l: Lang) => (l === "tlh" ? undefined : `/flags/${LANG_INFO[l].intl.split("-").pop()!.toLowerCase()}.svg`);
+// A flag in front of each language: the country in the language's locale. The files in
+// public/flags come from the flag-icons project (MIT); the Klingon one is drawn for this site.
+const flag = (l: Lang) => `/flags/${l === "tlh" ? "tlh" : LANG_INFO[l].intl.split("-").pop()!.toLowerCase()}.svg`;
 // One icon per fact around the monitor, in the order of hero.chips: sound, encryption, servers.
 const chipIcons = [
   "M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4",
@@ -101,6 +105,10 @@ const tools = [
         ))}
       </ul>
       {release && <a class="hp-burst" href={routes.changelog[lang]}>{release.version}</a>}
+      <a class="hp-phone-link" href={routes.mobile[lang]}>
+        <Phone shot={phones[1].shot} alt={phones[1].alt} tilt={5} loading="eager" class="hp-hero-phone" />
+        <span class="sticker sticker-sun hp-phone-soon">{mobilePage[lang].soon}</span>
+      </a>
       <div class="hp-react" data-react>
         {reactions.map((r) => (
           <button type="button" class="hp-react-chip" aria-pressed="false" data-emoji={r.emoji} data-reaction={r.id}>
@@ -221,7 +229,7 @@ const tools = [
         LANGS.map((l) => (
           <li>
             <a href={routes.home[l]} lang={LANG_INFO[l].tag ?? l} hreflang={LANG_INFO[l].tag ?? l}>
-              {flag(l) && <img class="hp-flag" src={flag(l)} alt="" width="20" height="15" loading="lazy" decoding="async" />}
+              <img class="hp-flag" src={flag(l)} alt="" width="20" height="15" loading="lazy" decoding="async" />
               {LANG_INFO[l].name}
             </a>
           </li>
@@ -1451,5 +1459,65 @@ const tools = [
 
   .hp-try + .hp-panels {
     padding-top: clamp(40px, 5vw, 72px);
+  }
+
+  /* A long word in a title must hit its column's edge (and shrink), not widen the column. */
+  .hp-crew-text {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+  .hp-crew-text h2,
+  .hp-crew-text p:not(.hp-pill) {
+    justify-self: stretch;
+    min-width: 0;
+  }
+
+  /* the phone app stands in front of the monitor */
+  .hp-phone-link {
+    --phone-w: clamp(104px, 11.5vw, 168px);
+    position: absolute;
+    right: -1.5%;
+    bottom: 52px;
+    z-index: 3;
+    display: block;
+    text-decoration: none;
+  }
+  .hp-phone-soon {
+    --r: 5deg;
+    position: absolute;
+    top: -16px;
+    right: -12px;
+    z-index: 2;
+    padding: 5px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .hp-chip-2 {
+    top: 27%;
+    right: auto;
+    left: -6%;
+  }
+  .hp-chip-3 {
+    right: 27%;
+  }
+  @media (max-width: 860px) {
+    .hp-phone-link {
+      --phone-w: 86px;
+      right: -2px;
+      bottom: 44px;
+    }
+    .hp-phone-soon {
+      font-size: 10px;
+      padding: 3px 7px;
+      top: -12px;
+      right: -4px;
+    }
+  }
+
+  /* On phones the fact stickers would bury the monitor: the phone and the reactions are enough. */
+  @media (max-width: 600px) {
+    .hp-chip {
+      display: none;
+    }
   }
 </style>

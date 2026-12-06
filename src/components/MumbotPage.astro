@@ -57,10 +57,13 @@ import "../styles/pages/server-tools.css";
 const heroAlt =
   featuresPage[lang].groups.flatMap((x) => x.features).find((f) => f.shot === "bots-on-server-dark")?.alt ?? p.title;
 const tones = ["st-t1", "st-t3", "st-t2"];
+// Reactions to click under the picture (src/scripts/play.ts): no made-up numbers, yours is the first one.
+const reactions = ["🤖", "🎵", "💜"];
 ---
 
 <article class="st mumbot-page">
   <header class="st-hero">
+    {[1, 2, 3, 4, 5, 6].map((n) => <span class={`spark st-spark-${n}`} aria-hidden="true" />)}
     <div class="st-wrap st-hero-grid">
       <div class="st-hero-text">
         <p class="label" data-reveal>{p.label}</p>
@@ -72,11 +75,9 @@ const tones = ["st-t1", "st-t3", "st-t2"];
           {botChangelog.length > 0 && <a class="st-btn st-btn-ghost" href="#changelog">{repoChangelogText(lang).title}</a>}
         </nav>
         {
-          release && (
+          release?.prerelease && (
             <p class="st-meta" data-reveal>
-              <span class="live-dot" aria-hidden="true" />
-              <a href={release.url} rel="noopener">v{release.version}</a>
-              {release.prerelease && <span class="st-pill">{p.prerelease}</span>}
+              <span class="st-pill">{p.prerelease}</span>
             </p>
           )
         }
@@ -86,6 +87,15 @@ const tones = ["st-t1", "st-t3", "st-t2"];
           <Picture src={heroShot} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 640px, 92vw" alt={heroAlt} loading="eager" />
         </div>
         <Image class="st-stage-icon" src={mumbotIcon} alt="" width={96} height={96} loading="eager" />
+        {release && <a class="burst st-burst" href={release.url} rel="noopener">v{release.version}</a>}
+        <div class="st-react" data-react>
+          {reactions.map((r) => (
+            <button type="button" class="st-react-chip" aria-pressed="false" aria-label={r} data-emoji={r} data-count="0">
+              <span aria-hidden="true">{r}</span>
+              <span class="hp-react-n" />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   </header>
@@ -98,7 +108,7 @@ const tones = ["st-t1", "st-t3", "st-t2"];
     <div class="st-cards">
       {
         bots.map((b, i) => (
-          <section class="st-card" id={b.id} aria-labelledby={`${b.id}-h`} data-reveal>
+          <section class="st-card pop" id={b.id} aria-labelledby={`${b.id}-h`}>
             <span class={`st-card-dot ${tones[i % 3]}`} aria-hidden="true" />
             <h3 id={`${b.id}-h`}>
               {b.title}

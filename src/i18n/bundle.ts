@@ -14,6 +14,7 @@ import type { Guide, Configurator } from "../lib/server-guide";
 import type { ThemesPage } from "../lib/themes";
 import type { MumbotText } from "../lib/mumbot";
 import type { ToolPage, ToolsPage } from "../lib/tools";
+import type { MobilePage } from "../lib/mobile";
 
 export interface FeaturesText extends Omit<FeaturesPage, "groups"> {
   groups: {
@@ -76,7 +77,12 @@ export interface LocaleBundle {
   packageRepo?: PackageRepoBundle;
   /** The home page of the 2026 redesign; English fills in field by field. */
   home?: HomeTextBundle;
+  /** The phone app's page (src/lib/mobile.ts); missing until it is translated, English fills in. */
+  mobile?: MobileText;
 }
+
+/** Lists (facts, plan, later, idSteps) in the English order and length. */
+export type MobileText = Partial<MobilePage>;
 
 export interface ToolsText extends Partial<Omit<ToolsPage, "pages">> {
   pages?: { mumpeer?: Partial<ToolPage>; mumquiz?: Partial<ToolPage> };

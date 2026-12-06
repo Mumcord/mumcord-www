@@ -77,8 +77,24 @@ const older = entries.slice(open);
   .repo-cl-older > summary::-webkit-details-marker {
     display: none;
   }
+  /* a button like the others: it sinks into its edge */
+  .repo-cl-older > summary {
+    box-shadow: 0 5px 0 #0b0826;
+    transition: translate 0.12s, box-shadow 0.12s;
+  }
   .repo-cl-older > summary:hover {
     background: var(--bg-2);
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 #0b0826;
+  }
+  .repo-cl-older > summary:active {
+    translate: 0 5px;
+    box-shadow: 0 0 0 #0b0826;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .repo-cl-older > summary {
+      transition: none;
+    }
   }
   .repo-cl-older[open] > summary {
     margin-bottom: 16px;

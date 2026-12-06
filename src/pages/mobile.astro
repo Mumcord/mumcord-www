@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import MobilePage from "../components/MobilePage.astro";
+import { mobilePage, getMobileRelease } from "../lib/mobile";
+import { mobileJsonLd } from "../lib/jsonld";
+
+const t = mobilePage.de;
+const release = await getMobileRelease();
+const description = release ? t.descriptionReleased : t.description;
+---
+
+<Base lang="de" page="mobile" title={`${t.title} — ${t.label}`} description={description} jsonLd={mobileJsonLd("de", Astro.site!, t.title, description, release)}>
+  <MobilePage lang="de" />
+</Base>

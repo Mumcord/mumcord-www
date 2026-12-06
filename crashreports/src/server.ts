@@ -75,7 +75,7 @@ pruneOld();
 const pruneTimer = setInterval(pruneOld, 6 * 3_600_000);
 pruneTimer.unref();
 
-// The reaction limit holds a keyed hash per client for 24 hours; drop the expired ones also when nobody clicks.
+// The reaction limit holds a keyed hash per client and page for 24 hours; drop the expired ones also when nobody clicks.
 const reactionSweep = setInterval(() => reactions.sweep(), 10 * 60_000);
 reactionSweep.unref();
 

@@ -28,7 +28,7 @@ src/mumbot.ts       channel card through the Mumbot webhook
 src/auth.ts         WebAuthn, sessions, CSRF guard
 src/mcp.ts          read-only MCP server (POST /mcp)
 src/mcphelp.ts      client setup snippets and the /help/mcp page
-src/reactions.ts    reaction counter of the mumcord.app home page (/api/site/reactions)
+src/reactions.ts    reaction counter of the mumcord.app pages (/api/site/reactions)
 src/ratelimit.ts    in-memory rate limiters, one of them keyed by a hash instead of the address
 src/db.ts           SQLite schema and queries
 public/             admin UI (plain HTML/CSS/JS)
@@ -523,38 +523,58 @@ day's card is skipped (a restart the same evening tries again); nothing crashes.
 
 ## Reaction counter
 
-The three reaction chips on the home page of mumcord.app share one counter. Traefik sends
-`https://mumcord.app/api/site/*` to this service, so the page calls it on its own origin;
+The reaction chips on the pages of mumcord.app (under pictures and titles) show one total per
+page and reaction, the same for every visitor. Traefik sends `https://mumcord.app/api/site/*` to
+this service, so the pages call it on their own origin;
 `https://crash.mumcord.app/api/site/reactions` is the same endpoint.
 
 ```bash
-curl -sS https://mumcord.app/api/site/reactions
-# {"fire":12,"joy":7,"heart":23}
+curl -sS 'https://mumcord.app/api/site/reactions?page=download'
+# {"fire":20,"joy":27,"heart":7,"rocket":14,"eyes":21,"headphones":28,"disk":8,…}
 
 curl -sS https://mumcord.app/api/site/reactions \
-  -H 'Origin: https://mumcord.app' -H 'Content-Type: application/json' -d '{"id":"fire"}'
-# {"fire":13,"joy":7,"heart":23}
+  -H 'Origin: https://mumcord.app' -H 'Content-Type: application/json' \
+  -d '{"page":"download","id":"rocket"}'
+# {…,"rocket":15,…}                      one more; "on":false in the body takes one back
 ```
 
-- `GET /api/site/reactions` returns the counts of the three ids `fire`, `joy` and `heart`.
-- `POST /api/site/reactions` with `{"id":"fire"}` adds one and returns the new counts. There is
-  no way to take a reaction back. Another id is refused with 400.
+- `GET /api/site/reactions?page=<page>` returns the page's totals, one number for every id.
+- `POST /api/site/reactions` with `{"page":"download","id":"rocket"}` adds one and returns the
+  page's new totals. With `"on": false` it takes one back. Without `page` it is the home page,
+  without `on` it adds.
+- `page` and `id` come from two fixed lists in `src/reactions.ts`, so nobody can create rows at
+  will; anything else is refused with 400. `REACTION_PAGES` are the website's page ids (`PageId`
+  in `src/i18n/index.ts` of the repo root). `REACTION_IDS` are short names for the emoji on the
+  chips (the emoji themselves are in `src/scripts/play.ts`), plus four spares: `fire`, `joy`,
+  `heart`, `rocket`, `eyes`, `headphones`, `disk`, `crab`, `star`, `sparkles`, `party`,
+  `trophy`, `brain`, `robot`, `note`, `dice`, `gamepad`, `palette`, `rainbow`, `moon`, `camera`,
+  `screen`, `lock`, `thumbsup`, `clap`, `mic`, `bolt`. Two tests compare both lists with the
+  website. A new id goes at the end of the list: the seed of an id depends on its place.
+- Seed: a total does not start at 0 but at a fixed number from 4 to 30 that follows from the
+  page and the id alone (`reactionSeed`: a hash of the page picks the start, each id takes its
+  own step), so the chips of one page show different modest numbers and nothing is configured.
+  The total shown is seed plus clicks.
+- The table `site_reactions` (`page`, `id`, `count`) holds the clicks alone, without the seed,
+  and only for pairs somebody clicked. Nothing else is stored. Taking back never goes below
+  zero clicks, so a total cannot fall under its seed. The service does not know who added what:
+  anybody may take one back, within the limit and down to the seed.
 - Every answer carries `Cache-Control: no-store`.
-- Limit: 3 reactions per client in 24 hours. The fourth is answered with 429, `Retry-After` and
-  the current counts as the body, so the page can show them all the same.
-- The counts are three rows in the table `site_reactions` (`id`, `count`). Nothing else is stored.
+- Limit: 3 changes (adding or taking back) per client and page in 24 hours. The fourth is
+  answered with 429, `Retry-After` and the page's current totals as the body, so the page can
+  show them all the same.
 - The limit never holds an address. Its key is an HMAC-SHA256 of the client address (IPv6: of
-  the /64 prefix) under a random secret that is made when the process starts and exists only in
-  memory. An entry is dropped once its 24 hours are over (checked every 10 minutes); a restart
-  drops all of them and the secret. At most 50,000 clients are tracked at once; beyond that new
-  clients get 429 until entries expire.
+  the /64 prefix) and the page under a random secret that is made when the process starts and
+  exists only in memory. An entry is dropped once its 24 hours are over (checked every 10
+  minutes); a restart drops all of them and the secret. At most 100,000 client-and-page pairs
+  are tracked at once; beyond that new ones get 429 until entries expire.
 - Only pages of the website may call it from a browser: an `Origin` outside `SITE_ORIGINS` gets
   403 (also on the preflight and on GET), a POST needs an allowed `Origin` and
   `Content-Type: application/json` (415 otherwise), and the body may be 128 bytes at most. A page
-  of another site therefore cannot make a visitor's browser count a reaction. The answers carry
+  of another site therefore cannot make a visitor's browser change a reaction. The answers carry
   `Access-Control-Allow-Origin` for the allowed origin, without credentials.
 - Which reactions somebody clicked is remembered by their browser alone (`localStorage`, key
-  `mumcord.reactions`), so the page can show them as pressed. It is never sent anywhere.
+  `mumcord.reactions`, a list of `page:id`), so the page can show them as pressed and take them
+  back. It is never sent anywhere.
 
 In development the website's dev server forwards `/api/site` to the live site (`astro.config.mjs`
 in the repo root). The page then shows the live numbers, and a click from `http://localhost:4321`
@@ -571,8 +591,9 @@ SITE_ORIGINS=https://mumcord.app,http://localhost:4321 PORT=8787 DATA_DIR=./data
 - Retention: every report (raw text, log lines, system details) is deleted 90 days after it arrives, checked at start and every 6 hours. Groups keep only their aggregate: count, first/last seen, versions, status, analysis and issue link. Reports carry no install or user id, so a single report cannot be traced back to a person or deleted on request; the fixed retention is the safeguard.
 
 - The client IP is never stored. It is used only in memory for the rate limit.
-- Reaction counter: three numbers, nothing about who clicked. For its limit of 3 per 24 hours the
-  client address is turned into a keyed hash that exists only in memory (see "Reaction counter").
+- Reaction counter: a total per page and reaction, nothing about who clicked. For its limit of 3
+  changes per page in 24 hours the client address is turned into a keyed hash that exists only in
+  memory (see "Reaction counter").
   Neither the address nor the hash is written to the database or the log.
 - Reports contain what the app writes: version, OS, kernel, desktop, CPU, GPU and driver, memory,
   screen sizes, what was running (camera, screen share, install type), the backtrace, and the

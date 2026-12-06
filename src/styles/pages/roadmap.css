@@ -10,9 +10,19 @@
     linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
     radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
     radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
+  position: relative;
   overflow: hidden;
 }
+/* Sparkles sit in the head's margins and in the gap between the columns, never on the text. */
+.rx-spark-1 { left: 1.2%; top: 10%; --w: 24px; }
+.rx-spark-2 { left: 38%; top: clamp(10px, 1.8vw, 30px); --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+.rx-spark-3 { left: 53.2%; bottom: clamp(10px, 2.2vw, 36px); --w: 26px; --c: var(--pink); --t: 6s; }
+.rx-spark-4 { right: 1.2%; top: 30%; --w: 20px; --c: var(--lilac); --t: 4.6s; }
+.rx-spark-5 { left: 24%; bottom: clamp(8px, 1.6vw, 26px); --w: 12px; --c: var(--text); --t: 3.4s; }
+.rx-spark-6 { right: 26%; top: clamp(8px, 1.4vw, 22px); --w: 14px; --t: 5.6s; }
 .rx-hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   gap: clamp(28px, 4vw, 64px);
@@ -27,6 +37,39 @@ main h1.rx-title:not(#_) {
   hyphens: auto;
   overflow-wrap: break-word;
   text-wrap: balance;
+}
+.rx-hero .label {
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+/* A drawn line under the titles: play.css's squiggle, written out here because global.css still
+   has an older rule under the class name .squiggle. */
+.rx-title::after,
+.ep-title::after,
+.rx-now h2::after,
+.rx-band h2::after,
+.ep-head h2::after {
+  content: "";
+  display: block;
+  width: min(190px, 70%);
+  height: 16px;
+  margin-top: 0.3em;
+  background: var(--squiggle, var(--peach));
+  -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rx-title::after,
+    .ep-title::after,
+    .rx-now h2::after,
+    .rx-band h2::after,
+    .ep-head h2::after {
+      animation: play-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 30%;
+    }
+  }
 }
 .rx-lead {
   margin: 22px 0 0;
@@ -50,18 +93,25 @@ main h1.rx-title:not(#_) {
   font-weight: 700;
   font-size: 17px;
   text-decoration: none;
-  transition: transform 0.15s;
+  /* sinks into its edge when pressed */
+  --edge: #0b0826;
+  box-shadow: 0 5px 0 var(--edge);
+  transition: translate 0.12s, box-shadow 0.12s;
 }
 .rx-btn:hover {
-  transform: translateY(-2px);
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--edge);
 }
-.rx-btn-main {
-  background: var(--text);
-  color: var(--bg);
+.rx-btn:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 var(--edge);
+  transition-duration: 0.05s;
 }
+.rx-btn-main,
 .rx-btn-peach {
   background: var(--peach);
   color: #2a1406;
+  --edge: #c9622f;
 }
 .rx-btn-ghost {
   background: var(--bg-3);
@@ -70,18 +120,29 @@ main h1.rx-title:not(#_) {
 .rx-btn-dark {
   background: #2a1406;
   color: var(--peach);
-}
-.rx-pill {
-  display: inline-flex;
-  padding: 3px 11px;
-  border-radius: 999px;
-  background: var(--peach);
-  color: #2a1406;
-  font-size: 13px;
-  font-weight: 800;
+  --edge: #c9622f;
 }
 
-/* Hero stats: a ring with the epics done, the epics as numbered steps, the releases. */
+/* Hero stats: a ring with the epics done in a badge, the epics as numbered steps, and the releases
+   as a sticker on the corner. The card sits a little crooked. */
+.rx-stage {
+  position: relative;
+}
+.rx-stage .rx-count {
+  position: absolute;
+  right: -12px;
+  bottom: -18px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  color: #1a0f3d;
+  font-size: 15px;
+  --r: 3deg;
+}
+.rx-stage .rx-count strong {
+  color: inherit;
+  font-size: 1.2em;
+}
 .rx-stats {
   display: grid;
   gap: 24px;
@@ -94,9 +155,7 @@ main h1.rx-title:not(#_) {
 .rx-ring {
   --p: 0;
   display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 4px;
+  place-items: center;
   width: min(clamp(170px, 18vw, 260px), 100%);
   aspect-ratio: 1;
   border-radius: 50%;
@@ -105,15 +164,19 @@ main h1.rx-title:not(#_) {
     conic-gradient(var(--peach) calc(var(--p) * 360deg), var(--bg-3) 0);
   text-align: center;
 }
+.rx-ring .burst {
+  --w: 72%;
+  --r: -6deg;
+}
 .rx-ring strong {
   font-family: var(--font-display);
   font-stretch: 125%;
   font-weight: 900;
-  font-size: clamp(3rem, 6vw, 4.6rem);
+  font-size: clamp(2.6rem, 5vw, 4rem);
   line-height: 1;
 }
 .rx-ring strong span {
-  color: var(--muted);
+  color: rgb(42 20 6 / 0.62);
   font-size: 0.5em;
 }
 .rx-ring-label {
@@ -156,8 +219,10 @@ main h1.rx-title:not(#_) {
 }
 .rx-steps [data-status="current"] a {
   background: var(--peach);
-  border-color: var(--peach);
+  border-color: #120d33;
   color: #2a1406;
+  rotate: -4deg;
+  box-shadow: 3px 3px 0 #0b0826;
 }
 .rx-count {
   margin: 0;
@@ -206,8 +271,12 @@ main h1.rx-title:not(#_) {
   background:
     radial-gradient(900px 500px at 0% 0%, rgb(122 60 255 / 0.4), transparent 70%),
     var(--bg-2);
-  box-shadow: 0 0 0 2px var(--peach);
+  position: relative;
+  box-shadow: 0 0 0 2px var(--peach), 0 9px 0 2px #c9622f;
 }
+/* two sparkles on its top edge, clear of the text */
+.rx-now-spark-1 { top: -15px; right: 9%; --w: 30px; --c: #7ff2c9; --t: 5s; }
+.rx-now-spark-2 { top: -19px; right: calc(9% + 38px); --w: 12px; --c: var(--pink); --t: 3.6s; }
 .rx-now-main {
   display: grid;
   gap: 20px;
@@ -221,7 +290,7 @@ main h1.rx-title:not(#_) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 12px 16px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -244,6 +313,45 @@ main .rx-now h2 {
 }
 .rx-now h2 a:hover {
   color: var(--peach);
+}
+/* the way in, and reactions to click, like under a message */
+.rx-now-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+.rx-react {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  rotate: -2deg;
+}
+.rx-react button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 13px;
+  border: 2px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: #1b1450;
+  font: 700 15px var(--font-body);
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0b0826;
+  transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.rx-react button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #0b0826;
+}
+.rx-react button:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #0b0826;
+}
+.rx-react button[aria-pressed="true"] {
+  background: #3a2a2a;
+  border-color: var(--peach);
 }
 .rx-summary {
   font-size: clamp(17px, 1.4vw, 19px);
@@ -415,7 +523,7 @@ main .rx-phase-h {
   background: var(--bg-3);
 }
 .rx-epics .is-current a {
-  box-shadow: 0 0 0 2px var(--peach);
+  box-shadow: 0 0 0 2px var(--peach), 0 6px 0 2px #c9622f;
 }
 /* Done epics are short rows: tag, version and title. */
 .rx-phase[data-status="done"] .rx-epics {
@@ -468,6 +576,7 @@ main .rx-phase-h {
 
 /* The peach band at the end */
 .rx-band {
+  --squiggle: #2a1406;
   background: var(--peach);
   color: #2a1406;
   padding-block: clamp(56px, 7vw, 104px);
@@ -539,6 +648,15 @@ main h1.ep-title:not(#_) {
 .ep-hero-text .rx-progress {
   width: 100%;
 }
+/* links from an epic to its own page and repo (the phone app) */
+.ep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+}
+.ep-stage {
+  min-width: 0;
+}
 .ep-badge {
   display: grid;
   place-content: center;
@@ -559,11 +677,15 @@ main h1.ep-title:not(#_) {
   line-height: 0.9;
   letter-spacing: -0.03em;
 }
-.ep-badge-status {
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgb(11 8 38 / 0.35);
-  font-weight: 800;
+/* the status is a sticker on the badge's corner */
+.ep-badge .ep-badge-status {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  z-index: 2;
+  max-width: calc(100% - 24px);
+  font-size: 15px;
+  --r: 3deg;
 }
 .ep-section {
   padding-block: clamp(32px, 5vw, 64px);
@@ -602,10 +724,18 @@ main .ep-head h2 {
   font-size: 26px;
   line-height: 1;
   cursor: pointer;
+  box-shadow: 0 4px 0 #0b0826;
+  transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, color 0.15s;
 }
 .ep-head-side button:hover:not(:disabled) {
   background: var(--peach);
   color: #2a1406;
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #c9622f;
+}
+.ep-head-side button:active:not(:disabled) {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #c9622f;
 }
 .ep-head-side button:disabled {
   opacity: 0.35;
@@ -746,11 +876,11 @@ main .ep-group h2 {
   background: var(--bg-2);
   color: var(--text);
   text-decoration: none;
-  transition: transform 0.15s, background 0.15s;
+  /* lifts and sinks with .edge (play.css) */
+  --edge: #0b0826;
   min-width: 0;
 }
 .ep-nav a:hover {
-  transform: translateY(-2px);
   background: var(--bg-3);
 }
 .ep-nav a > span {
@@ -772,6 +902,13 @@ main .ep-group h2 {
   justify-items: end;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .rx-btn,
+  .rx-react button,
+  .ep-head-side button {
+    transition: none;
+  }
+}
 @media (max-width: 900px) {
   .rx-hero-grid,
   .rx-now,
@@ -781,6 +918,28 @@ main .ep-group h2 {
   }
   .rx-phase-h::after {
     right: 0;
+  }
+  /* stacked: half the sparkles, in the head's top and bottom padding */
+  .rx-spark-2,
+  .rx-spark-3,
+  .rx-spark-5 {
+    display: none;
+  }
+  .rx-spark-1 { left: auto; right: 7%; top: 10px; --w: 18px; }
+  .rx-spark-4 { right: auto; left: 8%; top: auto; bottom: 12px; --w: 16px; }
+  .rx-spark-6 { right: auto; left: 14%; top: 16px; --w: 12px; }
+  .ep-badge .ep-badge-status {
+    right: -4px;
+  }
+  /* the releases sticker moves to the left corner: the sparkles of the epic in work sit right below */
+  .rx-stage .rx-count {
+    right: auto;
+    left: -4px;
+    bottom: -24px;
+    --r: -3deg;
+  }
+  .rmx .rx-spark-4 {
+    display: none;
   }
 }
 @media (max-width: 600px) {

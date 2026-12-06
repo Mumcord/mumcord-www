@@ -27,13 +27,19 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 const installBlock = p.sections[0]?.blocks.find((b) => "code" in b);
 const install = installBlock && "code" in installBlock ? LIB_CODE[installBlock.code] : undefined;
 const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const)[lib];
+// Play: the version sits in a badge on the snippet's corner when it is a plain number ("0.4.1", not a tag name).
+const badge = release && /^\d+(\.\d+){1,3}$/.test(release.version) ? release : null;
+const factTint = ["", "sticker-mint", "sticker-lilac"];
+const alsoTint = { hwcodec: "lp-also-peach", protocol: "lp-also-lilac", bgmatte: "lp-also-mint" } as const;
+const reactions = ["🦀", "⭐", "💜"];
 ---
 
 <article class="lp">
   <header class="lp-wrap lp-hero">
+    {[1, 2, 3, 5, 6].map((n) => <span class={`spark lp-spark lp-spark-${n}`} aria-hidden="true" />)}
     <div class="lp-hero-text">
       <p class="label" data-reveal>{t.label} · Rust</p>
-      <h1 data-reveal>{p.title}</h1>
+      <h1 class="squiggle" data-reveal>{p.title}</h1>
       <p class="lp-lead" data-reveal>{p.lead}</p>
       <p class="lp-cta" data-reveal>
         {/* crates.io and docs.rs exist only once the crate is published, which comes with its first release. */}
@@ -56,32 +62,37 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
         }
       </p>
       <ul class="lp-facts" data-reveal>
-        <li><span>crate</span><code>{meta.crate}</code></li>
-        <li><span>{t.license}</span>{meta.license}</li>
-        <li><span>MSRV</span>{meta.msrv}</li>
+        <li class="sticker" style="--r: -3deg"><span>crate</span><code>{meta.crate}</code></li>
+        <li class:list={["sticker", factTint[1]]} style="--r: 2deg"><span>{t.license}</span>{meta.license}</li>
+        <li class:list={["sticker", factTint[2]]} style="--r: -2deg"><span>MSRV</span>{meta.msrv}</li>
       </ul>
       <p class="lp-status" data-reveal>{p.status}</p>
     </div>
     {
       install && (
-        <div class:list={["lp-well", tint]} data-reveal>
-          <figure class="code lp-code lp-install">
-            <figcaption>
-              <span>{install.file}</span>
-              <CopyButton label={t.copy} copied={t.copied} class="is-quiet" />
-            </figcaption>
-            <pre><code set:html={highlight(install.code, langOf(install.file))} /></pre>
-          </figure>
+        <div class:list={["lp-stage", badge && "has-badge"]} data-reveal>
+          <div class:list={["lp-well grain edge", tint]}>
+            <figure class="code lp-code lp-install">
+              <figcaption>
+                <span>{install.file}</span>
+                <CopyButton label={t.copy} copied={t.copied} class="is-quiet" />
+              </figcaption>
+              <pre><code set:html={highlight(install.code, langOf(install.file))} /></pre>
+            </figure>
+          </div>
+          <span class="spark lp-spark lp-spark-4" aria-hidden="true" />
+          {badge && <a class="burst lp-burst" href={badge.url} rel="noopener">v{badge.version}</a>}
         </div>
       )
     }
   </header>
 
   <section class="lp-band" aria-label={p.title}>
+    {[1, 2, 3].map((n) => <span class={`spark lp-bspark lp-bspark-${n}`} aria-hidden="true" />)}
     <div class="lp-wrap lp-band-cols">
       {
         p.highlights.map((f) => (
-          <section data-reveal>
+          <section class="pop lean">
             <h2>{f.title}</h2>
             <p set:html={md(f.body)} />
           </section>
@@ -162,19 +173,19 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   {
     people.length > 0 && (
       <section class="lp-wrap lp-block" id="contributors" aria-labelledby="lib-people-h">
-        <h2 id="lib-people-h" data-reveal>{dicts[lang].contributors.toolTitle}</h2>
+        <h2 id="lib-people-h" class="squiggle" data-reveal>{dicts[lang].contributors.toolTitle}</h2>
         <PeopleList lang={lang} people={people} />
       </section>
     )
   }
 
   <section class="lp-wrap lp-block" aria-labelledby="lib-also-h">
-    <h2 id="lib-also-h" data-reveal>{t.alsoTitle}</h2>
-    <ul class="lp-also" data-reveal>
+    <h2 id="lib-also-h" class="squiggle" data-reveal>{t.alsoTitle}</h2>
+    <ul class="lp-also">
       {
         others.map((o) => (
-          <li>
-            <a href={routes[LIB_PAGE[o]][lang]}>
+          <li class="pop">
+            <a class:list={["edge", alsoTint[o]]} href={routes[LIB_PAGE[o]][lang]}>
               <b>{t.pages[o].title}</b>
               <span>{t.pages[o].menu}</span>
               <Arrow />
@@ -186,11 +197,20 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   </section>
 
   <div class="lp-wrap">
-    <p class="lp-ask" data-reveal>
+    <div class="lp-ask pop">
       <a class="btn btn-glow" href={links.repo} rel="noopener">{t.source}</a>
       <a class="btn lp-ghost" href={links.changelog} rel="noopener">{t.changelog}<Arrow /></a>
       <a class="btn lp-ghost" href={links.issues} rel="noopener">{t.issues}<Arrow /></a>
-    </p>
+      <div class="lp-react" data-react>
+        {
+          reactions.map((e) => (
+            <button type="button" class="lp-react-chip" aria-pressed="false" data-emoji={e}>
+              {e}
+            </button>
+          ))
+        }
+      </div>
+    </div>
   </div>
 </article>
 
@@ -213,6 +233,8 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   }
   /* head: title, lead and links left; the install snippet in a gradient well right */
   .lp-hero {
+    position: relative;
+    overflow: clip;
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     gap: clamp(28px, 4vw, 64px);
@@ -258,32 +280,28 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
     color: var(--text);
     font-weight: 600;
   }
+  /* the facts are stickers (play.css); the colours and the turn come from the markup */
   .lp-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 14px 0 0;
+    gap: 14px 16px;
+    margin: 20px 0 0;
     padding: 0;
     list-style: none;
-    font-size: 15px;
   }
   .lp-facts li {
-    display: inline-flex;
-    gap: 8px;
     align-items: baseline;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--bg-2);
   }
   .lp-facts span {
-    color: var(--muted);
+    font-weight: 600;
+    opacity: 0.7;
   }
   .lp-facts code {
-    font: 600 0.95em var(--font-mono);
-    color: var(--peach);
+    font: 700 0.95em var(--font-mono);
+    color: inherit;
   }
   .lp-status {
-    margin-top: 16px !important;
+    margin-top: 20px !important;
     font-size: 15px;
     color: var(--muted);
     max-width: 40em;
@@ -296,12 +314,15 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   }
   .lp-t1 {
     background: linear-gradient(140deg, #ff6fae, #7a3cff);
+    --edge: #4c1fb8;
   }
   .lp-t2 {
     background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+    --edge: #bf3a4a;
   }
   .lp-t3 {
     background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+    --edge: #1c43b3;
   }
   .lp-install {
     margin: 0;
@@ -327,6 +348,8 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   }
   /* the highlights: one peach band, columns with a rule on top */
   .lp-band {
+    position: relative;
+    overflow: clip;
     background: var(--peach);
     color: #2a1406;
     padding-block: clamp(48px, 6vw, 88px);
@@ -336,12 +359,16 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(28px, 3vw, 44px) 28px;
   }
+  /* every highlight is a note card with a hard shadow; it stays straight until you point at it */
   .lp-band-cols > section {
     display: grid;
     gap: 10px;
     align-content: start;
-    border-top: 3px solid #2a1406;
-    padding-top: 18px;
+    padding: 20px 22px 24px;
+    border: 2px solid #2a1406;
+    border-radius: 18px;
+    background: #fff3e8;
+    box-shadow: 5px 5px 0 #2a1406;
     min-width: 0;
   }
   .lp-band h2 {
@@ -549,7 +576,7 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   .lp-also {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-    gap: 16px;
+    gap: 24px 16px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -561,13 +588,21 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
     align-items: center;
     padding: 24px 28px;
     border-radius: 24px;
-    background: var(--bg-2);
-    color: var(--text);
+    background: var(--c);
+    color: #1a0f3d;
     text-decoration: none;
-    transition: background-color 0.2s;
   }
-  .lp-also a:hover {
-    background: var(--bg-3);
+  .lp-also-peach {
+    --c: var(--peach);
+    --edge: #c9622f;
+  }
+  .lp-also-lilac {
+    --c: var(--lilac);
+    --edge: #8a6be0;
+  }
+  .lp-also-mint {
+    --c: #7ff2c9;
+    --edge: #3fbf95;
   }
   .lp-also b {
     font-size: 19px;
@@ -575,20 +610,122 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   }
   .lp-also span {
     grid-column: 1;
-    color: var(--muted);
     font-size: 15px;
+    opacity: 0.78;
   }
   .lp-also :global(.ico-arrow) {
     grid-column: 2;
     grid-row: 1 / span 2;
-    color: var(--peach);
     font-size: 22px;
   }
   .lp-ask {
-    margin-top: var(--lp-gap) !important;
+    align-items: center;
+    margin-top: var(--lp-gap);
     padding: clamp(24px, 4vw, 44px);
     border-radius: 28px;
     background: var(--bg-2);
+  }
+
+  /* ── Play: sparkles, a version badge, buttons with an edge, reactions. Docs, code and tables stay calm. ── */
+  .lp-hero-text,
+  .lp-stage {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+  /* 1 in the left gutter, 2 above the title, 3 between the columns, 4 on the well's corner, 5 and 6 below */
+  .lp-spark-1 { left: 1%; top: 15%; --w: 22px; }
+  .lp-spark-2 { left: 43%; top: 14px; --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+  .lp-spark-3 { left: calc(54% - 7px); top: 24%; --w: 14px; --c: var(--lilac); --t: 4.6s; }
+  .lp-spark-4 { left: -15px; bottom: -18px; --w: 32px; --c: #ffe27a; --t: 6s; z-index: 2; }
+  .lp-spark-5 { right: 31%; bottom: 16px; --w: 12px; --c: var(--text); --t: 3.4s; }
+  .lp-spark-6 { left: 22%; bottom: 14px; --w: 24px; --c: var(--pink); --t: 5.6s; }
+  /* global.css still carries an older .squiggle (an absolutely placed svg line): undo it for these titles */
+  .lp .squiggle {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .lp-hero .label {
+    rotate: -2.5deg;
+    box-shadow: 3px 3px 0 var(--pink);
+  }
+  /* the badge hangs on the well's corner, clear of the copy button below it */
+  .lp-burst {
+    position: absolute;
+    right: -20px;
+    top: -52px;
+    z-index: 2;
+    --w: clamp(84px, 7.2vw, 104px);
+    font-size: clamp(14px, 1.2vw, 17px);
+  }
+  /* buttons sink into their edge */
+  .lp-cta .btn,
+  .lp-ask .btn {
+    --edge: #0b0826;
+    box-shadow: 0 5px 0 var(--edge);
+    transition: translate 0.12s, box-shadow 0.12s, background-color 0.25s, color 0.25s;
+  }
+  .lp-cta .btn:hover,
+  .lp-ask .btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 var(--edge);
+  }
+  .lp-cta .btn:active,
+  .lp-ask .btn:active {
+    transform: none;
+    translate: 0 5px;
+    box-shadow: 0 0 0 var(--edge);
+    transition-duration: 0.05s;
+  }
+  .lp-cta .btn-glow,
+  .lp-ask .btn-glow {
+    --edge: #c4567a;
+  }
+  /* on the peach band the sparkles are dark, cream and violet */
+  .lp-bspark-1 { right: 3%; top: 14px; --w: 22px; --c: #2a1406; --t: 5s; }
+  .lp-bspark-2 { left: 2%; bottom: 12px; --w: 18px; --c: #7a3cff; --t: 4.4s; }
+  .lp-bspark-3 { right: 24%; bottom: 16px; --w: 12px; --c: #fff3e8; --t: 3.6s; }
+  /* reactions you can click, at the end of the closing panel */
+  .lp-react {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+    rotate: -2deg;
+  }
+  .lp-react-chip {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 42px;
+    padding: 0;
+    border: 2px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: #1b1450;
+    color: var(--text);
+    font: 18px/1 var(--font-body);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0b0826;
+    transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s;
+  }
+  .lp-react-chip:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 0 #0b0826;
+  }
+  .lp-react-chip:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 #0b0826;
+  }
+  .lp-react-chip[aria-pressed="true"] {
+    background: #3a2a2a;
+    border-color: var(--peach);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-cta .btn,
+    .lp-ask .btn,
+    .lp-react-chip {
+      transition: none;
+    }
   }
   @media (max-width: 1060px) {
     .lp-band-cols {
@@ -608,6 +745,23 @@ const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const
   @media (max-width: 860px) {
     .lp-hero {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .lp-spark-1,
+    .lp-spark-3,
+    .lp-spark-5,
+    .lp-bspark-3 {
+      display: none;
+    }
+    .lp-spark-4 { left: -9px; bottom: -14px; --w: 26px; }
+    .lp-spark-6 { bottom: 10px; --w: 18px; }
+    .lp-stage.has-badge {
+      margin-top: 28px;
+    }
+    .lp-burst {
+      right: 4px;
+      top: -50px;
+      --w: 76px;
+      font-size: 13px;
     }
   }
   @media (max-width: 600px) {

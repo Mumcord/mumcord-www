@@ -24,9 +24,11 @@ const extra = releases
 const entries = [...written, ...extra].sort((a, b) =>
   b.version.localeCompare(a.version, "en", { numeric: true }),
 );
-// The newest published release, for the hero button; the page marks it with CSS (see changelog.css)
-// so that releases the client script adds on top later take the mark over.
+// The newest published release, for the badge on the hero picture; the page marks it with CSS (see
+// changelog.css) so that releases the client script adds on top later take the mark over.
 const latest = entries.find((e) => e.release);
+// Reactions to click under the newest release (src/scripts/play.ts). They count nothing: a toy.
+const reactions = ["🎉", "🔥", "💜"];
 const updaterAlt = featuresPage[lang].groups.flatMap((g) => g.features).find((f) => f.shot === "updater-available-dark")?.alt ?? "";
 const latestLabel = JSON.stringify(dicts[lang].download.latest);
 import Arrow from "./Arrow.astro";
@@ -34,21 +36,25 @@ import Arrow from "./Arrow.astro";
 
 <article class="clx" style={`--cl-latest: ${latestLabel}`} data-cl data-lang={lang} data-released={t.released} data-download={t.download} data-download-href={download} data-github={t.onGithub} data-known={t.known} data-auto-note={t.autoNote} data-intl={LANG_INFO[lang].intl}>
   <header class="clx-hero">
+    {[1, 2, 3, 4, 5, 6].map((n) => <span class={`spark clx-spark-${n}`} aria-hidden="true" />)}
     <div class="clx-wrap clx-hero-grid">
       <div class="clx-hero-text">
         <p class="label" data-reveal>{t.label}</p>
         <h1 class="clx-title" data-reveal>{t.title}</h1>
         <p class="clx-lead" data-reveal>{t.intro}</p>
         <div class="clx-cta" data-reveal>
-          {latest && (
-            <a class="clx-btn clx-btn-main" href={`#v${latest.version}`}>v{latest.version}</a>
+          {latest && !updaterAlt && (
+            <a class="clx-btn clx-btn-ghost" href={`#v${latest.version}`}>v{latest.version}</a>
           )}
-          <a class="clx-btn clx-btn-ghost" href={download}>{t.download}</a>
+          <a class="clx-btn clx-btn-main" href={download}>{t.download}</a>
         </div>
       </div>
       {updaterAlt && (
-        <div class="clx-monitor" data-reveal>
-          <Picture src={updaterShot} formats={["avif", "webp"]} widths={[640, 960, 1280]} sizes="(min-width: 900px) 620px, 92vw" alt={updaterAlt} loading="eager" />
+        <div class="clx-stage tilt-on" data-reveal>
+          <div class="clx-monitor tilt">
+            <Picture src={updaterShot} formats={["avif", "webp"]} widths={[640, 960, 1280]} sizes="(min-width: 900px) 620px, 92vw" alt={updaterAlt} loading="eager" />
+          </div>
+          {latest && <a class="burst" href={`#v${latest.version}`}>v{latest.version}</a>}
         </div>
       )}
     </div>
@@ -69,6 +75,15 @@ import Arrow from "./Arrow.astro";
               <p class="cl-date">
                 <span class="pill">{t.upcoming}</span>
               </p>
+            )}
+            {e === latest && (
+              <div class="clx-react" data-react>
+                {reactions.map((r) => (
+                  <button type="button" aria-pressed="false" aria-label={r} data-emoji={r}>
+                    <span aria-hidden="true">{r}</span>
+                  </button>
+                ))}
+              </div>
             )}
           </div>
           <div class="cl-main" data-cl-auto={e.groups.length ? undefined : e.version}>

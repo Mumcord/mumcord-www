@@ -38,10 +38,17 @@ const heroShot = tool === "mumpeer" ? relayShot : undefined;
 const heroAlt = heroShot
   ? (featuresPage[lang].groups.flatMap((x) => x.features).find((f) => f.shot === "relay-settings-privacy-dark")?.alt ?? p.title)
   : "";
+// Reactions to click under the picture (src/scripts/play.ts): what the tool is for. No made-up
+// numbers, yours is the first one.
+const reactions = {
+  mumpeer: ["📹", "🖥️", "🔒"],
+  mumquiz: ["🧠", "🏆", "🎉"],
+}[tool];
 ---
 
 <article class="st mumbot-page">
   <header class="st-hero">
+    {[1, 2, 3, 4, 5, 6].map((n) => <span class={`spark st-spark-${n}`} aria-hidden="true" />)}
     <div class="st-wrap st-hero-grid">
       <div class="st-hero-text">
         <p class="label" data-reveal>{t.label}</p>
@@ -54,14 +61,12 @@ const heroAlt = heroShot
         <p class="st-meta" data-reveal>
           {
             release ? (
-              <>
+              <a class="sticker sticker-sun" style="--r:-2deg" href={release.url} rel="noopener">
                 <span class="live-dot" aria-hidden="true" />
-                <a href={release.url} rel="noopener">
-                  {t.release}: v{release.version}
-                </a>
-              </>
+                {t.release}: v{release.version}
+              </a>
             ) : (
-              <span>{t.noRelease}</span>
+              <span class="sticker sticker-lilac" style="--r:-2deg">{t.noRelease}</span>
             )
           }
         </p>
@@ -81,6 +86,14 @@ const heroAlt = heroShot
             </div>
           )
         }
+        <div class="st-react" data-react>
+          {reactions.map((r) => (
+            <button type="button" class="st-react-chip" aria-pressed="false" aria-label={r} data-emoji={r} data-count="0">
+              <span aria-hidden="true">{r}</span>
+              <span class="hp-react-n" />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   </header>
@@ -89,7 +102,7 @@ const heroAlt = heroShot
     <div class="st-wrap st-cols">
       {
         p.features.map((f) => (
-          <section data-reveal>
+          <section class="pop">
             <h2>{f.title}</h2>
             <p set:html={md(f.body)} />
           </section>
