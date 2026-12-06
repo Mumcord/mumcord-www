@@ -481,6 +481,7 @@ export const de = {
     license: "Lizenz (AGPL-3.0)",
     imprint: "Impressum",
     privacy: "Datenschutz",
+    appPrivacy: "Datenschutz (Mobile-App)",
     noTracking: "Diese Seite setzt keine Cookies und lädt nichts von Dritten.",
     by: "Ein Projekt von",
   },

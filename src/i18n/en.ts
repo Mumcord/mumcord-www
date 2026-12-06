@@ -482,6 +482,7 @@ export const en: Dict = {
     license: "License (AGPL-3.0)",
     imprint: "Legal notice",
     privacy: "Privacy",
+    appPrivacy: "Privacy (mobile app)",
     noTracking: "This site sets no cookies and loads nothing from third parties.",
     by: "A project by",
   },
