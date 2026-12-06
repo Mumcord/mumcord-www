@@ -120,7 +120,7 @@ const source: Record<"de" | "en", HomeText> = {
     },
     langs: {
       title: "Spricht deine Sprache",
-      body: "Diese Website gibt's in 37 Sprachen. Die App kann heute 27, mit 0.12.0 werden es auch 37. Deutsch, Englisch und Italienisch haben Muttersprachler geprüft. Der Rest ist maschinell übersetzt und wartet darauf, dass du mal drüberschaust.",
+      body: "Diese Website gibt's in 37 Sprachen, und seit 0.12.0 spricht auch die App alle 37. Deutsch, Englisch und Italienisch haben Muttersprachler geprüft. Der Rest ist maschinell übersetzt und wartet darauf, dass du mal drüberschaust.",
       soon: "0.12",
     },
     download: {
@@ -226,7 +226,7 @@ const source: Record<"de" | "en", HomeText> = {
     },
     langs: {
       title: "Speaks your language",
-      body: "This website comes in 37 languages. The app speaks 27 today and 37 with 0.12.0. Native speakers checked German, English and Italian. The rest is machine-translated and could use a look from you.",
+      body: "This website comes in 37 languages, and since 0.12.0 the app speaks all 37 too. Native speakers checked German, English and Italian. The rest is machine-translated and could use a look from you.",
       soon: "0.12",
     },
     download: {

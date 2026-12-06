@@ -794,7 +794,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "other-apps-sound",
             title: "Ton anderer Programme rausfiltern",
-            body: "Musik, Videos und Spiele aus deinen Lautsprechern landen nicht in deinem Mikrofon, auch ohne Kopfhörer. Das ist ein Schalter direkt unter der Echounterdrückung. Bisher geht das unter Linux mit PipeWire, mit 0.12.0 auch unter Windows 10 und 11 und ab macOS 14.2.",
+            body: "Musik, Videos und Spiele aus deinen Lautsprechern landen nicht in deinem Mikrofon, auch ohne Kopfhörer. Das ist ein Schalter direkt unter der Echounterdrückung. Unter Linux geht das mit PipeWire, seit 0.12.0 auch unter Windows 10 und 11 und ab macOS 14.2.",
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Spracheinstellungen mit dem Schalter „Auch Ton anderer Programme entfernen“",
             since: "0.11.0",
@@ -1182,7 +1182,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Mumble-Plugins von Dritten",
-            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Mit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst.",
+            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Seit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst.",
             shot: "mumble-plugins-list-dark",
             alt: "Liste der Mumble-Plugins mit Warnhinweis und Schaltern",
             since: "0.11.0",
@@ -1318,8 +1318,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "sprachen",
-            title: "27 Sprachen, gewechselt ohne Neustart",
-            body: "Alle 24 Amtssprachen der EU von Bulgarisch bis Schwedisch, seit 0.10.0 auch vereinfachtes Chinesisch. Eine neue Sprache gilt sofort, auch im Tray-Menü, und jede steht unter ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler übersetzt oder durchgesehen, den Rest übersetzen wir selbst. Korrekturen nehmen wir gern als Issue. Bedienung per Tastatur und Screenreader ist mit dabei. Mit 0.12.0 kommen zehn Sprachen dazu, darunter Japanisch, Koreanisch, Türkisch und Ukrainisch, dann sind's 37.",
+            title: "37 Sprachen, gewechselt ohne Neustart",
+            body: "Alle 24 Amtssprachen der EU von Bulgarisch bis Schwedisch, seit 0.10.0 auch vereinfachtes Chinesisch. Eine neue Sprache gilt sofort, auch im Tray-Menü, und jede steht unter ihrem eigenen Namen in der Auswahl. Italienisch und Chinesisch haben Muttersprachler übersetzt oder durchgesehen, den Rest übersetzen wir selbst. Korrekturen nehmen wir gern als Issue. Bedienung per Tastatur und Screenreader ist mit dabei. Seit 0.12.0 sind zehn weitere dabei, nämlich Bosnisch, Isländisch, Japanisch, Koreanisch, Norwegisch (Bokmål), Serbisch, Türkisch, Ukrainisch und traditionelles Chinesisch für Taiwan und Hongkong.",
             shot: "settings-07-language-dark",
             alt: "Einstellungen, Bereich Sprache der Oberfläche",
           },
@@ -2188,7 +2188,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "other-apps-sound",
             title: "Keep other apps' sound out",
-            body: "Music, videos and games coming out of your speakers stay out of your mic, even without headphones. It's one switch, right below echo cancellation. So far it works on Linux with PipeWire, and with 0.12.0 also on Windows 10 and 11 and on macOS 14.2 and newer.",
+            body: "Music, videos and games coming out of your speakers stay out of your mic, even without headphones. It's one switch, right below echo cancellation. It works on Linux with PipeWire, and since 0.12.0 also on Windows 10 and 11 and on macOS 14.2 and newer.",
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Voice settings with the “Also remove other apps' sound” switch",
             since: "0.11.0",
@@ -2576,7 +2576,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Third-party Mumble plugins",
-            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. With 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord.",
+            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. Since 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord.",
             shot: "mumble-plugins-list-dark",
             alt: "Mumble plugins list with warning and switches",
             since: "0.11.0",
@@ -2712,8 +2712,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "languages",
-            title: "27 languages, switched without restarting",
-            body: "All 24 official EU languages from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese too. A new language applies right away, the tray menu included, and each one is listed under its own name. Italian and Chinese were done or reviewed by native speakers, and we translate the rest ourselves. Corrections are welcome as an issue. Full keyboard and screen reader use is part of it. 0.12.0 adds ten more, among them Japanese, Korean, Turkish and Ukrainian, for 37 in all.",
+            title: "37 languages, switched without restarting",
+            body: "All 24 official EU languages from Bulgarian to Swedish, and since 0.10.0 Simplified Chinese too. A new language applies right away, the tray menu included, and each one is listed under its own name. Italian and Chinese were done or reviewed by native speakers, and we translate the rest ourselves. Corrections are welcome as an issue. Full keyboard and screen reader use is part of it. Since 0.12.0 there are ten more, namely Bosnian, Icelandic, Japanese, Korean, Norwegian Bokmål, Serbian, Turkish, Ukrainian and Traditional Chinese for Taiwan and Hong Kong.",
             shot: "settings-07-language-dark",
             alt: "Settings, interface language section",
           },
