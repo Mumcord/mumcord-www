@@ -15,6 +15,7 @@ import type { ThemesPage } from "../lib/themes";
 import type { MumbotText } from "../lib/mumbot";
 import type { ToolPage, ToolsPage } from "../lib/tools";
 import type { MobilePage } from "../lib/mobile";
+import type { SharePage } from "../lib/share";
 
 export interface FeaturesText extends Omit<FeaturesPage, "groups"> {
   groups: {
@@ -79,10 +80,15 @@ export interface LocaleBundle {
   home?: HomeTextBundle;
   /** The phone app's page (src/lib/mobile.ts); missing until it is translated, English fills in. */
   mobile?: MobileText;
+  /** The "share Mumcord" page (src/lib/share.ts); missing until it is translated, English fills in. */
+  share?: ShareText;
 }
 
 /** Lists (facts, plan, later, idSteps) in the English order and length. */
 export type MobileText = Partial<MobilePage>;
+
+/** Lists (stickers, texts, images) in the English order and length. */
+export type ShareText = Partial<SharePage>;
 
 export interface ToolsText extends Partial<Omit<ToolsPage, "pages">> {
   pages?: { mumpeer?: Partial<ToolPage>; mumquiz?: Partial<ToolPage> };

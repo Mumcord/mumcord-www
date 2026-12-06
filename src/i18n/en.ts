@@ -43,6 +43,7 @@ export const en: Dict = {
     bug: { title: "Report a bug", desc: "Ideally with a diagnostic file" },
     issues: { title: "All issues", desc: "What's open right now" },
     languages: { title: "Languages", desc: "Where Mumcord speaks your language" },
+    share: { title: "Share Mumcord", desc: "Links, texts and images for your friends" },
     botAbout: { title: "Mumbot", desc: "Bots for any Mumble server" },
     botDownload: { title: "Download", desc: "Linux, Windows, macOS and Docker" },
     botRoadmap: { title: "Roadmap", desc: "What's done and what's next" },
