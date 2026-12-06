@@ -6,7 +6,7 @@ import { EXTRA_LANGS, LANGS, LANG_INFO, langTag, type Lang } from "./langs";
 export { LANGS, EXTRA_LANGS, LANG_INFO, langTag };
 export type { Lang };
 export type { ExtraLang } from "./langs";
-export type PageId = "home" | "features" | "games" | "themes" | "roadmap" | "changelog" | "download" | "server" | "mumbot" | "plugins" | "mumpeer" | "mumquiz" | "mobile" | "hwcodec" | "protocol" | "bgmatte" | "languages" | "compare" | "imprint" | "privacy" | "appPrivacy";
+export type PageId = "home" | "features" | "games" | "themes" | "roadmap" | "changelog" | "download" | "server" | "mumbot" | "plugins" | "mumpeer" | "mumquiz" | "mobile" | "hwcodec" | "protocol" | "bgmatte" | "languages" | "compare" | "imprint" | "privacy";
 
 /** Builds a per-language record: German and English as given, the others from their translation file. */
 export function localized<T>(base: { de: T; en: T }, extra: (lang: (typeof EXTRA_LANGS)[number]) => T): Record<Lang, T> {
@@ -54,15 +54,11 @@ const base: Record<PageId, { de: string; en: string }> = {
   protocol: { de: "/mumble-client-protocol", en: "/en/mumble-client-protocol" },
   imprint: { de: "/impressum", en: "/en/legal-notice" },
   privacy: { de: "/datenschutz", en: "/en/privacy" },
-  // The mobile app's privacy policy, linked from the app stores: one English page at /privacy.
-  appPrivacy: { de: "/privacy", en: "/privacy" },
 };
 
 /** Pages only in German and English; the other languages link to the English ones. Legal pages stay
  * binding in those two, and the library docs are for developers, who read English. */
 const legal = new Set<PageId>(["imprint", "privacy", "hwcodec", "protocol", "bgmatte", "languages"]);
-/** Pages only in English: every language links to the one page. */
-const englishOnly = new Set<PageId>(["appPrivacy"]);
 
 export const routes = Object.fromEntries(
   (Object.keys(base) as PageId[]).map((page) => [
@@ -72,4 +68,4 @@ export const routes = Object.fromEntries(
 ) as Record<PageId, Record<Lang, string>>;
 
 /** The languages a page really exists in (legal pages and library docs only in German and English). */
-export const pageLangs = (page: PageId): readonly Lang[] => (englishOnly.has(page) ? (["en"] as const) : legal.has(page) ? (["de", "en"] as const) : LANGS);
+export const pageLangs = (page: PageId): readonly Lang[] => (legal.has(page) ? (["de", "en"] as const) : LANGS);
