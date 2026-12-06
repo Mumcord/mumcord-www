@@ -38,6 +38,7 @@ export const GET: APIRoute = async ({ site }) => {
         ? `the phone app, version ${phone.version}: Android as a signed APK from GitHub releases, iOS through TestFlight, app stores later`
         : "the phone app, available soon and not released yet: what it does, with screenshots, and how it will be distributed (signed APK on GitHub releases, TestFlight, app stores later)",
     ),
+    link("Share Mumcord", "share", "share links, ready-made texts and seven share images for social media, plus the app icon"),
     "",
     "## Server side (optional)",
     "",

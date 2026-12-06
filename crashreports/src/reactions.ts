@@ -11,7 +11,7 @@ import { AnonymousRateLimiter } from './ratelimit.ts';
 /** The site's pages (`PageId` in src/i18n/index.ts of the website). */
 export const REACTION_PAGES = [
   'home', 'features', 'games', 'themes', 'roadmap', 'changelog', 'download', 'server', 'mumbot', 'plugins',
-  'mumpeer', 'mumquiz', 'mobile', 'hwcodec', 'protocol', 'bgmatte', 'languages', 'compare', 'imprint', 'privacy',
+  'mumpeer', 'mumquiz', 'mobile', 'share', 'hwcodec', 'protocol', 'bgmatte', 'languages', 'compare', 'imprint', 'privacy',
 ] as const;
 
 /**

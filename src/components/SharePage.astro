@@ -1,0 +1,202 @@
+---
+// The "share Mumcord" page: share buttons that are plain links (nothing is loaded from the
+// networks), texts to copy and the share images with their downloads. Texts in src/lib/share.ts,
+// the behaviour (native share sheet, Mastodon server) in src/scripts/share.ts.
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Arrow from "./Arrow.astro";
+import CopyButton from "./CopyButton.astro";
+import { routes, type Lang } from "../i18n";
+import { sharePage, shareDownload, shareHref, SHARE_FAN, SHARE_ICON, SHARE_IMAGES, SHARE_TARGETS } from "../lib/share";
+import icon from "../assets/mumcord-icon.png";
+import "../styles/pages/share.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = sharePage[lang];
+// What gets shared: the home page in the visitor's language, without any parameters.
+const url = new URL(routes.home[lang], Astro.site).href;
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const headline = esc(t.headline).replace(/&lt;(\/?)em&gt;/g, "<$1em>");
+const mailto = `mailto:?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(`${t.message}\n\n${url}`)}`;
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/share/*.png", { eager: true });
+const img = (file: string) => files[`../assets/share/${file}.png`].default;
+const alt = (i: number) => t.imageAlt.replace("{name}", t.images[i].title);
+const stickerTones = ["", "sticker-mint", "sticker-lilac"];
+// Reactions like on the other pages; the numbers are real (src/scripts/play.ts).
+const reactions = [
+  { id: "heart", emoji: "💜" },
+  { id: "rocket", emoji: "🚀" },
+  { id: "party", emoji: "🎉" },
+];
+const sparks = [
+  "left:2.5%;top:10%;--w:24px",
+  "left:42%;top:6%;--w:16px;--c:#7ff2c9;--t:5.2s",
+  "left:45%;bottom:10%;--w:26px;--c:var(--pink);--t:6s",
+  "right:2.5%;bottom:9%;--w:20px;--c:var(--lilac);--t:4.6s",
+  "right:28%;top:2%;--w:14px;--t:5.6s",
+];
+---
+
+<article class="shr">
+  <header class="shr-hero">
+    {sparks.map((s, i) => <span class:list={["spark", { "shr-spark-wide": i !== 4 }]} style={s} aria-hidden="true" />)}
+    <div class="shr-wrap shr-hero-grid">
+      <div class="shr-hero-text">
+        <p class="label">{t.label}</p>
+        <h1 set:html={headline} />
+        <p class="shr-lead">{t.lead}</p>
+        <div class="shr-cta">
+          <a class="shr-btn shr-btn-peach" href="#buttons">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg>
+            {t.cta}
+          </a>
+          <a class="shr-btn shr-btn-ghost" href="#images">{t.imagesTitle}</a>
+        </div>
+        <div class="shr-react" data-react>
+          {
+            reactions.map((r) => (
+              <button type="button" class="shr-react-chip" aria-pressed="false" data-emoji={r.emoji} data-reaction={r.id}>
+                <span aria-hidden="true">{r.emoji}</span>
+                <span class="hp-react-n" />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="shr-stage tilt-on">
+        {
+          SHARE_FAN.map((n, i) => (
+            <div class={`shr-fan shr-fan-${i + 1}`}>
+              <Picture src={img(SHARE_IMAGES[n].file)} formats={["avif", "webp"]} widths={[320, 480, 720]} sizes="(min-width: 900px) 320px, 46vw" alt={alt(n)} loading="eager" />
+            </div>
+          ))
+        }
+        <ul class="shr-facts">
+          {t.stickers.map((s, i) => <li class:list={["sticker", stickerTones[i % 3]]}>{s}</li>)}
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <section class="shr-wrap shr-section" id="buttons" aria-labelledby="shr-buttons-h">
+    <div class="shr-head">
+      <h2 id="shr-buttons-h" class="squiggle">{t.buttonsTitle}</h2>
+      <p>{t.buttonsBody}</p>
+    </div>
+    <div class="shr-panel pop">
+      <ul class="shr-targets">
+        <li hidden data-share-native-item>
+          <button type="button" class="shr-target shr-target-native" data-share-native data-share-url={url} data-share-text={t.message} data-share-title="Mumcord">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"></path></svg>
+            {t.native}
+          </button>
+        </li>
+        {
+          SHARE_TARGETS.map((s) => (
+            <li>
+              <a class={`shr-target shr-target-${s.id}`} href={shareHref(s.href, url, t.message)} target="_blank" rel="noopener noreferrer">
+                {s.name}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="shr-target shr-target-mail" href={mailto}>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4.5 6h15A1.5 1.5 0 0 1 21 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-9A1.5 1.5 0 0 1 4.5 6Zm-1 1.5L12 13l8.5-5.5"></path></svg>
+            {t.mail}
+          </a>
+        </li>
+      </ul>
+      <div class="shr-link">
+        <code class="shr-url">{url}</code>
+        <CopyButton text={url} label={t.copyLink} copied={t.copied} failed={t.copyFailed} />
+      </div>
+      <form class="shr-masto" data-share-mastodon data-share-text={`${t.message} ${url}`} hidden>
+        <p>
+          {t.mastodonBody}
+        </p>
+        <div class="shr-masto-row">
+          <label class="sr-only" for="shr-masto-host">{t.mastodonLabel}</label>
+          <input id="shr-masto-host" name="host" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="mastodon.social" required />
+          <button type="submit" class="shr-target shr-target-mastodon">{t.mastodonGo}</button>
+        </div>
+      </form>
+      <p class="shr-note">{t.buttonsNote}</p>
+    </div>
+  </section>
+
+  <section class="shr-wrap shr-section" id="texts" aria-labelledby="shr-texts-h">
+    <div class="shr-head">
+      <h2 id="shr-texts-h" class="squiggle">{t.textsTitle}</h2>
+      <p>{t.textsBody}</p>
+    </div>
+    <ul class="shr-texts">
+      {
+        t.texts.map((x, i) => (
+          <li class="shr-text edge pop">
+            <h3>
+              <span class:list={["sticker", ["sticker-sun", "sticker-mint", "sticker-lilac"][i % 3]]}>{x.title}</span>
+            </h3>
+            <blockquote>
+              <p>{x.body}</p>
+              <p class="shr-text-url">{url}</p>
+            </blockquote>
+            <CopyButton text={`${x.body} ${url}`} label={t.copyText} copied={t.copied} failed={t.copyFailed} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="shr-wrap shr-section" id="images" aria-labelledby="shr-images-h">
+    <div class="shr-head">
+      <h2 id="shr-images-h" class="squiggle">{t.imagesTitle}</h2>
+      <p>{t.imagesBody}</p>
+    </div>
+    <ul class="shr-gallery">
+      {
+        SHARE_IMAGES.map((s, i) => (
+          <li class:list={["shr-card", `shr-card-${s.shape}`, { "shr-card-flat": s.width / s.height > 2.4 }, "tilt-on", "pop"]}>
+            <div class={`shr-well shr-t${s.tone} grain`}>
+              <div class:list={["shr-pic", "tilt", { "tilt-r": i % 2 === 1 }]} style={`--ar:${s.width / s.height}`}>
+                <Picture src={img(s.file)} formats={["avif", "webp"]} widths={[360, 640, 960, s.width].filter((w) => w <= s.width)} sizes={s.shape === "wide" ? "(min-width: 900px) 46vw, 88vw" : "(min-width: 900px) 24vw, 70vw"} alt={alt(i)} />
+              </div>
+            </div>
+            <div class="shr-card-body">
+              <h3>{t.images[i].title}</h3>
+              <p class="shr-size">
+                {s.width} × {s.height} px
+              </p>
+              <p>{t.images[i].body}</p>
+              <a class="shr-dl" href={shareDownload(s.file)} download>
+                <Arrow dir="down" />
+                {t.download}
+              </a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="shr-note">{t.imagesNote}</p>
+  </section>
+
+  <section class="shr-wrap shr-section shr-last" id="icon" aria-labelledby="shr-icon-h">
+    <div class="shr-icon tilt-on pop">
+      <div class="shr-icon-well grain">
+        <Picture src={icon} formats={["avif", "webp"]} widths={[160, 320]} sizes="160px" alt={t.iconAlt} class="tilt" />
+      </div>
+      <div class="shr-icon-text">
+        <h2 id="shr-icon-h">{t.iconTitle}</h2>
+        <p>{t.iconBody}</p>
+        <a class="shr-dl" href={SHARE_ICON} download>
+          <Arrow dir="down" />
+          {t.download}
+        </a>
+      </div>
+    </div>
+  </section>
+</article>

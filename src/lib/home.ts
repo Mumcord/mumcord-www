@@ -38,6 +38,8 @@ export interface HomeText {
   admins: { title: string; body: string; tools: [string, string, string] };
   open: [HomeCard, HomeCard, HomeCard, HomeCard];
   final: { title: string; body: string; source: string };
+  /** The block that points to the share page. */
+  tell: { title: string; body: string; cta: string };
 }
 
 const source: Record<"de" | "en", HomeText> = {
@@ -147,6 +149,7 @@ const source: Record<"de" | "en", HomeText> = {
       { title: "Website ohne Cookies", body: "Diese Seite setzt keine Cookies und lädt nichts von Dritten nach." },
     ],
     final: { title: "Heute Abend auf Mumcord?", body: "Lad dir Mumcord, trag deinen Mumble-Server ein und leg los.", source: "Quellcode" },
+    tell: { title: "Sag's deinen Leuten", body: "Mumcord hat kein Werbebudget. Wenn's dir gefällt, erzähl es weiter. Links, Texte und Bilder dafür liegen schon bereit.", cta: "Mumcord teilen" },
   },
   en: {
     hero: {
@@ -254,6 +257,7 @@ const source: Record<"de" | "en", HomeText> = {
       { title: "No cookies here", body: "This website sets no cookies and loads nothing from third parties." },
     ],
     final: { title: "Tonight on Mumcord?", body: "Grab Mumcord, add your Mumble server and start talking.", source: "Source code" },
+    tell: { title: "Tell your friends", body: "Mumcord has no ad budget. If you like it, pass it on. The links, texts and images for that are ready.", cta: "Share Mumcord" },
   },
 };
 

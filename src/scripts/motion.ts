@@ -7,6 +7,7 @@ import "./aaron";
 import "./fit-headings";
 import "./play";
 import "./langmap";
+import "./share";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");

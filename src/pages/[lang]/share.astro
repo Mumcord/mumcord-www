@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import SharePage from "../../components/SharePage.astro";
+import { EXTRA_LANGS, type ExtraLang } from "../../i18n";
+import { sharePage } from "../../lib/share";
+import { pageJsonLd } from "../../lib/jsonld";
+
+export const getStaticPaths = () => EXTRA_LANGS.map((lang) => ({ params: { lang } }));
+
+const lang = Astro.params.lang as ExtraLang;
+const t = sharePage[lang];
+---
+
+<Base lang={lang} page="share" title={`${t.title} — ${t.label}`} description={t.description} jsonLd={pageJsonLd(lang, Astro.site!, "share", t.title)}>
+  <SharePage lang={lang} />
+</Base>

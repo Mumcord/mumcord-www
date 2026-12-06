@@ -10,6 +10,7 @@ import Phone from "./Phone.astro";
 import { dicts, routes, LANG_INFO, LANGS, type Lang } from "../i18n";
 import { homeText } from "../lib/home";
 import { mobilePage, mobileTeaser } from "../lib/mobile";
+import { sharePage, SHARE_FAN, SHARE_IMAGES } from "../lib/share";
 import { Image } from "astro:assets";
 import { REPO_URL, getLatestRelease } from "../lib/release";
 import { getContributors } from "../lib/contributors";
@@ -27,6 +28,13 @@ const people = await getContributors();
 const tc = t.contributors;
 const nf = new Intl.NumberFormat(LANG_INFO[lang].intl);
 const crewSize = 120;
+
+// Three share images as crooked cards in the block that points to the share page.
+const shareFiles = import.meta.glob<{ default: ImageMetadata }>("../assets/share/*.png", { eager: true });
+const shareCards = SHARE_FAN.map((n) => ({
+  src: shareFiles[`../assets/share/${SHARE_IMAGES[n].file}.png`].default,
+  alt: sharePage[lang].imageAlt.replace("{name}", sharePage[lang].images[n].title),
+}));
 
 const shots = import.meta.glob<{ default: ImageMetadata }>("../assets/shots/*.png", { eager: true });
 const shot = (name: string) => shots[`../assets/shots/${name}.png`].default;
@@ -301,6 +309,25 @@ const tools = [
       </section>
     )
   }
+
+  <section class="hp-wrap hp-tell-wrap" aria-labelledby="hp-tell">
+    <div class="hp-tell tilt-on">
+      <span class="spark hp-tell-spark" style="left:46%;top:14%;--w:18px;--c:#7ff2c9;--t:5s" aria-hidden="true"></span>
+      <span class="spark" style="right:3%;bottom:12%;--w:22px;--t:6s" aria-hidden="true"></span>
+      <div class="hp-tell-text">
+        <h2 id="hp-tell">{h.tell.title}</h2>
+        <p>{h.tell.body}</p>
+        <a class="hp-btn hp-btn-peach" href={routes.share[lang]}>{h.tell.cta} →</a>
+      </div>
+      <div class="hp-tell-cards">
+        {shareCards.map((c, i) => (
+          <span class={`hp-tell-card hp-tell-card-${i + 1}`}>
+            <Picture src={c.src} formats={["avif", "webp"]} widths={[240, 400, 640]} sizes="(min-width: 900px) 280px, 44vw" alt={c.alt} loading="lazy" />
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <section class="hp-wrap hp-open-wrap" aria-label={h.open[0].title}>
     <div class="hp-open">
@@ -1015,6 +1042,80 @@ const tools = [
     }
   }
 
+  /* tell your friends: one line, a button, three share images as crooked cards */
+  .hp-tell-wrap {
+    padding-bottom: clamp(48px, 6vw, 96px);
+  }
+  .hp-tell {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px clamp(24px, 4vw, 64px);
+    align-items: center;
+    border-radius: 28px;
+    padding: clamp(28px, 4vw, 56px) clamp(28px, 5vw, 72px);
+    background:
+      radial-gradient(560px 420px at 78% 50%, rgb(255 111 174 / 0.3), transparent 70%),
+      radial-gradient(520px 420px at 0% 120%, rgb(124 92 255 / 0.35), transparent 70%),
+      var(--bg-2);
+  }
+  .hp-tell-text {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+  }
+  .hp-tell-text h2 {
+    font-size: clamp(2rem, 3.6vw, 3.4rem);
+  }
+  .hp-tell-text p {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 34em;
+  }
+  .hp-tell-cards {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 0;
+  }
+  .hp-tell-card {
+    flex: none;
+    border: 3px solid #120d33;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #120d33;
+    box-shadow: 7px 9px 0 rgb(11 8 38 / 0.85);
+    transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .hp-tell-card :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .hp-tell-card-1 { width: 29%; transform: rotate(-7deg) translateY(6%); margin-right: -5%; }
+  .hp-tell-card-2 { width: 50%; position: relative; z-index: 1; transform: rotate(2deg) translateY(-8%); }
+  .hp-tell-card-3 { width: 20%; position: relative; z-index: 2; transform: rotate(6deg) translateY(4%); margin-left: -6%; }
+  .hp-tell:hover .hp-tell-card-1 { transform: rotate(-3deg) translateY(6%); }
+  .hp-tell:hover .hp-tell-card-2 { transform: rotate(0deg) translateY(-8%) scale(1.03); }
+  .hp-tell:hover .hp-tell-card-3 { transform: rotate(3deg) translateY(4%); }
+  @media (max-width: 860px) {
+    .hp-tell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hp-tell-spark {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-tell-card {
+      transition: none;
+    }
+  }
   /* ── Play: stickers, sparkles, buttons with an edge, things that move when you touch them ── */
   .hp-hero h1 {
     font-size: clamp(40px, 5.6vw, 84px);
