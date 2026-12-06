@@ -6,9 +6,8 @@ interface Asset { name: string; url: string; size: number; platform: string; kin
 interface Release { version: string; name: string; url: string; publishedAt: string; prerelease: boolean; assets: Asset[] }
 interface Entry { generated: boolean; summary?: string; groups?: { title: string; items: string[] }[]; known?: string[]; notes?: string }
 
-export {};
+import { SITE_API as API } from "./site-api";
 
-const API = "/api/site";
 const newer = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true }) > 0;
 const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(0)} MB`;
 
