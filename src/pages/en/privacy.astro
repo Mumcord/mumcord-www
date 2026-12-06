@@ -4,10 +4,13 @@ import Address from "../../components/Address.astro";
 import "../../styles/pages/legal.css";
 ---
 
-<Legal lang="en" page="privacy" title="Privacy policy" description="Privacy policy for mumcord.app: no cookies, no tracking, no third-party content." updated="Last updated: December 2026">
+<Legal lang="en" page="privacy" title="Privacy policy" description="Privacy policy for mumcord.app and the Mumcord Mobile app: no cookies, no tracking, no third-party content." updated="Last updated: 6 December 2026">
   <h2>In short</h2>
   <p>
     This website sets no cookies, uses no analytics or tracking tools and loads no third-party content. Fonts, images and scripts are served from our own server. You only leave this site when you click a link to GitHub.
+  </p>
+  <p>
+    The app Mumcord Mobile for Android and iOS has <a href="#mobile">its own section</a> below.
   </p>
 
   <h2>Controller</h2>
@@ -44,15 +47,15 @@ import "../../styles/pages/legal.css";
 
   <h2>The Mumcord app</h2>
   <p>
-    This policy covers the website and the crash.mumcord.app service. The Mumcord desktop app sends no telemetry and nothing in the background. It only connects to the Mumble servers you add yourself; the respective server operator is responsible for processing there. It sends crash reports only when you choose to.
+    This policy covers the website, the crash.mumcord.app service and Mumcord Mobile. The Mumcord desktop app sends no telemetry and nothing in the background. It only connects to the Mumble servers you add yourself; the respective server operator is responsible for processing there. It sends crash reports only when you choose to.
   </p>
   <p>
-    The mobile app has its own <a href="/privacy">privacy policy</a>.
+    For Mumcord Mobile (Android and iOS), see <a href="#mobile">its own section</a>.
   </p>
 
   <h2>Crash reports (crash.mumcord.app)</h2>
   <p>
-    When the app crashes (from version 0.7.1), it saves a crash report as a text file on your device; the last ten are kept. In Settings → Advanced &amp; Developer → Crash reports you can view, copy, export and delete them. A report is only sent when you send it yourself with “Upload”. Before that, the app shows its full content.
+    When the desktop app crashes (from version 0.7.1), it saves a crash report as a text file on your device; the last ten are kept. In Settings → Advanced &amp; Developer → Crash reports you can view, copy, export and delete them. A report is only sent when you send it yourself with “Upload”. Before that, the app shows its full content.
   </p>
   <p>
     A report contains the Mumcord version, the time, kind and cause of the crash, the affected code locations (backtrace), which features were in use (such as the camera or screen sharing), the last log lines, system details (operating system, kernel, desktop, processor, graphics card, memory, screen resolutions) and, if you like, your comment. It contains no chat messages, names, passwords or audio and no identifier of you or your installation. Taken together, the system details can still make a computer recognisable.
@@ -70,9 +73,85 @@ import "../../styles/pages/legal.css";
     The legal basis is your consent, which you give by sending the report (Art. 6(1)(a) GDPR). You can withdraw it at any time for the future by not sending further reports. crash.mumcord.app sets a technically necessary cookie only for the administrator’s sign-in; anyone who just sends reports gets none.
   </p>
 
+  <h2 id="mobile">Mumcord Mobile (Android and iOS)</h2>
+  <p>
+    Mumcord Mobile is a voice chat app for Mumble servers, for Android phones and for iPhone and iPad. It is open source under the AGPL-3.0; its code is on <a href="https://github.com/Mumcord/mumcord-mobile" rel="noopener">github.com/Mumcord/mumcord-mobile</a>. The controller is the one named above. Questions about privacy in the app: <a href="mailto:info@fuewa.systems">info@fuewa.systems</a>. The sections above on crash reports, GitHub and your rights apply to the app too; this section adds what is specific to it.
+  </p>
+  <ul>
+    <li>There is no Mumcord account. The app shows no ads and has no tracking and no analytics. That is why the iOS app never asks for permission to track you (App Tracking Transparency).</li>
+    <li>The app talks to the Mumble servers you choose. Whoever runs a server decides what it stores.</li>
+    <li>All network traffic is encrypted (TLS).</li>
+  </ul>
+
+  <h3>Getting the app</h3>
+  <p>
+    On Android you get the app from Google Play or as an APK from GitHub. On iPhone and iPad you get it through Apple’s TestFlight, later through the App Store. For the download, the privacy policy of Google, GitHub or Apple applies. If you test through TestFlight, feedback and screenshots you send there reach us through Apple. Apple passes on its own crash data only if you allowed sharing with app developers in your device’s settings.
+  </p>
+
+  <h3>Your identity stays on your device</h3>
+  <p>
+    On first start the app creates your identity on the device: a client certificate and a display name. It is not registered with Mumcord. On Android, identities and other secrets are encrypted with a key kept in the phone’s secure hardware and left out of backups. On iOS they are kept in the iOS Keychain, which the device protects with its secure hardware (Secure Enclave). They stay on that device: they are never synced to iCloud and are not restored onto another device from a backup.
+  </p>
+
+  <h3>Mumble servers you connect to</h3>
+  <p>When you connect to a Mumble server, the app sends that server what you use there:</p>
+  <ul>
+    <li>your display name and the fingerprint of your certificate,</li>
+    <li>your voice while you talk (relayed live),</li>
+    <li>channel messages and private messages, and images and GIFs you send in chat,</li>
+    <li>your profile comment and profile picture,</li>
+    <li>your camera picture, only after you tap “Start sharing” (relayed live).</li>
+  </ul>
+  <p>
+    These servers are run by other people, not by Mumcord. The operator of a server is responsible for what it stores. Standard Mumble servers can log user names and IP addresses. Their privacy rules apply to everything you send there.
+  </p>
+
+  <h3>Mumcord’s own server (server.mumcord.app)</h3>
+  <p>
+    Mumcord runs one Mumble server itself, server.mumcord.app, for app review and demos. For this server Mumcord is the operator. It is a standard Mumble server (murmur). It stores a connection log with your user name and IP address, and registered names, certificate hashes and bans if administrators set them. Logs are kept for 14 days and then deleted. We need them to run the server and keep it safe, for example against abuse. The legal basis is Art. 6 (1) (f) GDPR.
+  </p>
+
+  <h3>Direct connections to other people</h3>
+  <p>
+    Streams and cameras can go directly between two devices. A direct connection shows your IP address to the other person. The app asks you before it makes one.
+  </p>
+
+  <h3>Public server list</h3>
+  <p>
+    Only when you open the public server browser does the app load the public list of Mumble servers and ping the servers on it. Those servers see your IP address.
+  </p>
+
+  <h3>Updates</h3>
+  <p>
+    On Android, the app asks the GitHub API (api.github.com) for the latest release at most once a day. GitHub sees your IP address; see “Downloads and links to GitHub” above. You can switch this off in Settings. The iOS app makes no update check of its own: TestFlight and the App Store handle updates.
+  </p>
+
+  <h3>Crash reports</h3>
+  <p>
+    On Android, crash reports are opt-in. After a crash the app saves a report on the phone and shows exactly what would be sent. It is sent only if you tap “Send report”. You can delete reports that are still on the phone in the app.
+  </p>
+  <p>
+    A report contains the app version, the time, what went wrong (exception types and code lines, without the exception messages), how long the app had been running, which features were in use, the last log lines, the phone’s system details (such as the Android version, processor and memory), and your comment if you add one. It contains no names, addresses, chat content or audio, and no identifier of you or your phone. Taken together, the system details can still make a phone recognisable.
+  </p>
+  <p>
+    The report is sent over HTTPS to crash.mumcord.app and handled there exactly as described in “Crash reports (crash.mumcord.app)” above: deleted after 90 days, a first assessment through the Claude API of Anthropic PBC (USA), and a public GitHub issue if a crash turns into a bug report. The legal basis is your consent. Because reports carry no identifier, we cannot find a single report on request. The iOS app does not send crash reports.
+  </p>
+
+  <h3>Permissions</h3>
+  <ul>
+    <li><strong>Microphone:</strong> for your voice.</li>
+    <li><strong>Camera:</strong> for camera sharing and for scanning QR codes; on iOS also for photos you take to send in a chat.</li>
+    <li><strong>Notifications:</strong> to show notifications from the app, for example for private messages.</li>
+    <li><strong>Local network:</strong> to reach Mumble servers in your home or office network.</li>
+    <li><strong>Photos:</strong> the app cannot read your photo library. When you pick a picture (profile picture or chat image) in the system’s picker, it gets only that picture.</li>
+  </ul>
+  <p>
+    The app does not ask for your location or your contacts. Voice keeps running when the screen is locked or the app is in the background: on Android as an ongoing call, on iOS through background audio and the system’s call support. Mumcord calls do not appear in the recent calls of the iPhone’s Phone app.
+  </p>
+
   <h2>Your rights</h2>
   <p>
-    You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing (Art. 21). Please contact the address above.
+    You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing (Art. 21). Please contact the address above. For Mumcord Mobile you can also write to <a href="mailto:info@fuewa.systems">info@fuewa.systems</a>.
   </p>
   <p>
     You also have the right to lodge a complaint with a data protection supervisory authority. The competent authority is: Die Landesbeauftragte für Datenschutz und Informationsfreiheit der Freien Hansestadt Bremen, Arndtstraße 1, 27570 Bremerhaven, Germany.
