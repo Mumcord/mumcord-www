@@ -679,9 +679,9 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-4.2",
         tag: "Epic 4.2",
         title: "Alles, was Mumble kann",
-        status: "now",
-        version: "0.12.0",
-        summary: "Hier holt Mumcord nach, was der offizielle Client schon lange kann. Mit 0.10.0 ging's los, mit dauerhaftem Senden, Zugangstokens je Server, einem Sprung zurück in den vorherigen Kanal und der Option, lokale Stummschaltungen beim Start zu vergessen. 0.11.0 bringt Zuhören in anderen Kanälen, Aufnahmen, Vorlesen, Mumble-Plugins von Dritten und eine Ansicht für Positional Audio. Außerdem kannst du eigene Nachrichten bearbeiten und löschen, und der Chatverlauf lädt schnell und ohne 7-Tage-Grenze. 0.12.0 macht andere Programme leiser, während jemand redet, gibt Mumble-Plugins deine Tastendrücke und bringt Emoji und Reaktionen in den Chat.",
+        status: "done",
+        version: "0.11.0",
+        summary: "Hier hat Mumcord nachgeholt, was der offizielle Client schon lange kann. Mit 0.10.0 ging's los, mit dauerhaftem Senden, Zugangstokens je Server, einem Sprung zurück in den vorherigen Kanal und der Option, lokale Stummschaltungen beim Start zu vergessen. 0.11.0 bringt Zuhören in anderen Kanälen, Aufnahmen, Vorlesen, Mumble-Plugins von Dritten und eine Ansicht für Positional Audio. Außerdem kannst du eigene Nachrichten bearbeiten und löschen, und der Chatverlauf lädt schnell und ohne 7-Tage-Grenze. 0.12.0 macht andere Programme leiser, während jemand redet, gibt Mumble-Plugins deine Tastendrücke und bringt Emoji und Reaktionen in den Chat.",
         groups: [
           {
             title: "Zuhören und Sprechen",
@@ -764,13 +764,13 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-5",
         tag: "Epic 5",
         title: "Mumcord fürs Handy",
-        status: "planned",
+        status: "now",
         summary: "Mumcord als App für Android und iOS, die wie am Desktop mit normalen Mumble-Servern klarkommt. Erst gibt's eine APK zum Runterladen und TestFlight, die App Stores kommen später.",
         groups: [
           {
             title: "Grundlage und Verteilung",
             items: [
-              "Android- und iOS-App auf Basis der Rust-Engine, die wir schon haben, gebaut in der CI",
+              "Android- und iOS-App auf Basis der Rust-Engine, die wir schon haben, im eigenen Repo Mumcord/mumcord-mobile und gebaut in der CI",
               "Signierte APK in den GitHub-Releases und iOS über TestFlight, die App Stores noch nicht",
               "Wir schreiben klar dazu, welche Desktop-Funktionen in der ersten Version fehlen und warum",
             ],
@@ -1451,8 +1451,8 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-4.2",
         tag: "Epic 4.2",
         title: "Everything Mumble does",
-        status: "now",
-        version: "0.12.0",
+        status: "done",
+        version: "0.11.0",
         summary: "Catching up on the stuff the official client has done for years. 0.10.0 made the start with always transmit, access tokens per server, jumping back to the previous channel and forgetting local mutes on start. 0.11.0 adds listening to a channel, recording calls, having messages read aloud, third-party Mumble plugins and a positional audio viewer. On top of that you can edit and delete your own messages, and chat history loads fast without the 7-day limit. 0.12.0 turns other apps down while people talk, passes your key presses to Mumble plugins and brings emoji and reactions to the chat.",
         groups: [
           {
@@ -1536,13 +1536,13 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-5",
         tag: "Epic 5",
         title: "Mumcord on your phone",
-        status: "planned",
+        status: "now",
         summary: "Mumcord as an app for Android and iOS, working with standard Mumble servers just like on the desktop. It starts as an APK download and on TestFlight. The app stores come later.",
         groups: [
           {
             title: "Groundwork and getting it out",
             items: [
-              "An Android and iOS app built on the existing Rust engine, built in CI",
+              "An Android and iOS app on the existing Rust engine, in its own repo Mumcord/mumcord-mobile and built in CI",
               "A signed APK in the GitHub releases and iOS through TestFlight. No app stores yet",
               "A clear list of which desktop features the first version leaves out, and why",
             ],
