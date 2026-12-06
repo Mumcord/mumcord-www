@@ -12,6 +12,8 @@ export interface Config {
   rateLimitPerMinute: number;
   /** MCP requests per API token and minute. */
   mcpRateLimitPerMinute: number;
+  /** Origins whose pages may use the reaction counter (`/api/site/reactions`): the website, plus the dev server when set. */
+  siteOrigins: string[];
   githubRepo: string;
   githubToken: string;
   anthropicApiKey: string;
@@ -62,6 +64,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     trustProxy: env.TRUST_PROXY === '1',
     rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 10),
     mcpRateLimitPerMinute: Math.max(1, Number(env.MCP_RATE_LIMIT_PER_MINUTE ?? 60)),
+    siteOrigins: (env.SITE_ORIGINS ?? 'https://mumcord.app')
+      .split(',')
+      .map((o) => o.trim().replace(/\/+$/, ''))
+      .filter(Boolean),
     reportRetentionDays: Math.max(1, Number(env.REPORT_RETENTION_DAYS ?? 90)),
     githubRepo: env.GITHUB_REPO ?? 'Mumcord/mumcord',
     githubToken: secret(env.GITHUB_TOKEN),
