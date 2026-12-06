@@ -4,11 +4,18 @@
 import { localized } from "../i18n";
 import { bundles } from "../i18n/locales";
 import { REPO_URL } from "./release";
+import { handlesIn, linkHandles } from "./handles";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-/** A changelog line as HTML: escaped, with every "#123" linked to its GitHub issue. */
+/** The people the English changelog thanks; a translation links the same names (see handles.ts). */
+let thanked: Set<string> | undefined;
+const people = () => (thanked ??= new Set(handlesIn(JSON.stringify(source.en))));
+/** A changelog line as HTML: escaped, with every "#123" linked to its GitHub issue and every thanked "@name" to that person. */
 export const issueLinks = (text: string) =>
-  esc(text).replace(/(^|[\s(])#(\d{1,5})\b/g, (_, pre: string, n: string) => `${pre}<a href="${REPO_URL}/issues/${n}" rel="noopener">#${n}</a>`);
+  linkHandles(
+    esc(text).replace(/(^|[\s(])#(\d{1,5})\b/g, (_, pre: string, n: string) => `${pre}<a href="${REPO_URL}/issues/${n}" rel="noopener">#${n}</a>`),
+    people(),
+  );
 
 export interface ChangeGroup {
   title: string;
