@@ -1,32 +1,66 @@
 ---
+import { Picture } from "astro:assets";
 import type { Lang } from "../i18n";
+import heroShot from "../assets/shots/theme-picker-custom.png";
 import ThemeCard from "./ThemeCard.astro";
-import { themes, themesPage } from "../lib/themes";
-import { IDEA_URL } from "../lib/features";
+import { themes, themesPage, THEMES_SINCE } from "../lib/themes";
+import { IDEA_URL, featuresPage } from "../lib/features";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = themesPage[lang];
+// The picture shows your own themes next to the built-in ones in the settings. The features list has no
+// entry for this very screenshot, so its alt is the title of the entry about your own themes.
+const heroAlt = featuresPage[lang].groups.flatMap((g) => g.features).find((x) => x.shot === "theme-editor-dark")?.title ?? "";
+// Play: reactions to click, and sticker colours in turn.
+const reactions = [
+  { emoji: "🎨", count: 12 },
+  { emoji: "🌈", count: 7 },
+  { emoji: "🌙", count: 9 },
+];
+const stickerTones = ["sticker-mint", "sticker-lilac", "sticker-sun", ""];
+const stickerTurns = [3, -3, 2, -2];
 ---
 
 <article class="themes-page">
-  <header class="wrap th-head">
-    <p class="label" data-reveal>{t.label}</p>
-    <h1 class="th-title" data-reveal>{t.headline}</h1>
-    <p class="body" data-reveal>{t.intro}</p>
-    <p class="th-since" data-reveal><span class="pill">{t.since}</span></p>
-    <nav class="fp-toc th-toc" aria-label={t.title} data-reveal>
-      <a href="#built-in">{t.presetsTitle}</a>
-      {t.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
-    </nav>
+  <header class="tx-hero">
+    {[1, 2, 3, 4].map((n) => <span class={`spark tx-spark tx-spark-${n}`} aria-hidden="true" />)}
+    <div class="tx-wrap tx-hero-grid">
+      <div>
+        <p class="label sticker" data-reveal>{t.label}</p>
+        <h1 class="squiggle" data-reveal>{t.headline}</h1>
+        <p class="tx-lead" data-reveal>{t.intro}</p>
+        <p class="tx-since" data-reveal><span class="pill sticker sticker-mint">{t.since}</span></p>
+        <nav class="tx-toc" aria-label={t.title} data-reveal>
+          <a href="#built-in">{t.presetsTitle}</a>
+          {t.groups.map((g) => <a href={`#${g.id}`}>{g.title}</a>)}
+        </nav>
+      </div>
+      <div class="tx-stage tilt-on" data-reveal>
+        <span class="spark tx-spark tx-spark-5" aria-hidden="true"></span>
+        <span class="spark tx-spark tx-spark-6" aria-hidden="true"></span>
+        <div class="tx-monitor tilt">
+          <Picture src={heroShot} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 640px, 92vw" alt={heroAlt} loading="eager" />
+        </div>
+        <span class="burst tx-burst">{THEMES_SINCE}</span>
+        <div class="tx-react" data-react>
+          {reactions.map((r) => (
+            <button type="button" class="tx-react-chip" aria-pressed="false" data-emoji={r.emoji}>
+              <span aria-hidden="true">{r.emoji}</span>
+              <span class="hp-react-n" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   </header>
 
-  <section class="wrap th-group" id="built-in" aria-labelledby="th-g-built-in">
-    <div class="th-group-head">
-      <h2 id="th-g-built-in" class="h2" data-reveal>{t.presetsTitle}</h2>
-      <p class="body" data-reveal>{t.presetsIntro}</p>
+  <section class="tx-wrap tx-group" id="built-in" aria-labelledby="th-g-built-in">
+    <div class="tx-head">
+      <h2 id="th-g-built-in" class="squiggle" data-reveal>{t.presetsTitle}</h2>
+      <p data-reveal>{t.presetsIntro}</p>
     </div>
     <ul class="th-grid">
       {themes.map((th) => <ThemeCard th={th} t={t} />)}
@@ -34,14 +68,14 @@ const t = themesPage[lang];
   </section>
 
   {
-    t.groups.map((g) => (
-      <section class="wrap th-group" id={g.id} aria-labelledby={`th-g-${g.id}`}>
-        <div class="th-group-head">
-          <h2 id={`th-g-${g.id}`} class="h2" data-reveal>
+    t.groups.map((g, i) => (
+      <section class="tx-wrap tx-group" id={g.id} aria-labelledby={`th-g-${g.id}`}>
+        <div class="tx-head">
+          <h2 id={`th-g-${g.id}`} class="squiggle" data-reveal>
             {g.title}
-            <span class="th-group-count">{g.themes.length}</span>
+            <span class:list={["tx-count sticker", stickerTones[i % 4]]} style={`--r:${stickerTurns[i % 4]}deg`}>{g.themes.length}</span>
           </h2>
-          <p class="body" data-reveal>{g.intro}</p>
+          <p data-reveal>{g.intro}</p>
         </div>
         <ul class="th-grid">
           {g.themes.map((th) => <ThemeCard th={th} t={t} />)}
@@ -50,26 +84,313 @@ const t = themesPage[lang];
     ))
   }
 
-  <section class="wrap th-how" aria-labelledby="th-how-h">
-    <h2 id="th-how-h" class="h2" data-reveal>{t.howTitle}</h2>
-    <ol class="th-steps">
-      {
-        t.steps.map((s, i) => (
-          <li data-reveal>
-            <span class="th-step-num" aria-hidden="true">{i + 1}</span>
-            <h3>{s.title}</h3>
-            <p>{s.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+  <section class="tx-how" aria-labelledby="th-how-h">
+    <div class="tx-wrap">
+      <h2 id="th-how-h" class="squiggle" data-reveal>{t.howTitle}</h2>
+      <ol class="tx-steps">
+        {
+          t.steps.map((s, i) => (
+            <li data-reveal>
+              <span class:list={["tx-step-num sticker", ["", "sticker-mint", "sticker-lilac"][i % 3]]} style={`--r:${[-4, 3, -2][i % 3]}deg`} aria-hidden="true">{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </section>
 
-  <section class="wrap fp-ask" aria-labelledby="th-share-h" data-reveal>
-    <h2 id="th-share-h">{t.shareTitle}</h2>
-    <p>{t.shareBody}</p>
-    <p class="fp-actions"><a class="btn btn-small" href={IDEA_URL} rel="noopener">{t.share}</a></p>
-  </section>
+  <div class="tx-wrap">
+    <section class="fp-ask pop" aria-labelledby="th-share-h">
+      <h2 id="th-share-h" class="squiggle">{t.shareTitle}</h2>
+      <p>{t.shareBody}</p>
+      <p class="fp-actions"><a class="btn btn-small" href={IDEA_URL} rel="noopener">{t.share}</a></p>
+    </section>
+  </div>
   <p class="th-toast" role="status" aria-live="polite" data-toast></p>
 </article>
 
+<style>
+  .tx-wrap {
+    max-width: 1488px;
+    margin: 0 auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .themes-page h1,
+  .themes-page h2 {
+    margin: 0;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .themes-page h2 {
+    font-size: clamp(24px, 4vw + 8px, 56px);
+  }
+  /* hero */
+  .tx-hero {
+    position: relative;
+    overflow: clip;
+    padding: clamp(40px, 6vw, 88px) 0 clamp(40px, 5vw, 72px);
+    background:
+      linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+      radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
+      radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
+  }
+  .tx-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .tx-lead {
+    margin: 22px 0 0;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+    max-width: 34em;
+  }
+  .tx-since {
+    margin: 18px 0 0;
+  }
+  .tx-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .tx-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    background: var(--bg-3);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    rotate: -1.5deg;
+    box-shadow: 3px 3px 0 #0b0826;
+    transition: transform 0.15s, rotate 0.15s;
+  }
+  .tx-toc a:nth-child(even) {
+    rotate: 1.2deg;
+  }
+  .tx-toc a:first-child {
+    background: var(--peach);
+    color: #2a1406;
+    box-shadow: 3px 3px 0 var(--pink);
+  }
+  .tx-toc a:hover {
+    transform: translateY(-2px);
+    rotate: 0deg;
+  }
+  .tx-monitor {
+    border: 12px solid #0b0826;
+    border-bottom-width: 26px;
+    border-radius: 20px;
+    background: #0b0826;
+    box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.06);
+  }
+  .tx-monitor :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  /* gallery groups: the gallery is the picture of the page */
+  .tx-group {
+    padding-block: clamp(48px, 6vw, 96px);
+    scroll-margin-top: 80px;
+  }
+  .tx-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 20px 56px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .tx-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.0625rem;
+  }
+  .tx-count {
+    vertical-align: middle;
+    margin-left: 12px;
+    padding: 4px 11px;
+    font: 800 0.9rem/1.2 var(--font-body);
+    letter-spacing: 0;
+  }
+  .tx-group :global(.th-grid) {
+    margin-top: 0;
+    gap: clamp(20px, 2.4vw, 32px);
+  }
+  /* every card stands on an edge in its own accent colour */
+  .tx-group :global(.th-card) {
+    border-radius: 28px;
+    box-shadow: 0 8px 0 color-mix(in srgb, var(--t-accent) 55%, #0b0826), 0 40px 90px -50px rgb(0 0 0 / 0.5);
+  }
+  /* how it works: the cream band */
+  .tx-how {
+    --squiggle: #7a3cff;
+    margin-top: clamp(32px, 5vw, 64px);
+    background: var(--text);
+    color: var(--bg);
+    padding-block: clamp(64px, 8vw, 120px);
+  }
+  .tx-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px clamp(24px, 3vw, 48px);
+    margin: clamp(32px, 4vw, 56px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tx-steps li {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+    border-top: 3px solid var(--bg);
+    padding-top: 20px;
+  }
+  .tx-step-num {
+    justify-self: start;
+    margin-bottom: 6px;
+    padding: 0.08em 0.36em 0.12em;
+    border-radius: 16px;
+    box-shadow: 5px 5px 0 #120d33;
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: clamp(36px, 3.6vw, 52px);
+    line-height: 1;
+  }
+  .tx-steps h3 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .tx-steps p {
+    margin: 0;
+    opacity: 0.78;
+  }
+  /* ── Play: sparkles, stickers and a crooked monitor in the head, drawn lines under the titles.
+     The shared classes come from styles/play.css; here is only what places them on this page. ── */
+  .tx-spark-1 { left: 1.2%; top: 9%; --w: 20px; }
+  .tx-spark-2 { left: 45%; top: 5%; --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+  .tx-spark-3 { left: 30%; bottom: 14px; --w: 12px; --c: var(--text); --t: 3.4s; }
+  .tx-spark-4 { right: 1.6%; bottom: 12%; --w: 14px; --t: 5.6s; }
+  .tx-spark-5 { right: -18px; top: -24px; z-index: 2; --w: 28px; --c: var(--pink); --t: 6s; }
+  .tx-spark-6 { left: -25px; bottom: 18%; --w: 18px; --c: var(--lilac); --t: 4.6s; }
+  /* global.css still carries an older .squiggle (an absolutely placed svg line): undo it for these titles */
+  .themes-page .squiggle {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  .fp-ask h2 {
+    margin-bottom: 14px;
+  }
+  .tx-hero .label {
+    padding: 6px 12px;
+    border: 2px solid #120d33;
+    border-radius: 12px;
+  }
+  .tx-since .sticker {
+    --r: -1.5deg;
+    padding: 6px 12px;
+    border: 2px solid #120d33;
+    border-radius: 12px;
+    color: #1a0f3d;
+    font: 800 13px/1.3 var(--font-body);
+  }
+  .tx-stage {
+    position: relative;
+    min-width: 0;
+  }
+  /* the version themes came with, on the corner of the monitor */
+  .tx-stage .tx-burst {
+    position: absolute;
+    inset-inline-start: -34px;
+    top: -40px;
+    z-index: 2;
+  }
+  /* reactions you can click */
+  .tx-react {
+    position: absolute;
+    inset-inline-end: 3%;
+    bottom: -20px;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    rotate: -2deg;
+  }
+  .tx-react-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 13px;
+    border: 2px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: #1b1450;
+    color: var(--text);
+    font: 700 15px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0b0826;
+    transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .tx-react-chip:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 0 #0b0826;
+  }
+  .tx-react-chip:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 #0b0826;
+  }
+  .tx-react-chip[aria-pressed="true"] {
+    background: #3a2a2a;
+    border-color: var(--peach);
+    color: var(--peach);
+  }
+  /* narrower columns leave less room between the text and the monitor */
+  @media (max-width: 1100px) {
+    .tx-stage .tx-burst {
+      inset-inline-start: -18px;
+      top: -38px;
+    }
+  }
+  @media (max-width: 860px) {
+    .tx-hero-grid,
+    .tx-head,
+    .tx-steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tx-spark-1,
+    .tx-spark-4,
+    .tx-spark-6 {
+      display: none;
+    }
+    .tx-spark-2 { left: auto; right: 7%; top: 14px; }
+    .tx-spark-5 { right: -8px; top: -16px; --w: 22px; }
+    .tx-stage .tx-burst {
+      inset-inline-start: -8px;
+      top: -14px;
+      --w: 78px;
+      font-size: 13px;
+    }
+    .tx-react-chip {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tx-toc a,
+    .tx-react-chip {
+      transition: none;
+    }
+  }
+</style>

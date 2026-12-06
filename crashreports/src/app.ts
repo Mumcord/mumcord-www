@@ -9,6 +9,7 @@ import { fingerprint, redactHome } from './fingerprint.ts';
 import { parseCrashText } from './report.ts';
 import { validateReport } from './validate.ts';
 import { RateLimiter } from './ratelimit.ts';
+import { Reactions, reactionRoutes } from './reactions.ts';
 import { randomBytes } from 'node:crypto';
 import {
   AuthCore,
@@ -55,12 +56,14 @@ export interface AppDeps {
   anthropic?: AnthropicLike | null;
   /** WebAuthn verification; injected by tests, defaults to @simplewebauthn/server. */
   webauthn?: WebAuthnVerifier;
-  /** Clock for the sign-in lockout, pending logins and TOTP; injected by tests. */
+  /** Clock for the sign-in lockout, pending logins, TOTP and the reaction limit; injected by tests. */
   now?: () => number;
   /** Where failed sign-ins are logged (username only); defaults to console.warn. */
   authLog?: (msg: string) => void;
   /** Public release and changelog feed for mumcord.app (`/api/site`); off when not given. */
   siteFeed?: SiteFeed;
+  /** Reaction counter of the website's pages (`/api/site/reactions`); built on the store's database when not given. */
+  reactions?: Reactions;
   /** Returns the client IP for rate limiting (never stored). */
   getClientIp?: (c: { req: { header(name: string): string | undefined } }, raw: unknown) => string;
 }
@@ -210,6 +213,13 @@ export function createApp(deps: AppDeps) {
   );
 
   app.get('/healthz', (c) => c.json({ ok: true }));
+  app.route(
+    '/api/site/reactions',
+    reactionRoutes(deps.reactions ?? new Reactions(store.db, deps.now), {
+      origins: config.siteOrigins,
+      clientIp: (c) => (deps.getClientIp ? deps.getClientIp(c, c.env) : 'unknown'),
+    }),
+  );
   if (deps.siteFeed) app.route('/api/site', siteRoutes(deps.siteFeed));
 
   // ---- public ingest ----

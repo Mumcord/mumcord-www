@@ -1,78 +1,193 @@
 ---
 import Arrow from "./Arrow.astro";
-import { routes, type Lang } from "../i18n";
+import { routes, LANG_INFO, langTag, type Lang } from "../i18n";
 import { ISSUES_URL } from "../lib/release";
-import { languagesText, languageRows, mapCountries, MAP_SIZE, type LangStatus } from "../lib/languages";
+import { languagesText, languageRows, mapCountries, flagOf, MAP, type LangStatus, type MapCountry } from "../lib/languages";
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = languagesText(lang);
-// Language names in the page's own language, with the native name next to it.
-const names = new Intl.DisplayNames([lang === "de" ? "de" : "en"], { type: "language", fallback: "none" });
+// Language and country names in the page's own language, the language's native name next to it.
+const locale = lang === "de" ? "de" : "en";
+const names = new Intl.DisplayNames([locale], { type: "language", fallback: "none" });
+const regions = new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
 const langName = (code: string) => names.of(code) ?? code;
+// Hong Kong goes by its short name ("Hong Kong", not "Hong Kong SAR China"). Two places Natural
+// Earth draws have no ISO code and so no name in Intl: they keep its name.
+const regionsShort = new Intl.DisplayNames([locale], { type: "region", style: "short", fallback: "none" });
+const countryName = (c: MapCountry) => (c.cc && (c.cc === "HK" ? regionsShort : regions).of(c.cc)) || c.name;
 const count = (s: LangStatus) => mapCountries.filter((c) => c.status === s).length;
 const summary = t.summary
   .replace("{reviewed}", String(count("reviewed")))
   .replace("{machine}", String(count("machine")))
   .replace("{missing}", String(count("missing")));
-const tip = (c: (typeof mapCountries)[number]) =>
-  c.lang ? `${c.name}: ${t.mainLanguage} ${langName(c.lang)}, ${t.statusLong[c.status]}` : `${c.name}: ${t.notOffered}`;
+const tip = (c: MapCountry) =>
+  c.lang ? `${countryName(c)}: ${t.mainLanguage} ${langName(c.lang)}, ${t.statusLong[c.status]}` : `${countryName(c)}: ${t.notOffered}`;
 const order: LangStatus[] = ["reviewed", "machine", "missing"];
+// The legend is three stickers in the map's colours, each a little crooked.
+const lean: Record<LangStatus, string> = { reviewed: "-2deg", machine: "1.5deg", missing: "-1.5deg" };
+
+// Two maps from the same countries: the world, and Europe enlarged. Drawn from the back to the
+// front: what is missing, then the translated countries (they glow), then the dots.
+const maps = (["world", "europe"] as const).map((id) => {
+  const shapes = mapCountries.flatMap((c) => {
+    const shape = c[id];
+    // A country the Europe map shows whole is read there: its small twin on the world map still
+    // reacts to the pointer, but the keyboard and screen readers skip it. The dots of Europe's
+    // smallest countries would only cover their neighbours on the world map and stay off it.
+    const twin = id === "world" && c.whole;
+    return shape && !(twin && c.dot) ? [{ c, shape, twin }] : [];
+  });
+  const layer = (s: LangStatus, dots: boolean) => shapes.filter((x) => x.c.status === s && x.c.dot === dots);
+  return {
+    id,
+    ...MAP[id],
+    // Where the Tab key lands first; the arrow keys go on from there.
+    entry: id === "world" ? "us" : "de",
+    label: id === "europe" ? regions.of("150") : undefined,
+    layers: [...order].reverse().map((s) => ({ status: s, shapes: layer(s, false) })),
+    dots: order.flatMap((s) => layer(s, true)),
+  };
+});
+// What the tooltip says about a language: native name, name in the page's language, state, tag.
+const tipLangs = Object.fromEntries(
+  [...new Set(mapCountries.flatMap((c) => (c.lang ? [c.lang] : [])))].map((code) => [
+    code,
+    [LANG_INFO[code as Lang].name, langName(code), mapCountries.find((c) => c.lang === code)!.status, langTag(code as Lang)],
+  ]),
+);
+const tipStates = { ...t.statusLong, none: t.notOffered };
 ---
 
-<article class="wrap langs-page">
-  <header class="rp-head">
-    <p class="label" data-reveal>{t.label}</p>
-    <h1 class="h2" data-reveal>{t.title}</h1>
-    <p class="body" data-reveal>{t.intro}</p>
+<article class="langs-page">
+  <header class="lp-hero">
+    <span class="spark lp-spark-1" aria-hidden="true"></span>
+    <span class="spark lp-spark-4" aria-hidden="true"></span>
+    <span class="spark lp-spark-5" aria-hidden="true"></span>
+    <span class="spark lp-spark-6" aria-hidden="true"></span>
+    <div class="lp-wrap lp-hero-grid">
+      <span class="spark lp-spark-3" aria-hidden="true"></span>
+      <div class="lp-hero-title">
+        <span class="spark lp-spark-2" aria-hidden="true"></span>
+        <p class="label" data-reveal>{t.label}</p>
+        <h1 class="h2" data-reveal>{t.title}</h1>
+      </div>
+      <p class="lp-lead" data-reveal>{t.intro}</p>
+    </div>
   </header>
 
-  <section class="rp-section" aria-labelledby="langs-map-h">
-    <h2 id="langs-map-h" data-reveal>{t.mapTitle}</h2>
-    <ul class="langs-legend" data-reveal>
-      {
-        order.map((s) => (
-          <li>
-            <span class={`langs-swatch is-${s}`} aria-hidden="true" />
-            {t.statusLong[s]}
-          </li>
-        ))
-      }
-    </ul>
-    <figure class="langs-map" data-reveal>
-      <svg viewBox={`0 0 ${MAP_SIZE.width} ${MAP_SIZE.height}`} role="img" aria-labelledby="langs-map-h langs-map-sum">
+  <section class="lp-wrap" aria-labelledby="langs-map-h">
+    <div class="lp-panel lp-map-panel" data-reveal>
+      <div class="lp-map-head">
+        <h2 id="langs-map-h">{t.mapTitle}</h2>
+        <ul class="langs-legend">
+          {
+            order.map((s) => (
+              <li class="sticker" style={`--c:var(--lang-${s});--r:${lean[s]}`}>
+                <span class={`langs-swatch is-${s}`} aria-hidden="true" />
+                {t.statusLong[s]}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <figure class="langs-map" data-langs-map>
         {
-          mapCountries.map((c) =>
-            c.d ? (
-              <path class={`is-${c.status}`} d={c.d}>
-                <title>{tip(c)}</title>
-              </path>
-            ) : (
-              <circle class={`is-${c.status} is-dot`} cx={c.dot![0]} cy={c.dot![1]} r="3.2">
-                <title>{tip(c)}</title>
-              </circle>
-            ),
-          )
+          maps.map((m) => (
+            <div class={`lm-well lm-${m.id} grain`}>
+              <span class={`spark lp-map-spark-${m.id === "world" ? 1 : 2}`} aria-hidden="true" />
+              <svg
+                viewBox={`0 0 ${m.width} ${m.height}`}
+                role="group"
+                aria-label={m.label}
+                aria-labelledby={m.label ? undefined : "langs-map-h langs-map-sum"}
+              >
+                {"sea" in m && <path class="lm-sea" d={m.sea} />}
+                <path class="lm-grid" d={m.grid} />
+                {
+                  m.layers.map((l) => (
+                    <g class={`lm-set is-${l.status}`}>
+                      {l.shapes.map(({ c, shape, twin }) => (
+                        <path
+                          class={`lm-c is-${c.status}`}
+                          d={shape.d}
+                          data-k={c.key}
+                          data-n={countryName(c)}
+                          data-l={c.lang}
+                          data-f={flagOf(c)}
+                          data-at={shape.at.join(",")}
+                          role={twin ? undefined : "img"}
+                          aria-label={twin ? undefined : tip(c)}
+                          aria-hidden={twin ? "true" : undefined}
+                          tabindex={twin ? undefined : c.key === m.entry ? 0 : -1}
+                        />
+                      ))}
+                    </g>
+                  ))
+                }
+                {"frame" in m && <path class="lm-frame" d={m.frame} />}
+                <g class="lm-dots">
+                  {m.dots.map(({ c, shape, twin }) => (
+                    <>
+                      <circle class="lm-hit" cx={shape.at[0]} cy={shape.at[1]} r="9" data-k={c.key} aria-hidden="true" />
+                      <path
+                        class={`lm-c lm-dot is-${c.status}`}
+                        d={shape.d}
+                        data-k={c.key}
+                        data-n={countryName(c)}
+                        data-l={c.lang}
+                        data-f={flagOf(c)}
+                        data-at={shape.at.join(",")}
+                        role={twin ? undefined : "img"}
+                        aria-label={twin ? undefined : tip(c)}
+                        aria-hidden={twin ? "true" : undefined}
+                        tabindex={twin ? undefined : -1}
+                      />
+                    </>
+                  ))}
+                </g>
+                <path class="lm-cur" aria-hidden="true" />
+              </svg>
+            </div>
+          ))
         }
-      </svg>
-      <figcaption>
-        <b id="langs-map-sum">{summary}</b> {t.mapNote}
-      </figcaption>
-    </figure>
+        <figcaption>
+          <b id="langs-map-sum">{summary}</b> {t.mapNote}
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section class="rp-section" aria-labelledby="langs-table-h">
+  {/* The tooltip of the map: filled and moved by src/scripts/langmap.ts. What it says is already
+      in each country's label, so screen readers skip it. */}
+  <div class="langs-tip" data-langs-tip data-langs={JSON.stringify(tipLangs)} data-states={JSON.stringify(tipStates)} aria-hidden="true" hidden>
+    <p class="lt-head">
+      <img class="lt-flag" alt="" width="28" height="21" hidden />
+      <b class="lt-name"></b>
+    </p>
+    <p class="lt-lang">
+      <span class="lt-cap">{t.mainLanguage}</span>
+      <b class="lt-native"></b>
+      <span class="lt-local"></span>
+    </p>
+    <p class="lt-state">
+      <span class="langs-swatch"></span>
+      <span class="lt-state-text"></span>
+    </p>
+  </div>
+
+  <section class="lp-wrap lp-table-section" aria-labelledby="langs-table-h">
     <h2 id="langs-table-h" data-reveal>{t.tableTitle}</h2>
-    <div class="lib-table-wrap" data-reveal>
-      <table class="dlp-table langs-table">
+    <div class="lp-panel lp-table-wrap" data-reveal>
+      <table class="langs-table">
         <thead>
           <tr>
             <th scope="col">{t.head.language}</th>
             <th scope="col">{t.head.code}</th>
             <th scope="col">{t.head.status}</th>
-            <th scope="col">{t.head.countries}</th>
+            <th scope="col" class="num">{t.head.countries}</th>
           </tr>
         </thead>
         <tbody>
@@ -92,7 +207,7 @@ const order: LangStatus[] = ["reviewed", "machine", "missing"];
                   <span class={`langs-chip is-${r.status}`}>{t.status[r.status]}</span>
                   {r.siteOnly && <span class="langs-alt">{t.siteOnly}</span>}
                 </td>
-                <td>{r.countries > 0 ? r.countries : <span class="langs-alt">{t.noCountry}</span>}</td>
+                <td class="num">{r.countries > 0 ? r.countries : <span class="langs-alt">{t.noCountry}</span>}</td>
               </tr>
             ))
           }
@@ -101,12 +216,16 @@ const order: LangStatus[] = ["reviewed", "machine", "missing"];
     </div>
   </section>
 
-  <section class="fp-ask" data-reveal>
-    <h2>{t.helpTitle}</h2>
-    <p class="body">{t.helpBody}</p>
-    <p class="fp-actions">
-      <a class="btn btn-small btn-glow" href={ISSUES_URL} rel="noopener">{t.helpLink}<Arrow /></a>
-    </p>
+  <section class="lp-band" aria-labelledby="langs-help-h">
+    <div class="lp-wrap lp-band-grid" data-reveal>
+      <h2 id="langs-help-h">{t.helpTitle}</h2>
+      <div>
+        <p>{t.helpBody}</p>
+        <p class="lp-actions">
+          <a class="lp-btn" href={ISSUES_URL} rel="noopener">{t.helpLink}<Arrow /></a>
+        </p>
+      </div>
+    </div>
   </section>
 </article>
 
@@ -115,99 +234,452 @@ const order: LangStatus[] = ["reviewed", "machine", "missing"];
     --lang-reviewed: #3ee39e;
     --lang-machine: #f3c74f;
     --lang-missing: #e2576f;
+    /* the red of what is missing, sunk into the map's ground */
+    --lang-missing-dim: #4d2550;
+  }
+  .lp-wrap {
+    max-width: 1488px;
+    margin: 0 auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .langs-page h1,
+  .langs-page h2 {
+    margin: 0;
+    max-width: none;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .langs-page h2 {
+    font-size: clamp(30px, 4vw, 56px);
+  }
+  /* head */
+  .lp-hero {
+    position: relative;
+    overflow: clip;
+    padding: clamp(40px, 6vw, 88px) 0 clamp(36px, 4.5vw, 64px);
+  }
+  .lp-hero-grid,
+  .lp-hero-title {
+    position: relative;
+  }
+  /* Sparkles sit where no language puts text: the strips above and below, the gutters, the gap
+     between the columns and the rest of the label's line. */
+  .lp-spark-1 { left: 1.3vw; top: clamp(10px, 2.4vw, 40px); --w: clamp(13px, 1.5vw, 22px); --c: #7ff2c9; --t: 5.2s; }
+  .lp-spark-2 { inset-inline-end: 12%; top: 2px; --w: 18px; }
+  .lp-spark-3 {
+    grid-area: 1 / 2;
+    inset-inline-start: calc(clamp(28px, 4vw, 64px) / -2 - 7px);
+    bottom: 18%;
+    --w: 14px;
+    --c: var(--text);
+    --t: 3.4s;
+  }
+  .lp-spark-4 { right: 1.3vw; top: 38%; --w: clamp(12px, 1.4vw, 20px); --c: var(--pink); --t: 6s; }
+  .lp-spark-5 { right: 24%; bottom: clamp(8px, 1.3vw, 18px); --w: 15px; --c: #ffe27a; --t: 5.6s; }
+  .lp-spark-6 { right: 11%; top: clamp(8px, 1.8vw, 30px); --w: clamp(14px, 1.9vw, 28px); --c: var(--lilac); --t: 4.6s; }
+  /* A drawn line under the titles: play.css's squiggle, written out here because global.css
+     still has an older rule under the class name .squiggle. */
+  .lp-hero h1::after,
+  .lp-map-head h2::after,
+  .lp-table-section > h2::after,
+  .lp-band h2::after {
+    content: "";
+    display: block;
+    width: min(190px, 70%);
+    height: 16px;
+    margin-top: 0.3em;
+    background: var(--squiggle, var(--peach));
+    -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+    mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lp-hero h1::after,
+      .lp-map-head h2::after,
+      .lp-table-section > h2::after,
+      .lp-band h2::after {
+        animation: play-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 30%;
+      }
+    }
+  }
+  .lp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 24px clamp(28px, 4vw, 64px);
+    align-items: end;
+  }
+  .lp-lead {
+    margin: 0;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+  }
+  /* panels */
+  .lp-panel {
+    background: var(--bg-2);
+    border-radius: 28px;
+  }
+  .lp-map-panel {
+    padding: clamp(14px, 1.6vw, 20px);
+  }
+  .lp-map-head {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 18px 40px;
+    align-items: end;
+    padding: clamp(14px, 2.4vw, 36px) clamp(10px, 2.4vw, 36px) clamp(20px, 2.4vw, 32px);
   }
   .langs-legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 20px;
-    margin: 0 0 16px;
-    padding: 0;
+    gap: 14px;
+    margin: 0;
+    padding: 0 0 6px;
     list-style: none;
-    color: var(--muted);
-    font-size: 0.95rem;
   }
-  .langs-legend li {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  /* the legend's stickers wear the map's colours; the dot keeps the map's dark outline */
+  .langs-legend .sticker {
+    padding: 7px 14px 7px 10px;
   }
   .langs-swatch {
+    flex: none;
     width: 14px;
     height: 14px;
-    border-radius: 4px;
+    border: 2px solid #120d33;
+    border-radius: 50%;
   }
-  .langs-swatch.is-reviewed,
-  .langs-map .is-reviewed {
+  .langs-swatch.is-reviewed {
     background: var(--lang-reviewed);
-    fill: var(--lang-reviewed);
   }
-  .langs-swatch.is-machine,
-  .langs-map .is-machine {
+  .langs-swatch.is-machine {
     background: var(--lang-machine);
-    fill: var(--lang-machine);
   }
-  .langs-swatch.is-missing,
-  .langs-map .is-missing {
-    background: var(--lang-missing);
-    fill: var(--lang-missing);
+  /* the dot shows the tone the map really uses: what is missing stays in the background there */
+  .langs-swatch.is-missing {
+    background: var(--lang-missing-dim);
   }
+
+  /* The map: the world, Europe enlarged next to it (that is where the small countries are), the
+     note under the world. One column on narrow screens. */
   .langs-map {
     margin: 0;
-    padding: clamp(8px, 2vw, 20px);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--bg-2);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "world europe" "note europe";
+    gap: clamp(10px, 1.4vw, 20px);
   }
-  .langs-map svg {
+  .lm-well {
+    display: grid;
+    align-items: center;
+    border-radius: 20px;
+    padding: clamp(10px, 1.7vw, 24px);
+    background:
+      radial-gradient(120% 90% at 70% 0%, rgb(58 42 166 / 0.5), transparent 70%),
+      #120d33;
+  }
+  .lm-world {
+    grid-area: world;
+  }
+  /* Europe is a window: the land runs to its edge, and it wears the same dashed peach line as its
+     frame on the world map. It keeps the map's proportions, so nothing is cut off. */
+  .lm-europe {
+    grid-area: europe;
+    align-self: start;
+    padding: 0;
+    overflow: hidden;
+    outline: 1.5px dashed rgb(255 176 138 / 0.7);
+    outline-offset: -1.5px;
+    background:
+      radial-gradient(120% 80% at 20% 100%, rgb(58 42 166 / 0.45), transparent 70%),
+      #120d33;
+  }
+  .lm-well > .spark {
+    position: absolute;
+    z-index: 2;
+  }
+  .lp-map-spark-1 { right: 2.4%; top: 6%; --w: clamp(13px, 1.5vw, 20px); }
+  .lp-map-spark-2 { left: 4%; bottom: 4.5%; --w: clamp(11px, 1.3vw, 18px); --c: var(--lilac); --t: 5.2s; }
+  .lm-well svg {
     display: block;
     width: 100%;
     height: auto;
+    -webkit-tap-highlight-color: transparent;
   }
-  .langs-map path,
-  .langs-map circle {
-    stroke: var(--bg-2);
-    stroke-width: 0.6;
-    fill-opacity: 0.85;
-    transition: fill-opacity 0.15s;
+  .lm-sea {
+    fill: rgb(246 240 232 / 0.03);
   }
-  .langs-map .is-missing {
-    fill-opacity: 0.75;
+  .lm-grid {
+    fill: none;
+    stroke: rgb(246 240 232 / 0.055);
+    stroke-width: 1px;
+    vector-effect: non-scaling-stroke;
   }
-  .langs-map .is-dot {
-    stroke: var(--bg);
-    stroke-width: 1;
-    fill-opacity: 1;
+  .lm-sea,
+  .lm-grid,
+  .lm-frame,
+  .lm-cur {
+    pointer-events: none;
   }
-  .langs-map path:hover,
-  .langs-map circle:hover {
-    fill-opacity: 1;
+  /* countries: flat colour, a hairline in the colour of the ground between them */
+  .lm-c {
+    stroke: #120d33;
+    stroke-width: 0.7px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    outline: none;
+    transition: fill 0.16s, opacity 0.16s;
+  }
+  .lm-c.is-missing {
+    fill: var(--lang-missing-dim);
+  }
+  .lm-c.is-machine {
+    fill: var(--lang-machine);
+  }
+  .lm-c.is-reviewed {
+    fill: var(--lang-reviewed);
+  }
+  /* the translated countries stand a little above the rest and glow in their colour */
+  .lm-set.is-machine {
+    filter: drop-shadow(0 1.3px 0 #9a6d16) drop-shadow(0 0 5px rgb(243 199 79 / 0.28));
+  }
+  .lm-set.is-reviewed {
+    filter: drop-shadow(0 1.3px 0 #12805a) drop-shadow(0 0 6px rgb(62 227 158 / 0.4));
+  }
+  .lm-dot {
+    stroke-width: 1.6px;
+  }
+  .lm-hit {
+    fill: transparent;
+  }
+  .lm-frame {
+    fill: rgb(255 176 138 / 0.06);
+    stroke: var(--peach);
+    stroke-width: 1.25px;
+    stroke-dasharray: 4 3;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  /* Pointing at a country (or reaching it with the keyboard) lights up every country that shares
+     its language; src/scripts/langmap.ts sets the classes and draws the outline. */
+  .lm-c.is-missing.is-hl,
+  .lm-c.is-missing:focus-visible {
+    fill: var(--lang-missing);
+  }
+  .lm-c.is-machine.is-hl,
+  .lm-c.is-machine:focus-visible {
+    fill: #ffe07a;
+  }
+  .lm-c.is-reviewed.is-hl,
+  .lm-c.is-reviewed:focus-visible {
+    fill: #8af5cf;
+  }
+  /* should the script not run, the country under the pointer or the keyboard still shows */
+  .lm-c:focus-visible {
+    stroke: var(--text);
+    stroke-width: 2px;
+  }
+  @media (hover: hover) {
+    .lm-c.is-missing:hover {
+      fill: var(--lang-missing);
+    }
+    .lm-c.is-machine:hover {
+      fill: #ffe07a;
+    }
+    .lm-c.is-reviewed:hover {
+      fill: #8af5cf;
+    }
+  }
+  .langs-map.has-hl .lm-c:not(.is-hl) {
+    opacity: 0.38;
+  }
+  .lm-cur {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 2px;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
   }
   .langs-map figcaption {
-    margin-top: 14px;
+    grid-area: note;
+    padding: clamp(8px, 1vw, 14px) clamp(10px, 1.6vw, 22px) clamp(6px, 1vw, 12px);
     color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.55;
+    max-width: 62em;
   }
   .langs-map figcaption b {
+    display: block;
+    margin-bottom: 4px;
     color: var(--text);
-    font-weight: 600;
+    font-size: clamp(17px, 1.5vw, 20px);
+    font-weight: 700;
+  }
+
+  /* The tooltip: a cream sticker with a hard shadow in the colour of the translation's state. */
+  .langs-tip {
+    --tip-c: var(--lang-missing);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    display: grid;
+    gap: 7px;
+    width: max-content;
+    max-width: min(280px, calc(100vw - 28px));
+    padding: 11px 14px 12px;
+    border: 2px solid #120d33;
+    border-radius: 14px;
+    background: var(--text);
+    color: #1a0f3d;
+    font-size: 14px;
+    line-height: 1.25;
+    box-shadow: 5px 5px 0 var(--tip-c);
+    pointer-events: none;
+  }
+  .langs-tip[hidden] {
+    display: none;
+  }
+  .langs-tip[data-state="reviewed"] {
+    --tip-c: var(--lang-reviewed);
+  }
+  .langs-tip[data-state="machine"] {
+    --tip-c: var(--lang-machine);
+  }
+  .langs-tip p {
+    margin: 0;
+  }
+  .langs-tip [hidden] {
+    display: none;
+  }
+  .lt-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.15;
+  }
+  .lt-flag {
+    flex: none;
+    width: 28px;
+    height: 21px;
+    border: 2px solid #120d33;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+  .lt-lang {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 7px;
+    font-size: 15px;
+  }
+  .lt-cap {
+    flex-basis: 100%;
+    color: #5d5380;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .lt-local {
+    color: #4a416e;
+  }
+  .lt-state {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 2px dotted rgb(26 15 61 / 0.22);
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .lt-state .langs-swatch {
+    width: 13px;
+    height: 13px;
+    background: var(--tip-c);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .langs-tip:not([hidden]) {
+      animation: lt-in 0.16s var(--ease-out) both;
+    }
+  }
+  @keyframes lt-in {
+    from {
+      opacity: 0;
+      scale: 0.94;
+    }
+  }
+  /* table */
+  .lp-table-section {
+    margin-top: clamp(64px, 8vw, 120px);
+  }
+  .lp-table-section > h2 {
+    margin-bottom: 32px;
+  }
+  .lp-table-wrap {
+    padding: clamp(8px, 1.6vw, 20px);
+    overflow-x: auto;
+  }
+  .langs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  .langs-table th,
+  .langs-table td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .langs-table thead th {
+    padding-block: 16px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .langs-table tbody tr {
+    border-top: 1px solid var(--line);
+  }
+  .langs-table tbody tr:hover {
+    background: rgb(246 240 232 / 0.03);
+  }
+  .langs-table .num {
+    text-align: right;
+  }
+  .langs-table td {
+    color: var(--muted);
   }
   .langs-table th[scope="row"] a {
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .langs-table th[scope="row"] a:hover {
+    color: var(--peach);
+  }
+  .langs-table code {
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg-3);
     color: var(--text);
   }
   .langs-alt {
     display: block;
+    margin-top: 2px;
     color: var(--faint);
-    font-size: 0.85rem;
+    font-size: 14px;
     font-weight: 400;
   }
   .langs-chip {
     display: inline-block;
-    padding: 2px 10px;
+    padding: 3px 12px;
     border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 800;
     color: #17113c;
+    white-space: nowrap;
   }
   .langs-chip.is-reviewed {
     background: var(--lang-reviewed);
@@ -217,5 +689,116 @@ const order: LangStatus[] = ["reviewed", "machine", "missing"];
   }
   .langs-chip.is-missing {
     background: var(--lang-missing);
+  }
+  /* closing band: cream, dark text */
+  .lp-band {
+    --squiggle: #7a3cff;
+    margin-top: clamp(64px, 8vw, 120px);
+    background: var(--text);
+    color: var(--bg);
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .lp-band-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 24px clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .lp-band h2 {
+    color: var(--bg);
+  }
+  .lp-band p {
+    margin: 0;
+    font-size: clamp(17px, 1.4vw, 19px);
+  }
+  .lp-band .lp-actions {
+    margin-top: 28px;
+  }
+  .lp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #7a3cff;
+    transition: translate 0.12s, box-shadow 0.12s;
+  }
+  .lp-btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 #7a3cff;
+  }
+  .lp-btn:active {
+    translate: 0 5px;
+    box-shadow: 0 0 0 #7a3cff;
+    transition-duration: 0.05s;
+  }
+  .lp-band :focus-visible {
+    outline-color: #7a3cff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-btn,
+    .lm-c {
+      transition: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .lp-hero-grid,
+    .lp-map-head,
+    .lp-band-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .lp-spark-3,
+    .lp-spark-4,
+    .lp-spark-5,
+    .lp-map-spark-2 {
+      display: none;
+    }
+    .langs-map {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      grid-template-areas: "world" "europe" "note";
+    }
+    .langs-map figcaption {
+      padding-top: 12px;
+    }
+  }
+  @media (max-width: 560px) {
+    .langs-table {
+      font-size: 15px;
+    }
+    /* Each row becomes two lines: language and code, then state and countries. */
+    .lp-table-wrap {
+      padding: 6px 10px;
+    }
+    .langs-table,
+    .langs-table thead,
+    .langs-table tbody {
+      display: block;
+    }
+    .langs-table tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 6px 12px;
+      padding: 12px 6px;
+    }
+    .langs-table th,
+    .langs-table td,
+    .langs-table thead th {
+      padding: 0;
+    }
+    .langs-table thead th {
+      font-size: 13px;
+    }
+    .langs-table th:nth-child(2),
+    .langs-table td:nth-child(2) {
+      text-align: right;
+    }
   }
 </style>

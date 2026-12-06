@@ -1,0 +1,714 @@
+/* The phone app's page (/mobile): a product page in the home page's look (Home.astro, hp-*).
+   The phones are the stars; src/components/Phone.astro draws them, this file places them.
+   Sparkles, stickers, the burst, grain and tilt come from play.css. */
+
+.mob {
+  padding: 0;
+}
+.mob-wrap {
+  max-width: 1488px;
+  margin: 0 auto;
+  padding-inline: max(4vw, 16px);
+}
+.mob :is(h1, h2, h3) {
+  margin: 0;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.mob h2 {
+  font-size: clamp(28px, 3.3vw, 48px);
+}
+.mob h3 {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.08;
+  font-size: clamp(19px, 1.7vw, 24px);
+}
+.mob :where(p) {
+  margin: 0;
+}
+
+/* ── hero: the title on the left, three phones fanned out on a gradient slab ── */
+.mob-hero {
+  position: relative;
+  overflow: clip;
+  padding: clamp(36px, 5vw, 72px) 0 clamp(48px, 6vw, 88px);
+}
+.mob-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+}
+.mob-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+.mob-tags .label {
+  margin: 0;
+}
+.mob-tags .sticker {
+  --r: 3deg;
+}
+.mob-hero h1 em {
+  display: inline-block;
+  font-style: normal;
+  padding: 0.02em 0.16em 0.07em;
+  border-radius: 0.14em;
+  background: var(--peach);
+  color: #1a0f3d;
+  rotate: -2.5deg;
+  box-shadow: 0.07em 0.07em 0 var(--pink);
+}
+.mob-lead {
+  margin-top: 24px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--muted);
+  max-width: 32em;
+}
+.mob-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+.mob-btn {
+  --edge: #0b0826;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--edge);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.mob-btn:hover {
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--edge);
+}
+.mob-btn:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 var(--edge);
+  transition-duration: 0.05s;
+}
+.mob-btn svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.mob-btn-peach {
+  background: var(--peach);
+  color: #2a1406;
+  --edge: #c9622f;
+}
+.mob-btn-ghost {
+  background: var(--bg-3);
+  color: var(--text);
+}
+.mob-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.mob-meta a {
+  color: inherit;
+}
+
+.mob-stage {
+  --side: clamp(118px, 14.4vw, 212px);
+  --mid: clamp(146px, 17.6vw, 260px);
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: clamp(40px, 4.4vw, 68px) 0;
+}
+/* the slab behind the phones, with grain on it */
+.mob-stage::before,
+.mob-stage::after {
+  content: "";
+  position: absolute;
+  inset: 11% 6% 9%;
+  border-radius: clamp(28px, 4vw, 56px);
+  rotate: -4deg;
+}
+.mob-stage::before {
+  background: linear-gradient(140deg, #ff6fae, #7a3cff);
+  box-shadow: 0 40px 80px -36px rgb(0 0 0 / 0.7);
+}
+.mob-stage::after {
+  background: url("/grain.svg");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.mob-stage > .ph {
+  position: relative;
+}
+.mob-hero-c {
+  --phone-w: var(--mid);
+  z-index: 3;
+}
+.mob-hero-l,
+.mob-hero-r {
+  --phone-w: var(--side);
+}
+.mob-hero-l {
+  z-index: 1;
+  margin-right: calc(var(--side) * -0.22);
+  translate: 0 6%;
+}
+.mob-hero-r {
+  z-index: 2;
+  margin-left: calc(var(--side) * -0.22);
+  translate: 0 -4%;
+}
+.mob-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mob-facts li {
+  position: absolute;
+  z-index: 4;
+  max-width: 46%;
+  animation: mob-bob 5s ease-in-out infinite;
+}
+.mob-facts li:nth-child(1) {
+  right: 0;
+  top: 15%;
+  --r: 4deg;
+}
+.mob-facts li:nth-child(2) {
+  left: 0;
+  bottom: 17%;
+  --r: -4deg;
+  animation-duration: 6.2s;
+  animation-delay: -2s;
+}
+.mob-facts li:nth-child(3) {
+  right: 5%;
+  bottom: 4%;
+  --r: 2deg;
+  animation-duration: 5.6s;
+  animation-delay: -3.4s;
+}
+@keyframes mob-bob {
+  50% {
+    translate: 0 -7px;
+  }
+}
+/* "available soon", or the version once there is one */
+.mob-burst {
+  --w: clamp(100px, 10.6vw, 152px);
+  position: absolute;
+  left: -4%;
+  top: -1%;
+  z-index: 4;
+  font-size: calc(var(--w) * 0.14);
+}
+.mob-burst-soon {
+  padding: 0 calc(var(--w) * 0.1);
+  font-size: calc(var(--w) * 0.104);
+  font-stretch: 100%;
+  line-height: 1.06;
+  text-align: center;
+  text-transform: uppercase;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* ── the product, part by part: phones in a gradient well, a few words next to them ── */
+.mob-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  width: calc(100% - 2 * max(4vw, 16px));
+  max-width: calc(1488px - 2 * max(4vw, 16px));
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 64px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px);
+  border-radius: 28px;
+  background: var(--bg-2);
+  scroll-margin-top: 96px;
+}
+.mob-panel.mob-flip {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 64px);
+}
+.mob-flip > .mob-well {
+  order: 2;
+}
+.mob-panel.mob-in {
+  width: auto;
+  max-width: none;
+  margin: 0;
+}
+.mob-well {
+  --phone-w: clamp(140px, 16.4vw, 250px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  padding: clamp(40px, 4.8vw, 76px) clamp(12px, 2vw, 32px);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.mob-t1 {
+  background: linear-gradient(140deg, #ff6fae, #7a3cff);
+}
+.mob-t2 {
+  background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+}
+.mob-t3 {
+  background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+}
+.mob-t4 {
+  background: linear-gradient(140deg, #ffe27a, #ff8a5c);
+}
+/* a phone and the sticker that says which system it is */
+.mob-dev {
+  flex: none;
+  max-width: 54%;
+}
+.mob-well > .mob-dev-1 {
+  z-index: 2;
+  margin-right: calc(var(--phone-w) * -0.06);
+  translate: 0 -4%;
+}
+.mob-well > .mob-dev-2 {
+  translate: 0 5%;
+}
+.mob-os {
+  position: absolute;
+  z-index: 3;
+  padding: 4px 9px;
+  border-radius: 9px;
+  font-size: 12px;
+  box-shadow: 3px 3px 0 #0b0826;
+}
+/* it sits on the phone's edge, where it covers nothing */
+.mob-dev-1 .mob-os {
+  left: 12%;
+  bottom: calc(100% - 9px);
+  --r: -4deg;
+}
+.mob-dev-2 .mob-os {
+  right: 12%;
+  top: calc(100% - 9px);
+  --r: 4deg;
+}
+/* one phone and a cut-out from the notification shade laid over its corner */
+.mob-well-card {
+  justify-content: flex-start;
+  padding-left: 16%;
+}
+.mob-well > .mob-cutout {
+  position: absolute;
+  right: 7%;
+  bottom: 16%;
+  z-index: 3;
+  width: min(60%, 420px);
+  rotate: 3deg;
+  filter: drop-shadow(0 18px 26px rgb(4 2 24 / 0.5));
+  transition: rotate 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.mob-panel:hover .mob-cutout {
+  rotate: 0deg;
+}
+.mob-cutout img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mob-text {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  padding-block: clamp(10px, 2vw, 24px);
+  min-width: 0;
+}
+.mob-text > p {
+  max-width: 34em;
+  color: var(--muted);
+  font-size: clamp(16px, 1.25vw, 18px);
+}
+.mob code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgb(246 240 232 / 0.1);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+/* ── the one plain statement, on the peach band ── */
+.mob-any {
+  --squiggle: #2a1406;
+  position: relative;
+  overflow: clip;
+  margin-top: clamp(48px, 6vw, 96px);
+  padding-block: clamp(52px, 6.4vw, 96px);
+  background: var(--peach);
+  color: #2a1406;
+}
+.mob-any + .mob-panel {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.mob-any-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 20px 56px;
+  align-items: end;
+}
+.mob-any h2 {
+  font-size: clamp(30px, 4.4vw, 64px);
+}
+.mob-any p {
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+
+/* ── bringing your identity over: the steps are a numbered list, the numbers are stickers ── */
+.mob-steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+  counter-reset: mob-step;
+}
+.mob-steps li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 4px 16px;
+  counter-increment: mob-step;
+}
+.mob-steps li::before {
+  content: counter(mob-step);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
+  background: var(--peach);
+  color: #1a0f3d;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  rotate: -4deg;
+  box-shadow: 3px 3px 0 #0b0826;
+}
+.mob-steps li:nth-child(2)::before {
+  background: #7ff2c9;
+  rotate: 3deg;
+}
+.mob-steps li:nth-child(3)::before {
+  background: var(--lilac);
+  rotate: -2deg;
+}
+.mob-steps h3 {
+  align-self: end;
+  font-size: 17px;
+}
+.mob-steps p {
+  grid-column: 2;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+.mob-text > .mob-note {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+/* ── what else is in there: the tablet, then four smaller phones ── */
+.mob-more {
+  padding-top: clamp(64px, 8vw, 120px);
+}
+.mob-head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px 56px;
+  align-items: end;
+  margin-bottom: 36px;
+}
+.mob-head p {
+  color: var(--muted);
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+.mob-well-tablet {
+  padding: clamp(18px, 3.2vw, 52px);
+}
+.mob-cards {
+  list-style: none;
+  margin: clamp(16px, 2vw, 28px) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 28px);
+}
+.mob-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+  padding: clamp(10px, 1vw, 14px);
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+.mob-card .mob-well {
+  --phone-w: clamp(116px, 11.6vw, 176px);
+  padding: clamp(24px, 2.6vw, 40px) 10px;
+}
+.mob-card-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 18px 10px 12px;
+}
+.mob-card-body h3 {
+  font-size: clamp(17px, 1.4vw, 21px);
+}
+.mob-card-body p {
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+/* ── how you get it, on the cream band ── */
+.mob-get {
+  --squiggle: #7a3cff;
+  margin-top: clamp(64px, 8vw, 120px);
+  padding-block: clamp(64px, 8vw, 120px);
+  background: var(--text);
+  color: var(--bg);
+  scroll-margin-top: 64px;
+}
+.mob-get .mob-head p,
+.mob-stores {
+  color: #3d3470;
+}
+.mob-get-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  align-items: stretch;
+}
+.mob-store {
+  --edge: #2a9d7b;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  min-width: 0;
+  padding: clamp(22px, 2.8vw, 40px);
+  border-radius: 28px;
+  background: #7ff2c9;
+  color: #17113c;
+}
+.mob-store-ios {
+  --edge: #9461d6;
+  background: var(--lilac);
+}
+.mob-store h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  font-size: clamp(28px, 3vw, 44px);
+  text-transform: none;
+}
+.mob-store .sticker {
+  --r: 3deg;
+  font-family: var(--font-body);
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+.mob-store-ios .sticker {
+  --r: -3deg;
+}
+.mob-store p {
+  font-size: 17px;
+}
+.mob-dl {
+  --edge: #05031a;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  align-items: center;
+  margin-top: 4px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: 0 5px 0 var(--edge);
+  transition: translate 0.12s, box-shadow 0.12s;
+}
+.mob-dl:hover {
+  translate: 0 -2px;
+  box-shadow: 0 7px 0 var(--edge);
+}
+.mob-dl:active {
+  translate: 0 5px;
+  box-shadow: 0 0 0 var(--edge);
+}
+.mob-dl-name {
+  font-weight: 800;
+  font-size: 18px;
+}
+.mob-dl-file {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.mob-dl-arrow {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--peach);
+  color: #2a1406;
+}
+.mob-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.mob-store .text-link {
+  color: #17113c;
+}
+.mob-stores {
+  margin-top: clamp(26px, 3vw, 40px);
+  font-size: 16px;
+  max-width: 46em;
+}
+
+.mob-people {
+  padding-block: clamp(64px, 8vw, 120px);
+}
+
+@media (max-width: 1060px) {
+  .mob-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mob-card .mob-well {
+    --phone-w: clamp(116px, 20vw, 200px);
+  }
+}
+@media (max-width: 860px) {
+  .mob-hero-grid,
+  .mob-any-grid,
+  .mob-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mob-spark-wide {
+    display: none;
+  }
+  .mob-stage {
+    --side: clamp(100px, 29vw, 210px);
+    --mid: clamp(124px, 36vw, 260px);
+    padding-block: clamp(40px, 9vw, 68px);
+  }
+  .mob-burst {
+    --w: clamp(92px, 21vw, 150px);
+    left: 0;
+  }
+  /* the stickers move down, off the big button */
+  .mob-facts li {
+    max-width: 62%;
+  }
+  .mob-facts li:nth-child(2) {
+    bottom: 8%;
+  }
+  .mob-facts li:nth-child(3) {
+    right: 2%;
+    bottom: 0;
+  }
+  .mob-panel,
+  .mob-panel.mob-flip {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 14px 24px;
+  }
+  .mob-flip > .mob-well {
+    order: 0;
+  }
+  .mob-well {
+    --phone-w: clamp(118px, 34vw, 250px);
+    padding-block: clamp(36px, 8vw, 64px);
+  }
+  .mob-text {
+    padding-inline: 8px;
+  }
+  .mob-get-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  /* the four smaller phones: one under the other, the phone on the left, the words on the right */
+  .mob-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mob-card {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 14px;
+  }
+  .mob-card .mob-well {
+    --phone-w: clamp(84px, 26vw, 130px);
+    padding-block: 20px;
+  }
+  .mob-card-body {
+    padding: 8px 6px 8px 0;
+  }
+  .mob-card-body h3 {
+    font-size: 15px;
+  }
+  .mob-card-body p {
+    font-size: 14.5px;
+  }
+  .mob-facts li {
+    padding: 5px 9px;
+    font-size: 12.5px;
+  }
+  .mob-os {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mob-facts li {
+    animation: none;
+  }
+  .mob-btn,
+  .mob-dl,
+  .mob-cutout {
+    transition: none;
+  }
+}

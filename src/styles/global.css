@@ -16,8 +16,8 @@
   --lilac: #d4abff;
   --live: #3ee39e;
 
-  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
   --radius: 22px;
@@ -30,8 +30,29 @@
 
 /* Latin fonts carry no Chinese glyphs; name the usual system fonts so the browser picks a good one. */
 :root:lang(zh) {
-  --font-display: "Bricolage Grotesque Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
-  --font-body: "Instrument Sans Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-display: "Archivo Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-body: "Archivo Variable", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+}
+/* Traditional Chinese, Japanese and Korean get their own system fonts (same reason). */
+:root:lang(zh-Hant) {
+  --font-display: "Archivo Variable", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", sans-serif;
+  --font-body: "Archivo Variable", "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC", "Source Han Sans TC", sans-serif;
+}
+:root:lang(zh-Hant-HK) {
+  --font-display: "Archivo Variable", "PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans CJK TC", sans-serif;
+  --font-body: "Archivo Variable", "PingFang HK", "Microsoft JhengHei", "Noto Sans CJK HK", "Noto Sans CJK TC", sans-serif;
+}
+:root:lang(ja) {
+  --font-display: "Archivo Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif;
+  --font-body: "Archivo Variable", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans CJK JP", sans-serif;
+}
+:root:lang(ko) {
+  --font-display: "Archivo Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+  --font-body: "Archivo Variable", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif;
+}
+/* Korean wraps at spaces, like the Chinese hero title. */
+:lang(ko) .hero-title {
+  word-break: keep-all;
 }
 
 *,
@@ -980,8 +1001,8 @@ p {
 }
 /* Latin fonts carry no Devanagari; name the usual system fonts for Hindi. */
 :root:lang(hi) {
-  --font-display: "Bricolage Grotesque Variable", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal", sans-serif;
-  --font-body: "Instrument Sans Variable", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal", sans-serif;
+  --font-display: "Archivo Variable", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal", sans-serif;
+  --font-body: "Archivo Variable", "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal", sans-serif;
 }
 /* Devanagari marks reach above and below the line; tight display leading makes them collide. */
 :lang(hi) :is(h1, h2, h3, .hero-title, .h2) {
@@ -991,7 +1012,7 @@ p {
 :lang(tlh) * {
   text-transform: none !important;
 }
-.squiggle {
+svg.squiggle {
   position: absolute;
   left: 0;
   right: 0;
@@ -1000,7 +1021,7 @@ p {
   height: 0.2em;
   overflow: visible;
 }
-.squiggle path {
+svg.squiggle path {
   fill: none;
   stroke: var(--pink);
   stroke-width: 5;
@@ -4584,18 +4605,6 @@ a:hover span > .ico-arrow-left {
 }
 .footer-top:hover {
   color: var(--text);
-}
-.footer-word {
-  margin-top: 28px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 20vw;
-  line-height: 0.75;
-  letter-spacing: -0.06em;
-  text-align: center;
-  color: rgb(246 240 232 / 0.06);
-  user-select: none;
-  translate: 0 18%;
 }
 
 /* ── Legal pages ─────────────────────────────────────── */
@@ -8844,4 +8853,116 @@ th.cmp-ours {
   margin-top: 3px;
   font-size: 0.75rem;
   overflow-wrap: anywhere;
+}
+
+/* ── 2026 redesign: the home page's look on every page ─────────────────────── */
+:root {
+  --radius: 28px;
+}
+body {
+  background:
+    radial-gradient(1200px 640px at 80% -160px, rgb(58 42 166 / 0.7), transparent 65%) no-repeat,
+    var(--bg);
+}
+/* Page titles and section titles: Archivo, expanded, black, in capitals. */
+.h2,
+main h1,
+main h2:not(.dl-title) {
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+.h2 {
+  font-size: clamp(2.1rem, 5vw, 4rem);
+  max-width: 18ch;
+}
+.rp-section > h2 {
+  font-size: clamp(1.7rem, 3.6vw, 2.8rem);
+}
+/* The small line above a title is a peach tag, not a monospace eyebrow. */
+.label {
+  display: inline-flex;
+  width: fit-content;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--peach);
+  color: #2a1406;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-bottom: 20px;
+}
+.label::after {
+  display: none;
+}
+/* Buttons: solid peach instead of the peach-to-pink gradient. */
+.btn {
+  font-weight: 700;
+}
+.btn-primary,
+.btn-glow,
+.btn-small.btn-glow:hover {
+  background: var(--peach);
+  color: #2a1406;
+}
+/* The changelog's group labels stay small monospace capitals. */
+main .cl-group h2 {
+  font-family: var(--font-mono);
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+@media (max-width: 600px) {
+  .h2,
+  main h1,
+  main h2:not(.dl-title) {
+    font-stretch: 108%;
+  }
+}
+/* Page titles in capitals are wide: cap their size so long words fit (French, Finnish, Greek …). */
+main h1:not(#hp-title) {
+  font-size: clamp(2.2rem, 6vw, 5rem) !important;
+}
+@media (max-width: 600px) {
+  main h1:not(#hp-title) {
+    font-size: min(2.4rem, 8.2vw) !important;
+    font-stretch: 100%;
+  }
+}
+/* The footer sits on its own darker ground, apart from the page. */
+.site-footer {
+  margin-top: clamp(48px, 6vw, 96px);
+  border-top: 1px solid var(--line);
+  background: #120d33;
+}
+main h1:not(#hp-title) {
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem) !important;
+}
+
+/* Buttons you can press: a solid edge under the face, and the button sinks into it. */
+.btn-primary,
+.btn-glow {
+  box-shadow: 0 4px 0 #c9622f;
+}
+.btn-primary:hover,
+.btn-glow:hover {
+  box-shadow: 0 6px 0 #c9622f;
+}
+.btn-primary:active,
+.btn-glow:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #c9622f;
+}
+/* Tags sit a little crooked, like stickers. */
+.label {
+  rotate: -2deg;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+/* The file name under the download button keeps clear of the button's edge. */
+.dl-file {
+  margin-top: 24px;
 }

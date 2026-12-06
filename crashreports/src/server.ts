@@ -9,6 +9,7 @@ import { createAnthropic } from './ai.ts';
 import { MumbotNotifier } from './mumbot.ts';
 import { GithubStats } from './githubstats.ts';
 import { SiteFeed } from './site.ts';
+import { Reactions } from './reactions.ts';
 
 const config = loadConfig();
 mkdirSync(config.dataDir, { recursive: true });
@@ -29,16 +30,19 @@ const siteFeed = new SiteFeed({
   aiTimeoutMs: config.aiTimeoutMs,
 });
 
+const reactions = new Reactions(store.db);
+
 const { app } = createApp({
   config,
   store,
   anthropic,
   siteFeed,
+  reactions,
   githubMumbot,
   getClientIp: (c, _env) => {
     // Behind Traefik (TRUST_PROXY=1) the proxy appends the real client address as the last
     // X-Forwarded-For entry; earlier entries can be forged by the client. Used only for the
-    // in-memory rate limit, never stored.
+    // in-memory rate limits, never stored; the reaction limit keeps a keyed hash instead of it.
     if (config.trustProxy) {
       const xff = c.req.header('x-forwarded-for');
       const last = xff?.split(',').pop()?.trim();
@@ -70,6 +74,10 @@ const pruneOld = () => {
 pruneOld();
 const pruneTimer = setInterval(pruneOld, 6 * 3_600_000);
 pruneTimer.unref();
+
+// The reaction limit holds a keyed hash per client and page for 24 hours; drop the expired ones also when nobody clicks.
+const reactionSweep = setInterval(() => reactions.sweep(), 10 * 60_000);
+reactionSweep.unref();
 
 // Daily GitHub statistics card (GITHUB_ORG, Mumbot configured, GITHUB_STATS not 0).
 let githubStats: GithubStats | null = null;

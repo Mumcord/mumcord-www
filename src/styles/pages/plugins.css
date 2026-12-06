@@ -1,0 +1,549 @@
+/* The plugins page in the home page's look (2026): hero with the plugin orbit in a gradient well,
+   every plugin as a big panel with its picture, the safety promises on the cream band and the
+   developer part on its own ground. Loaded after ../plugins.css and overrides it. */
+
+.plg-wrap {
+  max-width: 1488px;
+  margin: 0 auto;
+  padding-inline: max(4vw, 16px);
+}
+.plg h1,
+.plg h2 {
+  margin-top: 0;
+  text-wrap: balance;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.plg .h2 {
+  max-width: none;
+  font-size: clamp(24px, 4vw + 8px, 56px);
+}
+
+/* Hero */
+.plg-top {
+  padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 88px);
+  background:
+    linear-gradient(to bottom, transparent 55%, var(--bg) 100%),
+    radial-gradient(1200px 700px at 78% 20%, #3a2aa6 0%, transparent 60%),
+    radial-gradient(900px 600px at 0% 55%, #2a1d77 0%, transparent 60%);
+}
+.plg-hero {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 4vw, 64px);
+  padding: 0;
+  padding-inline: max(4vw, 16px);
+}
+.plg-badge {
+  gap: 8px;
+  padding: 6px 12px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
+  background: var(--peach);
+  color: #2a1406;
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+.plg-badge .live-dot {
+  background: #2a1406;
+  box-shadow: none;
+}
+.plg-title {
+  margin: 26px 0 0;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+.plg-intro {
+  margin-top: 22px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  max-width: 34em;
+}
+.plg-pills {
+  gap: 12px 14px;
+}
+.plg-pills li {
+  padding: 5px 12px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
+  background: var(--c, var(--peach));
+  color: #1a0f3d;
+  font-weight: 800;
+}
+.plg-well {
+  border-radius: 28px;
+  overflow: hidden;
+}
+.plg-hero-well {
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 3vw, 44px);
+  background: linear-gradient(140deg, #ff6fae, #7a3cff);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.7);
+}
+.plg-hero-well .plg-ring {
+  border-color: rgb(255 255 255 / 0.45);
+}
+.plg-hero-well .plg-ring-2 {
+  border-color: rgb(255 255 255 / 0.3);
+}
+.plg-hero-well .plg-core {
+  background: #0f0b33;
+  border-color: rgb(255 255 255 / 0.12);
+  box-shadow: 0 0 0 10px rgb(255 255 255 / 0.12), 0 30px 60px -30px rgb(0 0 0 / 0.7);
+}
+
+/* Section heads: title left, short text right */
+.plg-section {
+  padding-block: clamp(56px, 7vw, 104px);
+}
+.plg-head {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: 20px 56px;
+  align-items: end;
+  max-width: none;
+  margin-bottom: 36px;
+}
+.plg-head .body {
+  margin: 0;
+}
+.plg-head > div .body {
+  margin-top: 16px;
+}
+
+/* Each plugin: one big panel, the picture in a gradient well, sides alternating */
+.plg-bento {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+}
+.plg-card,
+.plg-card.is-wide,
+.plg-card.is-full {
+  grid-column: auto;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px);
+  border: 0;
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+.plg-card.is-flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  padding: clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px);
+}
+.plg-card.is-flip .plg-mock {
+  order: -1;
+}
+.plg-card-text {
+  padding-block: clamp(8px, 2vw, 24px);
+}
+.plg-card h3 {
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(22px, 2.2vw, 30px);
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  hyphens: auto;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.plg-tagline {
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+.plg-points li::before {
+  background: var(--peach);
+}
+.plg-mock {
+  display: grid;
+  place-items: center;
+  min-height: clamp(260px, 26vw, 400px);
+  padding: clamp(20px, 3.4vw, 48px);
+  border-radius: 20px;
+}
+.plg-mock > * {
+  width: min(100%, 520px);
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
+}
+.plg-card-eve-fit .plg-mock > *,
+.plg-card-whiteboard .plg-mock > * {
+  width: 100%;
+  box-shadow: none;
+}
+.plg-tone-1 .plg-mock {
+  background: linear-gradient(140deg, #ff6fae, #7a3cff);
+}
+.plg-tone-2 .plg-mock {
+  background: linear-gradient(140deg, #ffb08a, #ff5f6d);
+}
+.plg-tone-3 .plg-mock {
+  background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+}
+.plg-mock .mk-poll,
+.plg-mock .mk-dice,
+.plg-mock .mk-echo,
+.plg-mock .mk-remote,
+.plg-mock .mk-eft,
+.plg-mock .mk-ship {
+  background: #0f0b33;
+  border-color: rgb(255 255 255 / 0.08);
+}
+.plg-mock .mk-arrow svg {
+  stroke: #fff;
+}
+.plg-mock .mk-board {
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
+}
+.plg-note {
+  text-align: left;
+}
+
+/* Screenshot gallery */
+.plg-gallery-head {
+  display: flex;
+}
+.plg-shot-frame {
+  border: 0;
+  border-radius: 20px;
+}
+
+/* Bridge and install: on panels */
+.plg-bridge {
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+div.plg-install {
+  padding: clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(14px, 1.6vw, 20px) clamp(24px, 4vw, 56px);
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+div.plg-install > div:first-child {
+  padding-block: clamp(16px, 3vw, 40px);
+}
+div.plg-install .mk-sidebar {
+  width: 100%;
+  justify-self: stretch;
+  padding: clamp(20px, 3.4vw, 48px);
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #4ad6b0, #2f6bff);
+  box-shadow: none;
+  overflow: visible;
+}
+div.plg-install .mk-tree,
+div.plg-install .mk-strip {
+  background: #0f0b33;
+}
+div.plg-install .mk-tree {
+  border-radius: 16px 16px 0 0;
+}
+div.plg-install .mk-strip {
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
+}
+.plg-steps li {
+  border: 0;
+  border-radius: 18px;
+  background: var(--bg-3);
+}
+.plg-step-n {
+  background: var(--peach);
+  color: #2a1406;
+}
+
+/* Safety: the cream band, the promises as a list with rules instead of boxes */
+.plg-safe-band {
+  margin-block: clamp(24px, 4vw, 56px);
+  padding-block: clamp(64px, 8vw, 120px);
+  background: var(--text);
+  color: var(--bg);
+}
+.plg-safe-band .body {
+  color: var(--bg);
+  opacity: 0.78;
+}
+.plg-safe {
+  gap: 32px clamp(24px, 3vw, 48px);
+}
+.plg-tile {
+  padding: 20px 0 0;
+  border: 0;
+  border-top: 3px solid var(--bg);
+  border-radius: 0;
+  background: none;
+}
+.plg-tile svg,
+.plg-tile-signed svg,
+.plg-tile-off svg,
+.plg-tile-server svg,
+.plg-tile-langs svg {
+  stroke: var(--bg);
+  background: var(--peach);
+}
+.plg-tile h3 {
+  color: var(--bg);
+  font-size: 1.3rem;
+}
+.plg-tile p {
+  color: var(--bg);
+  opacity: 0.78;
+}
+
+/* Developers: their own section on a darker ground */
+.plg-dev {
+  margin-top: clamp(32px, 5vw, 72px);
+  border: 0;
+  background: #120d33;
+}
+.plg-stack {
+  gap: 12px;
+}
+.plg-stack span,
+.plg-stack span:first-child,
+.plg-stack span:nth-of-type(2),
+.plg-stack span:last-child {
+  border: 2px solid #1a0f3d;
+  background: var(--c, var(--peach));
+  color: #1a0f3d;
+}
+.plg-code {
+  border-radius: 20px;
+}
+.plg-sub {
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(20px, 1.8vw, 24px);
+}
+.plg-sub code {
+  text-transform: none;
+}
+.plg-cli {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 6px clamp(20px, 3vw, 36px);
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+.plg-cli li {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  align-items: baseline;
+  gap: 8px 32px;
+  padding: 16px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  font-size: 0.9375rem;
+}
+.plg-cli li:last-child {
+  border-bottom: 0;
+}
+.plg-docs {
+  gap: 0 32px;
+}
+.plg-docs a {
+  padding: 16px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.plg-docs a:hover {
+  background: none;
+  border-color: var(--peach);
+}
+.plg-docs a span {
+  color: var(--peach);
+}
+.plg-submit {
+  gap: 20px;
+}
+.plg-panel {
+  border: 0;
+  border-radius: 28px;
+  background: var(--bg-2);
+}
+.plg-panel h3 {
+  font-stretch: 125%;
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(20px, 1.8vw, 24px);
+  line-height: 1.08;
+}
+.plg-mini {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9375rem;
+  color: var(--text) !important;
+}
+
+@media (max-width: 1000px) {
+  .plg-docs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .plg-hero,
+  .plg-head,
+  div.plg-install {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plg-card,
+  .plg-card.is-wide,
+  .plg-card.is-full,
+  .plg-card.is-flip {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 14px 28px;
+  }
+  .plg-card .plg-mock,
+  .plg-card.is-flip .plg-mock {
+    order: -1;
+    min-height: 0;
+  }
+  .plg-card-text {
+    padding-inline: 14px;
+  }
+  div.plg-install {
+    padding: 14px;
+  }
+  div.plg-install > div:first-child {
+    padding-inline: 14px;
+  }
+  .plg-cli li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .plg-docs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plg-mock {
+    padding: 16px;
+  }
+}
+
+/* ── Play: sparkles and stickers in the head, crooked pictures on grainy wells, things to press.
+   The shared classes come from ../play.css; here is only what places them on this page. ── */
+.plg-top {
+  overflow: clip;
+}
+.plg-hero {
+  position: relative;
+  z-index: 1;
+}
+.plg-spark-1 { left: 1.2%; top: 9%; --w: 20px; }
+.plg-spark-2 { left: 45%; top: 5%; --w: 16px; --c: var(--pink); --t: 5.2s; }
+.plg-spark-3 { left: 30%; bottom: 14px; --w: 12px; --c: var(--text); --t: 3.4s; }
+.plg-spark-4 { right: 1.6%; bottom: 12%; --w: 14px; --c: var(--lilac); --t: 5.6s; }
+.plg-spark-5 { right: -16px; top: -20px; z-index: 2; --w: 28px; --c: #7ff2c9; --t: 6s; }
+.plg-spark-6 { left: -24px; bottom: 16%; --w: 18px; --t: 4.6s; }
+.plg-stage {
+  position: relative;
+  min-width: 0;
+}
+/* the version the badge names, on the corner of the well */
+.plg-stage .plg-burst {
+  position: absolute;
+  inset-inline-start: -30px;
+  top: -36px;
+  z-index: 2;
+}
+/* reactions you can click */
+.plg-react {
+  position: absolute;
+  inset-inline-end: 3%;
+  bottom: -18px;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  rotate: -2deg;
+}
+.plg-react-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 13px;
+  border: 2px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: #1b1450;
+  color: var(--text);
+  font: 700 15px var(--font-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #0b0826;
+  transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.plg-react-chip:hover {
+  translate: 0 -2px;
+  box-shadow: 0 6px 0 #0b0826;
+}
+.plg-react-chip:active {
+  translate: 0 4px;
+  box-shadow: 0 0 0 #0b0826;
+}
+.plg-react-chip[aria-pressed="true"] {
+  background: #3a2a2a;
+  border-color: var(--peach);
+  color: var(--peach);
+}
+/* tags sit a little crooked on a hard pink shadow */
+.plg .label,
+.plg-card .plg-soon {
+  rotate: -2.5deg;
+  box-shadow: 3px 3px 0 var(--pink);
+}
+.plg-card .plg-soon {
+  border: 0;
+  background: var(--peach);
+  color: #2a1406;
+  font-family: var(--font-body);
+  font-weight: 800;
+}
+/* the drawn line: dark on the cream band, centred under the last title. global.css still carries an
+   older .squiggle (an absolutely placed svg line), which is undone here for these titles. */
+.plg .squiggle {
+  position: static;
+  width: auto;
+  height: auto;
+}
+.plg-safe-band {
+  --squiggle: #7a3cff;
+}
+.plg-end .squiggle::after {
+  margin-inline: auto;
+}
+/* narrower columns leave less room between the text and the well */
+@media (max-width: 1100px) {
+  .plg-stage .plg-burst {
+    inset-inline-start: -18px;
+    top: -34px;
+  }
+}
+@media (max-width: 860px) {
+  .plg-spark-1,
+  .plg-spark-4,
+  .plg-spark-6 {
+    display: none;
+  }
+  .plg-spark-2 { left: auto; right: 7%; top: 14px; }
+  .plg-spark-5 { right: -8px; top: -14px; --w: 22px; }
+  .plg-stage .plg-burst {
+    inset-inline-start: -8px;
+    top: -14px;
+    --w: 78px;
+    font-size: 13px;
+  }
+  .plg-react-chip {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .plg-react-chip {
+    transition: none;
+  }
+}

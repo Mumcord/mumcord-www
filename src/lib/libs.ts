@@ -65,7 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
   hwcodecRun: { file: "Terminal", code: `cargo run --example detect\ncargo run --release --example encode_decode` },
   protocolInstall: {
     file: "Cargo.toml",
-    code: `[dependencies]\nmumble-client-protocol = "0.3"\ntokio = { version = "1", features = ["full"] }`,
+    code: `[dependencies]\nmumble-client-protocol = "0.4"\ntokio = { version = "1", features = ["full"] }`,
   },
   protocolConnect: {
     file: "src/main.rs",
@@ -204,12 +204,12 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         title: "hwcodec",
         menu: "AV1 und VP9 kodieren, ohne FFmpeg",
         description: "hwcodec ist eine Rust-Bibliothek für AV1- und VP9-Video in Echtzeit: NVENC, Quick Sync, AMF und VA-API in Hardware, SVT-AV1, libvpx und dav1d in Software.",
-        lead: "AV1- und VP9-Video in Echtzeit für Rust, ohne FFmpeg. Hardware-Encoder (NVENC, Quick Sync, AMF, VA-API) und Software-Codecs (SVT-AV1, libvpx, dav1d) hinter einer Schnittstelle. Mumcord nutzt hwcodec für Bildschirm teilen und Kamera.",
-        status: "Version 0.1, best effort: Nur ein Teil der Hardware ist von uns getestet.",
+        lead: "AV1- und VP9-Video in Echtzeit für Rust, und zwar ohne FFmpeg. Hardware-Encoder (NVENC, Quick Sync, AMF, VA-API) und Software-Codecs (SVT-AV1, libvpx, dav1d) stecken hinter einer Schnittstelle. Mumcord nutzt hwcodec für Bildschirm teilen und Kamera.",
+        status: "Version 0.1, best effort. Wir selbst haben bisher nur einen Teil der Hardware getestet.",
         highlights: [
           { title: "Eine Schnittstelle", body: "Ein Encoder ist ein `VideoEncoder`, egal ob er auf der Grafikkarte oder der CPU läuft. `open_best_encoder` nimmt den besten, der auf diesem Rechner wirklich funktioniert." },
-          { title: "Ohne FFmpeg", body: "Die Treiber-Bibliotheken der Grafikkarte lädt hwcodec erst zur Laufzeit. Ein Programm startet also auch auf Rechnern ohne passende GPU und fällt auf Software zurück." },
-          { title: "Für Live-Video gebaut", body: "Niedrige Latenz, bis 120 fps, Auflösung und Bitrate ändern sich im laufenden Betrieb. AV1 und VP9 mit drei zeitlichen Ebenen: Ein Sender kann für einzelne Zuschauer Ebenen weglassen, ohne neu zu kodieren." },
+          { title: "Ohne FFmpeg", body: "Die Treiber-Bibliotheken der Grafikkarte lädt hwcodec erst zur Laufzeit. Dein Programm startet also auch auf Rechnern ohne passende GPU und fällt dann auf Software zurück." },
+          { title: "Für Live-Video gebaut", body: "Niedrige Latenz, bis 120 fps, und Auflösung und Bitrate änderst du im laufenden Betrieb. AV1 und VP9 kommen mit drei zeitlichen Ebenen, so kann ein Sender für einzelne Zuschauer Ebenen weglassen, ohne neu zu kodieren." },
           { title: "Sagt, was geht und warum nicht", body: "`detect_encoders` prüft jeden Encoder und nennt Gerät, Treiberversion oder den Grund, warum er hier nicht läuft." },
           { title: "Nur, was du brauchst", body: "Jeder Codec ist ein Cargo-Feature. Ohne Features braucht der Build keinen C-Compiler, kein libclang und kein pkg-config." },
           { title: "Still", body: "Die Bibliothek speichert nichts und schreibt nichts auf die Konsole. Diagnosen laufen über das `log`-Crate." },
@@ -220,8 +220,8 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             title: "Installation",
             blocks: [
               { code: "hwcodecInstall" },
-              { p: "Standardmäßig sind alle Codecs an. Brauchst du nur einen Teil, schalte die Standard-Features ab und wähle selbst:" },
-              { code: "hwcodecSubset", note: "Der erste Build dauert ein paar Minuten, weil die mitgelieferten Codec-Quellen gebaut werden." },
+              { p: "Standardmäßig sind alle Codecs an. Brauchst du nur ein paar, schalte die Standard-Features ab und such sie dir selbst aus:" },
+              { code: "hwcodecSubset", note: "Der erste Build dauert ein paar Minuten, weil er die mitgelieferten Codec-Quellen kompiliert." },
             ],
           },
           {
@@ -230,7 +230,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             blocks: [
               { p: "Welche AV1-Encoder laufen auf diesem Rechner?" },
               { code: "hwcodecDetect" },
-              { p: "Den besten Encoder öffnen, Hardware zuerst, Software als Rückfall. Eine eigene Reihenfolge gibst du mit `Some(&[EncoderKind::Software])` vor, `default_order(codec)` liefert die Standard-Reihenfolge." },
+              { p: "Den besten Encoder öffnen, Hardware zuerst, Software als Rückfall. Eine eigene Reihenfolge gibst du mit `Some(&[EncoderKind::Software])` vor, und `default_order(codec)` liefert dir die Standard-Reihenfolge." },
               { code: "hwcodecBest" },
               { p: "Die Beispiele im Repository laufen direkt. `encode_decode` kodiert und dekodiert in Software und braucht keine Grafikkarte:" },
               { code: "hwcodecRun" },
@@ -252,7 +252,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
                   ],
                 },
               },
-              { p: "Dekodiert wird in 0.1 in Software: dav1d für AV1, libvpx für VP9. Auf macOS gibt es bisher nur Software, VideoToolbox ist geplant. FreeBSD ist best effort und ungetestet, Android und iOS werden nur kompiliert." },
+              { p: "In 0.1 wird in Software dekodiert, mit dav1d für AV1 und libvpx für VP9. Auf macOS gibt's bisher nur Software, VideoToolbox ist geplant. FreeBSD ist best effort und ungetestet, Android und iOS werden nur kompiliert." },
             ],
           },
           {
@@ -306,7 +306,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "getestet",
             title: "Getestete Hardware",
             blocks: [
-              { p: "Getestet ist bisher VA-API mit AV1 auf einer AMD Radeon RX 9070 XT unter Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync und VA-API mit Intel oder VP9 sind noch ungetestet. Hilf mit: Führe `cargo run --example detect` aus und schick die Ausgabe in einem Issue." },
+              { p: "Getestet haben wir bisher VA-API mit AV1 auf einer AMD Radeon RX 9070 XT unter Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync und VA-API mit Intel oder VP9 sind noch ungetestet. Hast du so was im Rechner, führ `cargo run --example detect` aus und schick die Ausgabe in einem Issue." },
               { p: "Für 0.2 geplant: Dekodieren in Hardware und eine Qualitätsvorgabe." },
             ],
           },
@@ -317,7 +317,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Kamera-Hintergründe in Echtzeit",
         description: "bgmatte ist eine Rust-Bibliothek für Hintergrund-Unschärfe und Hintergrundbilder bei Kamerabildern: Personen-Segmentierung mit ONNX Runtime, saubere Kanten, ohne Flackern.",
         lead: "Hintergrund-Unschärfe und Hintergrundbilder für Kamerabilder in Echtzeit, in Rust. Die Person erkennt ein mitgeliefertes Segmentierungsmodell über ONNX Runtime auf der CPU, Kanten und Übergänge bleiben sauber. Mumcord nutzt bgmatte für die Kamera-Hintergründe.",
-        status: "Version 0.1, best effort: Gemessen auf wenigen Rechnern, Berichte sind willkommen.",
+        status: "Version 0.1, best effort. Bisher auf wenigen Rechnern gemessen, Berichte sind also willkommen.",
         highlights: [
           { title: "Personen-Segmentierung", body: "Der MediaPipe Selfie Segmenter läuft über ONNX Runtime auf der CPU. Beide Modelle sind dabei, nichts wird beim Bauen oder zur Laufzeit heruntergeladen." },
           { title: "Saubere Kanten", body: "Ein Guided Filter legt die Maske in voller Auflösung an Haare und Schultern, und eine zeitliche Glättung nimmt das Flackern, ohne Geisterbilder." },
@@ -329,7 +329,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         sections: [
           { id: "installation", title: "Installation", blocks: [
             { code: "bgmatteInstall", beforeRelease: "bgmatte ist noch nicht auf crates.io. Bis dahin steht der Quellcode auf GitHub." },
-            { p: "bgmatte bringt ONNX Runtime nicht mit und lädt es nie herunter. Deine Anwendung liefert die Bibliothek (Version 1.23 oder neuer, getestet mit 1.23.2), bgmatte lädt sie zur Laufzeit. Fehlt sie, startet dein Programm trotzdem: Die Effekte melden `Error::Unavailable` mit dem Grund, und die Bilder bleiben unverändert." },
+            { p: "bgmatte bringt ONNX Runtime nicht mit und lädt es auch nie herunter. Deine Anwendung liefert die Bibliothek (Version 1.23 oder neuer, getestet mit 1.23.2), und bgmatte lädt sie zur Laufzeit. Fehlt sie, startet dein Programm trotzdem. Die Effekte melden dann `Error::Unavailable` mit dem Grund, und die Bilder bleiben unverändert." },
           ] },
           { id: "schnellstart", title: "Schnellstart", blocks: [
             { p: "Den Hintergrund jedes Kamerabilds unscharf machen:" },
@@ -345,7 +345,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
           ] },
           { id: "bilder", title: "Bildformate", blocks: [
             { table: { head: ["Format", "Aufbau", "Verarbeitung"], rows: [["NV12", "Y-Ebene, dann U/V verschränkt in halber Auflösung, BT.601 limited range", "An Ort und Stelle"], ["RGB", "3 Byte pro Pixel", "Nach NV12 umgerechnet, verarbeitet, geänderte Pixel zurück"], ["RGBA", "4 Byte pro Pixel", "Wie RGB; Alpha bleibt unberührt"]] } },
-            { p: "Zeilen müssen lückenlos liegen, beide Seiten mindestens 64 Pixel und durch 8 teilbar. Pixel der Person behalten in jedem Format exakt ihre Werte. Bilder einer Kamera der Reihe nach mit ihrem Aufnahmezeitpunkt übergeben: Die Glättung merkt sich den Verlauf." },
+            { p: "Zeilen müssen lückenlos liegen, beide Seiten mindestens 64 Pixel und durch 8 teilbar. Pixel der Person behalten in jedem Format exakt ihre Werte. Übergib die Bilder einer Kamera der Reihe nach mit ihrem Aufnahmezeitpunkt, denn die Glättung merkt sich den Verlauf." },
           ] },
           { id: "qualitaet", title: "Qualitätsstufen", blocks: [
             { table: { head: ["Einstellung", "Verhalten"], rows: [["`Quality::Best`", "Immer die volle Stufe: quadratisches Modell bei jedem Bild, Guided-Filter-Kanten, Light Wrap bei Bildern, feinere Unschärfe."], ["`Quality::Light`", "Immer die leichte Stufe: Querformat-Modell mit 15 fps, einfachere Kanten, gröbere Unschärfe. Etwa die halbe Arbeit."], ["`Quality::Auto`", "Misst die volle Stufe auf den ersten Bildern und behält sie, wenn sie in 60 % des Bildintervalls passt. Schaltet nach 3 s über dem Budget oder auf Akku zurück und nach 30 s darunter am Netz wieder hoch."]] } },
@@ -368,14 +368,14 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         title: "mumble-client-protocol",
         menu: "Das Mumble-Protokoll für Rust",
         description: "mumble-client-protocol ist die Client-Seite des Mumble-Protokolls für Rust: TLS-Steuerkanal, Serverzustand, verschlüsselte UDP-Sprache und Server-Abfragen.",
-        lead: "Die Client-Seite des Mumble-Protokolls für Rust: TLS-Steuerkanal, alle Protobuf-Nachrichten, der Serverzustand und die verschlüsselte Sprachübertragung über UDP. Auf dieser Bibliothek läuft Mumcords ganze Verbindung zum Server, und du kannst damit eigene Clients und Bots bauen.",
-        status: "Version 0.3: Bis 1.0 kann sich die Schnittstelle noch ändern; Änderungen stehen im Changelog.",
+        lead: "Die Client-Seite des Mumble-Protokolls für Rust. Drin sind der TLS-Steuerkanal, alle Protobuf-Nachrichten, der Serverzustand und die verschlüsselte Sprachübertragung über UDP. Mumcords ganze Verbindung zum Server läuft darauf, und du kannst damit eigene Clients und Bots bauen.",
+        status: "Version 0.3. Bis 1.0 kann sich die Schnittstelle noch ändern, Änderungen stehen im Changelog.",
         highlights: [
           { title: "Steuerkanal", body: "TLS mit optionalem Client-Zertifikat, Anmeldung und jede Protobuf-Nachricht. Befehle gehen über einen `Handle`, alles vom Server kommt als `Event`. Ob du einem Zertifikat traust, entscheidest du selbst." },
           { title: "Serverzustand", body: "Kanalbaum, Nutzer und Server-Einstellungen bleiben automatisch aktuell." },
           { title: "Befehle", body: "Textnachrichten, Kanäle betreten und verwalten, Flüstern und Rufen, Kanälen zuhören, ACLs, Kick und Bann, Bannliste, registrierte Nutzer, Rechte und Plugin-Daten." },
           { title: "Sprache über UDP", body: "Verschlüsselt mit OCB2-AES128, im alten und im Protobuf-Paketformat. Ist UDP blockiert, geht die Sprache durch den TCP-Tunnel und kehrt zurück, sobald UDP wieder geht." },
-          { title: "Server-Abfrage", body: "Version, Nutzerzahl und Limit per UDP-Ping, ohne sich zu verbinden. Ohne eigenes Netzwerk: Du schickst das Datagramm selbst." },
+          { title: "Server-Abfrage", body: "Version, Nutzerzahl und Limit per UDP-Ping, ohne sich zu verbinden. Eigenen Netzwerkcode hat das nicht, das Datagramm schickst du selbst." },
           { title: "Rate-Limits eingebaut", body: "Nachrichten, die der Server begrenzt, gehen erst gebündelt und dann in einer Warteschlange raus. `Handle::disconnect` sendet vorher alles ab." },
         ],
         sections: [
@@ -401,7 +401,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "kompatibilitaet",
             title: "Kompatibilität",
             blocks: [
-              { p: "Die Bibliothek spricht mit normalen, unveränderten Mumble-Servern und ist live gegen Mumble 1.5, 1.4 und 1.3 getestet. Was einen neueren Server braucht, etwa Kanälen zuhören oder Plugin-Daten, lehnt sie auf älteren mit einem Fehler ab. Seit 0.2 kennt sie auch die Neuerungen des Mumble-1.6-Protokolls: die Absage eines Servers, der gerade keine neuen Verbindungen annimmt, getrennte Bann-Angaben für Zertifikat und Adresse und die laufende Paketstatistik. Seit 0.3 empfängt sie die Menüeinträge, die ein Server festlegt (Context Actions), und löst sie aus." },
+              { p: "Die Bibliothek spricht mit normalen, unveränderten Mumble-Servern und ist live gegen Mumble 1.5, 1.4 und 1.3 getestet. Was einen neueren Server braucht, etwa Kanälen zuhören oder Plugin-Daten, lehnt sie auf älteren mit einem Fehler ab. Seit 0.2 kennt sie auch, was das Mumble-1.6-Protokoll neu mitbringt. Das sind die Absage eines Servers, der gerade keine neuen Verbindungen annimmt, getrennte Bann-Angaben für Zertifikat und Adresse und die laufende Paketstatistik. Seit 0.3 empfängt sie die Menüeinträge, die ein Server festlegt (Context Actions), und löst sie aus. Seit 0.4 markiert sie Sprache als Echtzeit-Verkehr (DSCP EF), wie der originale Mumble-Client. Router und WLAN schicken sie dann vor großen Downloads durch." },
             ],
           },
           {
@@ -463,15 +463,15 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         title: "hwcodec",
         menu: "AV1 and VP9 encoding, no FFmpeg",
         description: "hwcodec is a Rust library for realtime AV1 and VP9 video: NVENC, Quick Sync, AMF and VA-API in hardware, SVT-AV1, libvpx and dav1d in software.",
-        lead: "Realtime AV1 and VP9 video for Rust, without FFmpeg. Hardware encoders (NVENC, Quick Sync, AMF, VA-API) and software codecs (SVT-AV1, libvpx, dav1d) behind one interface. Mumcord uses hwcodec for screen sharing and camera.",
-        status: "Version 0.1, best effort: only part of the hardware has been tested by us.",
+        lead: "Realtime AV1 and VP9 video for Rust, no FFmpeg needed. Hardware encoders (NVENC, Quick Sync, AMF, VA-API) and software codecs (SVT-AV1, libvpx, dav1d) sit behind one interface. Mumcord uses hwcodec for screen sharing and the camera.",
+        status: "Version 0.1, best effort. We've only tested part of the hardware ourselves.",
         highlights: [
           { title: "One interface", body: "An encoder is a `VideoEncoder`, whether it runs on the GPU or the CPU. `open_best_encoder` picks the best one that really works on this machine." },
-          { title: "No FFmpeg", body: "hwcodec loads the GPU driver libraries at runtime. A program starts on machines without a matching GPU too and falls back to software." },
-          { title: "Built for live video", body: "Low latency, up to 120 fps, resolution and bitrate change on the fly. AV1 and VP9 with three temporal layers: a sender can drop layers for single viewers without re-encoding." },
+          { title: "No FFmpeg", body: "hwcodec only loads the GPU driver libraries at runtime. So your program still starts on a machine without a matching GPU and just falls back to software." },
+          { title: "Built for live video", body: "Low latency, up to 120 fps, and you can change resolution and bitrate on the fly. AV1 and VP9 come with three temporal layers, so a sender can drop layers for single viewers without re-encoding." },
           { title: "Says what works and why not", body: "`detect_encoders` checks every encoder and names the device, the driver version or the reason it doesn't run here." },
           { title: "Only what you need", body: "Every codec is a Cargo feature. Without features the build needs no C compiler, no libclang and no pkg-config." },
-          { title: "Quiet", body: "The library stores nothing and prints nothing. Diagnostics go through the `log` crate." },
+          { title: "Quiet", body: "The library stores nothing and prints nothing to the console. Diagnostics go through the `log` crate." },
         ],
         sections: [
           {
@@ -479,8 +479,8 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             title: "Installation",
             blocks: [
               { code: "hwcodecInstall" },
-              { p: "All codecs are on by default. If you need only some, turn off the default features and pick your own:" },
-              { code: "hwcodecSubset", note: "The first build takes a few minutes, because the bundled codec sources are built." },
+              { p: "All codecs are on by default. Need only some? Turn off the default features and pick your own:" },
+              { code: "hwcodecSubset", note: "The first build takes a few minutes because it compiles the bundled codec sources." },
             ],
           },
           {
@@ -489,7 +489,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             blocks: [
               { p: "Which AV1 encoders work on this machine?" },
               { code: "hwcodecDetect" },
-              { p: "Open the best encoder, hardware first, software as the fallback. Pass your own order with `Some(&[EncoderKind::Software])`; `default_order(codec)` returns the default one." },
+              { p: "Open the best encoder, hardware first, with software as the fallback. You can pass your own order with `Some(&[EncoderKind::Software])`, and `default_order(codec)` gives you the default one." },
               { code: "hwcodecBest" },
               { p: "The examples in the repository run as they are. `encode_decode` encodes and decodes in software and needs no GPU:" },
               { code: "hwcodecRun" },
@@ -511,7 +511,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
                   ],
                 },
               },
-              { p: "In 0.1 decoding runs in software: dav1d for AV1, libvpx for VP9. macOS has software only so far; VideoToolbox is planned. FreeBSD is best effort and untested, Android and iOS are compile-checked only." },
+              { p: "In 0.1 decoding happens in software, with dav1d for AV1 and libvpx for VP9. macOS only has software so far, VideoToolbox is planned. FreeBSD is best effort and untested, and Android and iOS are only compile-checked." },
             ],
           },
           {
@@ -565,7 +565,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "tested",
             title: "Tested hardware",
             blocks: [
-              { p: "So far VA-API with AV1 on an AMD Radeon RX 9070 XT under Linux (Mesa 26.2.5) is tested. NVENC, AMF, Quick Sync and VA-API with Intel or VP9 are still untested. Help out: run `cargo run --example detect` and post the output in an issue." },
+              { p: "So far we've tested VA-API with AV1 on an AMD Radeon RX 9070 XT under Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync and VA-API with Intel or VP9 are still untested. If you have that hardware, run `cargo run --example detect` and post the output in an issue." },
               { p: "Planned for 0.2: hardware decoding and a quality preset." },
             ],
           },
@@ -576,7 +576,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Camera backgrounds in real time",
         description: "bgmatte is a Rust library for background blur and background images in camera pictures: person segmentation with ONNX Runtime, clean edges, no flicker.",
         lead: "Realtime background blur and background replacement for camera pictures, in Rust. A bundled segmentation model finds the person through ONNX Runtime on the CPU, and edges and transitions stay clean. Mumcord uses bgmatte for its camera backgrounds.",
-        status: "Version 0.1, best effort: measured on few machines, reports are welcome.",
+        status: "Version 0.1, best effort. Measured on only a few machines so far, so reports are welcome.",
         highlights: [
           { title: "Person segmentation", body: "The MediaPipe Selfie Segmenter runs through ONNX Runtime on the CPU. Both models are bundled; nothing is downloaded at build or run time." },
           { title: "Clean edges", body: "A guided filter snaps the mask to hair and shoulders at full resolution, and temporal smoothing removes flicker without ghosting." },
@@ -588,7 +588,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         sections: [
           { id: "installation", title: "Installation", blocks: [
             { code: "bgmatteInstall", beforeRelease: "bgmatte is not on crates.io yet. Until then the source code is on GitHub." },
-            { p: "bgmatte does not ship ONNX Runtime and never downloads it. Your application provides the library (version 1.23 or newer, tested with 1.23.2) and bgmatte loads it at run time. Without it your program still starts: the effects report `Error::Unavailable` with the reason, and frames pass unchanged." },
+            { p: "bgmatte doesn't ship ONNX Runtime and never downloads it. Your application provides the library (version 1.23 or newer, tested with 1.23.2), and bgmatte loads it at run time. If it's missing, your program still starts. The effects then report `Error::Unavailable` with the reason, and frames pass through unchanged." },
           ] },
           { id: "quick-start", title: "Quick start", blocks: [
             { p: "Blur the background of every camera frame:" },
@@ -604,7 +604,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
           ] },
           { id: "frames", title: "Frames", blocks: [
             { table: { head: ["Format", "Layout", "How it is processed"], rows: [["NV12", "Y plane, then interleaved U/V at half resolution, BT.601 limited range", "In place"], ["RGB", "3 bytes per pixel", "Converted to NV12, processed, changed pixels converted back"], ["RGBA", "4 bytes per pixel", "Like RGB; alpha is left untouched"]] } },
-            { p: "Rows must be tightly packed, both sides at least 64 pixels and divisible by 8. The person's pixels keep their exact values in every format. Feed one camera's frames in order with their capture timestamps: the smoothing keeps history." },
+            { p: "Rows must be tightly packed, both sides at least 64 pixels and divisible by 8. The person's pixels keep their exact values in every format. Feed one camera's frames in order, with their capture timestamps, because the smoothing keeps history." },
           ] },
           { id: "quality", title: "Quality levels", blocks: [
             { table: { head: ["Setting", "Behaviour"], rows: [["`Quality::Best`", "Always the full level: square model on every frame, guided-filter edges, light wrap for images, finer blur."], ["`Quality::Light`", "Always the light level: landscape model at 15 fps, simpler edges, coarser blur. About half the work."], ["`Quality::Auto`", "Measures the full level on the first frames and keeps it if it fits 60 % of the frame interval. Steps down after 3 s over budget or on battery, and back up after 30 s under budget on mains power."]] } },
@@ -627,14 +627,14 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         title: "mumble-client-protocol",
         menu: "The Mumble protocol for Rust",
         description: "mumble-client-protocol is the client side of the Mumble protocol for Rust: TLS control channel, server state, encrypted UDP voice and server queries.",
-        lead: "The client side of the Mumble protocol for Rust: the TLS control channel, every protobuf message, the server state and the encrypted voice transport over UDP. Mumcord's whole connection to the server runs on this library, and you can build your own clients and bots with it.",
-        status: "Version 0.3: the interface may still change before 1.0; changes are listed in the changelog.",
+        lead: "The client side of the Mumble protocol for Rust. It covers the TLS control channel, every protobuf message, the server state and the encrypted voice transport over UDP. Mumcord's whole connection to the server runs on it, and you can build your own clients and bots with it too.",
+        status: "Version 0.3. The interface may still change before 1.0, and changes are listed in the changelog.",
         highlights: [
           { title: "Control channel", body: "TLS with an optional client certificate, login and every protobuf message. Commands go through a `Handle`, everything from the server arrives as an `Event`. Whether you trust a certificate is your call." },
           { title: "Server state", body: "Channel tree, users and server settings stay up to date on their own." },
           { title: "Commands", body: "Text messages, joining and managing channels, whisper and shout, channel listening, ACLs, kick and ban, the ban list, registered users, permissions and plugin data." },
           { title: "Voice over UDP", body: "Encrypted with OCB2-AES128, in the legacy and the protobuf packet format. When UDP is blocked, voice goes through the TCP tunnel and returns as soon as UDP works again." },
-          { title: "Server query", body: "Version, user count and limit by UDP ping, without connecting. No networking of its own: you send the datagram." },
+          { title: "Server query", body: "Version, user count and limit by UDP ping, without connecting. It does no networking of its own, you send the datagram yourself." },
           { title: "Rate limits built in", body: "Messages the server limits go out in a burst, then from a queue. `Handle::disconnect` sends everything first." },
         ],
         sections: [
@@ -660,7 +660,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "compatibility",
             title: "Compatibility",
             blocks: [
-              { p: "The library talks to standard, unmodified Mumble servers and is tested live against Mumble 1.5, 1.4 and 1.3. Features that need a newer server, such as channel listening or plugin data, are refused with an error on older ones. Since 0.2 it also knows the Mumble 1.6 protocol additions: the refusal of a server that takes no new connections, separate ban fields for certificate and address, and the rolling packet statistics. Since 0.3 it receives the menu entries a server defines (context actions) and triggers them." },
+              { p: "The library talks to standard, unmodified Mumble servers and is tested live against Mumble 1.5, 1.4 and 1.3. Features that need a newer server, such as channel listening or plugin data, are refused with an error on older ones. Since 0.2 it also handles what the Mumble 1.6 protocol added. That's the refusal from a server that isn't taking new connections, separate ban fields for certificate and address, and the rolling packet statistics. Since 0.3 it receives the menu entries a server defines (context actions) and triggers them. Since 0.4 it marks voice as real-time traffic (DSCP EF), as the original Mumble client does, so routers and Wi-Fi send it ahead of large downloads." },
             ],
           },
           {

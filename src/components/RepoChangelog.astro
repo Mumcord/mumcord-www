@@ -21,14 +21,16 @@ const older = entries.slice(open);
 
 {
   entries.length > 0 && (
-    <section class="rp-section" id="changelog" aria-labelledby="repo-cl-h">
-      <h2 id="repo-cl-h" data-reveal>
-        {t.title}
-      </h2>
-      <p class="rp-section-body" data-reveal>
-        {t.intro.replace("{name}", name)} {t.english}
-      </p>
-      <ol class="cl-list repo-cl">
+    <section class="st-wrap st-sec repo-cl-sec" id="changelog" aria-labelledby="repo-cl-h">
+      <div class="st-head">
+        <h2 id="repo-cl-h" data-reveal>
+          {t.title}
+        </h2>
+        <p data-reveal>
+          {t.intro.replace("{name}", name)} {t.english}
+        </p>
+      </div>
+      <ol class="repo-cl">
         {shown.map((e) => (
           <Entry e={e} t={t} repo={repo} dateFmt={dateFmt} />
         ))}
@@ -38,7 +40,7 @@ const older = entries.slice(open);
           <summary>
             {t.older} ({older.length})
           </summary>
-          <ol class="cl-list repo-cl">
+          <ol class="repo-cl">
             {older.map((e) => (
               <Entry e={e} t={t} repo={repo} dateFmt={dateFmt} />
             ))}
@@ -50,16 +52,51 @@ const older = entries.slice(open);
 }
 
 <style>
+  /* The versions as one rounded panel with fine rules, like the other lists on these pages. */
+  .repo-cl {
+    list-style: none;
+    margin: 0;
+    padding: 0 clamp(18px, 3vw, 40px);
+    background: var(--bg-2);
+    border-radius: 28px;
+  }
   .repo-cl-older {
-    margin-top: 8px;
+    margin-top: 16px;
   }
   .repo-cl-older > summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 999px;
+    background: var(--bg-3);
+    font-weight: 700;
     cursor: pointer;
-    color: var(--muted);
-    font-weight: 600;
-    padding: 12px 0;
+    list-style: none;
+  }
+  .repo-cl-older > summary::-webkit-details-marker {
+    display: none;
+  }
+  /* a button like the others: it sinks into its edge */
+  .repo-cl-older > summary {
+    box-shadow: 0 5px 0 #0b0826;
+    transition: translate 0.12s, box-shadow 0.12s;
   }
   .repo-cl-older > summary:hover {
-    color: var(--text);
+    background: var(--bg-2);
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 #0b0826;
+  }
+  .repo-cl-older > summary:active {
+    translate: 0 5px;
+    box-shadow: 0 0 0 #0b0826;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .repo-cl-older > summary {
+      transition: none;
+    }
+  }
+  .repo-cl-older[open] > summary {
+    margin-bottom: 16px;
   }
 </style>

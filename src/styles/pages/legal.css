@@ -1,0 +1,121 @@
+/* Legal pages (imprint, privacy): a calm reading column in the home page's style. */
+.legal {
+  width: auto;
+  max-width: 1488px;
+  margin-inline: auto;
+  padding: clamp(40px, 6vw, 88px) max(4vw, 16px) 0;
+}
+.legal h1 {
+  margin-bottom: clamp(32px, 4vw, 56px);
+  text-wrap: balance;
+}
+/* Play, very lightly: a drawn line under the title and three sparkles in the empty strip above it
+   (the same shapes as .squiggle and .spark in play.css). The text below stays sober. */
+.legal {
+  position: relative;
+}
+.legal h1::after {
+  content: "";
+  display: block;
+  width: min(190px, 70%);
+  height: 16px;
+  margin-top: 0.3em;
+  background: var(--peach);
+  -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+}
+.legal::before,
+.legal::after,
+.legal h1::before {
+  content: "";
+  position: absolute;
+  width: var(--w, 20px);
+  aspect-ratio: 1;
+  background: var(--c, var(--peach));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: play-twinkle var(--t, 4s) ease-in-out infinite;
+  pointer-events: none;
+}
+.legal::before {
+  right: 8%;
+  top: clamp(30px, 5vw, 76px);
+  --w: 26px;
+  --t: 5.2s;
+}
+.legal::after {
+  right: 19%;
+  top: clamp(12px, 2vw, 30px);
+  --w: 14px;
+  --c: #7ff2c9;
+  --t: 4.4s;
+}
+.legal h1::before {
+  left: 46%;
+  top: clamp(18px, 3.4vw, 52px);
+  --w: 12px;
+  --c: var(--lilac);
+  --t: 3.6s;
+}
+@media (max-width: 860px) {
+  .legal h1::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .legal::before,
+  .legal::after,
+  .legal h1::before {
+    animation: none;
+  }
+}
+.legal-body {
+  max-width: 78ch;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 28px;
+  background: var(--bg-2);
+  font-size: 17px;
+  line-height: 1.7;
+}
+.legal-body > h2 {
+  font-size: clamp(20px, 2vw, 26px);
+  line-height: 1.1;
+  margin: 44px 0 12px;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.legal-body > h2:first-child {
+  margin-top: 0;
+}
+.legal-body h3 {
+  margin: 24px 0 8px;
+  font-size: 18px;
+}
+.legal-body p,
+.legal-body li {
+  overflow-wrap: break-word;
+}
+.legal-body ul {
+  margin: 12px 0;
+}
+.legal-body li + li {
+  margin-top: 6px;
+}
+.legal-updated {
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  /* "Datenschutzerklärung" is one long word: keep it on one line. */
+  #main .legal h1 {
+    font-size: min(2.4rem, 6.1vw) !important;
+    letter-spacing: -0.02em;
+  }
+  .legal-body {
+    padding: 22px 18px;
+    font-size: 16px;
+  }
+}

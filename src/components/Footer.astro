@@ -36,6 +36,7 @@ const columns = [
       { label: `Mumbot: ${t.download}`, href: `${routes.mumbot[lang]}#download` },
       { label: "mumpeer", href: routes.mumpeer[lang] },
       { label: "mumquiz", href: routes.mumquiz[lang] },
+      { label: dicts[lang].menu.toolMobile.title, href: routes.mobile[lang] },
       { label: "hwcodec", href: routes.hwcodec[lang] },
       { label: "mumble-client-protocol", href: routes.protocol[lang] },
       { label: "bgmatte", href: routes.bgmatte[lang] },
@@ -74,9 +75,14 @@ import Aaron from "./Aaron.astro";
 
 <footer class="site-footer">
   <div class="wrap">
-    <section class="footer-cta" aria-labelledby="footer-cta-h">
+    <section class="footer-cta pop" aria-labelledby="footer-cta-h">
+      <span class="spark fc-spark-1" aria-hidden="true"></span>
+      <span class="spark fc-spark-2" aria-hidden="true"></span>
+      <span class="spark fc-spark-3" aria-hidden="true"></span>
+      <span class="spark fc-spark-4" aria-hidden="true"></span>
+      <span class="spark fc-spark-5" aria-hidden="true"></span>
       <div class="footer-cta-text">
-        <h2 id="footer-cta-h">{t.ctaTitle}</h2>
+        <h2 id="footer-cta-h" class="squiggle">{t.ctaTitle}</h2>
         <p>{t.ctaBody}</p>
       </div>
       <div class="footer-cta-actions">
@@ -85,9 +91,9 @@ import Aaron from "./Aaron.astro";
       </div>
       <Aaron id="cta" role="download" class="aaron-cta" />
       <ul class="footer-os" aria-label={t.platforms}>
-        <li>Linux</li>
-        <li>Windows</li>
-        <li>macOS</li>
+        <li class="sticker" style="--r:-3deg">Linux</li>
+        <li class="sticker sticker-mint" style="--r:2deg">Windows</li>
+        <li class="sticker sticker-lilac" style="--r:-2deg">macOS</li>
       </ul>
     </section>
 
@@ -100,7 +106,7 @@ import Aaron from "./Aaron.astro";
         <p class="footer-tagline">{t.tagline}</p>
         {
           latest && (
-            <a class="footer-version" href={routes.changelog[lang]}>
+            <a class="footer-version sticker sticker-sun" href={routes.changelog[lang]} style="--r:-3deg">
               <span class="footer-version-dot" aria-hidden="true" />
               {t.current} v{latest.version}
             </a>
@@ -110,7 +116,7 @@ import Aaron from "./Aaron.astro";
       {
         columns.map((c) => (
           <nav aria-label={c.title}>
-            <h2 class="footer-h">{c.title}</h2>
+            <h2 class="footer-h sticker">{c.title}</h2>
             <ul>
               {c.links.map((l) => (
                 <li>
@@ -151,5 +157,138 @@ import Aaron from "./Aaron.astro";
       <a class="footer-top" href="#top">{t.top} ↑</a>
     </div>
   </div>
-  <div class="footer-word" aria-hidden="true">Mumcord</div>
 </footer>
+
+<style>
+  /* ── Play: the invitation at the end plays along, the small print below it stays sober ── */
+  .site-footer {
+    --ink: #1a0f3d;
+    --rim: #120d33;
+    --drop: #0b0826;
+  }
+
+  /* the invitation: a solid edge, sparkles in its margins (never over the text), platforms as stickers */
+  .footer-cta {
+    box-shadow: 0 8px 0 var(--drop);
+  }
+  .footer-cta .spark {
+    z-index: -1;
+  }
+  .fc-spark-1 { left: clamp(6px, 1.4vw, 22px); top: clamp(6px, 1.6vw, 24px); --w: 22px; }
+  .fc-spark-2 { left: 44%; top: 12px; --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+  .fc-spark-3 { right: calc(clamp(12px, 4vw, 56px) + clamp(96px, 9vw, 128px) + 12px); top: 28px; --w: 20px; --c: var(--lilac); --t: 4.6s; }
+  .fc-spark-4 { right: clamp(6px, 1.5vw, 24px); top: 52%; --w: 18px; --c: var(--pink); --t: 6s; }
+  .fc-spark-5 { left: 38%; bottom: 14px; --w: 14px; --c: var(--text); --t: 3.4s; }
+  /* global.css still carries an older .squiggle (an absolutely placed svg line): undo it for this title */
+  .footer-cta .squiggle {
+    position: static;
+    width: auto;
+    height: auto;
+  }
+  @media (max-width: 860px) {
+    .fc-spark-3,
+    .fc-spark-5 {
+      display: none;
+    }
+  }
+  .site-footer .footer-os {
+    gap: 12px;
+    padding: 2px 0 2px 2px;
+  }
+  .footer-os li {
+    padding: 5px 12px;
+    border: 2px solid var(--rim);
+    border-radius: 11px;
+    background: var(--c, var(--peach));
+    color: var(--ink);
+    font: 700 0.78rem/1.2 var(--font-mono);
+  }
+
+  /* the logo wiggles, as in the bar */
+  .brand :global(img) {
+    transition:
+      rotate 0.3s var(--ease-out),
+      scale 0.3s var(--ease-out);
+  }
+  .brand:hover :global(img),
+  .brand:focus-visible :global(img) {
+    rotate: -8deg;
+    scale: 1.06;
+    animation: chrome-wiggle 0.7s var(--ease-out);
+  }
+  @keyframes chrome-wiggle {
+    0% { rotate: 0deg; scale: 1; }
+    22% { rotate: -16deg; scale: 1.12; }
+    46% { rotate: 11deg; }
+    70% { rotate: -11deg; }
+    100% { rotate: -8deg; scale: 1.06; }
+  }
+
+  /* the current version is a sticker */
+  .footer-version {
+    margin-top: 20px;
+    padding: 6px 12px;
+    border: 2px solid var(--rim);
+    border-radius: 12px;
+    color: var(--ink);
+    font: 700 0.78rem/1.2 var(--font-mono);
+    transition:
+      transform 0.2s,
+      rotate 0.2s;
+  }
+  .footer-version:hover {
+    border-color: var(--rim);
+  }
+  .footer-version-dot {
+    flex: none;
+    outline: 2px solid var(--rim);
+  }
+
+  /* column titles: small crooked stickers, colours in turn */
+  .footer-h {
+    display: block;
+    margin-bottom: 18px;
+    padding: 3px 8px;
+    letter-spacing: 0.02em;
+    border-radius: 9px;
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+    box-shadow: 3px 3px 0 var(--drop);
+  }
+  .footer-grid nav:nth-of-type(2) .footer-h { --c: #7ff2c9; --r: 2deg; }
+  .footer-grid nav:nth-of-type(3) .footer-h { --c: var(--lilac); --r: -2deg; }
+  .footer-grid nav:nth-of-type(4) .footer-h { --c: #ffe27a; --r: 3deg; }
+  .footer-grid nav:nth-of-type(5) .footer-h { --c: #ff8fb4; --r: -2deg; }
+
+  /* links: a drawn line instead of a ruled one */
+  .site-footer nav a::after {
+    bottom: -7px;
+    height: 7px;
+    background: var(--peach);
+    -webkit-mask: url("/squiggle.svg") left center / 64px 100% repeat-x;
+    mask: url("/squiggle.svg") left center / 64px 100% repeat-x;
+    transform: none;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.35s var(--ease-out);
+  }
+  .site-footer nav a:focus-visible {
+    color: var(--text);
+  }
+  .site-footer nav a:hover::after {
+    transform: none;
+    clip-path: inset(0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .brand :global(img),
+    .footer-version,
+    .site-footer nav a::after {
+      transition: none;
+    }
+    .brand:hover :global(img),
+    .brand:focus-visible :global(img) {
+      animation: none;
+    }
+  }
+</style>

@@ -1,6 +1,9 @@
-// The languages page: which countries can use Mumcord in their main language, on a world map.
-// Country outlines: Natural Earth 1:110m (public domain) via world-atlas, projected once with
-// Equal Earth; tiny countries the map lacks are dots at their capital.
+// The languages page: which countries can use Mumcord in their main language, on a world map
+// with Europe enlarged next to it (most of the languages live there, in small countries).
+// Country outlines: Natural Earth 1:50m (public domain) via world-atlas, simplified and projected
+// once: the world with Equal Earth (84° N to 57.5° S), Europe with a Lambert azimuthal equal-area
+// projection centred on 13° E, 53° N. Each outline comes with the point deepest inside it, where a
+// tooltip can point. Tiny countries are dots at their capital.
 import world from "./world-map.json";
 import { LANGS, LANG_INFO, type Lang } from "../i18n/langs";
 
@@ -47,24 +50,70 @@ const MAIN: Record<string, string> = {
   Bulgaria: "bg", Czechia: "cs", Denmark: "da", Greece: "el", Cyprus: "el", Estonia: "et", Finland: "fi", Croatia: "hr",
   Hungary: "hu", Lithuania: "lt", Latvia: "lv", MT: "mt", Poland: "pl", Romania: "ro", Moldova: "ro", Slovakia: "sk",
   Slovenia: "sl", Sweden: "sv",
+  // Europe, outside the EU
+  Turkey: "tr", Ukraine: "uk", Norway: "nb", Iceland: "is", Serbia: "sr", "Bosnia and Herz.": "bs",
   // Asia
-  China: "zh", India: "hi",
+  China: "zh", India: "hi", Japan: "ja", "South Korea": "ko", "North Korea": "ko", Taiwan: "zh-tw", HK: "zh-hk",
 };
 
+/** An outline in one of the two maps and the point deepest inside it. */
+export interface MapShape {
+  d: string;
+  at: [number, number];
+}
+
 export interface MapCountry {
+  /** Unique: the ISO 3166-1 code in lower case, or the Natural Earth name where there is none. */
+  key: string;
+  /** ISO 3166-1 alpha-2, for the country's name and flag. */
+  cc?: string;
+  /** Natural Earth's English name: the key into MAIN and the fallback label. */
   name: string;
-  d?: string;
-  dot?: [number, number];
+  world: MapShape;
+  /** Set when the country (or a good part of it) lies in the Europe panel. */
+  europe?: MapShape;
+  /** The Europe panel shows the whole country, so that is where to read it. */
+  whole: boolean;
+  dot: boolean;
   lang?: string;
   status: LangStatus;
 }
 
-export const MAP_SIZE = { width: world.width, height: world.height };
+export const MAP = { world: world.world, europe: world.europe };
+
+const dot = ([x, y]: number[], r: number): MapShape => ({
+  d: `M${x - r},${y}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`,
+  at: [x, y],
+});
+const point = (p: number[]): [number, number] => [p[0], p[1]];
 
 export const mapCountries: MapCountry[] = [
-  ...world.countries.map((c) => ({ name: c.name, d: c.d, lang: MAIN[c.name] })),
-  ...Object.entries(world.dots as unknown as Record<string, [number, number]>).map(([k, dot]) => ({ name: k, dot, lang: MAIN[k] })),
-].map((c) => ({ ...c, status: c.lang ? langStatus(c.lang) : "missing" }));
+  ...world.countries.map((c) => ({
+    key: c.cc?.toLowerCase() ?? c.name,
+    cc: c.cc ?? undefined,
+    name: c.name,
+    world: { d: c.d, at: point(c.c) },
+    europe: c.e && c.ec ? { d: c.e, at: point(c.ec) } : undefined,
+    whole: c.whole === true,
+    dot: false,
+  })),
+  ...Object.entries(world.dots as Record<string, { w: number[]; e?: number[] }>).map(([cc, p]) => ({
+    key: cc.toLowerCase(),
+    cc,
+    name: cc,
+    world: dot(p.w, 3.4),
+    europe: p.e ? dot(p.e, 3.6) : undefined,
+    whole: p.e !== undefined,
+    dot: true,
+  })),
+].map((c) => {
+  const lang = MAIN[c.name];
+  return { ...c, lang, status: lang ? langStatus(lang) : "missing" };
+});
+
+/** Countries that have a flag in public/flags: one per language, the country of its locale. */
+const FLAGS = new Set<string>(LANGS.filter((l) => l !== "tlh").map((l) => LANG_INFO[l].intl.split("-").pop()!.toLowerCase()));
+export const flagOf = (c: MapCountry): string | undefined => (c.cc && FLAGS.has(c.cc.toLowerCase()) ? c.cc.toLowerCase() : undefined);
 
 export interface LanguageRow {
   code: Lang;
@@ -107,9 +156,9 @@ const text: Record<"de" | "en", LanguagesText> = {
   de: {
     label: "Sprachen",
     title: "Mumcord in deiner Sprache",
-    description: "Welche Länder Mumcord in ihrer Hauptsprache nutzen können: Weltkarte und Liste aller Sprachen, mit Stand der Übersetzung.",
+    description: "Welche Länder Mumcord in ihrer Hauptsprache nutzen können. Weltkarte und Liste aller Sprachen, mit dem Stand jeder Übersetzung.",
     intro:
-      "Mumcord und diese Website gibt es in vielen Sprachen. Die Karte zeigt, wo die Hauptsprache eines Landes schon dabei ist und wie gut die Übersetzung geprüft ist.",
+      "Mumcord und diese Website gibt's in vielen Sprachen. Auf der Karte siehst du, wo die Hauptsprache eines Landes schon dabei ist und wie gründlich jemand die Übersetzung geprüft hat.",
     status: { reviewed: "Geprüft", machine: "KI-übersetzt", missing: "Fehlt noch" },
     statusLong: {
       reviewed: "Von Menschen geprüft",
@@ -118,7 +167,7 @@ const text: Record<"de" | "en", LanguagesText> = {
     },
     mapTitle: "Länder nach Hauptsprache",
     mapNote:
-      "Je Land zählt die Amtssprache, die die meisten Menschen dort sprechen. In Ländern mit mehreren großen Sprachen, etwa Belgien, der Schweiz oder Kanada, ist das nur eine davon. Kleine Länder sind als Punkt eingezeichnet.",
+      "Pro Land zählt die Amtssprache, die dort die meisten sprechen. Hat ein Land mehrere große Sprachen, wie Belgien, die Schweiz oder Kanada, ist das eben nur eine davon. Kleine Länder sind ein Punkt.",
     summary: "{reviewed} Länder geprüft, {machine} KI-übersetzt, {missing} fehlen noch.",
     tableTitle: "Alle Sprachen",
     head: { language: "Sprache", code: "Code", status: "Stand", countries: "Länder" },
@@ -128,15 +177,15 @@ const text: Record<"de" | "en", LanguagesText> = {
     notOffered: "Hauptsprache noch nicht übersetzt",
     helpTitle: "Hilf beim Prüfen",
     helpBody:
-      "Du sprichst eine der gelben Sprachen als Muttersprache? Schau dir die Texte an und melde, was holpert. Schon ein paar Korrekturen helfen. Fehlt deine Sprache ganz, wünsch sie dir als Issue.",
+      "Eine der gelben Sprachen ist deine Muttersprache? Lies die Texte durch und sag uns, wo's holpert. Schon ein paar Korrekturen helfen. Fehlt deine Sprache ganz, wünsch sie dir in einem Issue.",
     helpLink: "Issue öffnen",
   },
   en: {
     label: "Languages",
     title: "Mumcord in your language",
-    description: "Which countries can use Mumcord in their main language: a world map and a list of every language, with the state of each translation.",
+    description: "Which countries can use Mumcord in their main language. A world map and a list of every language, with the state of each translation.",
     intro:
-      "Mumcord and this website come in many languages. The map shows where a country's main language is already there and how well its translation has been checked.",
+      "Mumcord and this website come in lots of languages. The map shows where a country's main language is already in, and how carefully its translation has been checked.",
     status: { reviewed: "Reviewed", machine: "AI-translated", missing: "Missing" },
     statusLong: {
       reviewed: "Reviewed by people",
@@ -145,7 +194,7 @@ const text: Record<"de" | "en", LanguagesText> = {
     },
     mapTitle: "Countries by main language",
     mapNote:
-      "Each country counts with the official language most people there speak. Where a country has several large languages, such as Belgium, Switzerland or Canada, that is only one of them. Small countries are drawn as a dot.",
+      "Each country counts with the official language most people there speak. If a country has several big ones, like Belgium, Switzerland or Canada, that's only one of them. Small countries show up as a dot.",
     summary: "{reviewed} countries reviewed, {machine} AI-translated, {missing} still missing.",
     tableTitle: "All languages",
     head: { language: "Language", code: "Code", status: "State", countries: "Countries" },
@@ -155,7 +204,7 @@ const text: Record<"de" | "en", LanguagesText> = {
     notOffered: "Main language not translated yet",
     helpTitle: "Help review",
     helpBody:
-      "Is one of the yellow languages your native language? Look through the texts and report what reads wrong; even a few corrections help. If your language is missing entirely, ask for it in an issue.",
+      "Is one of the yellow languages your native one? Read through the texts and tell us where it sounds off. Even a few corrections help. If your language is missing entirely, ask for it in an issue.",
     helpLink: "Open an issue",
   },
 };

@@ -5,7 +5,9 @@ import { routes, type Lang } from "../i18n";
 import { roadmapPage, resolveEpics, epicNum, epicProgress, type Stage } from "../lib/roadmap";
 import { getReleases, REPO_URL } from "../lib/release";
 import { featuresPage } from "../lib/features";
+import { mobilePage, MOBILE_EPIC, MOBILE_REPO, MOBILE_REPO_URL } from "../lib/mobile";
 import { Picture, getImage } from "astro:assets";
+import "../styles/pages/roadmap.css";
 
 interface Props {
   lang: Lang;
@@ -27,54 +29,112 @@ const mockup = (name: string) => mockupFiles[`../assets/mockups/${name}.png`].de
 const mockups = (s.groups ?? []).flatMap((g) => g.mockups ?? []);
 const full = new Map<string, string>();
 for (const m of mockups) full.set(m.shot, (await getImage({ src: mockup(m.shot), format: "webp", width: 2400, quality: 82 })).src);
+const tones = ["t1", "t2", "t3"];
+const badgeTone = s.status === "done" ? "t3" : s.status === "now" ? "t1" : "t2";
 import Arrow from "./Arrow.astro";
 ---
 
-<article class="wrap epic-page" data-status={s.status}>
-  <a class="epic-back" href={base}><Arrow dir="left" />{r.epicBack}</a>
-
-  <header class="epic-head">
-    <span class="rm-num" aria-hidden="true">{epicNum(s)}</span>
-    <p class="rm-meta" data-reveal>
-      <span>{s.tag}</span>
-      <span class="rm-status">{r.status[s.status]}</span>
-      {s.version && <span class="pill">v{s.version}</span>}
-    </p>
-    <h1 class="h2" data-reveal>{s.title}</h1>
-    <p class="epic-summary" data-reveal>{s.summary}</p>
-    {
-      total > 0 && (
-        <div class="epic-progress" data-reveal>
-          <span class="epic-bar" style={`--p: ${done / total}`} aria-hidden="true" />
-          <span>{r.epicProgress.replace("{done}", String(done)).replace("{total}", String(total))}</span>
+<article class="epic-page" data-status={s.status}>
+  <header class="rx-hero">
+    {[1, 2, 3, 4, 5, 6].map((n) => <span class={`spark rx-spark-${n}`} aria-hidden="true" />)}
+    <div class="rx-wrap rx-hero-grid">
+      <div class="ep-hero-text">
+        <a class="ep-back" href={base}><Arrow dir="left" />{r.epicBack}</a>
+        <p class="rx-meta" data-reveal>
+          <span class="sticker" style="--r: -3deg">{s.tag}</span>
+          {s.status === "now" ? (
+            <span class="rx-live">
+              <span class="live-dot" aria-hidden="true" />
+              {r.status[s.status]}
+            </span>
+          ) : (
+            <span>{r.status[s.status]}</span>
+          )}
+          {s.version && <span class="sticker sticker-mint" style="--r: 2deg">v{s.version}</span>}
+        </p>
+        <h1 class="ep-title" data-reveal>{s.title}</h1>
+        <p class="rx-lead" data-reveal>{s.summary}</p>
+        {
+          s.id === MOBILE_EPIC && (
+            <p class="ep-links" data-reveal>
+              <a class="text-link" href={routes.mobile[lang]}>{mobilePage[lang].epicLink}<Arrow /></a>
+              <a class="text-link" href={MOBILE_REPO_URL} rel="noopener">{MOBILE_REPO}<Arrow /></a>
+            </p>
+          )
+        }
+        {
+          total > 0 && (
+            <div class="rx-progress" data-reveal>
+              <span class="rx-bar" style={`--p: ${done / total}`} aria-hidden="true" />
+              <span>{r.epicProgress.replace("{done}", String(done)).replace("{total}", String(total))}</span>
+            </div>
+          )
+        }
+      </div>
+      <div class="ep-stage tilt-on" aria-hidden="true" data-reveal>
+        <div class={`ep-badge rx-${badgeTone} grain tilt`}>
+          <span class="ep-badge-num">{epicNum(s)}</span>
+          <span class="ep-badge-status sticker sticker-sun">{r.status[s.status]}</span>
         </div>
-      )
-    }
+      </div>
+    </div>
   </header>
 
   {
+    mockups.length > 0 && (
+      <section class="rx-wrap ep-section" aria-labelledby="epic-mockups-h">
+        <div class="ep-head">
+          <h2 id="epic-mockups-h">{r.mockupsTitle}</h2>
+          <div class="ep-head-side">
+            <p>{r.mockupsNote}</p>
+            <button type="button" aria-label={zoom.prev} data-strip-prev>‹</button>
+            <button type="button" aria-label={zoom.next} data-strip-next>›</button>
+          </div>
+        </div>
+        <ul class="ep-strip pop" data-strip>
+          {mockups.map((m, mi) => (
+            <li>
+              <figure>
+                <a class={`rx-well rx-${tones[mi % 3]} grain tilt-on`} href={full.get(m.shot)} aria-label={`${zoom.zoom}: ${m.caption}`} data-lightbox data-caption={m.caption} data-alt={m.caption}>
+                  <Picture class={mi % 2 ? "tilt tilt-r" : "tilt"} src={mockup(m.shot)} formats={["avif", "webp"]} widths={[640, 1280]} sizes="(min-width: 900px) 640px, 84vw" alt={m.caption} loading="lazy" />
+                </a>
+                <figcaption>
+                  <span>{m.caption}</span>
+                  <a href={`${REPO_URL}/issues/${m.issue}`} rel="noopener">#{m.issue}</a>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
     s.items && (
-      <ul class="rm-list epic-items">
-        {s.items.map((x) => (
-          <li class:list={[{ "is-done": s.status === "done" }]}>{x}</li>
-        ))}
-      </ul>
+      <div class="rx-wrap ep-section">
+        <ul class="ep-items">
+          {s.items.map((x) => (
+            <li class:list={[{ "is-done": s.status === "done" }]}>{x}</li>
+          ))}
+        </ul>
+      </div>
     )
   }
 
   {
     s.groups && (
-      <div class="rm-bento epic-groups">
-        {s.groups.map((g, gi) => (
-          <section class="rm-card rm-tile" style={`--i: ${gi}`} data-reveal>
+      <div class="rx-wrap ep-section ep-groups">
+        {s.groups.map((g) => (
+          <section class="ep-group" data-reveal>
             <h2>
               <span>{g.title}</span>
-              <span class="rm-count">
+              <span class="ep-count">
                 {s.status === "done" ? g.items.length : g.done ? `${g.done.length}/${g.items.length}` : g.items.length}
                 {g.version && ` · v${g.version}`}
               </span>
             </h2>
-            <ul class="rm-list">
+            <ul class="ep-list">
               {g.items.map((x, j) => {
                 const ok = s.status === "done" || g.done?.includes(j);
                 return (
@@ -91,40 +151,10 @@ import Arrow from "./Arrow.astro";
     )
   }
 
-  {
-    mockups.length > 0 && (
-      <section class="rm-mockups" aria-labelledby="epic-mockups-h">
-        <div class="rm-mockups-head">
-          <h2 id="epic-mockups-h">{r.mockupsTitle}</h2>
-          <div class="rm-mockups-nav">
-            <p>{r.mockupsNote}</p>
-            <button type="button" aria-label={zoom.prev} data-strip-prev>‹</button>
-            <button type="button" aria-label={zoom.next} data-strip-next>›</button>
-          </div>
-        </div>
-        <ul class="rm-strip" data-strip>
-          {mockups.map((m) => (
-            <li>
-              <figure>
-                <a class="rm-shot" href={full.get(m.shot)} aria-label={`${zoom.zoom}: ${m.caption}`} data-lightbox data-caption={m.caption} data-alt={m.caption}>
-                  <Picture src={mockup(m.shot)} formats={["avif", "webp"]} widths={[480, 880]} sizes="(min-width: 960px) 440px, 78vw" alt={m.caption} loading="lazy" />
-                </a>
-                <figcaption>
-                  <span>{m.caption}</span>
-                  <a href={`${REPO_URL}/issues/${m.issue}`} rel="noopener">#{m.issue}</a>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  <nav class="epic-nav" aria-label={r.title}>
+  <nav class="rx-wrap ep-nav" aria-label={r.title}>
     {
       prev ? (
-        <a href={`${base}/${prev.id}`}>
+        <a class="edge pop" href={`${base}/${prev.id}`}>
           <span><Arrow dir="left" />{r.epicPrev}</span>
           <strong>{prev.tag} · {prev.title}</strong>
         </a>
@@ -134,7 +164,7 @@ import Arrow from "./Arrow.astro";
     }
     {
       next && (
-        <a class="epic-nav-next" href={`${base}/${next.id}`}>
+        <a class="ep-nav-next edge pop" href={`${base}/${next.id}`}>
           <span>{r.epicNext}<Arrow /></span>
           <strong>{next.tag} · {next.title}</strong>
         </a>

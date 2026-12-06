@@ -7,10 +7,26 @@ interface Props {
 const { lang, email = true } = Astro.props;
 ---
 
-<address>
+<address class="addr">
   {OWNER.name}<br />
   {OWNER.street}<br />
   {OWNER.zip} {OWNER.city}<br />
   {OWNER.country[lang]}
   {email && <><br /><a href={`mailto:${OWNER.email}`}>{OWNER.email}</a></>}
 </address>
+
+<style>
+  .addr {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin: 4px 0 8px;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background: var(--bg-3);
+    font-style: normal;
+    color: var(--text);
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+  }
+</style>

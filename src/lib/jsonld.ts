@@ -2,6 +2,8 @@ import { dicts, routes, LANGS, type Lang, type PageId } from "../i18n";
 import { OWNER } from "./site";
 import { REPO_URL, RELEASES_URL, type Release } from "./release";
 import { libsPage, libLinks, LIB_META, LIB_PAGE, type LibId } from "./libs";
+import { homeText } from "./home";
+import { MOBILE_REPO_URL, type MobileRelease } from "./mobile";
 
 const person = (site: URL) => ({
   "@type": "Person",
@@ -37,14 +39,14 @@ export function homeJsonLd(lang: Lang, site: URL, release: Release | null, scree
       applicationSubCategory: "Voice chat",
       operatingSystem: "Windows 10, Windows 11, macOS, Linux, FreeBSD",
       inLanguage: [...LANGS],
-      image: new URL("/og.jpg", site).href,
+      image: new URL(`/og/${lang}.jpg`, site).href,
       screenshot: new URL(screenshot, site).href,
       license: `${REPO_URL}/blob/main/LICENSE`,
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
       downloadUrl: release?.url ?? RELEASES_URL,
       ...(release && { softwareVersion: release.version, datePublished: release.publishedAt }),
-      featureList: t.features.items.map((f) => f.title),
+      featureList: [homeText[lang].sound, homeText[lang].talk, homeText[lang].hear, ...homeText[lang].more.cards].map((f) => f.title),
       author: { "@id": `${site.origin}/#owner` },
       sameAs: [REPO_URL],
     },
@@ -68,6 +70,33 @@ export function pageJsonLd(lang: Lang, site: URL, page: PageId, title: string) {
           { "@type": "ListItem", position: 2, name: title, item: new URL(routes[page][lang], site).href },
         ],
       },
+    },
+  ];
+}
+
+/** The phone app's page: the WebPage, and once an APK is released the app itself with its version and download. */
+export function mobileJsonLd(lang: Lang, site: URL, title: string, description: string, release: MobileRelease | null) {
+  const page = pageJsonLd(lang, site, "mobile", title);
+  if (!release) return page;
+  return [
+    ...page,
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      name: "Mumcord",
+      description,
+      url: new URL(routes.mobile[lang], site).href,
+      applicationCategory: "CommunicationApplication",
+      applicationSubCategory: "Voice chat",
+      operatingSystem: "Android 12",
+      softwareVersion: release.version,
+      datePublished: release.publishedAt,
+      downloadUrl: release.apk.url,
+      license: `${MOBILE_REPO_URL}/blob/main/LICENSE`,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      author: { "@id": `${site.origin}/#owner` },
+      sameAs: [MOBILE_REPO_URL],
     },
   ];
 }

@@ -10,31 +10,297 @@ interface Props {
 const { lang } = Astro.props;
 const t = comparePage[lang];
 const download = routes.download[lang];
+// Reactions to click under the closing title: one of the rows above, to try out.
+const reactions = [
+  { emoji: "👀", count: 9 },
+  { emoji: "🎧", count: 14 },
+  { emoji: "💜", count: 21 },
+];
 ---
 
-<article class="wrap cmp-page">
-  <header class="rp-head cmp-head">
-    <p class="label" data-reveal>{t.label}</p>
-    <h1 class="h2" data-reveal>{t.title}</h1>
-    <p class="body" data-reveal>{t.intro}</p>
-    <ul class="cmp-legend" data-reveal>
-      <li><span class="cmp-mark cmp-y" aria-hidden="true"></span>{t.yes}</li>
-      <li><span class="cmp-mark cmp-p" aria-hidden="true"></span>{t.partly}</li>
-      <li><span class="cmp-mark cmp-s" aria-hidden="true"></span>{t.soon}</li>
-      <li><span class="cmp-mark cmp-n" aria-hidden="true"></span>{t.no}</li>
-      <li class="cmp-legend-note">{t.legend}</li>
-    </ul>
+<article class="cmp-page">
+  <header class="cp-hero">
+    <span class="spark cp-spark-1" aria-hidden="true"></span>
+    <span class="spark cp-spark-4" aria-hidden="true"></span>
+    <span class="spark cp-spark-5" aria-hidden="true"></span>
+    <span class="spark cp-spark-6" aria-hidden="true"></span>
+    <div class="cp-wrap cp-hero-grid">
+      <span class="spark cp-spark-3" aria-hidden="true"></span>
+      <div class="cp-hero-title">
+        <span class="spark cp-spark-2" aria-hidden="true"></span>
+        <p class="label" data-reveal>{t.label}</p>
+        <h1 class="h2" data-reveal>{t.title}</h1>
+      </div>
+      <div class="cp-hero-text">
+        <p class="cp-lead" data-reveal>{t.intro}</p>
+        <ul class="cmp-legend" data-reveal>
+          <li class="sticker sticker-mint" style="--r:-3deg"><span class="cmp-mark cmp-y" aria-hidden="true"></span>{t.yes}</li>
+          <li class="sticker" style="--r:2deg"><span class="cmp-mark cmp-p" aria-hidden="true"></span>{t.partly}</li>
+          <li class="sticker sticker-lilac" style="--r:-2deg"><span class="cmp-mark cmp-s" aria-hidden="true"></span>{t.soon}</li>
+          <li class="sticker cp-sticker-no" style="--r:3deg"><span class="cmp-mark cmp-n" aria-hidden="true"></span>{t.no}</li>
+          <li class="cmp-legend-note">{t.legend}</li>
+        </ul>
+      </div>
+    </div>
   </header>
 
-  <CompareTable lang={lang} />
-  <p class="cmp-asof" data-reveal>{t.asOf}</p>
+  <div class="cp-wrap cp-table">
+    <CompareTable lang={lang} />
+    <p class="cmp-asof" data-reveal>{t.asOf}</p>
+  </div>
 
-  <section class="fp-ask" aria-labelledby="cmp-outro-h" data-reveal>
-    <h2 id="cmp-outro-h">{t.outroTitle}</h2>
-    <p>{t.outroBody}</p>
-    <p class="fp-actions">
-      <a class="btn btn-small btn-glow" href={download}>{t.download}</a>
-      <a class="text-link" href={routes.mumpeer[lang]}>{t.relay}<Arrow /></a>
-    </p>
+  <section class="cp-band" aria-labelledby="cmp-outro-h">
+    <div class="cp-wrap cp-band-grid" data-reveal>
+      <div class="cp-band-title">
+        <h2 id="cmp-outro-h">{t.outroTitle}</h2>
+        <div class="cp-react" data-react>
+          {
+            reactions.map((r) => (
+              <button type="button" class="cp-react-chip" aria-pressed="false" data-emoji={r.emoji}>
+                <span aria-hidden="true">{r.emoji}</span>
+                <span class="hp-react-n" />
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <div class="cp-band-text">
+        <p>{t.outroBody}</p>
+        <p class="cp-actions">
+          <a class="cp-btn" href={download}>{t.download}</a>
+          <a class="cp-link" href={routes.mumpeer[lang]}>{t.relay}<Arrow /></a>
+        </p>
+      </div>
+    </div>
   </section>
 </article>
+
+<style>
+  .cp-wrap {
+    max-width: 1488px;
+    margin: 0 auto;
+    padding-inline: max(4vw, 16px);
+  }
+  .cp-hero {
+    position: relative;
+    overflow: clip;
+    padding: clamp(40px, 6vw, 88px) 0 clamp(36px, 4.5vw, 64px);
+  }
+  .cp-hero-grid,
+  .cp-hero-title {
+    position: relative;
+  }
+  /* Sparkles sit where no language puts text: the strips above and below, the gutters, the gap
+     between the columns and the rest of the label's line. */
+  .cp-spark-1 { left: 1.4vw; top: clamp(8px, 1.8vw, 28px); --w: clamp(14px, 1.7vw, 24px); }
+  .cp-spark-2 { inset-inline-end: 7%; top: 0; --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+  .cp-spark-3 {
+    grid-area: 1 / 2;
+    inset-inline-start: calc(clamp(28px, 4vw, 64px) / -2 - 9px);
+    top: 12%;
+    --w: 18px;
+    --c: var(--pink);
+    --t: 6s;
+  }
+  .cp-spark-4 { right: 1.2vw; bottom: 34%; --w: clamp(12px, 1.5vw, 22px); --c: var(--lilac); --t: 4.6s; }
+  .cp-spark-5 { left: 37%; bottom: clamp(8px, 1.4vw, 20px); --w: 13px; --c: var(--text); --t: 3.4s; }
+  .cp-spark-6 { right: 7%; top: clamp(8px, 2.2vw, 36px); --w: clamp(14px, 1.9vw, 28px); --c: #ffe27a; --t: 5.6s; }
+  .cp-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 28px clamp(28px, 4vw, 64px);
+    align-items: end;
+  }
+  .cp-hero h1 {
+    max-width: none;
+    margin: 0;
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  /* A drawn line under the titles: play.css's squiggle, written out here because global.css
+     still has an older rule under the class name .squiggle. */
+  .cp-hero h1::after,
+  .cp-band h2::after {
+    content: "";
+    display: block;
+    width: min(190px, 70%);
+    height: 16px;
+    margin-top: 0.3em;
+    background: var(--squiggle, var(--peach));
+    -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+    mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cp-hero h1::after,
+      .cp-band h2::after {
+        animation: play-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 30%;
+      }
+    }
+  }
+  .cp-lead {
+    margin: 0;
+    font-size: clamp(17px, 1.5vw, 20px);
+    color: var(--muted);
+  }
+  .cp-hero .cmp-legend {
+    margin-top: 26px;
+    gap: 14px;
+    font-size: 15px;
+    color: var(--text);
+  }
+  /* the four marks are stickers in their own colour; the mark sits in a dark dot */
+  .cp-hero .cmp-legend .sticker {
+    padding: 5px 13px 5px 6px;
+  }
+  .cp-hero .cmp-legend .sticker .cmp-mark {
+    flex: none;
+    background-color: #1a0f3d;
+    opacity: 1;
+  }
+  .cp-sticker-no {
+    --c: var(--text);
+  }
+  .cp-hero .cmp-legend-note {
+    flex-basis: 100%;
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .cp-table .cmp-asof {
+    margin: 16px 0 0 clamp(8px, 1.6vw, 20px);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  /* closing band: peach, dark text */
+  .cp-band {
+    --squiggle: #2a1406;
+    margin-top: clamp(64px, 8vw, 120px);
+    background: var(--peach);
+    color: #2a1406;
+    padding-block: clamp(56px, 7vw, 104px);
+  }
+  .cp-band :focus-visible {
+    outline-color: #2a1406;
+  }
+  .cp-band-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 24px clamp(28px, 4vw, 64px);
+    align-items: center;
+  }
+  .cp-band h2 {
+    margin: 0;
+    color: #2a1406;
+    font-size: clamp(30px, 4vw, 56px);
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+  .cp-band-text > p:first-child {
+    margin: 0;
+    font-size: clamp(17px, 1.4vw, 19px);
+  }
+  .cp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 24px;
+    margin: 28px 0 0;
+  }
+  /* the button sinks into its edge */
+  .cp-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 26px;
+    border-radius: 999px;
+    background: #2a1406;
+    color: var(--peach);
+    font-weight: 700;
+    font-size: 17px;
+    text-decoration: none;
+    box-shadow: 0 5px 0 #c9622f;
+    transition: translate 0.12s, box-shadow 0.12s;
+  }
+  .cp-btn:hover {
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 #c9622f;
+  }
+  .cp-btn:active {
+    translate: 0 5px;
+    box-shadow: 0 0 0 #c9622f;
+    transition-duration: 0.05s;
+  }
+  /* reactions to click, like under a message */
+  .cp-react {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    width: fit-content;
+    margin-top: clamp(18px, 2vw, 28px);
+    rotate: -2deg;
+  }
+  .cp-react-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 13px;
+    border: 2px solid #2a1406;
+    border-radius: 999px;
+    background: #fff3e6;
+    color: #2a1406;
+    font: 700 15px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #c9622f;
+    transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, color 0.15s;
+  }
+  .cp-react-chip:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 0 #c9622f;
+  }
+  .cp-react-chip:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 #c9622f;
+  }
+  .cp-react-chip[aria-pressed="true"] {
+    background: #2a1406;
+    color: var(--peach);
+  }
+  .cp-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #2a1406;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cp-btn,
+    .cp-react-chip {
+      transition: none;
+    }
+  }
+  @media (max-width: 860px) {
+    .cp-hero-grid,
+    .cp-band-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cp-spark-3,
+    .cp-spark-4,
+    .cp-spark-5 {
+      display: none;
+    }
+    .cp-react-chip {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+  }
+</style>

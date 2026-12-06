@@ -2,6 +2,7 @@
 // tool's page. The entries stay in English, as written in the repo; only the frame is translated.
 import type { Lang } from "../i18n/langs";
 import texts from "./repo-changelog-text.json";
+import { linkHandles } from "./handles";
 
 export type ChangeKind = "added" | "changed" | "fixed" | "security" | "removed" | "deprecated";
 
@@ -43,7 +44,7 @@ function inline(text: string, repo: string): string {
         const r = other ?? repo;
         return `${pre}<a href="https://github.com/${r}/issues/${n}" rel="noopener">${other ? `${other}#` : "#"}${n}</a>`;
       });
-      return s;
+      return linkHandles(s);
     })
     .join("");
 }
