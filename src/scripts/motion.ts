@@ -5,6 +5,7 @@ import "./download";
 import "./releases";
 import "./aaron";
 import "./fit-headings";
+import "./play";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");

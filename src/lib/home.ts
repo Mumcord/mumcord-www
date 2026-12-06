@@ -31,7 +31,7 @@ export interface HomeText {
   talk: HomeSection & { alt: string };
   hear: HomeSection & { alt: string };
   any: { title: string; body: string; cols: [HomeCard, HomeCard, HomeCard] };
-  more: { title: string; body: string; tag: string; cards: [HomeCard, HomeCard, HomeCard]; alts: [string, string, string]; note: string };
+  more: { title: string; body: string; tag: string; cards: HomeCard[]; alts: string[]; note: string };
   privacy: { title: string; lead: string; facts: HomeCard[]; caption: string; alt: string };
   langs: { title: string; body: string; soon: string };
   download: { title: string; body: string; note: string; all: string; repo: string };
@@ -43,7 +43,7 @@ export interface HomeText {
 const source: Record<"de" | "en", HomeText> = {
   de: {
     hero: {
-      title: "Sprachchat für deine Leute",
+      title: "Mumble, aber in <em>geil</em>",
       lead: "Mumcord ist ein Client für Mumble-Server. Die Sprache kommt klar und fast ohne Verzögerung an, Push-to-Talk geht überall, und jede Person bekommt ihre eigene Lautstärke. Kostenlos und Open Source, ohne Konto und ohne Abo.",
       download: "Herunterladen",
       more: "Was Mumcord kann",
@@ -100,8 +100,9 @@ const source: Record<"de" | "en", HomeText> = {
         { title: "Bildschirm teilen", body: "Ein Fenster oder gleich der ganze Bildschirm, mit Ton. Über eine direkte Verbindung schauen bis zu 8 Leute zu, übers Relay bis zu 25." },
         { title: "Kameras", body: "Ende-zu-Ende verschlüsselt. Direkt schauen bis zu 8 Leute zu, übers Relay gehen bis zu 18 Kameras. Den Hintergrund zeichnet Mumcord weich, und zwar auf deinem Rechner." },
         { title: "Dateien teilen", body: "Zieh eine Datei bis 2 GB in den Chat. Sie geht verschlüsselt übers Relay, nie über den Mumble-Server." },
+        { title: "Emoji und Reaktionen", body: "Seit 0.12.0 reagierst du mit einem Emoji auf eine Nachricht, im Kanal und im privaten Chat. Wer mit dem Mumble-Client da ist, sieht davon nichts." },
       ],
-      alts: ["Ein geteilter Bildschirm in Mumcord", "Mehrere Kameras in einem Kanal", "Eine Datei im Chat, die gerade heruntergeladen wird"],
+      alts: ["Ein geteilter Bildschirm in Mumcord", "Mehrere Kameras in einem Kanal", "Eine Datei im Chat, die gerade heruntergeladen wird", "Chat mit Reaktions-Chips unter zwei Nachrichten"],
       note: "Bildschirm und Kameras laufen direkt oder über mumpeer, das Relay neben dem Server. Dateien gehen immer übers Relay. Sprache und Chat bleiben wie bei allen anderen auf dem Mumble-Server.",
     },
     privacy: {
@@ -149,7 +150,7 @@ const source: Record<"de" | "en", HomeText> = {
   },
   en: {
     hero: {
-      title: "Voice chat for your people",
+      title: "Mumble got a <em>glow-up</em>",
       lead: "Mumcord is a client for Mumble servers. Voice comes through clear with hardly any delay, push-to-talk works everywhere, and everyone gets their own volume. Free and open source, no account, no subscription.",
       download: "Download",
       more: "What Mumcord does",
@@ -206,8 +207,9 @@ const source: Record<"de" | "en", HomeText> = {
         { title: "Screen sharing", body: "One window or the whole screen, with sound. Up to 8 people can watch over a direct connection, up to 25 through the relay." },
         { title: "Cameras", body: "End-to-end encrypted. Up to 8 people watch over a direct connection, and up to 18 cameras work through the relay. Mumcord blurs your background right on your computer." },
         { title: "File sharing", body: "Drop a file of up to 2 GB into the chat. It travels encrypted through the relay, never through the Mumble server." },
+        { title: "Emoji and reactions", body: "Since 0.12.0 you can react to a message with an emoji, in channels and in private chats. People on the Mumble client don't see any of it." },
       ],
-      alts: ["A shared screen in Mumcord", "Several cameras in one channel", "A file in the chat being downloaded"],
+      alts: ["A shared screen in Mumcord", "Several cameras in one channel", "A file in the chat being downloaded", "Chat with reaction chips under two messages"],
       note: "Screens and cameras go over a direct connection or through mumpeer, the relay next to the server. Files always take the relay. Voice and chat stay on the Mumble server, same as for everyone else.",
     },
     privacy: {
@@ -261,7 +263,8 @@ type DeepPartial<T> = { [K in keyof T]?: T[K] extends (infer U)[] ? U[] | DeepPa
 /** Objects merge key by key; arrays and strings from the translation replace English when present. */
 function merge<T>(en: T, tr: unknown): T {
   if (tr === undefined || tr === null) return en;
-  if (Array.isArray(en)) return (Array.isArray(tr) && tr.length === en.length ? en.map((x, i) => merge(x, tr[i])) : en) as T;
+  // A translation made before an item was appended keeps its items; English fills in the new ones.
+  if (Array.isArray(en)) return (Array.isArray(tr) && tr.length <= en.length ? en.map((x, i) => merge(x, tr[i])) : en) as T;
   if (typeof en === "object" && en !== null) {
     const out: Record<string, unknown> = { ...(en as Record<string, unknown>) };
     for (const k of Object.keys(out)) out[k] = merge(out[k], (tr as Record<string, unknown>)[k]);

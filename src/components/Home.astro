@@ -33,6 +33,15 @@ const meta = release
 // `code` in a text becomes <code>; everything else is escaped.
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+// The headline may mark one word with <em>; it becomes the highlighted sticker word.
+const heroTitle = esc(h.hero.title).replace(/&lt;(\/?)em&gt;/g, "<$1em>");
+const heroTitlePlain = h.hero.title.replace(/<[^>]+>/g, "");
+// Reactions to click in the hero, like the ones under a message since 0.12.0.
+const reactions = [
+  { emoji: "🔥", count: 12 },
+  { emoji: "😂", count: 7 },
+  { emoji: "💜", count: 23 },
+];
 
 const panels = [
   { key: "sound", img: "noise-suppression-dark", tone: "t1", isNew: false },
@@ -43,6 +52,7 @@ const more = [
   { img: "screen-share-viewer-dark", tone: "t2" },
   { img: "camera-room-dark", tone: "t1" },
   { img: "file-share-downloading-dark", tone: "t3" },
+  { img: "reactions-chips-dark", tone: "t4" },
 ] as const;
 const strip = [
   { img: "ja-main-dark", name: "日本語", code: "ja" },
@@ -58,9 +68,10 @@ const tools = [
 ---
 
 <section class="hp-hero" aria-labelledby="hp-title">
+  {[1, 2, 3, 4, 5, 6].map((n) => <span class={`hp-spark hp-spark-${n}`} aria-hidden="true" />)}
   <div class="hp-wrap hp-hero-grid">
     <div class="hp-hero-text">
-      <h1 id="hp-title">{h.hero.title}</h1>
+      <h1 id="hp-title" set:html={heroTitle} />
       <p class="hp-lead">{h.hero.lead}</p>
       <div class="hp-cta">
         <a class="hp-btn hp-btn-main" href={routes.download[lang]} data-aaron-hero-target>
@@ -75,9 +86,18 @@ const tools = [
       <div class="hp-monitor">
         <Picture src={shot("main-dark")} formats={["avif", "webp"]} widths={[640, 960, 1400]} sizes="(min-width: 900px) 620px, 92vw" alt={h.hero.shotAlt} loading="eager" fetchpriority="high" />
       </div>
-      <ul class="hp-chips" aria-label={h.hero.title}>
+      <ul class="hp-chips" aria-label={heroTitlePlain}>
         {h.hero.chips.map((c, i) => <li class={`hp-chip hp-chip-${i + 1}`}>{c}</li>)}
       </ul>
+      {release && <a class="hp-burst" href={routes.changelog[lang]}>{release.version}</a>}
+      <div class="hp-react" data-react>
+        {reactions.map((r) => (
+          <button type="button" class="hp-react-chip" aria-pressed="false" data-emoji={r.emoji} data-count={r.count}>
+            <span aria-hidden="true">{r.emoji}</span>
+            <span class="hp-react-n">{r.count}</span>
+          </button>
+        ))}
+      </div>
       <Aaron id="home" role="hero" class="hp-aaron">
         <span class="aaron-say" aria-hidden="true"><b>Aaron</b> {t.hero.talking}<span class="aaron-bars"><i></i><i></i><i></i><i></i></span></span>
       </Aaron>
@@ -1009,6 +1029,357 @@ const tools = [
       width: 120px;
       bottom: -22px;
       left: -4%;
+    }
+  }
+
+  /* ── Play: stickers, sparkles, buttons with an edge, things that move when you touch them ── */
+  .hp-hero h1 {
+    font-size: clamp(40px, 5.6vw, 84px);
+  }
+  .hp-hero h1 :global(em) {
+    display: inline-block;
+    font-style: normal;
+    padding: 0.02em 0.16em 0.07em;
+    border-radius: 0.14em;
+    background: var(--peach);
+    color: #1a0f3d;
+    rotate: -2.5deg;
+    box-shadow: 0.07em 0.07em 0 var(--pink);
+  }
+  .hp-hero-grid {
+    position: relative;
+    z-index: 1;
+  }
+  .hp-spark {
+    position: absolute;
+    width: var(--w, 20px);
+    aspect-ratio: 1;
+    background: var(--c, var(--peach));
+    clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    animation: hp-twinkle var(--t, 4s) ease-in-out infinite;
+  }
+  .hp-spark-1 { left: 2.5%; top: 11%; --w: 24px; }
+  .hp-spark-2 { left: 40%; top: 7%; --w: 16px; --c: #7ff2c9; --t: 5.2s; }
+  .hp-spark-3 { left: 45%; bottom: 15%; --w: 28px; --c: var(--pink); --t: 6s; }
+  .hp-spark-4 { right: 2.5%; bottom: 11%; --w: 20px; --c: var(--lilac); --t: 4.6s; }
+  .hp-spark-5 { left: 29%; bottom: 7%; --w: 12px; --c: var(--text); --t: 3.4s; }
+  .hp-spark-6 { right: 31%; top: 4%; --w: 14px; --t: 5.6s; }
+  @keyframes hp-twinkle {
+    0%, 100% { scale: 1; rotate: 0deg; opacity: 1; }
+    50% { scale: 0.55; rotate: 45deg; opacity: 0.55; }
+  }
+  /* buttons sink into their edge */
+  .hp-btn {
+    --edge: #0b0826;
+    box-shadow: 0 5px 0 var(--edge);
+    transition: translate 0.12s, box-shadow 0.12s;
+  }
+  .hp-btn:hover {
+    transform: none;
+    translate: 0 -2px;
+    box-shadow: 0 7px 0 var(--edge);
+  }
+  .hp-btn:active {
+    translate: 0 5px;
+    box-shadow: 0 0 0 var(--edge);
+    transition-duration: 0.05s;
+  }
+  .hp-btn-main,
+  .hp-btn-peach {
+    background: var(--peach);
+    color: #2a1406;
+    --edge: #c9622f;
+  }
+  /* the facts around the monitor are stickers */
+  .hp-chip {
+    border: 2px solid #120d33;
+    border-radius: 12px;
+    color: #1a0f3d;
+    box-shadow: 4px 4px 0 #0b0826;
+    animation: hp-bob 5s ease-in-out infinite;
+    transition: transform 0.2s, rotate 0.2s;
+  }
+  .hp-chip::before {
+    display: none;
+  }
+  .hp-chip:hover {
+    transform: scale(1.07);
+    rotate: 0deg;
+  }
+  .hp-chip-1 { background: var(--peach); rotate: 4deg; }
+  .hp-chip-2 { background: #7ff2c9; rotate: -3deg; animation-duration: 6.2s; animation-delay: -2s; }
+  .hp-chip-3 { background: var(--lilac); rotate: 2deg; animation-duration: 5.6s; animation-delay: -3.4s; }
+  @keyframes hp-bob {
+    50% { translate: 0 -7px; }
+  }
+  /* the version, as a badge that links to what's new */
+  .hp-burst {
+    position: absolute;
+    left: -34px;
+    top: -40px;
+    z-index: 2;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    width: 104px;
+    aspect-ratio: 1;
+    color: #2a1406;
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 900;
+    font-size: 17px;
+    text-decoration: none;
+    rotate: -12deg;
+    transition: scale 0.2s;
+  }
+  .hp-burst::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #ffe27a;
+    clip-path: polygon(50.0% 0.0%, 59.1% 10.0%, 71.7% 5.0%, 75.6% 17.9%, 89.1% 18.8%, 86.9% 32.2%, 98.7% 38.9%, 91.0% 50.0%, 98.7% 61.1%, 86.9% 67.8%, 89.1% 81.2%, 75.6% 82.1%, 71.7% 95.0%, 59.1% 90.0%, 50.0% 100.0%, 40.9% 90.0%, 28.3% 95.0%, 24.4% 82.1%, 10.9% 81.2%, 13.1% 67.8%, 1.3% 61.1%, 9.0% 50.0%, 1.3% 38.9%, 13.1% 32.2%, 10.9% 18.8%, 24.4% 17.9%, 28.3% 5.0%, 40.9% 10.0%);
+    animation: hp-spin 26s linear infinite;
+  }
+  .hp-burst:hover {
+    scale: 1.1;
+  }
+  @keyframes hp-spin {
+    to { rotate: 360deg; }
+  }
+  /* reactions you can click */
+  .hp-react {
+    position: absolute;
+    right: 1%;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    gap: 8px;
+    rotate: -2deg;
+  }
+  .hp-react-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 40px;
+    padding: 0 13px;
+    border: 2px solid rgb(255 255 255 / 0.16);
+    border-radius: 999px;
+    background: #1b1450;
+    color: var(--text);
+    font: 700 15px var(--font-body);
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #0b0826;
+    transition: translate 0.1s, box-shadow 0.1s, background-color 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .hp-react-chip:hover {
+    translate: 0 -2px;
+    box-shadow: 0 6px 0 #0b0826;
+  }
+  .hp-react-chip:active {
+    translate: 0 4px;
+    box-shadow: 0 0 0 #0b0826;
+  }
+  .hp-react-chip[aria-pressed="true"] {
+    background: #3a2a2a;
+    border-color: var(--peach);
+    color: var(--peach);
+  }
+  .hp-stage :global(.hp-aaron) {
+    cursor: pointer;
+  }
+  /* screenshots sit a little crooked in their wells, on a grainy ground */
+  .hp-shot,
+  .hp-card-img {
+    position: relative;
+  }
+  .hp-shot::after,
+  .hp-card-img::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: url("/grain.svg");
+    mix-blend-mode: overlay;
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .hp-shot :global(img),
+  .hp-card-img :global(img) {
+    position: relative;
+    z-index: 1;
+  }
+  .hp-shot :global(img) {
+    transform: rotate(-1.4deg);
+    transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .hp-flip .hp-shot :global(img) {
+    transform: rotate(1.4deg);
+  }
+  .hp-panel:hover .hp-shot :global(img) {
+    transform: rotate(0deg) scale(1.02);
+  }
+  .hp-t4 {
+    background: linear-gradient(140deg, #ffe27a, #ff8a5c);
+  }
+  .hp-pill,
+  .hp-tag {
+    rotate: -2.5deg;
+  }
+  .hp-pill {
+    box-shadow: 3px 3px 0 var(--pink);
+  }
+  /* a drawn line under the section titles */
+  .hp-head h2::after,
+  .hp-any-top h2::after,
+  .hp-privacy h2::after {
+    content: "";
+    display: block;
+    width: min(190px, 70%);
+    height: 16px;
+    margin-top: 0.3em;
+    background: var(--squiggle, var(--peach));
+    -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+    mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  }
+  .hp-any {
+    --squiggle: #2a1406;
+  }
+  .hp-privacy {
+    --squiggle: #7a3cff;
+  }
+  /* cards */
+  .hp-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .hp-card {
+    transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+  .hp-card:hover {
+    transform: translateY(-6px) rotate(-1deg);
+  }
+  .hp-card:nth-child(even):hover {
+    transform: translateY(-6px) rotate(1deg);
+  }
+  .hp-tool {
+    box-shadow: 0 8px 0 var(--edge);
+    transition: transform 0.12s, box-shadow 0.12s;
+  }
+  .hp-tool:hover {
+    box-shadow: 0 11px 0 var(--edge);
+  }
+  .hp-tool:active {
+    transform: translateY(8px);
+    box-shadow: 0 0 0 var(--edge);
+  }
+  .hp-tool-1 { --edge: #8a6be0; }
+  .hp-tool-2 { --edge: #3fbf95; }
+  .hp-tool-3 { --edge: #c9622f; }
+  /* the languages are a wall of stickers */
+  .hp-lang-list a {
+    transition: rotate 0.15s, scale 0.15s, background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .hp-lang-list li:nth-child(3n + 1) a { rotate: -1.6deg; }
+  .hp-lang-list li:nth-child(3n + 2) a { rotate: 1.2deg; }
+  .hp-lang-list li:nth-child(5n) a { rotate: -0.6deg; }
+  .hp-lang-list a:hover {
+    rotate: 0deg;
+    scale: 1.1;
+    background: var(--peach);
+    border-color: var(--peach);
+    color: #2a1406;
+  }
+  .hp-lang-list li:nth-child(3n + 2) a:hover {
+    background: #7ff2c9;
+    border-color: #7ff2c9;
+    color: #0c2a21;
+  }
+  .hp-lang-list li:nth-child(3n) a:hover {
+    background: var(--lilac);
+    border-color: var(--lilac);
+    color: var(--bg);
+  }
+  /* things pop in as you scroll to them, where the browser can tie motion to scrolling */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hp-panel,
+      .hp-card,
+      .hp-tool,
+      .hp-crew,
+      .hp-open,
+      .hp-any-cols > div {
+        animation: hp-pop linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+      .hp-card:nth-child(2),
+      .hp-tool:nth-child(2),
+      .hp-any-cols > div:nth-child(2) {
+        animation-range: entry 8% entry 55%;
+      }
+      .hp-card:nth-child(3),
+      .hp-tool:nth-child(3),
+      .hp-any-cols > div:nth-child(3) {
+        animation-range: entry 16% entry 65%;
+      }
+      .hp-card:nth-child(4) {
+        animation-range: entry 24% entry 75%;
+      }
+      .hp-head h2::after,
+      .hp-any-top h2::after,
+      .hp-privacy h2::after {
+        animation: hp-draw linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 30%;
+      }
+    }
+  }
+  @keyframes hp-pop {
+    from { opacity: 0.25; translate: 0 44px; scale: 0.94; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+  @keyframes hp-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hp-spark,
+    .hp-chip,
+    .hp-burst::before {
+      animation: none;
+    }
+    .hp-shot :global(img),
+    .hp-card,
+    .hp-btn,
+    .hp-react-chip {
+      transition: none;
+    }
+  }
+  @media (max-width: 1200px) {
+    .hp-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 860px) {
+    .hp-cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hp-burst {
+      left: -10px;
+      top: -34px;
+      width: 78px;
+      font-size: 13px;
+    }
+    .hp-react-chip {
+      height: 34px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+    .hp-spark-2,
+    .hp-spark-3,
+    .hp-spark-5 {
+      display: none;
     }
   }
 </style>
