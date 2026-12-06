@@ -1,0 +1,191 @@
+/* The playful layer every page shares: sparkles, stickers, drawn lines, grain, things that tilt,
+   pop in and can be pressed. The home page (src/components/Home.astro, "Play" block) shows how the
+   pieces go together. Everything here stands still for people who asked for less motion. */
+
+/* A four-point sparkle. Put a few in a positioned hero: <span class="spark" style="left:3%;top:12%;--w:24px;--c:#7ff2c9;--t:5s" aria-hidden="true"></span> */
+.spark {
+  position: absolute;
+  width: var(--w, 20px);
+  aspect-ratio: 1;
+  background: var(--c, var(--peach));
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  animation: play-twinkle var(--t, 4s) ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes play-twinkle {
+  0%, 100% { scale: 1; rotate: 0deg; opacity: 1; }
+  50% { scale: 0.55; rotate: 45deg; opacity: 0.55; }
+}
+
+/* A sticker: a short fact or tag, a little crooked, with a hard shadow. --c colour, --r rotation. */
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 7px 13px;
+  border: 2px solid #120d33;
+  border-radius: 12px;
+  background: var(--c, var(--peach));
+  color: #1a0f3d;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  rotate: var(--r, -3deg);
+  box-shadow: 4px 4px 0 #0b0826;
+  transition: transform 0.2s, rotate 0.2s;
+}
+.sticker:hover {
+  transform: scale(1.06);
+  rotate: 0deg;
+}
+.sticker-mint { --c: #7ff2c9; }
+.sticker-lilac { --c: var(--lilac); }
+.sticker-sun { --c: #ffe27a; }
+.sticker-pink { --c: #ff8fb4; }
+
+/* A round badge with a jagged edge that turns slowly (a version, a number). */
+.burst {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  width: var(--w, 104px);
+  aspect-ratio: 1;
+  color: #2a1406;
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 17px;
+  text-decoration: none;
+  rotate: var(--r, -12deg);
+  transition: scale 0.2s;
+}
+.burst::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c, #ffe27a);
+  clip-path: polygon(50.0% 0.0%, 59.1% 10.0%, 71.7% 5.0%, 75.6% 17.9%, 89.1% 18.8%, 86.9% 32.2%, 98.7% 38.9%, 91.0% 50.0%, 98.7% 61.1%, 86.9% 67.8%, 89.1% 81.2%, 75.6% 82.1%, 71.7% 95.0%, 59.1% 90.0%, 50.0% 100.0%, 40.9% 90.0%, 28.3% 95.0%, 24.4% 82.1%, 10.9% 81.2%, 13.1% 67.8%, 1.3% 61.1%, 9.0% 50.0%, 1.3% 38.9%, 13.1% 32.2%, 10.9% 18.8%, 24.4% 17.9%, 28.3% 5.0%, 40.9% 10.0%);
+  animation: play-spin 26s linear infinite;
+}
+a.burst:hover {
+  scale: 1.1;
+}
+@keyframes play-spin {
+  to { rotate: 360deg; }
+}
+
+/* A drawn wavy line under a title. --squiggle sets its colour (dark on the peach band). */
+.squiggle::after {
+  content: "";
+  display: block;
+  width: min(190px, 70%);
+  height: 16px;
+  margin-top: 0.3em;
+  background: var(--squiggle, var(--peach));
+  -webkit-mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+  mask: url("/squiggle.svg") left center / 100% 100% no-repeat;
+}
+
+/* Grain on a gradient well, so it looks printed and not rendered. Children stay above it. */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: url("/grain.svg");
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* A picture that sits a little crooked and straightens when you point at it or its .tilt-on parent. */
+.tilt {
+  transform: rotate(var(--tilt, -1.4deg));
+  transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.tilt-r {
+  --tilt: 1.4deg;
+}
+.tilt:hover,
+.tilt-on:hover .tilt {
+  transform: rotate(0deg) scale(1.02);
+}
+
+/* A coloured block or card with a solid edge below; links and buttons sink into it. --edge colour. */
+.edge {
+  box-shadow: 0 8px 0 var(--edge, #0b0826);
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+a.edge:hover,
+button.edge:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 0 var(--edge, #0b0826);
+}
+a.edge:active,
+button.edge:active {
+  transform: translateY(8px);
+  box-shadow: 0 0 0 var(--edge, #0b0826);
+}
+
+/* A card that leans when you point at it. */
+.lean {
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.lean:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+.lean:nth-child(even):hover {
+  transform: translateY(-6px) rotate(1deg);
+}
+
+/* Pops in while you scroll to it, where the browser can tie motion to scrolling (others just show it).
+   Uses translate/scale, so hover transforms on the same element keep working. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pop {
+      animation: play-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .pop:nth-child(2) { animation-range: entry 8% entry 55%; }
+    .pop:nth-child(3) { animation-range: entry 16% entry 65%; }
+    .pop:nth-child(4) { animation-range: entry 24% entry 75%; }
+    .squiggle::after {
+      animation: play-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 30% cover 30%;
+    }
+  }
+}
+@keyframes play-pop {
+  from { opacity: 0.25; translate: 0 44px; scale: 0.94; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes play-draw {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spark,
+  .burst::before {
+    animation: none;
+  }
+  .sticker,
+  .tilt,
+  .edge,
+  .lean {
+    transition: none;
+  }
+}
