@@ -1,6 +1,9 @@
-// The languages page: which countries can use Mumcord in their main language, on a world map.
-// Country outlines: Natural Earth 1:110m (public domain) via world-atlas, projected once with
-// Equal Earth; tiny countries the map lacks are dots at their capital.
+// The languages page: which countries can use Mumcord in their main language, on a world map
+// with Europe enlarged next to it (most of the languages live there, in small countries).
+// Country outlines: Natural Earth 1:50m (public domain) via world-atlas, simplified and projected
+// once: the world with Equal Earth (84° N to 57.5° S), Europe with a Lambert azimuthal equal-area
+// projection centred on 13° E, 53° N. Each outline comes with the point deepest inside it, where a
+// tooltip can point. Tiny countries are dots at their capital.
 import world from "./world-map.json";
 import { LANGS, LANG_INFO, type Lang } from "../i18n/langs";
 
@@ -53,20 +56,64 @@ const MAIN: Record<string, string> = {
   China: "zh", India: "hi", Japan: "ja", "South Korea": "ko", "North Korea": "ko", Taiwan: "zh-tw", HK: "zh-hk",
 };
 
+/** An outline in one of the two maps and the point deepest inside it. */
+export interface MapShape {
+  d: string;
+  at: [number, number];
+}
+
 export interface MapCountry {
+  /** Unique: the ISO 3166-1 code in lower case, or the Natural Earth name where there is none. */
+  key: string;
+  /** ISO 3166-1 alpha-2, for the country's name and flag. */
+  cc?: string;
+  /** Natural Earth's English name: the key into MAIN and the fallback label. */
   name: string;
-  d?: string;
-  dot?: [number, number];
+  world: MapShape;
+  /** Set when the country (or a good part of it) lies in the Europe panel. */
+  europe?: MapShape;
+  /** The Europe panel shows the whole country, so that is where to read it. */
+  whole: boolean;
+  dot: boolean;
   lang?: string;
   status: LangStatus;
 }
 
-export const MAP_SIZE = { width: world.width, height: world.height };
+export const MAP = { world: world.world, europe: world.europe };
+
+const dot = ([x, y]: number[], r: number): MapShape => ({
+  d: `M${x - r},${y}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0Z`,
+  at: [x, y],
+});
+const point = (p: number[]): [number, number] => [p[0], p[1]];
 
 export const mapCountries: MapCountry[] = [
-  ...world.countries.map((c) => ({ name: c.name, d: c.d, lang: MAIN[c.name] })),
-  ...Object.entries(world.dots as unknown as Record<string, [number, number]>).map(([k, dot]) => ({ name: k, dot, lang: MAIN[k] })),
-].map((c) => ({ ...c, status: c.lang ? langStatus(c.lang) : "missing" }));
+  ...world.countries.map((c) => ({
+    key: c.cc?.toLowerCase() ?? c.name,
+    cc: c.cc ?? undefined,
+    name: c.name,
+    world: { d: c.d, at: point(c.c) },
+    europe: c.e && c.ec ? { d: c.e, at: point(c.ec) } : undefined,
+    whole: c.whole === true,
+    dot: false,
+  })),
+  ...Object.entries(world.dots as Record<string, { w: number[]; e?: number[] }>).map(([cc, p]) => ({
+    key: cc.toLowerCase(),
+    cc,
+    name: cc,
+    world: dot(p.w, 3.4),
+    europe: p.e ? dot(p.e, 3.6) : undefined,
+    whole: p.e !== undefined,
+    dot: true,
+  })),
+].map((c) => {
+  const lang = MAIN[c.name];
+  return { ...c, lang, status: lang ? langStatus(lang) : "missing" };
+});
+
+/** Countries that have a flag in public/flags: one per language, the country of its locale. */
+const FLAGS = new Set<string>(LANGS.filter((l) => l !== "tlh").map((l) => LANG_INFO[l].intl.split("-").pop()!.toLowerCase()));
+export const flagOf = (c: MapCountry): string | undefined => (c.cc && FLAGS.has(c.cc.toLowerCase()) ? c.cc.toLowerCase() : undefined);
 
 export interface LanguageRow {
   code: Lang;
