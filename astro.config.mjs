@@ -6,6 +6,8 @@ export default defineConfig({
   trailingSlash: "never",
   build: { format: "file" },
   compressHTML: true,
+  // Short URL of the privacy policy. Caddy answers it with a 301 in production; this page covers dev and preview.
+  redirects: { "/privacy": "/en/privacy" },
   // Contributor avatars are fetched at build time and served from the site.
   image: { domains: ["avatars.githubusercontent.com"] },
   // In development the release API comes from the live site (src/scripts/releases.ts).
