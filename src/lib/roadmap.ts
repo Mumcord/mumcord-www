@@ -764,19 +764,21 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-5",
         tag: "Epic 5",
         title: "Mumcord fürs Handy",
-        status: "now",
-        summary: "Mumcord als App für Android und iOS, die wie am Desktop mit normalen Mumble-Servern klarkommt. Erst gibt's eine APK zum Runterladen und TestFlight, die App Stores kommen später.",
+        status: "done",
+        summary: "Mumcord als App für Android und iOS, die wie am Desktop mit normalen Mumble-Servern klarkommt. Mumcord Mobile 0.1.0 ist draußen, in Google Play, als signierte APK auf GitHub und für iPhone und iPad über TestFlight, bis die App im App Store ist. Die nächste Version der App macht hier weiter, mit Dateien, deinem eigenen Kamerabild, Bots, dem Mumcord-Abzeichen, Link-Vorschauen und Server-Infos.",
         groups: [
           {
             title: "Grundlage und Verteilung",
+            done: [0, 1, 2],
             items: [
               "Android- und iOS-App auf Basis der Rust-Engine, die wir schon haben, im eigenen Repo Mumcord/mumcord-mobile und gebaut in der CI",
-              "Signierte APK in den GitHub-Releases und iOS über TestFlight, die App Stores noch nicht",
+              "Signierte APK in den GitHub-Releases und in Google Play, iOS über TestFlight",
               "Wir schreiben klar dazu, welche Desktop-Funktionen in der ersten Version fehlen und warum",
             ],
           },
           {
             title: "Server, Kanäle und Identität",
+            done: [0, 1, 2],
             items: [
               "Server finden, hinzufügen und verbinden, mit einer Navigation, die mit einer Hand geht",
               "Eine neue Identität anlegen oder die vom Desktop sicher aufs Handy holen. Dann bleiben Name, Freunde und Rechte erhalten",
@@ -788,9 +790,10 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Reden und Chatten",
+            done: [0, 1, 2, 3],
             items: [
               "Ein großer Push-to-Talk-Knopf und Sprachaktivierung, auf die du dich verlassen kannst. Der Ton kommt da raus, wo du ihn erwartest, aus Hörmuschel, Lautsprecher oder Bluetooth",
-              "Bei ausgeschaltetem Bildschirm läuft die Sprache weiter, und auf dem Sperrbildschirm hast du Sprechen, Stumm, Taub und Auflegen",
+              "Bei ausgeschaltetem Bildschirm läuft die Sprache weiter, und auf dem Sperrbildschirm hast du Stumm und Auflegen",
               "Kanal-Chat und private Nachrichten, die sich am Handy gut anfühlen",
               "Benachrichtigungen für Erwähnungen, Nachrichten und Anfragen, ganz ohne Push-Server",
             ],
@@ -800,6 +803,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Alltag am Handy",
+            done: [0, 1, 2],
             items: [
               "Kurze, klare Einstellungen, nur mit dem, was am Handy Sinn ergibt",
               "Bleibt verbunden, wenn das Netz wechselt, und geht sparsam mit Akku und mobilen Daten um",
@@ -812,15 +816,32 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-6",
         tag: "Epic 6",
         title: "Auslieferung",
-        status: "later",
-        summary: "Installieren ohne Warnungen, und danach immer aktuell.",
-        items: [
-          "Signierte Installer, für macOS seit 0.4.1 und für Windows seit 0.6.1. Als Nächstes verschwindet die SmartScreen-Warnung, sobald das Windows-Zertifikat genug Vertrauen gesammelt hat",
-          "Automatische Updates",
-          "Absturzberichte, nur wenn du zustimmst. Seit 0.7.1 bleibt ein Bericht auf deinem Computer und geht erst raus, wenn du es bestätigst",
-          "Paketquellen und Stores",
-          "Mumcord auf Flathub, damit jede Linux-Distribution es aus dem Software-Center holen kann",
-          "Die Handy-App in Google Play, im App Store und bei F-Droid",
+        status: "now",
+        summary: "Installieren ohne Warnungen, danach immer aktuell, und Mumcord gibt's da, wo du deine Apps sowieso holst. Signierte Installer, automatische Updates und Absturzberichte nur mit deiner Zustimmung sind fertig, und die Handy-App ist in Google Play. Noch offen sind der App Store für iPhone und iPad, F-Droid, Flathub, Homebrew, der Mac App Store, winget und das öffentliche AUR.",
+        groups: [
+          {
+            title: "Auf deinem Computer",
+            done: [0, 1, 2],
+            items: [
+              "Signierte Installer, für macOS seit 0.4.1 und für Windows seit 0.6.1",
+              "Automatische Updates. Seit 0.5.0 findet Mumcord neue Versionen selbst und installiert sie direkt aus der App",
+              "Absturzberichte, nur wenn du zustimmst. Seit 0.7.1 bleibt ein Bericht auf deinem Computer und geht erst raus, wenn du es bestätigst",
+              "Mumcord auf Flathub, damit jede Linux-Distribution es aus dem Software-Center holen kann (#178)",
+              "Mumcord als Homebrew-Cask für macOS",
+              "Die Mac-App im Mac App Store",
+              "Mumcord in winget, dem Paketmanager, der in Windows eingebaut ist",
+              "Mumcord im öffentlichen AUR für Arch Linux",
+            ],
+          },
+          {
+            title: "Auf deinem Handy",
+            done: [0],
+            items: [
+              "Mumcord Mobile in Google Play",
+              "Mumcord Mobile im App Store für iPhone und iPad. Version 0.1.0 geht gerade in Apples Prüfung, bis dahin gibt's die App über TestFlight",
+              "Mumcord Mobile bei F-Droid",
+            ],
+          },
         ],
       },
       {
@@ -1536,19 +1557,21 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-5",
         tag: "Epic 5",
         title: "Mumcord on your phone",
-        status: "now",
-        summary: "Mumcord as an app for Android and iOS, working with standard Mumble servers just like on the desktop. It starts as an APK download and on TestFlight. The app stores come later.",
+        status: "done",
+        summary: "Mumcord as an app for Android and iOS, working with standard Mumble servers just like on the desktop. Mumcord Mobile 0.1.0 is out, in Google Play, as a signed APK on GitHub and for iPhone and iPad on TestFlight until it's in the App Store. The next version of the app picks up from here, with files, your own camera picture, bots, the Mumcord badge, link previews and server info.",
         groups: [
           {
             title: "Groundwork and getting it out",
+            done: [0, 1, 2],
             items: [
               "An Android and iOS app on the existing Rust engine, in its own repo Mumcord/mumcord-mobile and built in CI",
-              "A signed APK in the GitHub releases and iOS through TestFlight. No app stores yet",
+              "A signed APK in the GitHub releases and in Google Play, and iOS through TestFlight",
               "A clear list of which desktop features the first version leaves out, and why",
             ],
           },
           {
             title: "Servers, channels and identity",
+            done: [0, 1, 2],
             items: [
               "Find, add and connect to servers, with navigation you can handle with one thumb",
               "Make a new identity or safely bring your desktop one over, so your name, friends and permissions come with you",
@@ -1560,9 +1583,10 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Talking and chatting",
+            done: [0, 1, 2, 3],
             items: [
               "A big push-to-talk button, voice activity you can rely on, and sound where you'd expect it, whether that's the earpiece, speaker or Bluetooth",
-              "Voice keeps going with the screen off, and talk, mute, deafen and leave sit on the lock screen",
+              "Voice keeps going with the screen off, and mute and leave sit on the lock screen",
               "Channel chat and private messages that feel comfortable on a phone",
               "Notifications for mentions, messages and requests, without any push server",
             ],
@@ -1572,6 +1596,7 @@ const source: Record<"de" | "en", RoadmapPage> = {
           },
           {
             title: "Everyday on the phone",
+            done: [0, 1, 2],
             items: [
               "Short, clear settings with only what makes sense on a phone",
               "Stays connected when your network changes, and goes easy on battery and mobile data",
@@ -1584,15 +1609,32 @@ const source: Record<"de" | "en", RoadmapPage> = {
         id: "epic-6",
         tag: "Epic 6",
         title: "Getting it to you",
-        status: "later",
-        summary: "Install it without warnings and stay up to date.",
-        items: [
-          "Signed installers, on macOS since 0.4.1 and on Windows since 0.6.1. Next up, no more SmartScreen warning once the Windows certificate has built up enough reputation",
-          "Automatic updates",
-          "Crash reports, only if you agree. Since 0.7.1 a report stays on your computer and is only sent after you confirm",
-          "Package repositories and stores",
-          "Mumcord on Flathub, so every Linux distribution gets it from the software centre",
-          "The phone app in Google Play, the App Store and F-Droid",
+        status: "now",
+        summary: "Install it without warnings, stay up to date and get Mumcord where you already get your apps. Signed installers, automatic updates and opt-in crash reports are done, and the phone app is in Google Play. Still to come are the App Store for iPhone and iPad, F-Droid, Flathub, Homebrew, the Mac App Store, winget and the public AUR.",
+        groups: [
+          {
+            title: "On your computer",
+            done: [0, 1, 2],
+            items: [
+              "Signed installers, on macOS since 0.4.1 and on Windows since 0.6.1",
+              "Automatic updates. Since 0.5.0 Mumcord finds new versions by itself and installs them from inside the app",
+              "Crash reports, only if you agree. Since 0.7.1 a report stays on your computer and is only sent after you confirm",
+              "Mumcord on Flathub, so every Linux distribution gets it from the software centre (#178)",
+              "Mumcord as a Homebrew cask for macOS",
+              "The Mac app in the Mac App Store",
+              "Mumcord in winget, the package manager built into Windows",
+              "Mumcord in the public AUR for Arch Linux",
+            ],
+          },
+          {
+            title: "On your phone",
+            done: [0],
+            items: [
+              "Mumcord Mobile in Google Play",
+              "Mumcord Mobile in the App Store for iPhone and iPad. Version 0.1.0 is about to go into Apple's review, until then it's on TestFlight",
+              "Mumcord Mobile on F-Droid",
+            ],
+          },
         ],
       },
       {
