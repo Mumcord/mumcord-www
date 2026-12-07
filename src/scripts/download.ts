@@ -1,5 +1,6 @@
 // Picks the download for the visitor's system: OS from the user agent (or Client Hints),
-// processor from Client Hints or the WebGL renderer, Linux distro from the user agent.
+// processor from Client Hints or the WebGL renderer, Linux distro from the user agent. Phones get
+// the phone app's buttons for their system instead of the "on your phone" block.
 // Everything is a guess, so the other systems and files always stay one click away.
 
 type Os = "windows" | "macos" | "linux" | "freebsd";
@@ -15,7 +16,11 @@ const ua = navigator.userAgent;
 const uaData = (navigator as Navigator & { userAgentData?: UaData }).userAgentData;
 const plat = `${uaData?.platform ?? ""} ${navigator.platform} ${ua}`;
 
-const mobile = !!uaData?.mobile || /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+// iPadOS asks for desktop sites and says "Macintosh"; only the touch screen gives it away.
+const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const android = /Android/.test(ua);
+const mobile = !!uaData?.mobile || android || ios;
+const phoneOs = android ? "android" : ios ? "ios" : null;
 const os: Os | null = mobile
   ? null
   : /Win/i.test(plat)
@@ -93,7 +98,12 @@ for (const spot of spots) {
   const has = (p: string) => !!spot.querySelector(`[data-dl-tab="${p}"]`);
   const wanted = has(hash) ? hash : os && has(os) ? os : os === "freebsd" ? "linux" : "windows";
   select(spot, wanted as Os);
-  if (mobile) spot.querySelector<HTMLElement>("[data-dl-mobile]")!.hidden = false;
+  if (mobile) {
+    spot.querySelector<HTMLElement>("[data-dl-mobile]")!.hidden = false;
+    // An unknown phone keeps both: Google Play and the APK, and TestFlight.
+    for (const g of spot.querySelectorAll<HTMLElement>("[data-phone-for]")) g.hidden = !!phoneOs && g.dataset.phoneFor !== phoneOs;
+    spot.querySelector<HTMLElement>("[data-dl-phone]")!.hidden = true;
+  }
   if (distro) spot.querySelectorAll(`[data-for="linux"] .dl-alts li[data-kind="${distro}"]`).forEach((li) => li.classList.add("is-rec"));
 }
 

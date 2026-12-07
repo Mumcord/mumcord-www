@@ -383,7 +383,7 @@ export const en: Dict = {
       also: "Also available",
       recommended: "Recommended",
       orLine: "Or in one line in the terminal",
-      mobile: "Looks like you're on a phone right now. These are the desktop versions. The app for Android and iOS is out, as an APK and on TestFlight.",
+      mobile: "Looks like you're on a phone right now. Here's the app for it; the desktop versions are further down.",
       mobileLink: "To the phone app",
       all: "All downloads, checksums and older versions",
       kinds: { setup: "Installer", portable: "Portable, no install", dmg: "Disk image", appimage: "AppImage", deb: "Debian/Ubuntu package", rpm: "Fedora/openSUSE package", pkg: "FreeBSD package", other: "File" },
