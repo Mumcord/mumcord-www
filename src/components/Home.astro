@@ -9,7 +9,7 @@ import TestServer from "./TestServer.astro";
 import Phone from "./Phone.astro";
 import { dicts, routes, LANG_INFO, LANGS, type Lang } from "../i18n";
 import { homeText } from "../lib/home";
-import { mobilePage, mobileTeaser } from "../lib/mobile";
+import { mobileTeaser } from "../lib/mobile";
 import { sharePage, SHARE_FAN, SHARE_IMAGES } from "../lib/share";
 import { Image } from "astro:assets";
 import { REPO_URL, getLatestRelease } from "../lib/release";
@@ -115,7 +115,6 @@ const tools = [
       {release && <a class="hp-burst" href={routes.changelog[lang]}>{release.version}</a>}
       <a class="hp-phone-link" href={routes.mobile[lang]}>
         <Phone shot={phones[1].shot} alt={phones[1].alt} tilt={5} loading="eager" class="hp-hero-phone" />
-        <span class="sticker sticker-sun hp-phone-soon">{mobilePage[lang].soon}</span>
       </a>
       <div class="hp-react" data-react>
         {reactions.map((r) => (
@@ -1583,16 +1582,6 @@ const tools = [
     display: block;
     text-decoration: none;
   }
-  .hp-phone-soon {
-    --r: 5deg;
-    position: absolute;
-    top: -16px;
-    right: -12px;
-    z-index: 2;
-    padding: 5px 10px;
-    font-size: 12px;
-    white-space: nowrap;
-  }
   .hp-chip-2 {
     top: 27%;
     right: auto;
@@ -1606,12 +1595,6 @@ const tools = [
       --phone-w: 86px;
       right: -2px;
       bottom: 44px;
-    }
-    .hp-phone-soon {
-      font-size: 10px;
-      padding: 3px 7px;
-      top: -12px;
-      right: -4px;
     }
   }
 
