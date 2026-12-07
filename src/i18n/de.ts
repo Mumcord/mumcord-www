@@ -382,7 +382,7 @@ export const de = {
       also: "Auch verfügbar",
       recommended: "Empfohlen",
       orLine: "Oder in einer Zeile im Terminal",
-      mobile: "Sieht aus, als wärst du gerade am Handy. Hier gibt's die Desktop-Versionen. Die App für Android und iOS ist draußen, als APK und über TestFlight.",
+      mobile: "Sieht aus, als wärst du gerade am Handy. Hier ist die App dafür, die Desktop-Versionen kommen weiter unten.",
       mobileLink: "Zur Handy-App",
       all: "Alle Downloads, Prüfsummen und ältere Versionen",
       kinds: { setup: "Installer", portable: "Portable, ohne Installation", dmg: "Disk-Image", appimage: "AppImage", deb: "Debian/Ubuntu-Paket", rpm: "Fedora/openSUSE-Paket", pkg: "FreeBSD-Paket", other: "Datei" },

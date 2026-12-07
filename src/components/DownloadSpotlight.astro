@@ -1,10 +1,12 @@
 ---
 // The download card: one big button for the visitor's system (picked in src/scripts/download.ts
 // from the browser), the other systems one tab away. Without JS it shows Windows and the tabs
-// still link to the full download page.
+// still link to the full download page. Phone visitors get the phone app's buttons on top; everyone
+// else sees them in the "on your phone" block at the end.
 import { FREEBSD_INSTALL_COMMAND } from "../lib/package-repo";
 import CopyButton from "./CopyButton.astro";
 import { dicts, routes, type Lang } from "../i18n";
+import { getMobileRelease, mobilePage, MOBILE_PLAY_URL, MOBILE_TESTFLIGHT_URL } from "../lib/mobile";
 import { PLATFORM_GLYPHS } from "../lib/glyphs";
 import {
   formatSize,
@@ -31,6 +33,8 @@ const Heading = `h${level}` as "h2" | "h3";
 const t = dicts[lang].download;
 const s = t.spot;
 const tap = await hasHomebrewTap();
+const phone = await getMobileRelease();
+const m = mobilePage[lang];
 // FreeBSD only shows once a release ships its package (0.8.0 and newer).
 const platforms: Platform[] = ["windows", "macos", "linux", ...(release?.assets.freebsd.length ? (["freebsd"] as Platform[]) : [])];
 const mainKind: Record<Platform, Kind> = { windows: "setup", macos: "dmg", linux: "appimage", freebsd: "pkg" };
@@ -52,6 +56,17 @@ import Arrow from "./Arrow.astro";
 
 <div class="dl-spot" data-dl-spot data-os="windows" data-version={release?.version}>
 
+  <div class="dl-mobile" data-dl-mobile hidden>
+    <p class="dl-mobile-text">{s.mobile} <a href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a></p>
+    <div class="dl-buttons" data-phone-for="android">
+      <a class="dl-btn" data-main href={MOBILE_PLAY_URL} rel="noopener">{m.play}</a>
+      <a class="dl-btn" href={phone.apk.url} rel="noopener">{m.apk}</a>
+    </div>
+    <div class="dl-buttons" data-phone-for="ios">
+      <a class="dl-btn" data-main href={MOBILE_TESTFLIGHT_URL} rel="noopener">iOS: TestFlight</a>
+    </div>
+  </div>
+
   <div class="dl-tabs" role="tablist" aria-label={s.pick}>
     {
       platforms.map((p, i) => (
@@ -70,10 +85,6 @@ import Arrow from "./Arrow.astro";
       ))
     }
   </div>
-
-  <p class="dl-mobile" data-dl-mobile hidden>
-    {s.mobile} <a href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a>
-  </p>
 
   {
     panels.map(({ p, main, alts }) => (
@@ -190,4 +201,18 @@ import Arrow from "./Arrow.astro";
       </div>
     ))
   }
+  <section class="dl-phone" data-dl-phone aria-labelledby="dl-phone-h">
+    <Heading class="dl-also-head" id="dl-phone-h">{m.title}</Heading>
+    <div class="dl-phone-btns">
+      <a class="dl-btn" href={MOBILE_PLAY_URL} rel="noopener">{m.play}</a>
+      <a class="dl-btn" href={MOBILE_TESTFLIGHT_URL} rel="noopener">iOS: TestFlight</a>
+      <a class="dl-btn" href={phone.apk.url} rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+        </svg>
+        {m.apk}
+      </a>
+      <a class="text-link" href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a>
+    </div>
+  </section>
 </div>
