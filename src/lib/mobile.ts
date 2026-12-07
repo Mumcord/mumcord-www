@@ -1,7 +1,7 @@
 // Mumcord for Android and iOS, built in its own repo (Mumcord/mumcord-mobile). Content of the
 // phone app's page: what the first version does (pull request #29 there), shown with its own
-// screenshots. The release comes from the GitHub API at build time; until the first one with an
-// APK exists, the page says "available soon" where the download will be.
+// screenshots. The newest release comes from the GitHub API at build time; when GitHub can't be
+// reached, the page links the release named in MOBILE_VERSION.
 // Texts may contain `code` in backticks; code, links and UI labels are never translated.
 import { localized, type Lang } from "../i18n";
 import { bundles } from "../i18n/locales";
@@ -13,8 +13,13 @@ export const MOBILE_REPO_URL = `https://github.com/${MOBILE_REPO}`;
 export const MOBILE_RELEASES_URL = `${MOBILE_REPO_URL}/releases`;
 /** The roadmap epic the phone app belongs to. */
 export const MOBILE_EPIC = "epic-5";
-/** The public TestFlight link, once there is one. Until then the iOS block says "available soon". */
-export const MOBILE_TESTFLIGHT_URL: string | null = null;
+/** The release the page links when the GitHub API can't be reached at build time. The APK's file name carries the version. */
+export const MOBILE_VERSION = "0.1.0";
+const MOBILE_FALLBACK_TAG = `${MOBILE_RELEASES_URL}/download/v${MOBILE_VERSION}`;
+/** The app's Google Play listing. */
+export const MOBILE_PLAY_URL = "https://play.google.com/store/apps/details?id=app.mumcord.mobile";
+/** The public TestFlight beta for iPhone and iPad. */
+export const MOBILE_TESTFLIGHT_URL = "https://testflight.apple.com/join/nXS15tyr";
 
 /** The app's own screenshots (docs/images/screenshots in the mobile repo), by file name in src/assets/shots. */
 export const MOBILE_SHOTS = {
@@ -63,12 +68,9 @@ export interface MobilePage {
   title: string;
   /** The same as the headline on the page; <em>…</em> marks the word that becomes a sticker. */
   headline: string;
-  /** Meta description while nothing is released, and once the first APK is out. */
+  /** Meta description. */
   description: string;
-  descriptionReleased: string;
   lead: string;
-  /** The mark on everything that has no download yet. Short: it has to fit a round badge. */
-  soon: string;
   release: string;
   repo: string;
   /** The link from the roadmap epic to this page. */
@@ -87,15 +89,17 @@ export interface MobilePage {
   /** Each belongs to the screenshot in MOBILE_MORE at the same place. */
   more: { title: string; body: string }[];
   getTitle: string;
-  getBody: string;
   /** "{version}" is replaced with the released version. */
-  getBodyReleased: string;
+  getBody: string;
   androidBody: string;
   iosBody: string;
   stores: string;
   apk: string;
   checksum: string;
   notes: string;
+  allReleases: string;
+  /** The label of the Google Play link. */
+  play: string;
   /** What each screenshot shows, as a plain description. */
   alt: Record<MobileShot, string>;
 }
@@ -105,10 +109,8 @@ const source: Record<"de" | "en", MobilePage> = {
     label: "Android und iOS",
     title: "Mumcord fürs Handy",
     headline: "Mumcord fürs <em>Handy</em>",
-    description: "Mumcord fürs Handy, ein Mumble-Client für Android und iOS, der auf jedem normalen Mumble-Server läuft. Bald verfügbar, als signierte APK und über TestFlight.",
-    descriptionReleased: "Mumcord fürs Handy, ein Mumble-Client für Android und iOS, der auf jedem normalen Mumble-Server läuft. Die Android-App gibt's als signierte APK.",
+    description: "Mumcord fürs Handy, ein Mumble-Client für Android und iOS für jeden normalen Mumble-Server. Jetzt verfügbar, als signierte APK und über TestFlight.",
     lead: "Kanäle, Sprache, Chat und Streams, wie du's vom Desktop kennst, nur eben in der Hosentasche. Eine richtige App für Android und iOS, auf beiden nativ gebaut.",
-    soon: "Bald verfügbar",
     release: "Aktuelle Version",
     repo: "Repo auf GitHub",
     epicLink: "Zur Seite der Handy-App",
@@ -139,14 +141,15 @@ const source: Record<"de" | "en", MobilePage> = {
       { title: "37 Sprachen", body: "Die Übersetzungen kommen aus der Desktop-App, und die App richtet sich nach der Sprache deines Handys. Was es nur am Handy gibt, steht vorerst auf Englisch oder Deutsch da." },
     ],
     getTitle: "So kommst du dran",
-    getBody: "Die erste Version kommt bald. Sobald sie draußen ist, steht der Download genau hier.",
-    getBodyReleased: "Version {version} ist draußen. Die App zählt ihre eigenen Versionsnummern, und welche Engine drinsteckt, steht in den Release Notes.",
+    getBody: "Version {version} ist draußen. Die App zählt ihre eigenen Versionsnummern, und welche Engine drinsteckt, steht in den Release Notes.",
     androidBody: "Für Android 12 und neuer. Eine signierte APK für arm64 in den GitHub-Releases des Repos, mit SHA-256-Prüfsumme. Gibt's eine neue Version, sagt dir die App Bescheid und öffnet den Download. Sie schaut höchstens einmal am Tag nach, und abschalten kannst du das auch.",
-    iosBody: "Für iOS 17 und neuer. Auf iPhone und iPad läuft die App über TestFlight. Erst testet eine kleine interne Gruppe, den öffentlichen Link gibt's, sobald die App stabil läuft.",
-    stores: "Google Play, App Store und F-Droid sind ein eigener Schritt und kommen später.",
+    iosBody: "Für iOS 17 und neuer, auf iPhone und iPad. Die App gibt's als öffentliche Beta über TestFlight: Apples TestFlight-App installieren, dann den Link öffnen.",
+    stores: "App Store und F-Droid kommen später.",
     apk: "APK herunterladen",
     checksum: "SHA-256-Prüfsumme",
     notes: "Release Notes",
+    allReleases: "Alle Releases",
+    play: "Jetzt bei Google Play",
     alt: {
       channels: "Kanalbaum des Servers Nordlicht mit fünf Leuten in der Lobby und der Sprachleiste darunter, Android",
       voice: "Sprachansicht der Lobby mit fünf Leuten und dem großen Push-to-Talk-Knopf, Android",
@@ -174,10 +177,8 @@ const source: Record<"de" | "en", MobilePage> = {
     label: "Android and iOS",
     title: "Mumcord on your phone",
     headline: "Mumcord on your <em>phone</em>",
-    description: "Mumcord on your phone, a Mumble client for Android and iOS that runs on any standard Mumble server. Available soon, as a signed APK and on TestFlight.",
-    descriptionReleased: "Mumcord on your phone, a Mumble client for Android and iOS that runs on any standard Mumble server. The Android app comes as a signed APK.",
+    description: "Mumcord on your phone, a Mumble client for Android and iOS that runs on any standard Mumble server. Out now as a signed APK and on TestFlight.",
     lead: "Channels, voice, chat and streams like you know them from the desktop, except it fits in your pocket. A proper app for Android and iOS, built natively on both.",
-    soon: "Available soon",
     release: "Latest version",
     repo: "Repo on GitHub",
     epicLink: "The phone app's page",
@@ -208,14 +209,15 @@ const source: Record<"de" | "en", MobilePage> = {
       { title: "37 languages", body: "The translations come from the desktop app, and the app follows your phone's language. Texts that only the phone has are in English or German for now." },
     ],
     getTitle: "How you get it",
-    getBody: "The first version is out soon. Once it is, the download shows up right here.",
-    getBodyReleased: "Version {version} is out. The app counts its own version numbers, and the release notes say which engine is inside.",
+    getBody: "Version {version} is out. The app counts its own version numbers, and the release notes say which engine is inside.",
     androidBody: "For Android 12 and newer. A signed arm64 APK in the repo's GitHub releases, with a SHA-256 checksum. When a new version is out the app tells you and opens the download. It checks once a day at most, and you can switch that off.",
-    iosBody: "For iOS 17 and newer. On iPhone and iPad the app goes through TestFlight. A small internal group tests first, and the public link follows once the app is stable.",
-    stores: "Google Play, the App Store and F-Droid are a step of their own and come later.",
+    iosBody: "For iOS 17 and newer, on iPhone and iPad. The app is a public beta on TestFlight: install Apple's TestFlight app, then open the link.",
+    stores: "The App Store and F-Droid come later.",
     apk: "Download the APK",
     checksum: "SHA-256 checksum",
     notes: "Release notes",
+    allReleases: "All releases",
+    play: "Get it on Google Play",
     alt: {
       channels: "Channel tree of the server Nordlicht with five people in the lobby and the voice bar below, Android",
       voice: "Voice view of the lobby with five people and the big push-to-talk button, Android",
@@ -265,13 +267,15 @@ export const mobileTeaser = (lang: Lang) => MOBILE_HERO.map((k) => ({ shot: MOBI
 export interface MobileAsset {
   name: string;
   url: string;
-  size: number;
+  /** Unknown for the fallback release. */
+  size?: number;
 }
 
 export interface MobileRelease {
   version: string;
   url: string;
-  publishedAt: string;
+  /** Unknown for the fallback release. */
+  publishedAt?: string;
   /** The signed APK; a release without one does not count. */
   apk: MobileAsset;
   checksum?: MobileAsset;
@@ -323,8 +327,15 @@ async function load(): Promise<MobileRelease | null> {
   }
 }
 
-/** The newest published release of the phone app that carries an APK, or null before the first one (or without network). */
-export function getMobileRelease(): Promise<MobileRelease | null> {
+const fallback: MobileRelease = {
+  version: MOBILE_VERSION,
+  url: `${MOBILE_RELEASES_URL}/tag/v${MOBILE_VERSION}`,
+  apk: { name: `mumcord-mobile-${MOBILE_VERSION}-arm64.apk`, url: `${MOBILE_FALLBACK_TAG}/mumcord-mobile-${MOBILE_VERSION}-arm64.apk` },
+  checksum: { name: "SHA256SUMS", url: `${MOBILE_FALLBACK_TAG}/SHA256SUMS` },
+};
+
+/** The newest published release of the phone app that carries an APK; MOBILE_VERSION when GitHub can't be reached. */
+export async function getMobileRelease(): Promise<MobileRelease> {
   cached ??= load();
-  return cached;
+  return (await cached) ?? fallback;
 }

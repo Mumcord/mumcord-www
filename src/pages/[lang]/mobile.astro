@@ -10,7 +10,7 @@ export const getStaticPaths = () => EXTRA_LANGS.map((lang) => ({ params: { lang 
 const lang = Astro.params.lang as ExtraLang;
 const t = mobilePage[lang];
 const release = await getMobileRelease();
-const description = release ? t.descriptionReleased : t.description;
+const description = t.description;
 ---
 
 <Base lang={lang} page="mobile" title={`${t.title} — ${t.label}`} description={description} jsonLd={mobileJsonLd(lang, Astro.site!, t.title, description, release)}>

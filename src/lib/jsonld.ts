@@ -74,10 +74,9 @@ export function pageJsonLd(lang: Lang, site: URL, page: PageId, title: string) {
   ];
 }
 
-/** The phone app's page: the WebPage, and once an APK is released the app itself with its version and download. */
-export function mobileJsonLd(lang: Lang, site: URL, title: string, description: string, release: MobileRelease | null) {
+/** The phone app's page: the WebPage and the app itself with its version and download. */
+export function mobileJsonLd(lang: Lang, site: URL, title: string, description: string, release: MobileRelease) {
   const page = pageJsonLd(lang, site, "mobile", title);
-  if (!release) return page;
   return [
     ...page,
     {
@@ -90,7 +89,7 @@ export function mobileJsonLd(lang: Lang, site: URL, title: string, description: 
       applicationSubCategory: "Voice chat",
       operatingSystem: "Android 12",
       softwareVersion: release.version,
-      datePublished: release.publishedAt,
+      ...(release.publishedAt && { datePublished: release.publishedAt }),
       downloadUrl: release.apk.url,
       license: `${MOBILE_REPO_URL}/blob/main/LICENSE`,
       isAccessibleForFree: true,

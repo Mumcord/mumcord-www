@@ -1,8 +1,7 @@
 ---
 // The phone app's page: a product page with the app's own screenshots in drawn phones
-// (Phone.astro). While the mobile repo has no release with an APK, the download places say
-// "available soon"; with one, the hero and the download block show the version and the APK
-// from the release assets, and the marks are gone.
+// (Phone.astro). The hero and the download block show the version and the APK from the newest
+// release, next to Google Play and the public TestFlight beta.
 import { Picture } from "astro:assets";
 import Arrow from "./Arrow.astro";
 import PeopleList from "./PeopleList.astro";
@@ -17,6 +16,8 @@ import {
   MOBILE_ID_SHOTS,
   MOBILE_MORE,
   MOBILE_PARTS,
+  MOBILE_PLAY_URL,
+  MOBILE_RELEASES_URL,
   MOBILE_REPO,
   MOBILE_REPO_URL,
   MOBILE_SHOTS,
@@ -32,7 +33,7 @@ const { lang } = Astro.props;
 const t = mobilePage[lang];
 const release = await getMobileRelease();
 const people = await getRepoContributors(MOBILE_REPO);
-const withVersion = (s: string) => s.replace("{version}", release?.version ?? "");
+const withVersion = (s: string) => s.replace("{version}", release.version);
 // `code` in the texts becomes <code>; everything else is escaped.
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -60,37 +61,27 @@ const sparks = [
       <div class="mob-hero-text">
         <p class="mob-tags">
           <span class="label">{t.label}</span>
-          {!release && <span class="sticker sticker-sun">{t.soon}</span>}
         </p>
         <h1 id="mob-title" set:html={headline} />
         <p class="mob-lead">{t.lead}</p>
         <div class="mob-cta">
-          {
-            release ? (
-              <a class="mob-btn mob-btn-peach" href={release.apk.url} rel="noopener">
-                <svg aria-hidden="true" viewBox="0 0 24 24">
-                  <path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" />
-                </svg>
-                {t.apk}
-              </a>
-            ) : (
-              <a class="mob-btn mob-btn-peach" href="#download">
-                {t.getTitle}
-              </a>
-            )
-          }
-          <a class="mob-btn mob-btn-ghost" href={MOBILE_REPO_URL} rel="noopener">{t.repo}</a>
+          <a class="mob-btn mob-btn-peach" href={MOBILE_PLAY_URL} rel="noopener">{t.play}</a>
+          <a class="mob-btn mob-btn-ghost" href={MOBILE_TESTFLIGHT_URL} rel="noopener">iOS: TestFlight</a>
+          <a class="mob-btn mob-btn-ghost" href={release.apk.url} rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19.5h14" />
+            </svg>
+            {t.apk}
+          </a>
         </div>
-        {
-          release && (
-            <p class="mob-meta">
-              <span class="live-dot" aria-hidden="true" />
-              <a href={release.url} rel="noopener">
-                {t.release}: v{release.version}
-              </a>
-            </p>
-          )
-        }
+        <p class="mob-meta">
+          <span class="live-dot" aria-hidden="true" />
+          <a href={release.url} rel="noopener">
+            {t.release}: v{release.version}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href={MOBILE_REPO_URL} rel="noopener">{t.repo}</a>
+        </p>
       </div>
       <div class="mob-stage tilt-on">
         <Phone shot={MOBILE_SHOTS[MOBILE_HERO[0]]} alt={t.alt[MOBILE_HERO[0]]} class="mob-hero-l" tilt={-7} loading="eager" />
@@ -99,17 +90,9 @@ const sparks = [
         <ul class="mob-facts">
           {t.stickers.map((s, i) => <li class:list={["sticker", stickerTones[i % 3]]}>{s}</li>)}
         </ul>
-        {
-          release ? (
-            <a class="burst mob-burst" href={release.url} rel="noopener">
-              v{release.version}
-            </a>
-          ) : (
-            <a class="burst mob-burst mob-burst-soon" href="#download">
-              {t.soon}
-            </a>
-          )
-        }
+        <a class="burst mob-burst" href={release.url} rel="noopener">
+          v{release.version}
+        </a>
       </div>
     </div>
   </header>
@@ -216,59 +199,60 @@ const sparks = [
     <div class="mob-wrap">
       <div class="mob-head">
         <h2 id="mob-get-h" class="squiggle">{t.getTitle}</h2>
-        <p>{release ? withVersion(t.getBodyReleased) : t.getBody}</p>
+        <p>{withVersion(t.getBody)}</p>
       </div>
       <div class="mob-get-grid">
         <section class="mob-store edge pop">
           <h3>
             Android
-            {release ? <span class="sticker sticker-sun">v{release.version}</span> : <span class="sticker sticker-sun">{t.soon}</span>}
+            <span class="sticker sticker-sun">v{release.version}</span>
           </h3>
           <p>{t.androidBody}</p>
-          {
-            release && (
-              <>
-                <a class="mob-dl" href={release.apk.url} rel="noopener">
-                  <span class="mob-dl-name">{t.apk}</span>
-                  <span class="mob-dl-file">
-                    {release.apk.name} · {formatSize(release.apk.size)}
-                  </span>
-                  <span class="mob-dl-arrow" aria-hidden="true">
-                    <Arrow dir="down" />
-                  </span>
-                </a>
-                <p class="mob-links">
-                  {release.checksum && (
-                    <a class="text-link" href={release.checksum.url} rel="noopener">
-                      {t.checksum}
-                      <Arrow />
-                    </a>
-                  )}
-                  <a class="text-link" href={release.url} rel="noopener">
-                    {t.notes}
-                    <Arrow />
-                  </a>
-                </p>
-              </>
-            )
-          }
+          <a class="mob-dl" href={MOBILE_PLAY_URL} rel="noopener">
+            <span class="mob-dl-name">{t.play}</span>
+            <span class="mob-dl-arrow" aria-hidden="true">
+              <Arrow />
+            </span>
+          </a>
+          <a class="mob-dl" href={release.apk.url} rel="noopener">
+            <span class="mob-dl-name">{t.apk}</span>
+            <span class="mob-dl-file">
+              {release.apk.name}
+              {release.apk.size !== undefined && ` · ${formatSize(release.apk.size)}`}
+            </span>
+            <span class="mob-dl-arrow" aria-hidden="true">
+              <Arrow dir="down" />
+            </span>
+          </a>
+          <p class="mob-links">
+            {release.checksum && (
+              <a class="text-link" href={release.checksum.url} rel="noopener">
+                {t.checksum}
+                <Arrow />
+              </a>
+            )}
+            <a class="text-link" href={release.url} rel="noopener">
+              {t.notes}
+              <Arrow />
+            </a>
+            <a class="text-link" href={MOBILE_RELEASES_URL} rel="noopener">
+              {t.allReleases}
+              <Arrow />
+            </a>
+          </p>
         </section>
         <section class="mob-store mob-store-ios edge pop">
           <h3>
             iOS
-            {!MOBILE_TESTFLIGHT_URL && <span class="sticker sticker-sun">{t.soon}</span>}
+            <span class="sticker sticker-sun">TestFlight</span>
           </h3>
           <p>{t.iosBody}</p>
-          {
-            MOBILE_TESTFLIGHT_URL && (
-              <a class="mob-dl" href={MOBILE_TESTFLIGHT_URL} rel="noopener">
-                <span class="mob-dl-name">TestFlight</span>
-                <span class="mob-dl-arrow" aria-hidden="true">
-                  <Arrow />
-                </span>
-              </a>
-            )
-          }
+          <a class="mob-dl" href={MOBILE_TESTFLIGHT_URL} rel="noopener">
+            <span class="mob-dl-name">TestFlight</span>
+            <span class="mob-dl-arrow" aria-hidden="true">
+              <Arrow />
+            </span>
+          </a>
         </section>
       </div>
       <p class="mob-stores">{t.stores}</p>
