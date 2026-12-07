@@ -1,9 +1,10 @@
 // Picks the download for the visitor's system: OS from the user agent (or Client Hints),
-// processor from Client Hints or the WebGL renderer, Linux distro from the user agent. Phones get
-// the phone app's buttons for their system instead of the "on your phone" block.
+// processor from Client Hints or the WebGL renderer, Linux distro from the user agent. Android
+// phones and iPhones/iPads get the phone app's tab for their system.
 // Everything is a guess, so the other systems and files always stay one click away.
 
 type Os = "windows" | "macos" | "linux" | "freebsd";
+type Tab = Os | "android" | "ios";
 type Arch = "x86_64" | "arm64";
 
 interface UaData {
@@ -63,13 +64,16 @@ async function detectArch(): Promise<Arch | null> {
 
 const distro = /Ubuntu|Debian|Mint|Pop!_OS|elementary/i.test(ua) ? "deb" : /Fedora|openSUSE|SUSE|Red Hat/i.test(ua) ? "rpm" : null;
 
-function select(spot: HTMLElement, p: Os) {
+/** The tab that matches the visitor: their desktop system or their phone's. */
+const mine: Tab | null = os ?? phoneOs;
+
+function select(spot: HTMLElement, p: Tab) {
   spot.dataset.os = p;
   for (const tab of spot.querySelectorAll<HTMLElement>("[data-dl-tab]")) {
     tab.setAttribute("aria-selected", String(tab.dataset.dlTab === p));
   }
   for (const d of spot.querySelectorAll<HTMLElement>("[data-dl-detected]")) {
-    d.hidden = !os || d.closest<HTMLElement>("[data-for]")?.dataset.for !== os;
+    d.hidden = !mine || d.closest<HTMLElement>("[data-for]")?.dataset.for !== mine;
   }
 }
 
@@ -90,20 +94,15 @@ for (const spot of spots) {
   for (const tab of spot.querySelectorAll<HTMLAnchorElement>("[data-dl-tab]")) {
     tab.addEventListener("click", (e) => {
       e.preventDefault();
-      select(spot, tab.dataset.dlTab as Os);
+      select(spot, tab.dataset.dlTab as Tab);
     });
   }
   const hash = location.hash.slice(1);
   // FreeBSD has a tab only when the release ships its package; without one its visitors start on Linux.
   const has = (p: string) => !!spot.querySelector(`[data-dl-tab="${p}"]`);
-  const wanted = has(hash) ? hash : os && has(os) ? os : os === "freebsd" ? "linux" : "windows";
-  select(spot, wanted as Os);
-  if (mobile) {
-    spot.querySelector<HTMLElement>("[data-dl-mobile]")!.hidden = false;
-    // An unknown phone keeps both: Google Play and the APK, and TestFlight.
-    for (const g of spot.querySelectorAll<HTMLElement>("[data-phone-for]")) g.hidden = !!phoneOs && g.dataset.phoneFor !== phoneOs;
-    spot.querySelector<HTMLElement>("[data-dl-phone]")!.hidden = true;
-  }
+  const wanted = has(hash) ? hash : mine && has(mine) ? mine : os === "freebsd" ? "linux" : "windows";
+  select(spot, wanted as Tab);
+  spot.dataset.dlReady = "";
   if (distro) spot.querySelectorAll(`[data-for="linux"] .dl-alts li[data-kind="${distro}"]`).forEach((li) => li.classList.add("is-rec"));
 }
 

@@ -2755,43 +2755,6 @@ svg.squiggle path {
   background: var(--text);
   color: var(--bg);
 }
-.dl-mobile {
-  margin-bottom: 18px;
-  padding: 16px;
-  border-radius: 14px;
-  background: rgb(255 176 138 / 0.1);
-  border: 1px solid rgb(255 176 138 / 0.3);
-  font-size: 0.9375rem;
-}
-.dl-mobile-text a {
-  color: var(--peach);
-}
-.dl-mobile .dl-buttons {
-  margin-top: 14px;
-}
-.dl-mobile [hidden] {
-  display: none;
-}
-/* The phone app for visitors on a computer, at the end of the download card. */
-.dl-phone {
-  display: grid;
-  gap: 14px;
-  margin-top: clamp(24px, 4vw, 44px);
-  padding-top: clamp(20px, 3vw, 32px);
-  border-top: 1px solid var(--line);
-}
-.dl-phone[hidden] {
-  display: none;
-}
-.dl-phone-btns {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-}
-.dl-phone .dl-btn {
-  height: 48px;
-}
 .dl-panel {
   display: grid;
   gap: clamp(24px, 4vw, 56px);
@@ -2801,8 +2764,17 @@ svg.squiggle path {
 .dl-spot[data-os="windows"] .dl-panel:not([data-for="windows"]),
 .dl-spot[data-os="macos"] .dl-panel:not([data-for="macos"]),
 .dl-spot[data-os="linux"] .dl-panel:not([data-for="linux"]),
-.dl-spot[data-os="freebsd"] .dl-panel:not([data-for="freebsd"]) {
+.dl-spot[data-os="freebsd"] .dl-panel:not([data-for="freebsd"]),
+.dl-spot[data-os="android"] .dl-panel:not([data-for="android"]),
+.dl-spot[data-os="ios"] .dl-panel:not([data-for="ios"]) {
   display: none;
+}
+/* Without JS the phone tabs open their panel by its id (src/scripts/download.ts sets data-dl-ready). */
+.dl-spot:not([data-dl-ready]):has(.dl-panel:target) .dl-panel:not(:target) {
+  display: none;
+}
+.dl-spot:not([data-dl-ready]) .dl-panel:target {
+  display: grid;
 }
 @keyframes dl-in {
   from {
@@ -3016,6 +2988,13 @@ svg.squiggle path {
 }
 .dl-alts li.is-rec .dl-alt-rec {
   display: inline;
+}
+/* The link from a phone panel to the phone app's page. */
+.dl-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
 }
 .dl-all {
   display: inline-flex;
@@ -3258,15 +3237,31 @@ svg.squiggle path {
 .dl-tab svg {
   flex-shrink: 0;
 }
-@media (max-width: 520px) {
+/* Six tabs don't fit in one row on a phone or a narrow window: two rows of three. */
+@media (max-width: 820px) {
   .dl-tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 22px;
   }
   .dl-tab {
-    flex: 1;
     justify-content: center;
     padding: 8px 10px;
   }
+}
+@media (max-width: 400px) {
+  .dl-tab {
+    gap: 6px;
+    padding: 8px 6px;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 360px) {
+  .dl-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
   .dl-btn,
   .dl-btn[data-main] {
     width: 100%;
