@@ -1,13 +1,13 @@
 ---
 // The download card: one big button for the visitor's system (picked in src/scripts/download.ts
-// from the browser), the other systems one tab away. Without JS it shows Windows and the tabs
-// still link to the full download page. Phone visitors get the phone app's buttons on top; everyone
-// else sees them in the "on your phone" block at the end.
+// from the browser), the other systems one tab away, the phone app's Android and iOS among them.
+// Without JS it shows Windows; the desktop tabs link to the full download page, the phone tabs
+// to their own panel there (shown through :target).
 import { FREEBSD_INSTALL_COMMAND } from "../lib/package-repo";
 import CopyButton from "./CopyButton.astro";
 import { dicts, routes, type Lang } from "../i18n";
-import { getMobileRelease, mobilePage, MOBILE_PLAY_URL, MOBILE_TESTFLIGHT_URL } from "../lib/mobile";
-import { PLATFORM_GLYPHS } from "../lib/glyphs";
+import { getMobileRelease, mobilePage, MOBILE_PLAY_URL, MOBILE_RELEASES_URL, MOBILE_TESTFLIGHT_URL } from "../lib/mobile";
+import { PHONE_GLYPHS, PLATFORM_GLYPHS, type Glyph, type Phone } from "../lib/glyphs";
 import {
   formatSize,
   hasHomebrewTap,
@@ -51,36 +51,30 @@ const panels = platforms.map((p) => {
     .sort((x, y) => kindOrder.indexOf(x.kind) - kindOrder.indexOf(y.kind) || (x.arch === "arm64" ? 1 : 0) - (y.arch === "arm64" ? 1 : 0));
   return { p, main, alts };
 });
+const phones: Phone[] = ["android", "ios"];
+const tabs: { id: Platform | Phone; name: string; glyph: Glyph }[] = [
+  ...platforms.map((p) => ({ id: p, name: t.platforms[p].name, glyph: PLATFORM_GLYPHS[p] })),
+  ...phones.map((p) => ({ id: p, name: p === "android" ? "Android" : "iOS", glyph: PHONE_GLYPHS[p] })),
+];
 import Arrow from "./Arrow.astro";
 ---
 
 <div class="dl-spot" data-dl-spot data-os="windows" data-version={release?.version}>
 
-  <div class="dl-mobile" data-dl-mobile hidden>
-    <p class="dl-mobile-text">{s.mobile} <a href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a></p>
-    <div class="dl-buttons" data-phone-for="android">
-      <a class="dl-btn" data-main href={MOBILE_PLAY_URL} rel="noopener">{m.play}</a>
-      <a class="dl-btn" href={phone.apk.url} rel="noopener">{m.apk}</a>
-    </div>
-    <div class="dl-buttons" data-phone-for="ios">
-      <a class="dl-btn" data-main href={MOBILE_TESTFLIGHT_URL} rel="noopener">iOS: TestFlight</a>
-    </div>
-  </div>
-
   <div class="dl-tabs" role="tablist" aria-label={s.pick}>
     {
-      platforms.map((p, i) => (
+      tabs.map(({ id, name, glyph }, i) => (
         <a
           class="dl-tab"
           role="tab"
-          href={`${routes.download[lang]}#${p}`}
-          data-dl-tab={p}
+          href={`${routes.download[lang]}#${id}`}
+          data-dl-tab={id}
           aria-selected={i === 0 ? "true" : "false"}
         >
-          <svg viewBox={PLATFORM_GLYPHS[p].viewBox} width="18" height="18" aria-hidden="true">
-            <path fill="currentColor" d={PLATFORM_GLYPHS[p].d} />
+          <svg viewBox={glyph.viewBox} width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d={glyph.d} />
           </svg>
-          {t.platforms[p].name}
+          {name}
         </a>
       ))
     }
@@ -201,18 +195,75 @@ import Arrow from "./Arrow.astro";
       </div>
     ))
   }
-  <section class="dl-phone" data-dl-phone aria-labelledby="dl-phone-h">
-    <Heading class="dl-also-head" id="dl-phone-h">{m.title}</Heading>
-    <div class="dl-phone-btns">
-      <a class="dl-btn" href={MOBILE_PLAY_URL} rel="noopener">{m.play}</a>
-      <a class="dl-btn" href={MOBILE_TESTFLIGHT_URL} rel="noopener">iOS: TestFlight</a>
-      <a class="dl-btn" href={phone.apk.url} rel="noopener">
-        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-          <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
-        </svg>
-        {m.apk}
-      </a>
-      <a class="text-link" href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a>
+  <div class="dl-panel" role="tabpanel" data-for="android" id="android">
+    <div class="dl-body">
+      <p class="dl-kicker">
+        <span class="dl-detected" data-dl-detected hidden>
+          <span class="live-dot" aria-hidden="true" />
+          {s.detected}
+        </span>
+        <span>Mumcord Mobile {phone.version}</span>
+      </p>
+      <Heading class="dl-title">{`${s.for} Android`}</Heading>
+      <p class="dl-sub">{s.androidReq}</p>
+      <div class="dl-buttons">
+        <a class="dl-btn" data-main href={MOBILE_PLAY_URL} rel="noopener">
+          <span class="dl-btn-text">{m.play}</span>
+        </a>
+        <a class="dl-btn" href={phone.apk.url} rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+          </svg>
+          <span class="dl-btn-text">{m.apk}</span>
+          {phone.apk.size !== undefined && <span class="dl-btn-size">{formatSize(phone.apk.size)}</span>}
+        </a>
+      </div>
+      <p class="dl-file">{phone.apk.name}</p>
+      <a class="text-link dl-more" href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a>
     </div>
-  </section>
+    <div class="dl-also">
+      <p class="dl-also-head">{s.also}</p>
+      <ul class="dl-alts">
+        {phone.checksum && (
+          <li>
+            <a href={phone.checksum.url} rel="noopener">
+              <span class="dl-alt-kind">{m.checksum}</span>
+              <span class="dl-alt-arch">{phone.checksum.name}</span>
+            </a>
+          </li>
+        )}
+        <li>
+          <a href={phone.url} rel="noopener">
+            <span class="dl-alt-kind">{m.notes}</span>
+            <span class="dl-alt-arch">v{phone.version}</span>
+          </a>
+        </li>
+        <li>
+          <a href={MOBILE_RELEASES_URL} rel="noopener">
+            <span class="dl-alt-kind">{m.allReleases}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dl-panel" role="tabpanel" data-for="ios" id="ios">
+    <div class="dl-body">
+      <p class="dl-kicker">
+        <span class="dl-detected" data-dl-detected hidden>
+          <span class="live-dot" aria-hidden="true" />
+          {s.detected}
+        </span>
+        <span>Mumcord Mobile · TestFlight</span>
+      </p>
+      <Heading class="dl-title">{`${s.for} iOS`}</Heading>
+      <p class="dl-sub">{s.iosReq}</p>
+      <div class="dl-buttons">
+        <a class="dl-btn" data-main href={MOBILE_TESTFLIGHT_URL} rel="noopener">
+          <span class="dl-btn-text">{s.testflight}</span>
+        </a>
+      </div>
+      <a class="text-link dl-more" href={routes.mobile[lang]}>{s.mobileLink}<Arrow /></a>
+    </div>
+  </div>
 </div>
