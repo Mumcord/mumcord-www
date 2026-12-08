@@ -1,7 +1,7 @@
 # Mumcord crash reports
 
 A small service that receives crash reports from the Mumcord desktop app (only sent with the
-user's consent), groups them, and gives the maintainers a protected admin page (passkey, or
+user's consent) and abuse reports from the Mumcord apps, groups the crash reports, and gives the maintainers a protected admin page (passkey, or
 password plus authenticator app) with
 GitHub issue creation and an optional AI pre-analysis by Claude Haiku.
 
@@ -28,6 +28,7 @@ src/mumbot.ts       channel card through the Mumbot webhook
 src/auth.ts         WebAuthn, sessions, CSRF guard
 src/mcp.ts          read-only MCP server (POST /mcp)
 src/mcphelp.ts      client setup snippets and the /help/mcp page
+src/abuse.ts        abuse reports: intake, storage, channel card, admin API
 src/reactions.ts    reaction counter of the mumcord.app pages (/api/site/reactions)
 src/ratelimit.ts    in-memory rate limiters, one of them keyed by a hash instead of the address
 src/db.ts           SQLite schema and queries
@@ -51,6 +52,7 @@ test/               node:test tests, test/fixtures/ holds real crash files
 | `MCP_RATE_LIMIT_PER_MINUTE` | `60` | MCP requests per API token and minute |
 | `SITE_ORIGINS` | `https://mumcord.app` | Origins whose pages may use the reaction counter, comma-separated. Leave the default in production; a local service takes the Astro dev server with `https://mumcord.app,http://localhost:4321`. See "Reaction counter" |
 | `REPORT_RETENTION_DAYS` | `90` | Reports are deleted this many days after they arrive |
+| `ABUSE_REPORT_RETENTION_DAYS` | `90` | Abuse reports (email included) are deleted this many days after they arrive |
 | `GITHUB_REPO` | `Mumcord/mumcord` | Repo for issues and source snippets |
 | `GITHUB_TOKEN` | (none) | Needed for "Create GitHub issue" (Issues: write). Also used for source fetches and code search |
 | `ANTHROPIC_API_KEY` | (none) | Enables the AI analysis |
@@ -141,6 +143,44 @@ For useful frame locations, release builds should keep line tables:
 [profile.release]
 debug = "line-tables-only"
 ```
+
+## Abuse reports
+
+`POST https://crash.mumcord.app/api/v1/abuse-reports`: a person or a chat message reported from
+the Mumcord apps (the iOS app first, the desktop in 0.13.0). The contract is section 5 of
+`specs/29-reporting-specification.md` in Mumcord/mumcord:
+
+```sh
+curl -sS https://crash.mumcord.app/api/v1/abuse-reports -H 'Content-Type: application/json' -d '{
+  "v": 1, "reason": "harassment", "comment": null, "email": null,
+  "server": {"host": "voice.example.org", "port": 64738, "name": "Example Voice"},
+  "channel": "Lobby",
+  "target": {"name": "SomeUser", "cert_hash": null, "registered": false, "comment": null},
+  "message": {"text": "The reported message", "sent_at": "2026-12-08T09:58:12Z", "chat": "channel"},
+  "truncated": false,
+  "client": {"app": "mumcord-mobile", "version": "0.2.0", "platform": "ios", "os_version": "18.2"}
+}'
+# {"id":"7KQ2XD","received_at":"2026-12-08T10:15:00.000Z"}
+```
+
+- `id` is 6 characters of Crockford base32 (no `I`, `L`, `O`, `U`); the app shows it as the
+  report number.
+- Validation in `src/abuse.ts`: unknown fields (also inside `server`, `target`, `message`,
+  `client`) are rejected, optional fields may be `null` or left out, empty strings are refused.
+  Lengths count Unicode code points. Free text (comments, message) may hold line breaks but no
+  other control characters; single-line fields hold none.
+- Limits: 16 KiB per body, 3 reports per minute and 20 per day per client address (a keyed hash
+  in memory, as for the reaction counter). Responses: `201`, `400` `{"errors":[…]}`, `413`, `415`
+  (not JSON), `429` with `Retry-After`.
+- Each new report posts a card to `MUMBOT_CHANNEL`: "New abuse report ‹id› · ‹reason› · ‹server
+  host›" with a link to `#/abuse/<id>`. Never the comment, texts, names, certificate hash or email.
+- The admin page has an "Abuse reports" tab: list (newest first, status filter, count of open
+  reports), detail with every field, status (open / in progress / closed), an internal note, and
+  "Reply by email" when the reporter gave an address. Status and note record who changed them and
+  when. API: `GET /api/admin/abuse-reports[?status=]`, `GET` and `PATCH /api/admin/abuse-reports/<id>`
+  (`{"status": …, "note": …}`).
+- Reports are deleted `ABUSE_REPORT_RETENTION_DAYS` (default 90) after they arrive. They are not
+  sent to Anthropic, GitHub or the MCP server.
 
 ## Admin page
 
@@ -591,6 +631,9 @@ SITE_ORIGINS=https://mumcord.app,http://localhost:4321 PORT=8787 DATA_DIR=./data
 - Retention: every report (raw text, log lines, system details) is deleted 90 days after it arrives, checked at start and every 6 hours. Groups keep only their aggregate: count, first/last seen, versions, status, analysis and issue link. Reports carry no install or user id, so a single report cannot be traced back to a person or deleted on request; the fixed retention is the safeguard.
 
 - The client IP is never stored. It is used only in memory for the rate limit.
+- Abuse reports: kept 90 days, then deleted with the email. No reporter name, certificate or
+  address is sent or stored; only the Mumcord team sees them on the admin page. Logs carry the
+  report id at most, never contents, names, emails or certificate hashes.
 - Reaction counter: a total per page and reaction, nothing about who clicked. For its limit of 3
   changes per page in 24 hours the client address is turned into a keyed hash that exists only in
   memory (see "Reaction counter").

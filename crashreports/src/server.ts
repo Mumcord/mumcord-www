@@ -10,6 +10,7 @@ import { MumbotNotifier } from './mumbot.ts';
 import { GithubStats } from './githubstats.ts';
 import { SiteFeed } from './site.ts';
 import { Reactions } from './reactions.ts';
+import { AbuseReports } from './abuse.ts';
 
 const config = loadConfig();
 mkdirSync(config.dataDir, { recursive: true });
@@ -31,6 +32,7 @@ const siteFeed = new SiteFeed({
 });
 
 const reactions = new Reactions(store.db);
+const abuseReports = new AbuseReports(store.db);
 
 const { app } = createApp({
   config,
@@ -38,6 +40,7 @@ const { app } = createApp({
   anthropic,
   siteFeed,
   reactions,
+  abuseReports,
   githubMumbot,
   getClientIp: (c, _env) => {
     // Behind Traefik (TRUST_PROXY=1) the proxy appends the real client address as the last
@@ -63,13 +66,16 @@ if (!config.totpEncryptionKey) {
   );
 }
 
-// Retention: reports are deleted REPORT_RETENTION_DAYS (default 90) after they arrive, checked at start and every 6 hours.
+// Retention: crash reports are deleted REPORT_RETENTION_DAYS and abuse reports ABUSE_REPORT_RETENTION_DAYS
+// (both default 90) after they arrive, checked at start and every 6 hours.
 const DAY_MS = 86_400_000;
 const pruneOld = () => {
   const r = store.prune(new Date(Date.now() - config.reportRetentionDays * DAY_MS));
   if (r.reports || r.sessions || r.invites) {
     console.log(`retention: deleted ${r.reports} reports, ${r.sessions} sessions, ${r.invites} expired invites`);
   }
+  const abuse = abuseReports.prune(new Date(Date.now() - config.abuseReportRetentionDays * DAY_MS));
+  if (abuse) console.log(`retention: deleted ${abuse} abuse reports`);
 };
 pruneOld();
 const pruneTimer = setInterval(pruneOld, 6 * 3_600_000);

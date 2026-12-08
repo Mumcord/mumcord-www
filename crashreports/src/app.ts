@@ -33,6 +33,7 @@ import { AI_WAIT_MS, MumbotNotifier } from './mumbot.ts';
 import { GITHUB_WEBHOOK_MAX_BODY, decide, verifySignature, type GhPayload } from './githubhook.ts';
 import { handleMcpRequest } from './mcp.ts';
 import { clientSetups, helpPage, mcpUrl } from './mcphelp.ts';
+import { AbuseReports, abuseAdminRoutes, abuseCard, abuseIntakeRoutes } from './abuse.ts';
 
 /** Expiry choices for API tokens in days; null means the token never expires. */
 export const API_TOKEN_DAYS = [30, 90, 365, null] as const;
@@ -64,6 +65,8 @@ export interface AppDeps {
   siteFeed?: SiteFeed;
   /** Reaction counter of the website's pages (`/api/site/reactions`); built on the store's database when not given. */
   reactions?: Reactions;
+  /** Abuse report table; built on the store's database when not given. */
+  abuseReports?: AbuseReports;
   /** Returns the client IP for rate limiting (never stored). */
   getClientIp?: (c: { req: { header(name: string): string | undefined } }, raw: unknown) => string;
 }
@@ -264,6 +267,22 @@ export function createApp(deps: AppDeps) {
     },
   );
 
+  // ---- abuse reports from the apps (Mumcord spec 29) ----
+  const abuseReports = deps.abuseReports ?? new AbuseReports(store.db);
+  app.route(
+    '/api/v1/abuse-reports',
+    abuseIntakeRoutes(abuseReports, {
+      clientIp: (c) => (deps.getClientIp ? deps.getClientIp(c, c.env) : 'unknown'),
+      now,
+      onReport: (r) => {
+        if (!mumbot.enabled) return;
+        const task = mumbot.postCard(abuseCard(r, config.origin), `card for abuse report ${r.id}`).then(() => undefined);
+        notifications.add(task);
+        void task.finally(() => notifications.delete(task));
+      },
+    }),
+  );
+
   // ---- GitHub organisation webhook ----
   app.post(
     '/api/github/webhook',
@@ -354,8 +373,21 @@ export function createApp(deps: AppDeps) {
   const admin = new Hono();
 
   admin.get('/config', (c) =>
-    c.json({ ai: !!anthropic, github: !!config.githubToken, githubRepo: config.githubRepo, statuses: STATUSES }),
+    c.json({
+      ai: !!anthropic,
+      github: !!config.githubToken,
+      githubRepo: config.githubRepo,
+      statuses: STATUSES,
+      abuseRetentionDays: config.abuseReportRetentionDays,
+    }),
   );
+
+  /** Who changed an abuse report: the signed-in user's name. */
+  const changedBy = (c: Context) => {
+    const { user } = currentUser(c, store);
+    return user ? user.display_name || user.username : 'unknown';
+  };
+  admin.route('/abuse-reports', abuseAdminRoutes(abuseReports, changedBy, now));
 
   admin.get('/groups', (c) =>
     c.json(store.listGroups({ q: c.req.query('q')?.slice(0, 200), status: c.req.query('status') })),
