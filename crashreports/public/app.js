@@ -25,8 +25,20 @@ function setHash(hash) {
 
 let routing = false;
 
-/** Opens or closes the group the hash names; called after login and on back/forward. */
+// #/abuse is the abuse report list, #/abuse/<ID> one report (the link in its channel card).
+const ABUSE_HASH = /^#\/abuse(?:\/([0-9A-Z]{6}))?$/;
+const abuseHash = (id) => (id ? `#/abuse/${encodeURIComponent(id)}` : '#/abuse');
+
+/** Opens the view, group or report the hash names; called after login and on back/forward. */
 function route() {
+  const abuse = ABUSE_HASH.exec(location.hash);
+  showView(abuse ? 'abuse' : 'crash');
+  if (abuse) {
+    const id = abuse[1] ?? null;
+    if (id && id !== abuseSelected) selectAbuse(id, false);
+    else if (!id && abuseSelected) closeAbuse(false);
+    return;
+  }
   const id = hashGroup();
   if (id && id !== selectedId) selectGroup(id, false);
   else if (!id && selectedId) closeGroup(false);
@@ -421,6 +433,7 @@ async function showApp() {
   $('nav').hidden = false;
   cfg = await api('GET', '/api/admin/config');
   await loadGroups();
+  loadAbuse().catch((e) => toast(e.message, true));
   route();
   if (!routing) window.addEventListener('hashchange', route);
   routing = true;
@@ -612,6 +625,128 @@ async function analyze(id, btn) {
     await selectGroup(id);
     loadGroups();
   } catch (e) { toast(e.message, true); btn.disabled = false; btn.textContent = 'Re-analyze'; }
+}
+
+// ---------- abuse reports ----------
+
+const ABUSE_REASONS = {
+  spam: 'Spam',
+  harassment: 'Harassment',
+  hate: 'Hate',
+  sexual: 'Sexual content',
+  violence: 'Violence or threats',
+  other: 'Other',
+};
+const ABUSE_STATUSES = { open: 'Open', in_progress: 'In progress', closed: 'Closed' };
+let abuseSelected = null;
+
+function showView(view) {
+  $('crash-view').hidden = view !== 'crash';
+  $('abuse-view').hidden = view !== 'abuse';
+  for (const [id, v] of [['view-crash', 'crash'], ['view-abuse', 'abuse']]) {
+    if (v === view) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
+  }
+}
+
+async function loadAbuse() {
+  const status = $('abuse-filter').value;
+  const { reports, open } = await api('GET', '/api/admin/abuse-reports' + (status ? `?status=${encodeURIComponent(status)}` : ''));
+  $('abuse-open').textContent = `${open} open`;
+  $('abuse-open').hidden = open === 0;
+  $('abuse-retention').textContent = cfg.abuseRetentionDays ? `Reports are deleted ${cfg.abuseRetentionDays} days after they arrive.` : '';
+  $('abuse-list').replaceChildren(
+    ...reports.map((r) =>
+      h('tr', { class: r.id === abuseSelected ? 'selected' : '', 'data-id': r.id, onclick: () => selectAbuse(r.id) },
+        h('td', {},
+          h('span', { class: 'msg' }, `${r.id} · ${ABUSE_REASONS[r.reason] ?? r.reason}`),
+          h('span', { class: 'sub' },
+            h('span', { class: `badge abuse-${r.status}` }, ABUSE_STATUSES[r.status] ?? r.status),
+            r.kind === 'message' ? 'message' : 'person', ' · ', r.target_name)),
+        h('td', {}, h('span', { class: 'msg', title: r.server_host }, r.server_name || r.server_host)),
+        h('td', { class: 'nowrap', title: fmtTime(r.received_at) }, ago(r.received_at)),
+      ),
+    ),
+  );
+  $('abuse-empty').hidden = reports.length > 0;
+}
+
+function markAbuseSelected() {
+  for (const tr of $('abuse-list').children) tr.classList.toggle('selected', tr.dataset.id === abuseSelected);
+}
+
+async function selectAbuse(id, updateHash = true) {
+  abuseSelected = id;
+  if (updateHash) setHash(abuseHash(id));
+  markAbuseSelected();
+  try {
+    const r = await api('GET', `/api/admin/abuse-reports/${encodeURIComponent(id)}`);
+    if (abuseSelected !== id) return;
+    renderAbuse(r);
+  } catch (e) {
+    if (abuseSelected !== id) return;
+    $('abuse-detail').replaceChildren(h('p', { class: 'muted' }, `Report not found or not loaded: ${e.message}`));
+  }
+}
+
+function closeAbuse(updateHash = true, text = 'Select a report.') {
+  abuseSelected = null;
+  if (updateHash) setHash(abuseHash(null));
+  markAbuseSelected();
+  $('abuse-detail').replaceChildren(h('p', { class: 'muted' }, text));
+}
+
+const changed = (by, at) => (at ? `${by || 'unknown'}, ${fmtTime(at)}` : null);
+
+/** mailto: link to answer the reporter; the address and subject are encoded, nothing else is added. */
+function replyLink(r) {
+  const subject = `Your Mumcord report ${r.id}`;
+  return h('a', { class: 'button', href: `mailto:${encodeURIComponent(r.email)}?subject=${encodeURIComponent(subject)}` }, 'Reply by email');
+}
+
+function renderAbuse(r) {
+  const statusSel = h('select', { 'aria-label': 'Status', onchange: (e) => updateAbuse(r.id, { status: e.target.value }) },
+    ...Object.entries(ABUSE_STATUSES).map(([v, label]) => h('option', { value: v, selected: v === r.status }, label)));
+  const note = h('textarea', { id: 'abuse-note', rows: 4, maxlength: 4000, 'aria-label': 'Internal note' });
+  note.value = r.note;
+  const m = r.message;
+  $('abuse-detail').replaceChildren(...[
+    h('h2', {}, `Report ${r.id} · ${ABUSE_REASONS[r.reason] ?? r.reason}`),
+    h('div', { class: 'actions' }, statusSel,
+      r.email ? replyLink(r) : h('span', { class: 'sub' }, 'No email given, so no answer is possible.'),
+      h('button', { class: 'ghost', title: 'Close this report', onclick: () => closeAbuse() }, 'Close')),
+    h('dl', { class: 'meta' },
+      h('dt', {}, 'Received'), h('dd', {}, fmtTime(r.received_at)),
+      h('dt', {}, 'Status'), h('dd', {}, ABUSE_STATUSES[r.status] ?? r.status, r.status_at ? h('span', { class: 'sub' }, ` (${changed(r.status_by, r.status_at)})`) : null),
+      h('dt', {}, 'Type'), h('dd', {}, m ? `Message in a ${m.chat === 'private' ? 'private chat' : 'channel chat'}` : 'Person'),
+      h('dt', {}, 'Server'), h('dd', {}, h('code', {}, `${r.server.host}:${r.server.port}`), r.server.name ? ` · ${r.server.name}` : ''),
+      r.channel ? [h('dt', {}, 'Channel'), h('dd', {}, r.channel)] : null,
+      r.email ? [h('dt', {}, 'Reporter email'), h('dd', {}, r.email)] : null,
+      h('dt', {}, 'App'), h('dd', {}, `${r.client.app} ${r.client.version} · ${r.client.platform}${r.client.os_version ? ` ${r.client.os_version}` : ''}`),
+      r.truncated ? [h('dt', {}, 'Shortened'), h('dd', {}, 'The app shortened a long text.')] : null),
+    r.comment ? [h('h3', {}, "Reporter's comment"), h('pre', { class: 'wrap' }, r.comment)] : null,
+    h('h3', {}, 'Reported person'),
+    h('dl', { class: 'meta' },
+      h('dt', {}, 'Name'), h('dd', {}, r.target.name),
+      h('dt', {}, 'Registered'), h('dd', {}, r.target.registered ? 'yes' : 'no'),
+      h('dt', {}, 'Certificate hash'), h('dd', {}, r.target.cert_hash ? h('code', {}, r.target.cert_hash) : 'not known')),
+    r.target.comment ? [h('h3', {}, 'Their profile comment'), h('pre', { class: 'wrap' }, r.target.comment)] : null,
+    m ? [h('h3', {}, `Reported message · ${fmtTime(m.sent_at)}`), h('pre', { class: 'wrap' }, m.text)] : null,
+    h('h3', {}, 'Internal note'),
+    note,
+    h('div', { class: 'actions' },
+      h('button', { class: 'primary', onclick: () => updateAbuse(r.id, { note: note.value }) }, 'Save note'),
+      r.note_at ? h('span', { class: 'sub' }, `Last changed by ${changed(r.note_by, r.note_at)}`) : null),
+  ].flat().filter(Boolean));
+}
+
+async function updateAbuse(id, change) {
+  try {
+    const r = await api('PATCH', `/api/admin/abuse-reports/${encodeURIComponent(id)}`, change);
+    toast(change.status ? `Status set to ${ABUSE_STATUSES[r.status]}` : 'Note saved');
+    if (abuseSelected === id) renderAbuse(r);
+    loadAbuse();
+  } catch (e) { toast(e.message, true); }
 }
 
 // ---------- people & sign-in ----------
@@ -945,6 +1080,8 @@ let searchTimer;
 $('search').addEventListener('input', () => { clearTimeout(searchTimer); searchTimer = setTimeout(loadGroups, 250); });
 $('status-filter').addEventListener('change', loadGroups);
 $('refresh').addEventListener('click', () => { loadGroups(); if (selectedId) selectGroup(selectedId); });
+$('abuse-filter').addEventListener('change', () => loadAbuse().catch((e) => toast(e.message, true)));
+$('abuse-refresh').addEventListener('click', () => { loadAbuse().catch((e) => toast(e.message, true)); if (abuseSelected) selectAbuse(abuseSelected, false); });
 $('people-btn').addEventListener('click', togglePeople);
 $('invite-create').addEventListener('submit', createInvite);
 $('invite-copy').addEventListener('click', copyInvite);
