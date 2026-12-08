@@ -160,7 +160,7 @@ curl -sS https://crash.mumcord.app/api/v1/abuse-reports -H 'Content-Type: applic
   "truncated": false,
   "client": {"app": "mumcord-mobile", "version": "0.2.0", "platform": "ios", "os_version": "18.2"}
 }'
-# {"id":"7KQ2XD","received_at":"2026-12-08T10:15:00.000Z"}
+# {"id":"7KQ2XD","received_at":"2026-12-08T10:15:00Z"}
 ```
 
 - `id` is 6 characters of Crockford base32 (no `I`, `L`, `O`, `U`); the app shows it as the

@@ -197,6 +197,9 @@ export function validateAbuseReport(body: unknown): AbuseValidation {
 
 // ---- storage ----
 
+/** RFC 3339 UTC to the second, as in the spec's `received_at`; also used for the retention cut-off so both compare as text. */
+const isoSeconds = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, 'Z');
+
 export interface AbuseReportRow {
   id: string;
   received_at: string;
@@ -311,7 +314,7 @@ export class AbuseReports {
     // 32^6 ids: a collision is rare, and a fresh id is drawn when one happens.
     for (let attempt = 0; attempt < 10; attempt++) {
       const id = makeId();
-      const res = insert.run(id, now.toISOString(), r.reason, r.comment, r.email, r.server.host, r.server.port, r.server.name, r.channel,
+      const res = insert.run(id, isoSeconds(now), r.reason, r.comment, r.email, r.server.host, r.server.port, r.server.name, r.channel,
         r.target.name, r.target.cert_hash, r.target.registered ? 1 : 0, r.target.comment, r.message?.text ?? null,
         r.message?.sent_at ?? null, r.message?.chat ?? null, r.truncated ? 1 : 0, r.client.app, r.client.version,
         r.client.platform, r.client.os_version);
@@ -355,7 +358,7 @@ export class AbuseReports {
   update(id: string, change: { status?: AbuseStatus; note?: string }, by: string, now: Date = new Date()): boolean {
     const current = this.get(id);
     if (!current) return false;
-    const ts = now.toISOString();
+    const ts = isoSeconds(now);
     if (change.status !== undefined && change.status !== current.status) {
       this.db.prepare('UPDATE abuse_reports SET status = ?, status_by = ?, status_at = ? WHERE id = ?').run(change.status, by, ts, id);
     }
@@ -367,7 +370,7 @@ export class AbuseReports {
 
   /** Deletes every report that arrived before the cut-off, email and note included. */
   prune(before: Date): number {
-    return Number(this.db.prepare('DELETE FROM abuse_reports WHERE received_at < ?').run(before.toISOString()).changes);
+    return Number(this.db.prepare('DELETE FROM abuse_reports WHERE received_at < ?').run(isoSeconds(before)).changes);
   }
 }
 

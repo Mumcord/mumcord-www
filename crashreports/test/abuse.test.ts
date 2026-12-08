@@ -121,7 +121,7 @@ test('intake stores a valid report and answers 201 with a short id; no address i
   const body = (await res.json()) as { id: string; received_at: string };
   assert.deepEqual(Object.keys(body).sort(), ['id', 'received_at']);
   assert.match(body.id, ABUSE_ID_RE);
-  assert.equal(body.received_at, '2026-12-08T10:15:00.000Z');
+  assert.equal(body.received_at, '2026-12-08T10:15:00Z');
   const row = new AbuseReports(store.db).get(body.id)!;
   assert.equal(row.status, 'open');
   assert.equal(row.email, 'me@example.org');
@@ -226,7 +226,7 @@ test('admin API lists, shows and updates reports with who and when', async () =>
   const updated = (await (await patch(ids[0], { status: 'in_progress', note: 'Wrote to the operator.' })).json()) as Record<string, unknown>;
   assert.equal(updated.status, 'in_progress');
   assert.equal(updated.status_by, 'Alex');
-  assert.equal(updated.status_at, '2026-12-08T11:00:00.000Z');
+  assert.equal(updated.status_at, '2026-12-08T11:00:00Z');
   assert.equal(updated.note, 'Wrote to the operator.');
   assert.equal(updated.note_by, 'Alex');
 
