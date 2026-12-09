@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Snimci bez škljocanja, linkovi do aplikacije za telefon i sigurnosno ažuriranje za čitanje JSON-a.",
+      "summary": "0.12.1 je mala verzija. Snimci poziva više ne škljocaju niti zastajkuju, Mumcord ti kaže gdje da nabaviš aplikaciju za telefon, a sigurnosno ažuriranje popravlja tri problema pri čitanju JSON-a.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Linkovi do aplikacije za telefon (#1037). „Pošalji na telefon…“ sada ti kaže gdje da nabaviš Mumcord za Android i iOS: „Google Play“ i „App Store“ nalaze se odmah ispod kodova. Iste linkove naći ćeš u Postavke → O aplikaciji, ispod „Šta je novo“. Otvaraju se u tvom pregledniku. Dok Apple ne odobri izdanje za App Store, „App Store“ otvara TestFlight pozivnicu."
+          ]
+        },
+        {
+          "title": "Sigurnost",
+          "items": [
+            "Mumcord sada koristi serde_json 1.0.157, koji popravlja tri problema pri čitanju JSON-a (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Najgori je dozvoljavao da duboko ugniježđen JSON iz nepouzdanog izvora, poput komentara servera ili plugina, sruši Mumcord prelijevanjem stoga. I serde je ažuriran, jer je izdanje koje se ranije koristilo bilo povučeno."
+          ]
+        },
+        {
+          "title": "Ispravljeno",
+          "items": [
+            "Snimci poziva više ne škljocaju niti zastajkuju (#1041). Audio uređaji predaju Mumcordu nekoliko komadića zvuka od po 10 ms odjednom. Snimak je svaki komadić postavljao prema trenutku kad je stigao, pa je neke izbacivao, a između drugih ostavljao kratke tihe pauze. Sada se komadići svakog glasa nižu jedan za drugim bez pauza, a svi i dalje ostaju usklađeni tokom dugih poziva."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Birač emojija i reakcije na poruke, druge aplikacije se stišaju dok ljudi pričaju, i deset novih jezika.",
       "summary": "0.12.0 donosi emojije i reakcije u chat. Ako želiš, druge aplikacije se stišaju dok neko priča, kao u zvaničnom klijentu. Zvuk drugih aplikacija sada se i na Windowsu i macOS-u drži van tvog mikrofona, a Mumcord govori još deset jezika, ukupno 37. Klik na obavijest vodi te pravo do poruke.",

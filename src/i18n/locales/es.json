@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Grabaciones sin chasquidos, enlaces a la app del móvil y una actualización de seguridad para la lectura de JSON.",
+      "summary": "La 0.12.1 es pequeña. Las grabaciones de llamadas ya no chasquean ni se entrecortan, Mumcord te dice dónde conseguir la app del móvil, y una actualización de seguridad corrige tres problemas al leer JSON.",
+      "groups": [
+        {
+          "title": "Novedades",
+          "items": [
+            "Enlaces a la app del móvil (#1037). «Enviar a tu teléfono…» ahora te dice dónde conseguir Mumcord para Android e iOS: «Google Play» y «App Store» están justo debajo de los códigos. Los mismos enlaces los encuentras en Ajustes → Acerca de, bajo «Novedades». Se abren en tu navegador. Hasta que Apple apruebe la versión de App Store, «App Store» abre la invitación de TestFlight."
+          ]
+        },
+        {
+          "title": "Seguridad",
+          "items": [
+            "Mumcord ahora usa serde_json 1.0.157, que corrige tres problemas al leer JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). El peor permitía que un JSON con un anidamiento muy profundo, procedente de una fuente no fiable como el comentario de un servidor o un plugin, hiciera caer Mumcord al desbordar la pila. También se actualiza serde, porque la versión que se usaba antes había sido retirada."
+          ]
+        },
+        {
+          "title": "Corregido",
+          "items": [
+            "Las grabaciones de llamadas ya no chasquean ni se entrecortan (#1041). Los dispositivos de audio le entregan a Mumcord varios trozos de sonido de 10 ms a la vez. La grabación colocaba cada trozo según el momento en que llegaba, así que perdía algunos y dejaba pequeños huecos de silencio entre otros. Ahora los trozos de cada voz se siguen sin huecos, y todos siguen sincronizados en llamadas largas."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Un selector de emoji y reacciones en los mensajes, las demás aplicaciones bajan el volumen cuando alguien habla, y diez idiomas nuevos.",
       "summary": "La 0.12.0 trae emoji y reacciones al chat. Si quieres, las demás aplicaciones bajan el volumen mientras alguien habla, como en el cliente oficial. Quitar el sonido de otras aplicaciones de tu micro ya funciona también en Windows y macOS, y Mumcord habla diez idiomas más, 37 en total. Al hacer clic en una notificación vas directo al mensaje.",

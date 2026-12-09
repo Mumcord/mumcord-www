@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Samtalsinspelningar utan klick, länkar till mobilappen och en säkerhetsuppdatering för läsning av JSON.",
+      "summary": "0.12.1 är en liten version. Samtalsinspelningar klickar och hackar inte längre, Mumcord visar var du hämtar mobilappen, och en säkerhetsuppdatering rättar tre problem i läsningen av JSON.",
+      "groups": [
+        {
+          "title": "Nytt",
+          "items": [
+            "Länkar till mobilappen (#1037). ”Skicka till din telefon” visar nu var du hämtar Mumcord för Android och iOS: ”Google Play” och ”App Store” finns precis under koderna. Samma länkar hittar du i Inställningar → Om, under ”Nyheter”. De öppnas i webbläsaren. Tills Apple har godkänt utgåvan i App Store öppnar ”App Store” inbjudan till TestFlight."
+          ]
+        },
+        {
+          "title": "Säkerhet",
+          "items": [
+            "Mumcord använder nu serde_json 1.0.157, som rättar tre problem i läsningen av JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Det värsta gjorde att djupt nästlad JSON från en opålitlig källa, som en serverkommentar eller ett plugin, kunde krascha Mumcord genom att fylla stacken. serde är också uppdaterat, eftersom utgåvan som användes tidigare hade dragits tillbaka (yanked)."
+          ]
+        },
+        {
+          "title": "Rättat",
+          "items": [
+            "Samtalsinspelningar klickar och hackar inte längre (#1041). Ljudenheter ger Mumcord flera 10 ms långa ljudbitar på en gång. Inspelningen placerade varje bit efter när den kom, så den tappade en del och lämnade korta tysta luckor mellan andra. Nu följer bitarna från varje röst på varandra utan luckor, och alla håller fortfarande takten under långa samtal."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Emojiväljare och reaktioner på meddelanden, andra appar sänks medan folk pratar, och tio nya språk.",
       "summary": "0.12.0 ger chatten emoji och reaktioner. Vill du kan andra appar bli tystare medan någon pratar, som i den officiella klienten. Att hålla andra appars ljud borta från mikrofonen funkar nu även på Windows och macOS, och Mumcord talar tio språk till, 37 totalt. Klickar du på en avisering hamnar du direkt vid meddelandet.",

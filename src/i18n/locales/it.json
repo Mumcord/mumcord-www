@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Registrazioni senza scatti, link all'app per il telefono e un aggiornamento di sicurezza per la lettura di JSON.",
+      "summary": "La 0.12.1 è piccola. Le registrazioni delle chiamate non scattano e non saltano più, Mumcord ti dice dove trovare l'app per il telefono e un aggiornamento di sicurezza corregge tre problemi nella lettura di JSON.",
+      "groups": [
+        {
+          "title": "Novità",
+          "items": [
+            "Link all'app per il telefono (#1037). “Invia al tuo telefono” ora ti dice dove trovare Mumcord per Android e iOS: “Google Play” e “App Store” stanno proprio sotto i codici. Gli stessi link li trovi in Impostazioni → Informazioni, sotto “Novità”. Si aprono nel browser. Finché Apple non ha approvato la release per l'App Store, “App Store” apre l'invito di TestFlight."
+          ]
+        },
+        {
+          "title": "Sicurezza",
+          "items": [
+            "Mumcord ora usa serde_json 1.0.157, che corregge tre problemi nella lettura di JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Il peggiore permetteva a un JSON molto annidato da una fonte non attendibile, come il commento di un server o un plugin, di far crashare Mumcord facendo traboccare lo stack. Anche serde è aggiornato, perché la release usata prima era stata ritirata."
+          ]
+        },
+        {
+          "title": "Corretto",
+          "items": [
+            "Le registrazioni delle chiamate non scattano e non saltano più (#1041). I dispositivi audio consegnano a Mumcord più pezzi di suono da 10 ms in una volta. La registrazione metteva ogni pezzo nel momento in cui arrivava, così ne perdeva alcuni e lasciava brevi vuoti di silenzio tra altri. Ora i pezzi di ogni voce si susseguono senza vuoti, e tutti restano comunque allineati anche nelle chiamate lunghe."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Un selettore di emoji e le reazioni ai messaggi, le altre app che si abbassano mentre qualcuno parla e dieci lingue nuove.",
       "summary": "La 0.12.0 porta emoji e reazioni in chat. Se vuoi, le altre app si abbassano mentre qualcuno parla, come nel client ufficiale. Togliere dal microfono l'audio delle altre app ora funziona anche su Windows e macOS, e Mumcord parla dieci lingue in più, 37 in tutto. Un clic su una notifica ti porta dritto al messaggio.",

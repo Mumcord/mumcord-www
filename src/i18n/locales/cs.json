@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Nahrávky bez lupání, odkazy na aplikaci pro telefon a bezpečnostní aktualizace při čtení JSON.",
+      "summary": "Verze 0.12.1 je malá. Nahrávky hovorů už nelupou ani nesekají, Mumcord ti řekne, kde sehnat aplikaci pro telefon, a bezpečnostní aktualizace opravuje tři problémy při čtení JSON.",
+      "groups": [
+        {
+          "title": "Nové",
+          "items": [
+            "Odkazy na aplikaci pro telefon (#1037). „Odeslat do tvého telefonu…“ ti teď řekne, kde sehnat Mumcord pro Android a iOS: „Google Play“ a „App Store“ najdeš hned pod kódy. Stejné odkazy najdeš v Nastavení → O aplikaci, pod „Co je nového“. Otevřou se v prohlížeči. Dokud Apple neschválí vydání pro App Store, „App Store“ otevře pozvánku do TestFlightu."
+          ]
+        },
+        {
+          "title": "Bezpečnost",
+          "items": [
+            "Mumcord teď používá serde_json 1.0.157, který opravuje tři problémy při čtení JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Nejhorší z nich dovolil, aby hluboce vnořený JSON z nedůvěryhodného zdroje, třeba komentář serveru nebo plugin, shodil Mumcord přetečením zásobníku. Aktualizovaný je i serde, protože dosud používané vydání bylo staženo."
+          ]
+        },
+        {
+          "title": "Opraveno",
+          "items": [
+            "Nahrávky hovorů už nelupou ani nesekají (#1041). Zvuková zařízení předávají Mumcordu několik kousků zvuku po 10 ms najednou. Nahrávka každý kousek umístila podle okamžiku, kdy dorazil, takže některé zahodila a mezi jinými nechala krátké tiché mezery. Teď kousky každého hlasu navazují bez mezer a všichni zůstávají při dlouhých hovorech pořád v kroku."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Výběr emoji a reakce na zprávy, ztišení ostatních aplikací, když lidé mluví, a deset nových jazyků.",
       "summary": "Verze 0.12.0 přináší do chatu emoji a reakce. Když chceš, ostatní aplikace se ztiší, zatímco někdo mluví, stejně jako v oficiálním klientu. Odstranění zvuku jiných aplikací z mikrofonu teď funguje i na Windows a macOS a Mumcord umí o deset jazyků víc, celkem 37. Klik na oznámení tě vezme rovnou ke zprávě.",

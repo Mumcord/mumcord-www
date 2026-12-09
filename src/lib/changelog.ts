@@ -34,6 +34,31 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.12.1",
+      teaser: "Aufnahmen ohne Knackser, Links zur Handy-App und ein Sicherheitsupdate fürs Lesen von JSON.",
+      summary: "0.12.1 ist ein kleines Update. Aufnahmen von Gesprächen knacken und stottern nicht mehr, Mumcord zeigt dir, wo du die App fürs Handy bekommst, und ein Sicherheitsupdate schließt drei Lücken beim Lesen von JSON.",
+      groups: [
+        {
+          title: "Neu",
+          items: [
+            "Links zur Handy-App (#1037). „Ans Handy senden“ sagt dir jetzt, wo du Mumcord für Android und iOS bekommst: „Google Play“ und „App Store“ stehen direkt unter den Codes. Dieselben Links findest du unter Einstellungen → Über, unter „Was ist neu“. Sie öffnen sich im Browser. Solange Apple die Version für den App Store noch prüft, führt „App Store“ zur TestFlight-Einladung.",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "Mumcord nutzt jetzt serde_json 1.0.157. Das behebt drei Probleme beim Lesen von JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Beim schlimmsten konnte tief verschachteltes JSON aus einer fremden Quelle, etwa ein Serverkommentar oder ein Plugin, Mumcord zum Absturz bringen, weil der Stack überlief. Außerdem ist serde aktualisiert, die bisherige Version war zurückgezogen worden.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Aufnahmen von Gesprächen knacken und stottern nicht mehr (#1041). Audiogeräte reichen Mumcord mehrere 10-ms-Stücke Ton auf einmal. Die Aufnahme hat jedes Stück nach dem Moment einsortiert, in dem es ankam, und dabei manche verloren und zwischen anderen kurze stille Lücken gelassen. Jetzt folgen die Stücke jeder Stimme lückenlos aufeinander, und auch in langen Gesprächen bleiben alle im Takt.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.12.0",
       teaser: "Emoji-Auswahl und Reaktionen auf Nachrichten, andere Programme leiser, während jemand redet, und zehn neue Sprachen.",
       summary: "0.12.0 bringt Emoji und Reaktionen in den Chat. Andere Programme werden auf Wunsch leiser, während jemand redet, wie beim offiziellen Client. Den Ton anderer Apps aus dem Mikrofon rausfiltern klappt jetzt auch unter Windows und macOS, und Mumcord spricht zehn Sprachen mehr, 37 insgesamt. Ein Klick auf eine Benachrichtigung bringt dich direkt zur Nachricht.",
@@ -1083,6 +1108,31 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.12.1",
+      teaser: "Recordings without clicks, links to the phone app and a security update for reading JSON.",
+      summary: "0.12.1 is a small one. Call recordings no longer click or stutter, Mumcord tells you where to get the phone app, and a security update fixes three problems in reading JSON.",
+      groups: [
+        {
+          title: "New",
+          items: [
+            "Links to the phone app (#1037). “Send to your phone” now tells you where to get Mumcord for Android and iOS: “Google Play” and “App Store” sit right under the codes. You'll find the same links in Settings → About, under “What's new”. They open in your browser. Until Apple has approved the App Store release, “App Store” opens the TestFlight invitation.",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "Mumcord now uses serde_json 1.0.157, which fixes three problems in reading JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). The worst one let deeply nested JSON from an untrusted source, like a server comment or a plugin, crash Mumcord by overflowing its stack. serde is updated too, because the release used before had been yanked.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Call recordings no longer click or stutter (#1041). Audio devices hand Mumcord several 10 ms pieces of sound at once. The recording placed each piece by the moment it arrived, so it dropped some and left short silent gaps between others. Now the pieces of each voice follow each other without gaps, and everyone still stays in step over long calls.",
+          ],
+        },
+      ],
+    },
     {
       version: "0.12.0",
       teaser: "An emoji picker and reactions on messages, other apps turned down while people talk, and ten new languages.",

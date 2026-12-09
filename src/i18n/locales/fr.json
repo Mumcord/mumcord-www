@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Des enregistrements sans claquements, des liens vers l’appli mobile et une mise à jour de sécurité pour la lecture du JSON.",
+      "summary": "La 0.12.1 est une petite version. Les enregistrements d’appels ne claquent plus et ne saccadent plus, Mumcord t’indique où trouver l’appli mobile, et une mise à jour de sécurité corrige trois problèmes dans la lecture du JSON.",
+      "groups": [
+        {
+          "title": "Nouveau",
+          "items": [
+            "Des liens vers l’appli mobile (#1037). « Envoyer vers ton téléphone… » t’indique maintenant où trouver Mumcord pour Android et iOS : « Google Play » et « App Store » se trouvent juste sous les codes. Tu retrouves les mêmes liens dans Paramètres → À propos, sous « Nouveautés ». Ils s’ouvrent dans ton navigateur. Tant qu’Apple n’a pas approuvé la version App Store, « App Store » ouvre l’invitation TestFlight."
+          ]
+        },
+        {
+          "title": "Sécurité",
+          "items": [
+            "Mumcord utilise maintenant serde_json 1.0.157, qui corrige trois problèmes dans la lecture du JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Le pire permettait à du JSON profondément imbriqué, venant d’une source non fiable comme un commentaire de serveur ou un plugin, de faire planter Mumcord par un dépassement de pile. serde est aussi mis à jour, car la version utilisée jusque-là avait été retirée."
+          ]
+        },
+        {
+          "title": "Corrigé",
+          "items": [
+            "Les enregistrements d’appels ne claquent plus et ne saccadent plus (#1041). Les périphériques audio donnent à Mumcord plusieurs morceaux de son de 10 ms d’un coup. L’enregistrement plaçait chaque morceau selon le moment de son arrivée : il en perdait certains et laissait de courts silences entre d’autres. Maintenant, les morceaux de chaque voix se suivent sans trou, et tout le monde reste synchronisé même pendant de longs appels."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Un sélecteur d’émojis, des réactions sur les messages, les autres applis qui baissent le son quand quelqu’un parle, et dix nouvelles langues.",
       "summary": "La 0.12.0 apporte les émojis et les réactions dans le chat. Si tu veux, les autres applis baissent le son quand quelqu’un parle, comme dans le client officiel. Retirer le son des autres applis de ton micro marche maintenant aussi sous Windows et macOS, et Mumcord parle dix langues de plus, 37 en tout. Un clic sur une notification t’amène directement au message.",

@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Gravações sem estalidos, ligações para a app de telemóvel e uma atualização de segurança na leitura de JSON.",
+      "summary": "O 0.12.1 é pequeno. As gravações de chamadas deixam de ter estalidos ou falhas, o Mumcord diz-te onde obter a app de telemóvel, e uma atualização de segurança corrige três problemas na leitura de JSON.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Ligações para a app de telemóvel (#1037). “Enviar para o teu telemóvel” passa a dizer-te onde obter o Mumcord para Android e iOS: “Google Play” e “App Store” aparecem mesmo por baixo dos códigos. Encontras as mesmas ligações em Definições → Acerca de, por baixo de “Novidades”. Abrem no teu navegador. Até a Apple aprovar a versão na App Store, “App Store” abre o convite do TestFlight."
+          ]
+        },
+        {
+          "title": "Segurança",
+          "items": [
+            "O Mumcord usa agora o serde_json 1.0.157, que corrige três problemas na leitura de JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). O pior deixava um JSON com muitos níveis de aninhamento, vindo de uma fonte não fiável, como um comentário de servidor ou um plugin, fazer o Mumcord falhar por excesso da pilha. O serde também foi atualizado, porque a versão usada antes tinha sido retirada."
+          ]
+        },
+        {
+          "title": "Corrigido",
+          "items": [
+            "As gravações de chamadas deixam de ter estalidos ou falhas (#1041). Os dispositivos de áudio entregam ao Mumcord vários pedaços de som de 10 ms de uma vez. A gravação colocava cada pedaço consoante o momento em que chegava, por isso perdia alguns e deixava pequenos silêncios entre outros. Agora os pedaços de cada voz seguem-se sem falhas, e todos continuam sincronizados em chamadas longas."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Um seletor de emoji e reações nas mensagens, outras apps mais baixas enquanto alguém fala e dez idiomas novos.",
       "summary": "O 0.12.0 traz emoji e reações ao chat. Se quiseres, as outras apps baixam o volume enquanto alguém fala, como no cliente oficial. Tirar o som de outras aplicações do teu microfone passa a funcionar também no Windows e no macOS, e o Mumcord fala mais dez idiomas, 37 ao todo. Clicar numa notificação leva-te diretamente à mensagem.",

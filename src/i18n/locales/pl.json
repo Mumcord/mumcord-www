@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Nagrania bez trzasków, linki do aplikacji na telefon i aktualizacja bezpieczeństwa przy odczycie JSON.",
+      "summary": "Wersja 0.12.1 jest niewielka. Nagrania rozmów nie trzaskają już ani nie zacinają się, Mumcord podpowiada, skąd pobrać aplikację na telefon, a aktualizacja bezpieczeństwa naprawia trzy problemy przy odczycie JSON.",
+      "groups": [
+        {
+          "title": "Nowe",
+          "items": [
+            "Linki do aplikacji na telefon (#1037). „Wyślij na swój telefon” pokazuje teraz, skąd pobrać Mumcord na Androida i iOS: „Google Play” i „App Store” są tuż pod kodami. Te same linki znajdziesz w Ustawienia → O programie, pod „Co nowego”. Otwierają się w przeglądarce. Dopóki Apple nie zatwierdzi wydania w App Store, „App Store” otwiera zaproszenie TestFlight."
+          ]
+        },
+        {
+          "title": "Bezpieczeństwo",
+          "items": [
+            "Mumcord używa teraz serde_json 1.0.157, który naprawia trzy problemy przy odczycie JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Najgorszy z nich pozwalał, by głęboko zagnieżdżony JSON z niezaufanego źródła, na przykład z komentarza serwera lub wtyczki, zawiesił Mumcord przez przepełnienie stosu. Zaktualizowano też serde, bo wcześniej używane wydanie zostało wycofane."
+          ]
+        },
+        {
+          "title": "Naprawione",
+          "items": [
+            "Nagrania rozmów nie trzaskają już ani nie zacinają się (#1041). Urządzenia audio przekazują Mumcordowi kilka kawałków dźwięku po 10 ms naraz. Nagranie umieszczało każdy kawałek według chwili, w której nadszedł, więc część z nich gubiło, a między innymi zostawiały się krótkie ciche przerwy. Teraz kawałki każdego głosu następują po sobie bez przerw, a przy długich rozmowach wszyscy nadal pozostają zsynchronizowani."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Wybór emoji i reakcje na wiadomości, ściszanie innych aplikacji, gdy ktoś mówi, i dziesięć nowych języków.",
       "summary": "Wersja 0.12.0 wprowadza do czatu emoji i reakcje. Jeśli chcesz, inne aplikacje cichną, gdy ktoś mówi, tak jak w oficjalnym kliencie. Usuwanie dźwięku innych aplikacji z mikrofonu działa teraz także w Windows i macOS, a Mumcord mówi w dziesięciu kolejnych językach, w sumie w 37. Kliknięcie powiadomienia prowadzi prosto do wiadomości.",

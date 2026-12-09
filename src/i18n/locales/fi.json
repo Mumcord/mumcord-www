@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Äänitteet ilman naksahduksia, linkit puhelinsovellukseen ja tietoturvapäivitys JSONin lukemiseen.",
+      "summary": "0.12.1 on pieni päivitys. Puheluäänitteet eivät enää naksu tai pätki, Mumcord kertoo, mistä puhelinsovelluksen saa, ja tietoturvapäivitys korjaa kolme ongelmaa JSONin lukemisessa.",
+      "groups": [
+        {
+          "title": "Uutta",
+          "items": [
+            "Linkit puhelinsovellukseen (#1037). ”Lähetä puhelimeesi…” kertoo nyt, mistä Mumcordin saa Androidille ja iOS:lle: ”Google Play” ja ”App Store” ovat heti koodien alla. Samat linkit löydät kohdasta Asetukset → Tietoja, ”Mitä uutta” -osiosta. Ne aukeavat selaimessasi. Kunnes Apple on hyväksynyt App Store -julkaisun, ”App Store” avaa TestFlight-kutsun."
+          ]
+        },
+        {
+          "title": "Tietoturva",
+          "items": [
+            "Mumcord käyttää nyt serde_json 1.0.157:ää, joka korjaa kolme ongelmaa JSONin lukemisessa (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Pahin niistä salli sen, että epäluotettavasta lähteestä, kuten palvelimen kommentista tai lisäosasta, tullut syvään sisäkkäinen JSON kaatoi Mumcordin pinon ylivuotoon. serde on päivitetty myös, koska aiemmin käytetty julkaisu oli vedetty pois."
+          ]
+        },
+        {
+          "title": "Korjattu",
+          "items": [
+            "Puheluäänitteet eivät enää naksu tai pätki (#1041). Äänilaitteet antavat Mumcordille useita 10 ms:n ääninpätkiä kerralla. Äänite sijoitti jokaisen pätkän sen saapumishetken mukaan, joten osa pätkistä putosi pois ja toisten väliin jäi lyhyitä hiljaisia aukkoja. Nyt jokaisen äänen pätkät seuraavat toisiaan ilman aukkoja, ja kaikki pysyvät silti samassa tahdissa pitkienkin puheluiden ajan."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Emojivalitsin ja reaktiot viesteihin, muut sovellukset hiljaisemmalle kun joku puhuu, ja kymmenen uutta kieltä.",
       "summary": "0.12.0 tuo chattiin emojit ja reaktiot. Halutessasi muut sovellukset hiljenevät, kun joku puhuu, samaan tapaan kuin virallisessa asiakkaassa. Muiden sovellusten äänen poisto mikrofonista toimii nyt myös Windowsissa ja macOS:ssä, ja Mumcord puhuu kymmentä kieltä lisää, yhteensä 37. Kun klikkaat ilmoitusta, pääset suoraan viestiin.",

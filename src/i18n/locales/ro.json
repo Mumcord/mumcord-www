@@ -4272,6 +4272,31 @@
   },
   "changelog": [
     {
+      "version": "0.12.1",
+      "teaser": "Înregistrări fără pocnete, linkuri către aplicația de telefon și o actualizare de securitate pentru citirea JSON.",
+      "summary": "0.12.1 e mică. Înregistrările apelurilor nu mai pocnesc și nu mai sacadează, Mumcord îți spune de unde iei aplicația de telefon, iar o actualizare de securitate repară trei probleme la citirea JSON.",
+      "groups": [
+        {
+          "title": "Nou",
+          "items": [
+            "Linkuri către aplicația de telefon (#1037). „Trimite pe telefonul tău” îți arată acum de unde iei Mumcord pentru Android și iOS: „Google Play” și „App Store” sunt chiar sub coduri. Aceleași linkuri le găsești în Setări → Despre, sub „Ce e nou”. Se deschid în browser. Până când Apple aprobă versiunea din App Store, „App Store” deschide invitația TestFlight."
+          ]
+        },
+        {
+          "title": "Securitate",
+          "items": [
+            "Mumcord folosește acum serde_json 1.0.157, care repară trei probleme la citirea JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Cea mai gravă lăsa un JSON cu foarte multe niveluri imbricate, venit dintr-o sursă nesigură, de exemplu un comentariu de server sau un plugin, să blocheze Mumcord prin depășirea stivei. Și serde e actualizat, pentru că versiunea folosită înainte fusese retrasă."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Înregistrările apelurilor nu mai pocnesc și nu mai sacadează (#1041). Dispozitivele audio îi dau Mumcord mai multe bucăți de sunet de câte 10 ms deodată. Înregistrarea punea fiecare bucată după momentul în care ajungea, așa că pierdea unele și lăsa mici goluri de liniște între altele. Acum bucățile fiecărei voci se succed fără goluri, iar toți rămân sincronizați și în apelurile lungi."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.12.0",
       "teaser": "Un selector de emoji și reacții la mesaje, celelalte aplicații date mai încet cât vorbește lumea și zece limbi noi.",
       "summary": "0.12.0 aduce emoji și reacții în chat. Dacă vrei, celelalte aplicații se aud mai încet cât vorbește cineva, ca în clientul oficial. Scoaterea sunetului altor aplicații din microfon merge acum și pe Windows și macOS, iar Mumcord mai vorbește zece limbi, 37 cu totul. Un clic pe o notificare te duce direct la mesaj.",
