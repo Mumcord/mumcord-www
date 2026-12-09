@@ -1,5 +1,5 @@
-// The feature comparison: the official Mumble client, Mumcord on any Mumble server, and Mumcord
-// with a mumpeer relay next to the server. Cells are the same in every language; the words come
+// The feature comparison: the official Mumble client, Mumcord on any Mumble server, Mumcord
+// with a mumpeer relay next to the server, and the phone app. Cells are the same in every language; the words come
 // from German, English or a translation (missing rows fall back to English).
 import { localized } from "../i18n";
 import { bundles } from "../i18n/locales";
@@ -80,6 +80,33 @@ export const COMPARE_CELLS: Record<string, Record<string, Cells>> = {
   },
 };
 
+/** The phone app, the fourth column: y, p or n per row id (Mumcord Mobile 0.1.0). A row that is missing counts as no. */
+export const MOBILE_COLUMN = "Mumcord Mobile";
+export const COMPARE_MOBILE: Record<string, Cell> = {
+  "low-latency-opus-voice-through-the-mumbl": "y",
+  "push-to-talk-with-keys-and-mouse-buttons": "p",
+  "noise-suppression-and-echo-cancellation": "y",
+  "whisper-and-shout-to-people-or-channels": "y",
+  "always-transmit": "y",
+  "text-chat-with-images": "y",
+  "replies-and-quotes": "y",
+  "mentions-with-their-own-notification": "y",
+  "edit-and-delete-your-own-messages": "y",
+  "private-conversations-kept-across-sessio": "y",
+  "screen-sharing-with-sound": "p",
+  "camera": "y",
+  "ip-address-hidden-from-other-users": "y",
+  "several-identities-certificates": "y",
+  "block-people-across-servers": "y",
+  "control-who-may-send-private-messages": "y",
+  "no-telemetry": "y",
+  "kick-ban-and-ban-list": "p",
+  "ban-by-certificate-or-ip-address-alone": "p",
+  "access-tokens-per-server": "p",
+  "android-and-ios": "y",
+  "works-with-any-standard-mumble-server": "y",
+};
+
 /** Cells with a footnote mark (column 0 Mumble, 1 Mumcord, 2 with mumpeer); the row note is the footnote. */
 export const COMPARE_FOOT: Record<string, number[]> = { "ip-address-hidden-from-other-users": [1] };
 
@@ -87,6 +114,8 @@ export interface CompareRow {
   id: string;
   feature: string;
   note?: string;
+  /** What is different in the phone app, shown under the note. */
+  mobile?: string;
 }
 
 export interface CompareGroup {
@@ -134,7 +163,7 @@ const source: Record<"de" | "en", ComparePage> = {
     groups: [
       { id: "voice", title: "Sprache", rows: [
         { id: "low-latency-opus-voice-through-the-mumbl", feature: "Sprache mit Opus und niedriger Latenz über den Mumble-Server", note: "Sprache läuft nie übers Relay." },
-        { id: "push-to-talk-with-keys-and-mouse-buttons", feature: "Push-to-Talk mit Tasten und Maustasten", note: "Mumcord kann das auch unter Wayland, übers Shortcuts-Portal." },
+        { id: "push-to-talk-with-keys-and-mouse-buttons", feature: "Push-to-Talk mit Tasten und Maustasten", note: "Mumcord kann das auch unter Wayland, übers Shortcuts-Portal.", mobile: "Auf dem Handy ist das ein Knopf auf dem Bildschirm, den du gedrückt hältst. Tasten oder Maustasten kannst du nicht belegen." },
         { id: "noise-suppression-and-echo-cancellation", feature: "Rauschunterdrückung und Echounterdrückung", note: "Mumble nimmt Speex oder RNNoise. In Mumcord wählst du zwischen Leicht, Standard und Erweitert (RNNoise-Modell von 2024, Beta)." },
         { id: "whisper-and-shout-to-people-or-channels", feature: "Flüstern und Rufen an Leute oder Kanäle" },
         { id: "music-quality-and-low-latency-mode", feature: "Musikqualität und Modus für niedrige Latenz", note: "In Mumble stellst du Bitrate und Paketgröße in den Audio-Einstellungen ein. In Mumcord ist es ein Schalter, und Kanäle können eigene Vorgaben haben." },
@@ -149,7 +178,7 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "markdown-formatting", feature: "Markdown-Formatierung", note: "Mumcord hebt dazu Code hervor und hat eine Formatierungsleiste." },
         { id: "link-previews-and-youtube-twitch-music-e", feature: "Link-Vorschauen und eingebettete YouTube-, Twitch- und Musik-Player", note: "Die lädt Mumcord selbst. Willst du das nicht, schaltest du es ab." },
         { id: "replies-and-quotes", feature: "Antworten und Zitate", note: "Wer den offiziellen Client nutzt, sieht ein lesbares Zitat." },
-        { id: "mentions-with-their-own-notification", feature: "@Erwähnungen mit eigener Benachrichtigung", note: "Andere Mumble-Clients sehen nur den Text." },
+        { id: "mentions-with-their-own-notification", feature: "@Erwähnungen mit eigener Benachrichtigung", note: "Andere Mumble-Clients sehen nur den Text.", mobile: "Benachrichtigungen kommen nur, solange du verbunden bist." },
         { id: "read-and-write-in-channels-you-are-not-i", feature: "In Kanälen lesen und schreiben, in denen du nicht bist", note: "Klick aufs Augen-Symbol, dann folgst du dem Kanal." },
         { id: "edit-and-delete-your-own-messages", feature: "Eigene Nachrichten bearbeiten und löschen", note: "Seit 0.11.0, 24 Stunden lang. Wer offline war, bekommt später die neue Fassung. Offizielle Clients sehen nur die erste." },
         { id: "emoji-picker-and-reactions", feature: "Emoji-Auswahl und Reaktionen auf Nachrichten", note: "Seit Mumcord 0.12.0, in Kanälen und privaten Chats. Mumble-Nutzer sehen Emoji als normale Zeichen und Reaktionen gar nicht." },
@@ -160,12 +189,12 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "media", title: "Medien und Teilen", rows: [
         { id: "full-size-images", feature: "Bilder in voller Größe", note: "Ohne Relay geht das nur über eine direkte Verbindung, und dabei sieht der Absender deine IP-Adresse. Offizielle Clients sehen die Vorschau." },
         { id: "file-sharing", feature: "Dateien teilen", note: "Bis 2 GB, immer übers Relay. Die Datei landet nie auf dem Mumble-Server." },
-        { id: "screen-sharing-with-sound", feature: "Bildschirm teilen mit Ton", note: "Direkt können bis zu 8 Leute zuschauen. Jeder bekommt eine eigene Kopie und sieht deine IP-Adresse. Übers Relay sind es bis zu 25, und deine IP-Adresse bleibt verborgen." },
-        { id: "camera", feature: "Kamera", note: "Direkt bis zu 8 Zuschauer. Übers Relay bis zu 18 Kameras mit je 25 Zuschauern. Ende-zu-Ende-verschlüsselt ist beides." },
+        { id: "screen-sharing-with-sound", feature: "Bildschirm teilen mit Ton", note: "Direkt können bis zu 8 Leute zuschauen. Jeder bekommt eine eigene Kopie und sieht deine IP-Adresse. Übers Relay sind es bis zu 25, und deine IP-Adresse bleibt verborgen.", mobile: "Du kannst Bildschirmfreigaben mit Ton zuschauen, aber den Bildschirm des Handys nicht teilen." },
+        { id: "camera", feature: "Kamera", note: "Direkt bis zu 8 Zuschauer. Übers Relay bis zu 18 Kameras mit je 25 Zuschauern. Ende-zu-Ende-verschlüsselt ist beides.", mobile: "Du siehst Kameras und teilst die vordere oder hintere Kamera des Handys. Sie pausiert, solange die App im Hintergrund ist." },
         { id: "youtube-watch-party", feature: "YouTube-Watch-Party", note: "Läuft synchron über den Mumble-Server, ein Relay braucht's nicht." },
       ] },
       { id: "privacy", title: "Server und Privatsphäre", rows: [
-        { id: "several-servers-connected-at-once", feature: "Mehrere Server gleichzeitig verbunden", note: "Standardmäßig bis zu 5, du kannst bis 15 hochgehen." },
+        { id: "several-servers-connected-at-once", feature: "Mehrere Server gleichzeitig verbunden", note: "Standardmäßig bis zu 5, du kannst bis 15 hochgehen.", mobile: "Immer nur ein Server gleichzeitig." },
         { id: "ip-address-hidden-from-other-users", feature: "IP-Adresse vor anderen verborgen", note: "Mumcord verbindet nur direkt, wenn du zustimmst. Dann sieht die andere Person deine IP-Adresse. Mit „immer Relay“ sieht sie niemand. Mumble kennt keine direkten Verbindungen." },
         { id: "sharing-works-behind-cgnat-or-strict-fir", feature: "Teilen klappt auch hinter CGNAT und strengen Firewalls", note: "Ohne Relay braucht Teilen einen direkten Weg, also IPv6 oder eine Portweiterleitung am Router." },
         { id: "several-identities-certificates", feature: "Mehrere Identitäten (Zertifikate)", note: "Mumble nutzt ein Zertifikat zur Zeit. Mumcord nimmt je Server ein eigenes." },
@@ -184,9 +213,9 @@ const source: Record<"de" | "en", ComparePage> = {
       ] },
       { id: "admin", title: "Verwaltung", rows: [
         { id: "permissions-acl-and-groups-editor", feature: "Rechte (ACL) und Gruppen bearbeiten", note: "Mumcord erklärt jede Antwort und warnt dich, bevor du dich selbst aussperrst." },
-        { id: "kick-ban-and-ban-list", feature: "Kicken, Bannen und Bannliste" },
-        { id: "ban-by-certificate-or-ip-address-alone", feature: "Nur das Zertifikat oder nur die IP-Adresse bannen", note: "Braucht Mumble 1.6 und klappt nur auf Mumble-1.6-Servern. Mumcord kann's seit 0.11.0." },
-        { id: "access-tokens-per-server", feature: "Zugangstokens je Server", note: "Mumcord legt sie seit 0.10.0 im sicheren Speicher deines Systems ab." },
+        { id: "kick-ban-and-ban-list", feature: "Kicken, Bannen und Bannliste", mobile: "Kicken und Bannen gehen, eine Bannliste gibt's nicht." },
+        { id: "ban-by-certificate-or-ip-address-alone", feature: "Nur das Zertifikat oder nur die IP-Adresse bannen", note: "Braucht Mumble 1.6 und klappt nur auf Mumble-1.6-Servern. Mumcord kann's seit 0.11.0.", mobile: "Bannen geht nach Zertifikat, aber nicht nur nach IP-Adresse." },
+        { id: "access-tokens-per-server", feature: "Zugangstokens je Server", note: "Mumcord legt sie seit 0.10.0 im sicheren Speicher deines Systems ab.", mobile: "Die App fragt beim Betreten nach dem Kanalpasswort. Eine Tokenliste je Server gibt's nicht." },
         { id: "registered-users", feature: "Registrierte Nutzer" },
         { id: "create-edit-link-and-move-channels", feature: "Kanäle anlegen, bearbeiten, verknüpfen und verschieben" },
         { id: "admin-commands-in-the-chat-kick-move", feature: "Admin-Befehle im Chat (/kick, /move …)" },
@@ -206,7 +235,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord und der offizielle Client sprechen dasselbe Protokoll, an deinem Server änderst du also nichts. Das Relay ist optional. Betreibt eine Community mumpeer mit dem Relay-Bot, kommen Dateien, mehr Zuschauer und verborgene IP-Adressen dazu.",
     download: "Mumcord laden",
     relay: "mumpeer einrichten",
-    asOf: "Stand: Mumcord 0.12.0, mumpeer 0.4 und Mumble 1.5.",
+    asOf: "Stand: Mumcord 0.12.1, Mumcord Mobile 0.1.0, mumpeer 0.4 und Mumble 1.5.",
   },
   en: {
     title: "Mumble, Mumcord and mumpeer compared",
@@ -226,7 +255,7 @@ const source: Record<"de" | "en", ComparePage> = {
     groups: [
       { id: "voice", title: "Voice", rows: [
         { id: "low-latency-opus-voice-through-the-mumbl", feature: "Low-latency Opus voice through the Mumble server", note: "Voice never goes through the relay." },
-        { id: "push-to-talk-with-keys-and-mouse-buttons", feature: "Push-to-talk with keys and mouse buttons", note: "Mumcord does this on Wayland too, through the shortcuts portal." },
+        { id: "push-to-talk-with-keys-and-mouse-buttons", feature: "Push-to-talk with keys and mouse buttons", note: "Mumcord does this on Wayland too, through the shortcuts portal.", mobile: "On the phone it's a hold-to-talk button on screen. There are no keys or mouse buttons to bind." },
         { id: "noise-suppression-and-echo-cancellation", feature: "Noise suppression and echo cancellation", note: "Mumble uses Speex or RNNoise. In Mumcord you pick Light, Standard or Advanced (2024 RNNoise model, beta)." },
         { id: "whisper-and-shout-to-people-or-channels", feature: "Whisper and shout to people or channels" },
         { id: "music-quality-and-low-latency-mode", feature: "Music quality and low-latency mode", note: "In Mumble you set bitrate and frame size in the audio settings. In Mumcord it's one switch, and channels can have their own presets." },
@@ -241,7 +270,7 @@ const source: Record<"de" | "en", ComparePage> = {
         { id: "markdown-formatting", feature: "Markdown formatting", note: "Mumcord also highlights code and has a formatting toolbar." },
         { id: "link-previews-and-youtube-twitch-music-e", feature: "Link previews and YouTube/Twitch/music embeds", note: "Mumcord fetches these itself. You can switch that off." },
         { id: "replies-and-quotes", feature: "Replies and quotes", note: "People on the official client see a readable quote." },
-        { id: "mentions-with-their-own-notification", feature: "@mentions with their own notification", note: "Other Mumble clients just see the text." },
+        { id: "mentions-with-their-own-notification", feature: "@mentions with their own notification", note: "Other Mumble clients just see the text.", mobile: "Notifications only arrive while you're connected." },
         { id: "read-and-write-in-channels-you-are-not-i", feature: "Read and write in channels you are not in", note: "Click the eye icon to follow a channel." },
         { id: "edit-and-delete-your-own-messages", feature: "Edit and delete your own messages", note: "Since 0.11.0, for 24 hours. Anyone who was offline gets the new version later. Official clients only see the first one." },
         { id: "emoji-picker-and-reactions", feature: "Emoji picker and reactions on messages", note: "Since Mumcord 0.12.0, in channels and private chats. Mumble users see emoji as plain characters and don't see reactions at all." },
@@ -252,12 +281,12 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "media", title: "Media & sharing", rows: [
         { id: "full-size-images", feature: "Full-size images", note: "Without the relay this needs a direct connection, which shows your IP to the sender. Official clients see the preview." },
         { id: "file-sharing", feature: "File sharing", note: "Up to 2 GB, always through the relay. The file never touches the Mumble server." },
-        { id: "screen-sharing-with-sound", feature: "Screen sharing with sound", note: "Direct, up to 8 people can watch. Each gets their own copy and sees your IP. Through the relay it's up to 25, and your IP stays hidden." },
-        { id: "camera", feature: "Camera", note: "Direct, up to 8 viewers. Through the relay, up to 18 cameras with 25 viewers each. End-to-end encrypted either way." },
+        { id: "screen-sharing-with-sound", feature: "Screen sharing with sound", note: "Direct, up to 8 people can watch. Each gets their own copy and sees your IP. Through the relay it's up to 25, and your IP stays hidden.", mobile: "You can watch screen shares with their sound, but you can't share the phone's screen." },
+        { id: "camera", feature: "Camera", note: "Direct, up to 8 viewers. Through the relay, up to 18 cameras with 25 viewers each. End-to-end encrypted either way.", mobile: "You watch cameras and share the phone's front or back camera. It pauses while the app is in the background." },
         { id: "youtube-watch-party", feature: "YouTube watch party", note: "Stays in sync over the Mumble server, no relay needed." },
       ] },
       { id: "privacy", title: "Servers & privacy", rows: [
-        { id: "several-servers-connected-at-once", feature: "Several servers connected at once", note: "Up to 5 by default, and you can raise it to 15." },
+        { id: "several-servers-connected-at-once", feature: "Several servers connected at once", note: "Up to 5 by default, and you can raise it to 15.", mobile: "One server at a time." },
         { id: "ip-address-hidden-from-other-users", feature: "IP address hidden from other users", note: "Mumcord only connects directly if you say yes, and then the other person sees your IP address. With “always relay” nobody does. Mumble has no direct connections." },
         { id: "sharing-works-behind-cgnat-or-strict-fir", feature: "Sharing works behind CGNAT or strict firewalls", note: "Without the relay, sharing needs a direct path, meaning IPv6 or port mapping on your router." },
         { id: "several-identities-certificates", feature: "Several identities (certificates)", note: "Mumble uses one certificate at a time. Mumcord picks one per server." },
@@ -276,9 +305,9 @@ const source: Record<"de" | "en", ComparePage> = {
       ] },
       { id: "admin", title: "Admin", rows: [
         { id: "permissions-acl-and-groups-editor", feature: "Permissions (ACL) and groups editor", note: "Mumcord explains every answer and warns you before you lock yourself out." },
-        { id: "kick-ban-and-ban-list", feature: "Kick, ban and ban list" },
-        { id: "ban-by-certificate-or-ip-address-alone", feature: "Ban only the certificate or only the IP address", note: "Needs Mumble 1.6 and only works on Mumble 1.6 servers. Mumcord since 0.11.0." },
-        { id: "access-tokens-per-server", feature: "Access tokens per server", note: "Since 0.10.0, Mumcord keeps them in your system's secure storage." },
+        { id: "kick-ban-and-ban-list", feature: "Kick, ban and ban list", mobile: "Kick and ban work, but there's no ban list." },
+        { id: "ban-by-certificate-or-ip-address-alone", feature: "Ban only the certificate or only the IP address", note: "Needs Mumble 1.6 and only works on Mumble 1.6 servers. Mumcord since 0.11.0.", mobile: "You can ban by certificate, but not by IP address alone." },
+        { id: "access-tokens-per-server", feature: "Access tokens per server", note: "Since 0.10.0, Mumcord keeps them in your system's secure storage.", mobile: "The app asks for a channel password when you join. There's no token list per server." },
         { id: "registered-users", feature: "Registered users" },
         { id: "create-edit-link-and-move-channels", feature: "Create, edit, link and move channels" },
         { id: "admin-commands-in-the-chat-kick-move", feature: "Admin commands in the chat (/kick, /move …)" },
@@ -298,7 +327,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord and the official client speak the same protocol, so your server stays exactly as it is. The relay is optional. If your community runs mumpeer with the relay bot, you get files, more viewers and hidden IP addresses on top.",
     download: "Get Mumcord",
     relay: "Set up mumpeer",
-    asOf: "As of Mumcord 0.12.0, mumpeer 0.4 and Mumble 1.5.",
+    asOf: "As of Mumcord 0.12.1, Mumcord Mobile 0.1.0, mumpeer 0.4 and Mumble 1.5.",
   },
 };
 
@@ -318,4 +347,10 @@ const merge = (en: ComparePage, tr: CompareText | undefined): ComparePage => {
 
 export type CompareText = Partial<Omit<ComparePage, "groups">> & { groups?: { id: string; title?: string; rows?: CompareRow[] }[] };
 
-export const comparePage = localized(source, (l) => merge(source.en, bundles[l]?.compare));
+/** The fourth column: the phone app. Its sub line is the name of the "Android and iOS" row. */
+const withMobile = (p: ComparePage): ComparePage => ({
+  ...p,
+  columns: [...p.columns.slice(0, 3), { name: MOBILE_COLUMN, sub: p.groups.flatMap((g) => g.rows).find((r) => r.id === "android-and-ios")?.feature ?? "" }],
+});
+
+export const comparePage = localized({ de: withMobile(source.de), en: withMobile(source.en) }, (l) => withMobile(merge(source.en, bundles[l]?.compare)));
