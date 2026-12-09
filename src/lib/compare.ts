@@ -80,7 +80,7 @@ export const COMPARE_CELLS: Record<string, Record<string, Cells>> = {
   },
 };
 
-/** The phone app, the fourth column: y, p or n per row id (Mumcord Mobile 0.1.0). A row that is missing counts as no. */
+/** The phone app, the fourth column: y, p or n per row id (Mumcord Mobile 0.2.0). A row that is missing counts as no. */
 export const MOBILE_COLUMN = "Mumcord Mobile";
 export const COMPARE_MOBILE: Record<string, Cell> = {
   "low-latency-opus-voice-through-the-mumbl": "y",
@@ -89,10 +89,12 @@ export const COMPARE_MOBILE: Record<string, Cell> = {
   "whisper-and-shout-to-people-or-channels": "y",
   "always-transmit": "y",
   "text-chat-with-images": "y",
+  "link-previews-and-youtube-twitch-music-e": "y",
   "replies-and-quotes": "y",
   "mentions-with-their-own-notification": "y",
   "edit-and-delete-your-own-messages": "y",
   "private-conversations-kept-across-sessio": "y",
+  "file-sharing": "y",
   "screen-sharing-with-sound": "p",
   "camera": "y",
   "ip-address-hidden-from-other-users": "y",
@@ -235,7 +237,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord und der offizielle Client sprechen dasselbe Protokoll, an deinem Server änderst du also nichts. Das Relay ist optional. Betreibt eine Community mumpeer mit dem Relay-Bot, kommen Dateien, mehr Zuschauer und verborgene IP-Adressen dazu.",
     download: "Mumcord laden",
     relay: "mumpeer einrichten",
-    asOf: "Stand: Mumcord 0.12.1, Mumcord Mobile 0.1.0, mumpeer 0.4 und Mumble 1.5.",
+    asOf: "Stand: Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 und Mumble 1.5.",
   },
   en: {
     title: "Mumble, Mumcord and mumpeer compared",
@@ -327,7 +329,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord and the official client speak the same protocol, so your server stays exactly as it is. The relay is optional. If your community runs mumpeer with the relay bot, you get files, more viewers and hidden IP addresses on top.",
     download: "Get Mumcord",
     relay: "Set up mumpeer",
-    asOf: "As of Mumcord 0.12.1, Mumcord Mobile 0.1.0, mumpeer 0.4 and Mumble 1.5.",
+    asOf: "As of Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 and Mumble 1.5.",
   },
 };
 
