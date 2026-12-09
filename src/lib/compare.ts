@@ -89,6 +89,7 @@ export const COMPARE_MOBILE: Record<string, Cell> = {
   "whisper-and-shout-to-people-or-channels": "y",
   "always-transmit": "y",
   "text-chat-with-images": "y",
+  "markdown-formatting": "y",
   "link-previews-and-youtube-twitch-music-e": "y",
   "replies-and-quotes": "y",
   "mentions-with-their-own-notification": "y",
@@ -98,6 +99,7 @@ export const COMPARE_MOBILE: Record<string, Cell> = {
   "screen-sharing-with-sound": "p",
   "camera": "y",
   "ip-address-hidden-from-other-users": "y",
+  "sharing-works-behind-cgnat-or-strict-fir": "y",
   "several-identities-certificates": "y",
   "block-people-across-servers": "y",
   "control-who-may-send-private-messages": "y",
@@ -216,7 +218,7 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "admin", title: "Verwaltung", rows: [
         { id: "permissions-acl-and-groups-editor", feature: "Rechte (ACL) und Gruppen bearbeiten", note: "Mumcord erklärt jede Antwort und warnt dich, bevor du dich selbst aussperrst." },
         { id: "kick-ban-and-ban-list", feature: "Kicken, Bannen und Bannliste", mobile: "Kicken und Bannen gehen, eine Bannliste gibt's nicht." },
-        { id: "ban-by-certificate-or-ip-address-alone", feature: "Nur das Zertifikat oder nur die IP-Adresse bannen", note: "Braucht Mumble 1.6 und klappt nur auf Mumble-1.6-Servern. Mumcord kann's seit 0.11.0.", mobile: "Bannen geht nach Zertifikat, aber nicht nur nach IP-Adresse." },
+        { id: "ban-by-certificate-or-ip-address-alone", feature: "Nur das Zertifikat oder nur die IP-Adresse bannen", note: "Braucht Mumble 1.6 und klappt nur auf Mumble-1.6-Servern. Mumcord kann's seit 0.11.0.", mobile: "Ein Bann trifft immer auch die IP-Adresse. Nur nach Zertifikat bannen geht nicht." },
         { id: "access-tokens-per-server", feature: "Zugangstokens je Server", note: "Mumcord legt sie seit 0.10.0 im sicheren Speicher deines Systems ab.", mobile: "Die App fragt beim Betreten nach dem Kanalpasswort. Eine Tokenliste je Server gibt's nicht." },
         { id: "registered-users", feature: "Registrierte Nutzer" },
         { id: "create-edit-link-and-move-channels", feature: "Kanäle anlegen, bearbeiten, verknüpfen und verschieben" },
@@ -308,7 +310,7 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "admin", title: "Admin", rows: [
         { id: "permissions-acl-and-groups-editor", feature: "Permissions (ACL) and groups editor", note: "Mumcord explains every answer and warns you before you lock yourself out." },
         { id: "kick-ban-and-ban-list", feature: "Kick, ban and ban list", mobile: "Kick and ban work, but there's no ban list." },
-        { id: "ban-by-certificate-or-ip-address-alone", feature: "Ban only the certificate or only the IP address", note: "Needs Mumble 1.6 and only works on Mumble 1.6 servers. Mumcord since 0.11.0.", mobile: "You can ban by certificate, but not by IP address alone." },
+        { id: "ban-by-certificate-or-ip-address-alone", feature: "Ban only the certificate or only the IP address", note: "Needs Mumble 1.6 and only works on Mumble 1.6 servers. Mumcord since 0.11.0.", mobile: "A ban always covers the IP address too. Banning by certificate alone isn't possible." },
         { id: "access-tokens-per-server", feature: "Access tokens per server", note: "Since 0.10.0, Mumcord keeps them in your system's secure storage.", mobile: "The app asks for a channel password when you join. There's no token list per server." },
         { id: "registered-users", feature: "Registered users" },
         { id: "create-edit-link-and-move-channels", feature: "Create, edit, link and move channels" },
