@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og opinberi biðlarinn tala sömu samskiptareglu, svo netþjónninn þinn helst nákvæmlega eins og hann er. Endurvarpinn er valfrjáls. Ef samfélagið þitt rekur mumpeer með endurvarpavélmenninu færðu skrár, fleiri áhorfendur og faldar IP-tölur ofan á það.",
     "download": "Ná í Mumcord",
     "relay": "Setja upp mumpeer",
-    "asOf": "Miðað við Mumcord 0.12.0, mumpeer 0.4 og Mumble 1.5.",
+    "asOf": "Miðað við Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk með lyklum og músarhnöppum",
-            "note": "Mumcord gerir þetta líka á Wayland, í gegnum flýtilyklagáttina."
+            "note": "Mumcord gerir þetta líka á Wayland, í gegnum flýtilyklagáttina.",
+            "mobile": "Í símanum er þetta hnappur á skjánum sem þú heldur inni til að tala. Það eru engir lyklar eða músarhnappar til að binda."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@-minnst á fólk, með eigin tilkynningu",
-            "note": "Aðrir Mumble-biðlarar sjá bara textann."
+            "note": "Aðrir Mumble-biðlarar sjá bara textann.",
+            "mobile": "Tilkynningar berast bara á meðan tengingin er virk."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Skjádeiling með hljóði",
-            "note": "Beint geta allt að 8 horft. Hver fær sitt eigið eintak og sér IP-töluna þína. Í gegnum endurvarpann eru það allt að 25, og IP-talan þín helst falin."
+            "note": "Beint geta allt að 8 horft. Hver fær sitt eigið eintak og sér IP-töluna þína. Í gegnum endurvarpann eru það allt að 25, og IP-talan þín helst falin.",
+            "mobile": "Þú getur horft á skjádeilingu með hljóði, en þú getur ekki deilt skjá símans."
           },
           {
             "id": "camera",
             "feature": "Myndavél",
-            "note": "Beint, allt að 8 áhorfendur. Í gegnum endurvarpann allt að 18 myndavélar með 25 áhorfendur hver. Dulkóðað enda á milli í báðum tilvikum."
+            "note": "Beint, allt að 8 áhorfendur. Í gegnum endurvarpann allt að 18 myndavélar með 25 áhorfendur hver. Dulkóðað enda á milli í báðum tilvikum.",
+            "mobile": "Þú horfir á myndavélar og deilir fram- eða bakmyndavél símans. Hún er í bið á meðan forritið er í bakgrunni."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Tengdur mörgum netþjónum í einu",
-            "note": "Allt að 5 sjálfgefið, og þú getur hækkað það upp í 15."
+            "note": "Allt að 5 sjálfgefið, og þú getur hækkað það upp í 15.",
+            "mobile": "Einn netþjónn í einu."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Sparka, banna og bannlisti"
+            "feature": "Sparka, banna og bannlisti",
+            "mobile": "Að sparka og banna virkar, en það er enginn bannlisti."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Banna bara skilríkið eða bara IP-töluna",
-            "note": "Þarf Mumble 1.6 og virkar bara á Mumble 1.6-netþjónum. Í Mumcord frá 0.11.0."
+            "note": "Þarf Mumble 1.6 og virkar bara á Mumble 1.6-netþjónum. Í Mumcord frá 0.11.0.",
+            "mobile": "Bann nær alltaf líka yfir IP-töluna. Ekki er hægt að banna bara skilríki."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Aðgangslyklar fyrir hvern netþjón",
-            "note": "Frá 0.10.0 geymir Mumcord þá í öruggri geymslu kerfisins."
+            "note": "Frá 0.10.0 geymir Mumcord þá í öruggri geymslu kerfisins.",
+            "mobile": "Forritið biður um rásarlykilorð þegar þú ferð inn. Það er enginn listi yfir aðgangslykla fyrir hvern netþjón."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Upptökur án smella, tenglar á símaappið og öryggisuppfærsla fyrir lestur á JSON.",
+      "summary": "0.12.1 er lítil útgáfa. Símtalaupptökur smella ekki lengur og hökta ekki, Mumcord segir þér hvar þú færð símaappið og öryggisuppfærsla lagar þrjú vandamál í lestri á JSON.",
+      "groups": [
+        {
+          "title": "Nýtt",
+          "items": [
+            "Tenglar á símaappið (#1037). „Senda í símann…“ segir þér nú hvar þú færð Mumcord fyrir Android og iOS: „Google Play“ og „App Store“ eru rétt fyrir neðan kóðana. Sömu tengla finnurðu í Stillingar → Um, undir „Hvað er nýtt“. Þeir opnast í vafranum þínum. Þar til Apple hefur samþykkt útgáfuna í App Store opnar „App Store“ TestFlight-boðið."
+          ]
+        },
+        {
+          "title": "Öryggi",
+          "items": [
+            "Mumcord notar nú serde_json 1.0.157, sem lagar þrjú vandamál í lestri á JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Það versta gerði það að verkum að djúpt hreiðrað JSON frá ótraustum uppruna, eins og athugasemd frá netþjóni eða viðbót, gat látið Mumcord hrynja með því að fylla hlaðann. serde er líka uppfært, því útgáfan sem var notuð áður hafði verið dregin til baka."
+          ]
+        },
+        {
+          "title": "Lagað",
+          "items": [
+            "Símtalaupptökur smella ekki lengur og hökta ekki (#1041). Hljóðtæki skila Mumcord nokkrum 10 ms hljóðbútum í einu. Upptakan setti hvern bút eftir því hvenær hann barst, svo sumir duttu út og stuttar þöglar eyður urðu á milli annarra. Nú fylgja bútar hverrar raddar hver öðrum án eyðna og allir haldast samt í takti í löngum símtölum."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Tjáknaval og viðbrögð við skilaboðum, önnur forrit lækka á meðan fólk talar og tíu ný tungumál.",

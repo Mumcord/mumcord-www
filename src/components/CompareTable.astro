@@ -1,7 +1,7 @@
 ---
 import { routes, type Lang } from "../i18n";
 import { mobilePage } from "../lib/mobile";
-import { comparePage, COMPARE_CELLS, COMPARE_FOOT } from "../lib/compare";
+import { comparePage, COMPARE_CELLS, COMPARE_FOOT, COMPARE_MOBILE, MOBILE_COLUMN } from "../lib/compare";
 
 interface Props {
   lang: Lang;
@@ -15,7 +15,8 @@ const compact = !!only;
 const more: Record<string, { href: string; label: string }> = { "android-and-ios": { href: routes.mobile[lang], label: mobilePage[lang].title } };
 const word = { y: t.yes, p: t.partly, s: t.soon, n: t.no } as const;
 type Cell = keyof typeof word;
-const cells = (group: string, row: string) => [...(COMPARE_CELLS[group]?.[row] ?? "nnn")] as Cell[];
+// Mumble, Mumcord, Mumcord with mumpeer, and the phone app last.
+const cells = (group: string, row: string) => [...(COMPARE_CELLS[group]?.[row] ?? "nnn"), COMPARE_MOBILE[row] ?? "n"] as Cell[];
 // The short table keeps the order of `only` and leaves out the group rows.
 const groups = only
   ? [{ id: "", title: "", rows: only.flatMap((id) => t.groups.flatMap((g) => g.rows.filter((r) => r.id === id).map((r) => ({ ...r, group: g.id })))) }]
@@ -30,6 +31,7 @@ const groups = only
       <col />
       <col class="cmp-col-mumcord" />
       <col class="cmp-col-peer" />
+      <col class="cmp-col-mobile" />
     </colgroup>
     <thead>
       <tr>
@@ -48,13 +50,14 @@ const groups = only
       groups.map((g) => (
         <tbody id={g.id || undefined}>
           {!compact && <tr class="cmp-group">
-            <th scope="colgroup" colspan="4">{g.title}</th>
+            <th scope="colgroup" colspan="5">{g.title}</th>
           </tr>}
           {g.rows.map((r) => (
             <tr>
               <th scope="row">
                 <span class="cmp-feature">{r.feature}</span>
                 {!compact && r.note && <span class="cmp-note">{COMPARE_FOOT[r.id] && <span class="cmp-foot">* </span>}{r.note}{more[r.id] && <>{" "}<a href={more[r.id].href}>{more[r.id].label}</a></>}</span>}
+                {!compact && r.mobile && <span class="cmp-note cmp-note-mobile"><b>{MOBILE_COLUMN}:</b> {r.mobile}</span>}
               </th>
               {cells(r.group, r.id).map((c, i) => (
                 <td class:list={["cmp-cell", { "cmp-ours": i > 0 }]}>
@@ -72,7 +75,7 @@ const groups = only
 </div>
 
 <style>
-  /* A rounded panel; the two own columns (Mumcord, mumpeer) sit on a peach-tinted strip. */
+  /* A rounded panel; the three own columns (Mumcord, mumpeer, the phone app) sit on a peach-tinted strip. */
   .cmp-wrap {
     margin: 0;
     border: 0;
@@ -96,7 +99,7 @@ const groups = only
   .cmp-table thead th.cmp-ours:nth-child(3) {
     border-top-left-radius: 18px;
   }
-  .cmp-table thead th.cmp-ours:nth-child(4) {
+  .cmp-table thead th.cmp-ours:last-child {
     border-top-right-radius: 18px;
   }
   .cmp-col-name {
@@ -177,6 +180,14 @@ const groups = only
     font-size: 14px;
     color: var(--muted);
   }
+  .cmp-note-mobile {
+    display: block;
+    margin-top: 4px;
+  }
+  .cmp-note-mobile b {
+    font-weight: 600;
+    color: var(--peach);
+  }
   .cmp-note a {
     color: var(--text);
     white-space: nowrap;
@@ -193,20 +204,28 @@ const groups = only
       border-radius: 20px;
     }
     .cmp-table thead th {
-      padding: 14px 3px;
+      padding: 14px 1px;
+    }
+    /* four narrow columns of a fixed width; the feature names take the rest and break inside long words */
+    .cmp-table {
+      table-layout: fixed;
     }
     .cmp-table col:not(.cmp-col-feature) {
-      width: 62px;
+      width: 50px;
+    }
+    .cmp-table tbody th[scope="row"] {
+      overflow-wrap: anywhere;
+      hyphens: auto;
     }
     .cmp-col-name {
-      font-size: 10px;
+      font-size: 7.5px;
       font-stretch: 100%;
       letter-spacing: 0;
     }
     /* a size smaller, so the sticker's padding doesn't widen the column */
     .cmp-table thead th.cmp-star .cmp-col-name {
-      padding: 3px;
-      font-size: 9px;
+      padding: 3px 2px;
+      font-size: 7px;
       border-radius: 6px;
       rotate: -2deg;
       box-shadow: 2px 2px 0 var(--pink);

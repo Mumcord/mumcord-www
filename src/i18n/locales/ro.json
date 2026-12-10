@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord și clientul oficial vorbesc același protocol, deci serverul tău rămâne exact cum e. Releul e opțional. Dacă comunitatea ta rulează mumpeer cu botul de releu, primești în plus fișiere, mai mulți spectatori și IP-uri ascunse.",
     "download": "Ia Mumcord",
     "relay": "Instalează mumpeer",
-    "asOf": "Valabil pentru Mumcord 0.12.0, mumpeer 0.4 și Mumble 1.5.",
+    "asOf": "Valabil pentru Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 și Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk cu taste și butoane de mouse",
-            "note": "Mumcord face asta și pe Wayland, prin portalul de scurtături."
+            "note": "Mumcord face asta și pe Wayland, prin portalul de scurtături.",
+            "mobile": "Pe telefon este un buton de pe ecran pe care îl ții apăsat ca să vorbești. Nu există taste sau butoane de mouse de asociat."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@mențiuni cu notificarea lor",
-            "note": "Ceilalți clienți Mumble văd doar textul."
+            "note": "Ceilalți clienți Mumble văd doar textul.",
+            "mobile": "Notificările ajung doar cât timp ești conectat."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Partajare de ecran cu sunet",
-            "note": "Direct, se pot uita până la 8 oameni. Fiecare primește copia lui și îți vede IP-ul. Prin releu sunt până la 25, iar IP-ul tău rămâne ascuns."
+            "note": "Direct, se pot uita până la 8 oameni. Fiecare primește copia lui și îți vede IP-ul. Prin releu sunt până la 25, iar IP-ul tău rămâne ascuns.",
+            "mobile": "Poți urmări partajările de ecran cu sunetul lor, dar nu poți partaja ecranul telefonului."
           },
           {
             "id": "camera",
             "feature": "Cameră",
-            "note": "Direct, până la 8 spectatori. Prin releu, până la 18 camere cu câte 25 de spectatori. Criptat end-to-end în ambele cazuri."
+            "note": "Direct, până la 8 spectatori. Prin releu, până la 18 camere cu câte 25 de spectatori. Criptat end-to-end în ambele cazuri.",
+            "mobile": "Urmărești camere și partajezi camera din față sau din spate a telefonului. Se oprește cât timp aplicația e în fundal."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Mai multe servere conectate deodată",
-            "note": "Până la 5 implicit, și poți urca la 15."
+            "note": "Până la 5 implicit, și poți urca la 15.",
+            "mobile": "Un singur server o dată."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Kick, ban și lista de banuri"
+            "feature": "Kick, ban și lista de banuri",
+            "mobile": "Kick și ban merg, dar nu există listă de banuri."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Ban doar pe certificat sau doar pe adresa IP",
-            "note": "Are nevoie de Mumble 1.6 și merge doar pe servere Mumble 1.6. Mumcord din 0.11.0."
+            "note": "Are nevoie de Mumble 1.6 și merge doar pe servere Mumble 1.6. Mumcord din 0.11.0.",
+            "mobile": "Un ban acoperă întotdeauna și adresa IP. Nu poți da ban doar pe certificat."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Token-uri de acces pentru fiecare server",
-            "note": "Din 0.10.0, Mumcord le ține în spațiul de stocare securizat al sistemului."
+            "note": "Din 0.10.0, Mumcord le ține în spațiul de stocare securizat al sistemului.",
+            "mobile": "Aplicația cere o parolă de canal când intri. Nu există listă de token-uri pentru fiecare server."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Înregistrări fără pocnete, linkuri către aplicația de telefon și o actualizare de securitate pentru citirea JSON.",
+      "summary": "0.12.1 e mică. Înregistrările apelurilor nu mai pocnesc și nu mai sacadează, Mumcord îți spune de unde iei aplicația de telefon, iar o actualizare de securitate repară trei probleme la citirea JSON.",
+      "groups": [
+        {
+          "title": "Nou",
+          "items": [
+            "Linkuri către aplicația de telefon (#1037). „Trimite pe telefonul tău” îți arată acum de unde iei Mumcord pentru Android și iOS: „Google Play” și „App Store” sunt chiar sub coduri. Aceleași linkuri le găsești în Setări → Despre, sub „Ce e nou”. Se deschid în browser. Până când Apple aprobă versiunea din App Store, „App Store” deschide invitația TestFlight."
+          ]
+        },
+        {
+          "title": "Securitate",
+          "items": [
+            "Mumcord folosește acum serde_json 1.0.157, care repară trei probleme la citirea JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Cea mai gravă lăsa un JSON cu foarte multe niveluri imbricate, venit dintr-o sursă nesigură, de exemplu un comentariu de server sau un plugin, să blocheze Mumcord prin depășirea stivei. Și serde e actualizat, pentru că versiunea folosită înainte fusese retrasă."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Înregistrările apelurilor nu mai pocnesc și nu mai sacadează (#1041). Dispozitivele audio îi dau Mumcord mai multe bucăți de sunet de câte 10 ms deodată. Înregistrarea punea fiecare bucată după momentul în care ajungea, așa că pierdea unele și lăsa mici goluri de liniște între altele. Acum bucățile fiecărei voci se succed fără goluri, iar toți rămân sincronizați și în apelurile lungi."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Un selector de emoji și reacții la mesaje, celelalte aplicații date mai încet cât vorbește lumea și zece limbi noi.",

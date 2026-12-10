@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord ja virallinen asiakas puhuvat samaa protokollaa, joten palvelimesi pysyy juuri sellaisena kuin se on. Välityspalvelin on vapaaehtoinen. Jos yhteisösi pyörittää mumpeeria välitysbotin kanssa, saat lisäksi tiedostot, enemmän katsojia ja piilotetut IP-osoitteet.",
     "download": "Lataa Mumcord",
     "relay": "Ota mumpeer käyttöön",
-    "asOf": "Tilanne Mumcord 0.12.0:ssa, mumpeer 0.4:ssä ja Mumble 1.5:ssä.",
+    "asOf": "Tilanne Mumcord 0.12.1:ssä, Mumcord Mobile 0.2.0:ssa, mumpeer 0.4:ssä ja Mumble 1.5:ssä.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk näppäimillä ja hiiren painikkeilla",
-            "note": "Mumcord hoitaa tämän myös Waylandissa pikanäppäinportaalin kautta."
+            "note": "Mumcord hoitaa tämän myös Waylandissa pikanäppäinportaalin kautta.",
+            "mobile": "Puhelimessa se on näytöllä oleva paina ja puhu -painike. Sidottavia näppäimiä tai hiiren painikkeita ei ole."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@maininnat omalla ilmoituksellaan",
-            "note": "Muut Mumble-asiakkaat näkevät vain tekstin."
+            "note": "Muut Mumble-asiakkaat näkevät vain tekstin.",
+            "mobile": "Ilmoitukset tulevat vain, kun olet yhteydessä."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Näytön jako äänen kanssa",
-            "note": "Suoraan enintään 8 ihmistä voi katsoa. Jokainen saa oman kopionsa ja näkee IP-osoitteesi. Välityspalvelimen kautta katsojia voi olla 25, ja IP-osoitteesi pysyy piilossa."
+            "note": "Suoraan enintään 8 ihmistä voi katsoa. Jokainen saa oman kopionsa ja näkee IP-osoitteesi. Välityspalvelimen kautta katsojia voi olla 25, ja IP-osoitteesi pysyy piilossa.",
+            "mobile": "Voit katsoa näytönjakoja äänen kanssa, mutta puhelimen näyttöä et voi jakaa."
           },
           {
             "id": "camera",
             "feature": "Kamera",
-            "note": "Suoraan enintään 8 katsojaa. Välityspalvelimen kautta enintään 18 kameraa ja kullakin 25 katsojaa. Päästä päähän salattu kummassakin tapauksessa."
+            "note": "Suoraan enintään 8 katsojaa. Välityspalvelimen kautta enintään 18 kameraa ja kullakin 25 katsojaa. Päästä päähän salattu kummassakin tapauksessa.",
+            "mobile": "Voit katsoa kameroita ja jakaa puhelimen etu- tai takakameran. Se pysähtyy, kun sovellus on taustalla."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Useita palvelimia yhtä aikaa",
-            "note": "Oletuksena enintään 5, ja voit nostaa rajan 15:een."
+            "note": "Oletuksena enintään 5, ja voit nostaa rajan 15:een.",
+            "mobile": "Yksi palvelin kerrallaan."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Potkut, porttikielto ja porttikieltolista"
+            "feature": "Potkut, porttikielto ja porttikieltolista",
+            "mobile": "Potkut ja porttikielto toimivat, mutta porttikieltolistaa ei ole."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Porttikielto vain varmenteelle tai vain IP-osoitteelle",
-            "note": "Vaatii Mumble 1.6:n ja toimii vain Mumble 1.6 -palvelimilla. Mumcordissa 0.11.0:sta lähtien."
+            "note": "Vaatii Mumble 1.6:n ja toimii vain Mumble 1.6 -palvelimilla. Mumcordissa 0.11.0:sta lähtien.",
+            "mobile": "Porttikielto koskee aina myös IP-osoitetta. Pelkälle varmenteelle ei voi antaa porttikieltoa."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Pääsytunnisteet palvelimittain",
-            "note": "0.10.0:sta lähtien Mumcord säilyttää ne järjestelmäsi suojatussa tallennustilassa."
+            "note": "0.10.0:sta lähtien Mumcord säilyttää ne järjestelmäsi suojatussa tallennustilassa.",
+            "mobile": "Sovellus kysyy kanavan salasanaa, kun liityt. Palvelinkohtaista pääsytunnistelistaa ei ole."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Äänitteet ilman naksahduksia, linkit puhelinsovellukseen ja tietoturvapäivitys JSONin lukemiseen.",
+      "summary": "0.12.1 on pieni päivitys. Puheluäänitteet eivät enää naksu tai pätki, Mumcord kertoo, mistä puhelinsovelluksen saa, ja tietoturvapäivitys korjaa kolme ongelmaa JSONin lukemisessa.",
+      "groups": [
+        {
+          "title": "Uutta",
+          "items": [
+            "Linkit puhelinsovellukseen (#1037). ”Lähetä puhelimeesi…” kertoo nyt, mistä Mumcordin saa Androidille ja iOS:lle: ”Google Play” ja ”App Store” ovat heti koodien alla. Samat linkit löydät kohdasta Asetukset → Tietoja, ”Mitä uutta” -osiosta. Ne aukeavat selaimessasi. Kunnes Apple on hyväksynyt App Store -julkaisun, ”App Store” avaa TestFlight-kutsun."
+          ]
+        },
+        {
+          "title": "Tietoturva",
+          "items": [
+            "Mumcord käyttää nyt serde_json 1.0.157:ää, joka korjaa kolme ongelmaa JSONin lukemisessa (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Pahin niistä salli sen, että epäluotettavasta lähteestä, kuten palvelimen kommentista tai lisäosasta, tullut syvään sisäkkäinen JSON kaatoi Mumcordin pinon ylivuotoon. serde on päivitetty myös, koska aiemmin käytetty julkaisu oli vedetty pois."
+          ]
+        },
+        {
+          "title": "Korjattu",
+          "items": [
+            "Puheluäänitteet eivät enää naksu tai pätki (#1041). Äänilaitteet antavat Mumcordille useita 10 ms:n ääninpätkiä kerralla. Äänite sijoitti jokaisen pätkän sen saapumishetken mukaan, joten osa pätkistä putosi pois ja toisten väliin jäi lyhyitä hiljaisia aukkoja. Nyt jokaisen äänen pätkät seuraavat toisiaan ilman aukkoja, ja kaikki pysyvät silti samassa tahdissa pitkienkin puheluiden ajan."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Emojivalitsin ja reaktiot viesteihin, muut sovellukset hiljaisemmalle kun joku puhuu, ja kymmenen uutta kieltä.",

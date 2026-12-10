@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og den offisielle klienten snakker samme protokoll, så serveren din blir akkurat som den er. Reléet er valgfritt. Kjører fellesskapet ditt mumpeer med relébotten, får du filer, flere seere og skjulte IP-adresser i tillegg.",
     "download": "Last ned Mumcord",
     "relay": "Sett opp mumpeer",
-    "asOf": "Gjelder Mumcord 0.12.0, mumpeer 0.4 og Mumble 1.5.",
+    "asOf": "Gjelder Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk med taster og museknapper",
-            "note": "Mumcord klarer dette på Wayland også, gjennom snarveisportalen."
+            "note": "Mumcord klarer dette på Wayland også, gjennom snarveisportalen.",
+            "mobile": "På telefonen er det en knapp på skjermen du holder inne for å snakke. Det finnes ingen taster eller museknapper å binde."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@omtaler med eget varsel",
-            "note": "Andre Mumble-klienter ser bare teksten."
+            "note": "Andre Mumble-klienter ser bare teksten.",
+            "mobile": "Varsler kommer bare mens du er tilkoblet."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Skjermdeling med lyd",
-            "note": "Direkte kan opptil 8 personer se på. Hver får sin egen kopi og ser IP-adressen din. Gjennom reléet er det opptil 25, og IP-adressen din forblir skjult."
+            "note": "Direkte kan opptil 8 personer se på. Hver får sin egen kopi og ser IP-adressen din. Gjennom reléet er det opptil 25, og IP-adressen din forblir skjult.",
+            "mobile": "Du kan se skjermdeling med lyd, men du kan ikke dele telefonens skjerm."
           },
           {
             "id": "camera",
             "feature": "Kamera",
-            "note": "Direkte opptil 8 seere. Gjennom reléet opptil 18 kameraer med 25 seere hver. Ende-til-ende-kryptert uansett."
+            "note": "Direkte opptil 8 seere. Gjennom reléet opptil 18 kameraer med 25 seere hver. Ende-til-ende-kryptert uansett.",
+            "mobile": "Du ser kameraer og deler telefonens fremre eller bakre kamera. Det settes på pause mens appen er i bakgrunnen."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Flere servere tilkoblet samtidig",
-            "note": "Opptil 5 som standard, og du kan øke det til 15."
+            "note": "Opptil 5 som standard, og du kan øke det til 15.",
+            "mobile": "Én server om gangen."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Kast ut, utesteng og utestengingsliste"
+            "feature": "Kast ut, utesteng og utestengingsliste",
+            "mobile": "Kast ut og utesteng fungerer, men det finnes ingen utestengingsliste."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Utesteng bare sertifikatet eller bare IP-adressen",
-            "note": "Krever Mumble 1.6 og virker bare på Mumble 1.6-servere. Mumcord siden 0.11.0."
+            "note": "Krever Mumble 1.6 og virker bare på Mumble 1.6-servere. Mumcord siden 0.11.0.",
+            "mobile": "En utestengelse gjelder alltid også IP-adressen. Man kan ikke utestenge bare på sertifikat."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Tilgangsnøkler per server",
-            "note": "Siden 0.10.0 lagrer Mumcord dem i den sikre lagringen i systemet ditt."
+            "note": "Siden 0.10.0 lagrer Mumcord dem i den sikre lagringen i systemet ditt.",
+            "mobile": "Appen ber om kanalpassordet når du blir med. Det finnes ingen liste med tilgangsnøkler per server."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Opptak uten klikk, lenker til mobilappen og en sikkerhetsoppdatering for lesing av JSON.",
+      "summary": "0.12.1 er en liten oppdatering. Samtaleopptak klikker og hakker ikke lenger, Mumcord sier fra hvor du får mobilappen, og en sikkerhetsoppdatering fikser tre problemer ved lesing av JSON.",
+      "groups": [
+        {
+          "title": "Nytt",
+          "items": [
+            "Lenker til mobilappen (#1037). «Send til telefonen» sier nå fra hvor du får Mumcord for Android og iOS: «Google Play» og «App Store» står rett under kodene. De samme lenkene finner du i Innstillinger → Om, under «Hva er nytt». De åpnes i nettleseren. Til Apple har godkjent utgivelsen i App Store, åpner «App Store» TestFlight-invitasjonen."
+          ]
+        },
+        {
+          "title": "Sikkerhet",
+          "items": [
+            "Mumcord bruker nå serde_json 1.0.157, som fikser tre problemer ved lesing av JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Det verste lot dypt nøstet JSON fra en kilde du ikke stoler på, som en serverkommentar eller et tillegg, få Mumcord til å krasje ved at stakken rant over. serde er også oppdatert, fordi utgivelsen som ble brukt før, var trukket tilbake."
+          ]
+        },
+        {
+          "title": "Fikset",
+          "items": [
+            "Samtaleopptak klikker og hakker ikke lenger (#1041). Lydenheter gir Mumcord flere biter lyd på 10 ms om gangen. Opptaket plasserte hver bit etter når den kom, så noen falt bort, og det ble korte stille hull mellom andre. Nå følger bitene fra hver stemme etter hverandre uten hull, og alle holder fortsatt takten i lange samtaler."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Emojivelger og reaksjoner på meldinger, andre apper skrus ned mens folk snakker, og ti nye språk.",

@@ -3773,7 +3773,7 @@
     "outroBody": "O Mumcord e o cliente oficial falam o mesmo protocolo, por isso o teu servidor fica exatamente como está. O relay é opcional. Se a tua comunidade correr o mumpeer com o bot de relay, ganhas ainda ficheiros, mais espectadores e endereços IP escondidos.",
     "download": "Obter o Mumcord",
     "relay": "Configurar o mumpeer",
-    "asOf": "Atualizado para o Mumcord 0.12.0, mumpeer 0.4 e Mumble 1.5.",
+    "asOf": "Atualizado para o Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 e Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Premir para falar com teclas e botões do rato",
-            "note": "O Mumcord também o faz em Wayland, através do portal de atalhos."
+            "note": "O Mumcord também o faz em Wayland, através do portal de atalhos.",
+            "mobile": "No telemóvel é um botão no ecrã que seguras para falar. Não há teclas nem botões do rato para associar."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@menções com notificação própria",
-            "note": "Os outros clientes Mumble veem só o texto."
+            "note": "Os outros clientes Mumble veem só o texto.",
+            "mobile": "As notificações só chegam enquanto estás ligado."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Partilha de ecrã com som",
-            "note": "Em ligação direta podem ver até 8 pessoas. Cada uma recebe a sua cópia e vê o teu IP. Pelo relay são até 25, e o teu IP fica escondido."
+            "note": "Em ligação direta podem ver até 8 pessoas. Cada uma recebe a sua cópia e vê o teu IP. Pelo relay são até 25, e o teu IP fica escondido.",
+            "mobile": "Podes ver partilhas de ecrã com o som, mas não podes partilhar o ecrã do telemóvel."
           },
           {
             "id": "camera",
             "feature": "Câmara",
-            "note": "Em ligação direta, até 8 espectadores. Pelo relay, até 18 câmaras com 25 espectadores cada. Cifrado de ponta a ponta nos dois casos."
+            "note": "Em ligação direta, até 8 espectadores. Pelo relay, até 18 câmaras com 25 espectadores cada. Cifrado de ponta a ponta nos dois casos.",
+            "mobile": "Vês câmaras e partilhas a câmara da frente ou de trás do telemóvel. Fica em pausa enquanto a app está em segundo plano."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Vários servidores ligados ao mesmo tempo",
-            "note": "Até 5 por defeito, e podes subir para 15."
+            "note": "Até 5 por defeito, e podes subir para 15.",
+            "mobile": "Um servidor de cada vez."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Expulsar, banir e lista de banidos"
+            "feature": "Expulsar, banir e lista de banidos",
+            "mobile": "Expulsar e banir funcionam, mas não há lista de banidos."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Banir só o certificado ou só o endereço IP",
-            "note": "Precisa do Mumble 1.6 e só funciona em servidores Mumble 1.6. No Mumcord desde a 0.11.0."
+            "note": "Precisa do Mumble 1.6 e só funciona em servidores Mumble 1.6. No Mumcord desde a 0.11.0.",
+            "mobile": "Um ban inclui sempre também o endereço IP. Banir só pelo certificado não é possível."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Tokens de acesso por servidor",
-            "note": "Desde a 0.10.0, o Mumcord guarda-os no armazenamento seguro do teu sistema."
+            "note": "Desde a 0.10.0, o Mumcord guarda-os no armazenamento seguro do teu sistema.",
+            "mobile": "A app pede uma palavra-passe do canal quando entras. Não há lista de tokens por servidor."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Gravações sem estalidos, ligações para a app de telemóvel e uma atualização de segurança na leitura de JSON.",
+      "summary": "O 0.12.1 é pequeno. As gravações de chamadas deixam de ter estalidos ou falhas, o Mumcord diz-te onde obter a app de telemóvel, e uma atualização de segurança corrige três problemas na leitura de JSON.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Ligações para a app de telemóvel (#1037). “Enviar para o teu telemóvel” passa a dizer-te onde obter o Mumcord para Android e iOS: “Google Play” e “App Store” aparecem mesmo por baixo dos códigos. Encontras as mesmas ligações em Definições → Acerca de, por baixo de “Novidades”. Abrem no teu navegador. Até a Apple aprovar a versão na App Store, “App Store” abre o convite do TestFlight."
+          ]
+        },
+        {
+          "title": "Segurança",
+          "items": [
+            "O Mumcord usa agora o serde_json 1.0.157, que corrige três problemas na leitura de JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). O pior deixava um JSON com muitos níveis de aninhamento, vindo de uma fonte não fiável, como um comentário de servidor ou um plugin, fazer o Mumcord falhar por excesso da pilha. O serde também foi atualizado, porque a versão usada antes tinha sido retirada."
+          ]
+        },
+        {
+          "title": "Corrigido",
+          "items": [
+            "As gravações de chamadas deixam de ter estalidos ou falhas (#1041). Os dispositivos de áudio entregam ao Mumcord vários pedaços de som de 10 ms de uma vez. A gravação colocava cada pedaço consoante o momento em que chegava, por isso perdia alguns e deixava pequenos silêncios entre outros. Agora os pedaços de cada voz seguem-se sem falhas, e todos continuam sincronizados em chamadas longas."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Um seletor de emoji e reações nas mensagens, outras apps mais baixas enquanto alguém fala e dez idiomas novos.",

@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i zvanični klijent pričaju istim protokolom, pa tvoj server ostaje tačno kakav jeste. Relej je opcionalan. Ako tvoja zajednica pokreće mumpeer s relej botom, dobiješ još i datoteke, više gledalaca i skrivene IP adrese.",
     "download": "Preuzmi Mumcord",
     "relay": "Postavi mumpeer",
-    "asOf": "Stanje za Mumcord 0.12.0, mumpeer 0.4 i Mumble 1.5.",
+    "asOf": "Stanje za Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 i Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk s tipkama i dugmadima miša",
-            "note": "Mumcord to radi i na Waylandu, preko portala za prečice."
+            "note": "Mumcord to radi i na Waylandu, preko portala za prečice.",
+            "mobile": "Na telefonu je to dugme na ekranu koje držiš pritisnuto dok govoriš. Nema tipki ni dugmadi miša koje bi mogao dodijeliti."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@spominjanja s vlastitim obavještenjem",
-            "note": "Drugi Mumble klijenti vide samo tekst."
+            "note": "Drugi Mumble klijenti vide samo tekst.",
+            "mobile": "Obavještenja stižu samo dok si spojen."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Dijeljenje ekrana sa zvukom",
-            "note": "Direktno može gledati do 8 ljudi. Svako dobija svoju kopiju i vidi tvoju IP adresu. Preko releja je to do 25, a tvoja IP adresa ostaje skrivena."
+            "note": "Direktno može gledati do 8 ljudi. Svako dobija svoju kopiju i vidi tvoju IP adresu. Preko releja je to do 25, a tvoja IP adresa ostaje skrivena.",
+            "mobile": "Možeš gledati dijeljenje ekrana sa zvukom, ali ne možeš dijeliti ekran telefona."
           },
           {
             "id": "camera",
             "feature": "Kamera",
-            "note": "Direktno do 8 gledalaca. Preko releja do 18 kamera s po 25 gledalaca. U oba slučaja end-to-end šifrovano."
+            "note": "Direktno do 8 gledalaca. Preko releja do 18 kamera s po 25 gledalaca. U oba slučaja end-to-end šifrovano.",
+            "mobile": "Gledaš kamere i dijeliš prednju ili stražnju kameru telefona. Pauzira se dok je aplikacija u pozadini."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Više servera spojenih odjednom",
-            "note": "Standardno do 5, a možeš povećati na 15."
+            "note": "Standardno do 5, a možeš povećati na 15.",
+            "mobile": "Samo jedan server odjednom."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Izbacivanje, ban i lista banova"
+            "feature": "Izbacivanje, ban i lista banova",
+            "mobile": "Izbacivanje i ban rade, ali nema liste banova."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Ban samo certifikata ili samo IP adrese",
-            "note": "Treba Mumble 1.6 i radi samo na Mumble 1.6 serverima. Mumcord od 0.11.0."
+            "note": "Treba Mumble 1.6 i radi samo na Mumble 1.6 serverima. Mumcord od 0.11.0.",
+            "mobile": "Ban uvijek obuhvata i IP adresu. Banovanje samo po certifikatu nije moguće."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Pristupni tokeni po serveru",
-            "note": "Od 0.10.0 Mumcord ih čuva u sigurnom spremištu tvog sistema."
+            "note": "Od 0.10.0 Mumcord ih čuva u sigurnom spremištu tvog sistema.",
+            "mobile": "Aplikacija traži lozinku kanala kad uđeš. Nema liste tokena po serveru."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Snimci bez škljocanja, linkovi do aplikacije za telefon i sigurnosno ažuriranje za čitanje JSON-a.",
+      "summary": "0.12.1 je mala verzija. Snimci poziva više ne škljocaju niti zastajkuju, Mumcord ti kaže gdje da nabaviš aplikaciju za telefon, a sigurnosno ažuriranje popravlja tri problema pri čitanju JSON-a.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Linkovi do aplikacije za telefon (#1037). „Pošalji na telefon…“ sada ti kaže gdje da nabaviš Mumcord za Android i iOS: „Google Play“ i „App Store“ nalaze se odmah ispod kodova. Iste linkove naći ćeš u Postavke → O aplikaciji, ispod „Šta je novo“. Otvaraju se u tvom pregledniku. Dok Apple ne odobri izdanje za App Store, „App Store“ otvara TestFlight pozivnicu."
+          ]
+        },
+        {
+          "title": "Sigurnost",
+          "items": [
+            "Mumcord sada koristi serde_json 1.0.157, koji popravlja tri problema pri čitanju JSON-a (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Najgori je dozvoljavao da duboko ugniježđen JSON iz nepouzdanog izvora, poput komentara servera ili plugina, sruši Mumcord prelijevanjem stoga. I serde je ažuriran, jer je izdanje koje se ranije koristilo bilo povučeno."
+          ]
+        },
+        {
+          "title": "Ispravljeno",
+          "items": [
+            "Snimci poziva više ne škljocaju niti zastajkuju (#1041). Audio uređaji predaju Mumcordu nekoliko komadića zvuka od po 10 ms odjednom. Snimak je svaki komadić postavljao prema trenutku kad je stigao, pa je neke izbacivao, a između drugih ostavljao kratke tihe pauze. Sada se komadići svakog glasa nižu jedan za drugim bez pauza, a svi i dalje ostaju usklađeni tokom dugih poziva."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Birač emojija i reakcije na poruke, druge aplikacije se stišaju dok ljudi pričaju, i deset novih jezika.",

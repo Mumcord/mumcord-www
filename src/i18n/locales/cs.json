@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i oficiální klient mluví stejným protokolem, takže tvůj server zůstane přesně takový, jaký je. Relay je dobrovolný. Když tvoje komunita provozuje mumpeer s relay botem, dostaneš navíc soubory, víc diváků a skryté IP adresy.",
     "download": "Stáhnout Mumcord",
     "relay": "Nastavit mumpeer",
-    "asOf": "Stav k Mumcordu 0.12.0, mumpeer 0.4 a Mumble 1.5.",
+    "asOf": "Stav k Mumcordu 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 a Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk přes klávesy i tlačítka myši",
-            "note": "Mumcord to zvládá i na Waylandu, přes portál pro zkratky."
+            "note": "Mumcord to zvládá i na Waylandu, přes portál pro zkratky.",
+            "mobile": "Na telefonu je to tlačítko na obrazovce, které při mluvení držíš. Nejsou tu žádné klávesy ani tlačítka myši, které by šlo přiřadit."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@zmínky s vlastním upozorněním",
-            "note": "Ostatní Mumble klienti uvidí jen text."
+            "note": "Ostatní Mumble klienti uvidí jen text.",
+            "mobile": "Upozornění chodí jen, dokud jsi připojený."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Sdílení obrazovky se zvukem",
-            "note": "Napřímo se může dívat až 8 lidí. Každý dostane vlastní kopii a vidí tvoji IP. Přes relay je to až 25 a tvoje IP zůstane skrytá."
+            "note": "Napřímo se může dívat až 8 lidí. Každý dostane vlastní kopii a vidí tvoji IP. Přes relay je to až 25 a tvoje IP zůstane skrytá.",
+            "mobile": "Sdílení obrazovky se zvukem můžeš sledovat, ale obrazovku telefonu sdílet nemůžeš."
           },
           {
             "id": "camera",
             "feature": "Kamera",
-            "note": "Napřímo až 8 diváků. Přes relay až 18 kamer s 25 diváky na každou. Tak či tak šifrované end-to-end."
+            "note": "Napřímo až 8 diváků. Přes relay až 18 kamer s 25 diváky na každou. Tak či tak šifrované end-to-end.",
+            "mobile": "Sleduješ kamery a sdílíš přední nebo zadní kameru telefonu. Když je aplikace na pozadí, pozastaví se."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Víc serverů připojených najednou",
-            "note": "Standardně až 5 a můžeš to zvýšit na 15."
+            "note": "Standardně až 5 a můžeš to zvýšit na 15.",
+            "mobile": "Vždy jen jeden server."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Vyhození, ban a seznam banů"
+            "feature": "Vyhození, ban a seznam banů",
+            "mobile": "Vyhození a ban fungují, ale seznam banů tu není."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Ban jen na certifikát nebo jen na IP adresu",
-            "note": "Potřebuje Mumble 1.6 a funguje jen na serverech s Mumble 1.6. Mumcord od 0.11.0."
+            "note": "Potřebuje Mumble 1.6 a funguje jen na serverech s Mumble 1.6. Mumcord od 0.11.0.",
+            "mobile": "Ban vždy zahrnuje i IP adresu. Banovat jen podle certifikátu nejde."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Přístupové tokeny pro každý server",
-            "note": "Od 0.10.0 je Mumcord drží v zabezpečeném úložišti tvého systému."
+            "note": "Od 0.10.0 je Mumcord drží v zabezpečeném úložišti tvého systému.",
+            "mobile": "Při vstupu se aplikace zeptá na heslo kanálu. Seznam tokenů pro každý server tu není."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Nahrávky bez lupání, odkazy na aplikaci pro telefon a bezpečnostní aktualizace při čtení JSON.",
+      "summary": "Verze 0.12.1 je malá. Nahrávky hovorů už nelupou ani nesekají, Mumcord ti řekne, kde sehnat aplikaci pro telefon, a bezpečnostní aktualizace opravuje tři problémy při čtení JSON.",
+      "groups": [
+        {
+          "title": "Nové",
+          "items": [
+            "Odkazy na aplikaci pro telefon (#1037). „Odeslat do tvého telefonu…“ ti teď řekne, kde sehnat Mumcord pro Android a iOS: „Google Play“ a „App Store“ najdeš hned pod kódy. Stejné odkazy najdeš v Nastavení → O aplikaci, pod „Co je nového“. Otevřou se v prohlížeči. Dokud Apple neschválí vydání pro App Store, „App Store“ otevře pozvánku do TestFlightu."
+          ]
+        },
+        {
+          "title": "Bezpečnost",
+          "items": [
+            "Mumcord teď používá serde_json 1.0.157, který opravuje tři problémy při čtení JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Nejhorší z nich dovolil, aby hluboce vnořený JSON z nedůvěryhodného zdroje, třeba komentář serveru nebo plugin, shodil Mumcord přetečením zásobníku. Aktualizovaný je i serde, protože dosud používané vydání bylo staženo."
+          ]
+        },
+        {
+          "title": "Opraveno",
+          "items": [
+            "Nahrávky hovorů už nelupou ani nesekají (#1041). Zvuková zařízení předávají Mumcordu několik kousků zvuku po 10 ms najednou. Nahrávka každý kousek umístila podle okamžiku, kdy dorazil, takže některé zahodila a mezi jinými nechala krátké tiché mezery. Teď kousky každého hlasu navazují bez mezer a všichni zůstávají při dlouhých hovorech pořád v kroku."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Výběr emoji a reakce na zprávy, ztišení ostatních aplikací, když lidé mluví, a deset nových jazyků.",

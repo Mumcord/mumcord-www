@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i oficjalny klient mówią tym samym protokołem, więc twój serwer zostaje dokładnie taki, jaki jest. Przekaźnik jest opcjonalny. Jeśli twoja społeczność uruchamia mumpeer z botem przekaźnika, dostajesz do tego pliki, więcej widzów i ukryte adresy IP.",
     "download": "Pobierz Mumcorda",
     "relay": "Skonfiguruj mumpeer",
-    "asOf": "Dotyczy Mumcorda 0.12.0, mumpeer 0.4 i Mumble 1.5.",
+    "asOf": "Dotyczy Mumcorda 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 i Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "Push-to-talk z klawiszami i przyciskami myszy",
-            "note": "Mumcord robi to też na Waylandzie, przez portal skrótów."
+            "note": "Mumcord robi to też na Waylandzie, przez portal skrótów.",
+            "mobile": "Na telefonie to przycisk na ekranie, który trzymasz, żeby mówić. Nie ma klawiszy ani przycisków myszy do przypisania."
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "@wzmianki z własnym powiadomieniem",
-            "note": "Inne klienty Mumble widzą tylko tekst."
+            "note": "Inne klienty Mumble widzą tylko tekst.",
+            "mobile": "Powiadomienia przychodzą tylko wtedy, gdy jesteś połączony."
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "Udostępnianie ekranu z dźwiękiem",
-            "note": "Bezpośrednio może oglądać do 8 osób. Każda dostaje własną kopię i widzi twoje IP. Przez przekaźnik jest to do 25, a twoje IP zostaje ukryte."
+            "note": "Bezpośrednio może oglądać do 8 osób. Każda dostaje własną kopię i widzi twoje IP. Przez przekaźnik jest to do 25, a twoje IP zostaje ukryte.",
+            "mobile": "Możesz oglądać udostępniany ekran razem z dźwiękiem, ale nie możesz udostępnić ekranu telefonu."
           },
           {
             "id": "camera",
             "feature": "Kamera",
-            "note": "Bezpośrednio do 8 widzów. Przez przekaźnik do 18 kamer, każda z 25 widzami. W obu przypadkach szyfrowanie end-to-end."
+            "note": "Bezpośrednio do 8 widzów. Przez przekaźnik do 18 kamer, każda z 25 widzami. W obu przypadkach szyfrowanie end-to-end.",
+            "mobile": "Oglądasz kamery i udostępniasz przednią albo tylną kamerę telefonu. Gdy aplikacja jest w tle, kamera jest wstrzymana."
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "Kilka serwerów połączonych naraz",
-            "note": "Domyślnie do 5, można podnieść do 15."
+            "note": "Domyślnie do 5, można podnieść do 15.",
+            "mobile": "Jeden serwer naraz."
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "Wyrzucanie, banowanie i lista banów"
+            "feature": "Wyrzucanie, banowanie i lista banów",
+            "mobile": "Wyrzucanie i banowanie działają, ale nie ma listy banów."
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "Ban tylko na certyfikat albo tylko na adres IP",
-            "note": "Wymaga Mumble 1.6 i działa tylko na serwerach Mumble 1.6. Mumcord od 0.11.0."
+            "note": "Wymaga Mumble 1.6 i działa tylko na serwerach Mumble 1.6. Mumcord od 0.11.0.",
+            "mobile": "Ban zawsze obejmuje też adres IP. Banowanie samego certyfikatu nie jest możliwe."
           },
           {
             "id": "access-tokens-per-server",
             "feature": "Tokeny dostępu dla każdego serwera",
-            "note": "Od 0.10.0 Mumcord trzyma je w bezpiecznym magazynie systemu."
+            "note": "Od 0.10.0 Mumcord trzyma je w bezpiecznym magazynie systemu.",
+            "mobile": "Aplikacja prosi o hasło kanału przy wejściu. Nie ma listy tokenów dla każdego serwera."
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "Nagrania bez trzasków, linki do aplikacji na telefon i aktualizacja bezpieczeństwa przy odczycie JSON.",
+      "summary": "Wersja 0.12.1 jest niewielka. Nagrania rozmów nie trzaskają już ani nie zacinają się, Mumcord podpowiada, skąd pobrać aplikację na telefon, a aktualizacja bezpieczeństwa naprawia trzy problemy przy odczycie JSON.",
+      "groups": [
+        {
+          "title": "Nowe",
+          "items": [
+            "Linki do aplikacji na telefon (#1037). „Wyślij na swój telefon” pokazuje teraz, skąd pobrać Mumcord na Androida i iOS: „Google Play” i „App Store” są tuż pod kodami. Te same linki znajdziesz w Ustawienia → O programie, pod „Co nowego”. Otwierają się w przeglądarce. Dopóki Apple nie zatwierdzi wydania w App Store, „App Store” otwiera zaproszenie TestFlight."
+          ]
+        },
+        {
+          "title": "Bezpieczeństwo",
+          "items": [
+            "Mumcord używa teraz serde_json 1.0.157, który naprawia trzy problemy przy odczycie JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Najgorszy z nich pozwalał, by głęboko zagnieżdżony JSON z niezaufanego źródła, na przykład z komentarza serwera lub wtyczki, zawiesił Mumcord przez przepełnienie stosu. Zaktualizowano też serde, bo wcześniej używane wydanie zostało wycofane."
+          ]
+        },
+        {
+          "title": "Naprawione",
+          "items": [
+            "Nagrania rozmów nie trzaskają już ani nie zacinają się (#1041). Urządzenia audio przekazują Mumcordowi kilka kawałków dźwięku po 10 ms naraz. Nagranie umieszczało każdy kawałek według chwili, w której nadszedł, więc część z nich gubiło, a między innymi zostawiały się krótkie ciche przerwy. Teraz kawałki każdego głosu następują po sobie bez przerw, a przy długich rozmowach wszyscy nadal pozostają zsynchronizowani."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "Wybór emoji i reakcje na wiadomości, ściszanie innych aplikacji, gdy ktoś mówi, i dziesięć nowych języków.",

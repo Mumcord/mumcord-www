@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord 和官方客户端用的是同一套协议，所以你的服务器完全不用动。中继是可选的。如果你们社区在跑 mumpeer 和中继机器人，你还能多得到文件分享、更多观看者和隐藏的 IP 地址。",
     "download": "下载 Mumcord",
     "relay": "部署 mumpeer",
-    "asOf": "以 Mumcord 0.12.0、mumpeer 0.4 和 Mumble 1.5 为准。",
+    "asOf": "以 Mumcord 0.12.1、Mumcord Mobile 0.2.0、mumpeer 0.4 和 Mumble 1.5 为准。",
     "columns": [
       {
         "name": "Mumble",
@@ -3801,7 +3801,8 @@
           {
             "id": "push-to-talk-with-keys-and-mouse-buttons",
             "feature": "支持键盘按键和鼠标按键的按键说话",
-            "note": "在 Wayland 上 Mumcord 也能做到，用的是快捷键 portal。"
+            "note": "在 Wayland 上 Mumcord 也能做到，用的是快捷键 portal。",
+            "mobile": "在手机上是屏幕上的按住说话按钮，没有可以绑定的按键或鼠标按键。"
           },
           {
             "id": "noise-suppression-and-echo-cancellation",
@@ -3871,7 +3872,8 @@
           {
             "id": "mentions-with-their-own-notification",
             "feature": "有专门通知的 @提及",
-            "note": "其他 Mumble 客户端只看到文字。"
+            "note": "其他 Mumble 客户端只看到文字。",
+            "mobile": "只有在你连接着的时候才会收到通知。"
           },
           {
             "id": "read-and-write-in-channels-you-are-not-i",
@@ -3922,12 +3924,14 @@
           {
             "id": "screen-sharing-with-sound",
             "feature": "带声音的屏幕共享",
-            "note": "直连时最多 8 人观看。每人各收一份，并且能看到你的 IP。走中继最多 25 人，你的 IP 也不会暴露。"
+            "note": "直连时最多 8 人观看。每人各收一份，并且能看到你的 IP。走中继最多 25 人，你的 IP 也不会暴露。",
+            "mobile": "你可以观看带声音的屏幕共享，但不能共享手机的屏幕。"
           },
           {
             "id": "camera",
             "feature": "摄像头",
-            "note": "直连时最多 8 位观看者。走中继最多 18 个摄像头，每个 25 位观看者。两种方式都是端到端加密。"
+            "note": "直连时最多 8 位观看者。走中继最多 18 个摄像头，每个 25 位观看者。两种方式都是端到端加密。",
+            "mobile": "你可以观看摄像头，也可以共享手机的前置或后置摄像头。应用在后台时会暂停。"
           },
           {
             "id": "youtube-watch-party",
@@ -3943,7 +3947,8 @@
           {
             "id": "several-servers-connected-at-once",
             "feature": "同时连接多个服务器",
-            "note": "默认最多 5 个，可以调到 15 个。"
+            "note": "默认最多 5 个，可以调到 15 个。",
+            "mobile": "一次只能连接一个服务器。"
           },
           {
             "id": "ip-address-hidden-from-other-users",
@@ -4028,17 +4033,20 @@
           },
           {
             "id": "kick-ban-and-ban-list",
-            "feature": "踢出、封禁和封禁列表"
+            "feature": "踢出、封禁和封禁列表",
+            "mobile": "踢出和封禁可以用，但没有封禁列表。"
           },
           {
             "id": "ban-by-certificate-or-ip-address-alone",
             "feature": "只封证书或只封 IP 地址",
-            "note": "需要 Mumble 1.6，而且只在 Mumble 1.6 服务器上有效。Mumcord 从 0.11.0 起支持。"
+            "note": "需要 Mumble 1.6，而且只在 Mumble 1.6 服务器上有效。Mumcord 从 0.11.0 起支持。",
+            "mobile": "封禁始终也会包含 IP 地址。无法只按证书封禁。"
           },
           {
             "id": "access-tokens-per-server",
             "feature": "每个服务器单独的访问令牌",
-            "note": "从 0.10.0 起，Mumcord 把它们存在系统的安全存储里。"
+            "note": "从 0.10.0 起，Mumcord 把它们存在系统的安全存储里。",
+            "mobile": "加入时应用会询问频道密码。没有每个服务器的令牌列表。"
           },
           {
             "id": "registered-users",
@@ -4271,6 +4279,31 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.12.1",
+      "teaser": "录音不再有咔哒声，加入了手机应用的链接，还有一次读取 JSON 的安全更新。",
+      "summary": "0.12.1 是个小版本。通话录音不再咔哒作响或卡顿，Mumcord 会告诉你去哪里下载手机应用，一次安全更新修复了读取 JSON 时的三个问题。",
+      "groups": [
+        {
+          "title": "新功能",
+          "items": [
+            "手机应用的链接（#1037）。“发送到你的手机”现在会告诉你去哪里下载 Android 和 iOS 版的 Mumcord：“Google Play”和“App Store”就在二维码下面。在 设置 → 关于 的“新功能”里也能找到同样的链接。它们会在浏览器中打开。在 Apple 批准 App Store 版本之前，“App Store”会打开 TestFlight 邀请。"
+          ]
+        },
+        {
+          "title": "安全",
+          "items": [
+            "Mumcord 现在使用 serde_json 1.0.157，修复了读取 JSON 时的三个问题（RUSTSEC-2026-0649、RUSTSEC-2026-0650、RUSTSEC-2026-0659）。其中最严重的一个，会让来自不可信来源（比如服务器备注或插件）的深层嵌套 JSON 撑爆栈，导致 Mumcord 崩溃。serde 也一并更新了，因为之前用的那个版本已被撤回。"
+          ]
+        },
+        {
+          "title": "修复",
+          "items": [
+            "通话录音不再有咔哒声或卡顿（#1041）。音频设备会一次给 Mumcord 好几段 10 ms 的声音。录音按每段到达的时刻来放置，结果丢掉了一些，也在另一些之间留下了短暂的静音空隙。现在每个人声音的各段首尾相接，没有空隙，而且长时间通话中大家依然保持同步。"
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.0",
       "teaser": "消息里能加表情符号和回应了，有人说话时其他应用会自动变小声，界面还多了十种语言。",
