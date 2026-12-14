@@ -8,7 +8,7 @@ export type ImageName = "mumbot" | "mumpeer";
 export type ImageVersions = Record<ImageName, string>;
 
 /** Last known releases, used only when the GitHub API doesn't answer during the build. */
-export const IMAGE_FALLBACK: ImageVersions = { mumbot: "0.8.0", mumpeer: "0.5.1" };
+export const IMAGE_FALLBACK: ImageVersions = { mumbot: "0.9.0", mumpeer: "0.5.1" };
 
 let cached: Promise<ImageVersions> | undefined;
 export function getImageVersions(): Promise<ImageVersions> {
