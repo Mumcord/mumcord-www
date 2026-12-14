@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Suoraan Mumcordista Mumcordiin",
-            "body": "Salattuja, suoria yhteyksiä IPv6:lla, reitittimesi porttiohjauksella tai omassa verkossasi, ilman kenenkään muun palvelinta välissä. Täysikokoiset kuvat saapuvat näin paljon nopeammin. Mumcord kysyy ensin, koska toiset näkevät IP-osoitteesi.",
+            "body": "Salattuja, suoria yhteyksiä IPv6:lla, reitittimesi porttiohjauksella tai omassa verkossasi, ilman kenenkään muun palvelinta välissä. Täysikokoiset kuvat saapuvat näin paljon nopeammin. Mumcord kysyy ensin, koska toiset näkevät IP-osoitteesi. Versiosta 0.13.0 alkaen avaimenvaihto kestää myös tulevia kvanttitietokoneita, kun molemmat osapuolet tukevat sitä.",
             "alt": "Asetukset, yksityisyys: salli suorat yhteydet muihin Mumcord-käyttäjiin"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Päästä päähän salattu",
-            "body": "Välityspalvelimen läpi kulkee kahden käyttäjän oma salattu yhteys, joka on sidottu heidän Mumble-varmenteisiinsa. Välityspalvelin ei pysty lukemaan eikä muuttamaan sitä."
+            "body": "Välityspalvelimen läpi kulkee kahden käyttäjän oma salattu yhteys, joka on sidottu heidän Mumble-varmenteisiinsa. Välityspalvelin ei pysty lukemaan eikä muuttamaan sitä. Mumcord 0.13.0:sta alkaen avaimet on suojattu myös tulevilta kvanttitietokoneilta, joten tänään tallennettua jakoa ei voi purkaa vuosien päästä."
           },
           {
             "title": "Läpi melkein minkä tahansa palomuurin",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord ja virallinen asiakas puhuvat samaa protokollaa, joten palvelimesi pysyy juuri sellaisena kuin se on. Välityspalvelin on vapaaehtoinen. Jos yhteisösi pyörittää mumpeeria välitysbotin kanssa, saat lisäksi tiedostot, enemmän katsojia ja piilotetut IP-osoitteet.",
     "download": "Lataa Mumcord",
     "relay": "Ota mumpeer käyttöön",
-    "asOf": "Tilanne Mumcord 0.12.1:ssä, Mumcord Mobile 0.2.0:ssa, mumpeer 0.4:ssä ja Mumble 1.5:ssä.",
+    "asOf": "Tilanne Mumcord 0.13.0:ssa, Mumcord Mobile 0.2.0:ssa, mumpeer 0.5:ssä ja Mumble 1.5:ssä.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Salaus, jonka on tarkoitus kestää tulevia kvanttitietokoneita, palvelinyhteydelle, suorille yhteyksille ja välityspalvelimelle.",
+      "summary": "0.13.0 keskittyy tietoturvaan. Salatut yhteydet käyttävät nyt myös avaimenvaihtoa, jonka on tarkoitus kestää tulevia kvanttitietokoneita, ja välityspalvelimen kautta kulkevat jaot suojaavat avaimensa samalla tavalla. Lisäksi tulee tietoturvapäivitykset kahteen kirjastoon ja korjaus kursorin hyppimiseen Muokkaa profiilia -ikkunassa.",
+      "groups": [
+        {
+          "title": "Tietoturva",
+          "items": [
+            "Salatut yhteydet käyttävät nyt myös avaimenvaihtoa, jonka on tarkoitus kestää tulevia kvanttitietokoneita (X25519MLKEM768), aina kun toinen osapuoli tukee sitä (#1044). Se kattaa yhteyden Mumble-palvelimeen, Mumcord-käyttäjien väliset suorat yhteydet, välityspalvelimen, linkkien esikatselut, lataukset, lisäosat ja päivittäjän. Virallinen Mumble 1.6 -palvelinkuva tukee sitä jo ilman mitään asetusta. Vanhemmat palvelimet ja vanhemmat Mumcord-versiot toimivat edelleen, koska molemmat osapuolet palaavat siihen asti käytettyihin menetelmiin. Taustalla nämä yhteydet siirtyivät crypto-kirjastosta ring kirjastoon aws-lc-rs, jota rustls nykyään suosittelee, ja rustls on päivitetty versioon 0.23.49.",
+            "Näytön jaot, kamerat ja lisäosien data, jotka kulkevat palvelimen välityspalvelimen kautta, suojaavat nyt avaimensa myös tulevilta kvanttitietokoneilta (#1060). Katsoja ja jakaja sopivat avaimesta yhdessä X25519:llä ja ML-KEM-768:lla. Näin välityspalvelinta ylläpitävä ei voi tallentaa jakoa tänään ja purkaa sitä vuosien päästä. Siihen kumpikin osapuoli tarvitsee Mumcord 0.13.0:n. Jos toisella puolella on vanhempi versio, kaikki toimii kuten ennenkin. Kaikki jaon katsojat käyttävät samaa avainta, joten yksikin vanhaa versiota käyttävä katsoja tekee jaosta vain yhtä turvallisen kuin se on tähän asti ollut.",
+            "Bovnar 2.2.1 korjaa kolme ongelmaa, jotka liittyvät tahallaan muotoiltuun syötteeseen. Bovnar on kirjasto, joka lukee jakojen, kameroiden ja lisäosaviestien datan. Pahin (GHSA-4j76-9w83-hf89, vakava) antaa pienen, hyvin leveitä lukuja sisältävän dokumentin pitää prosessorin kiireisenä monta sekuntia. GHSA-pfrf-mfhm-36pj (keskivakava) on vastaava ongelma yksiköitä muunnettaessa, ja GHSA-r7c3-97mv-9vgw (keskivakava) voi saada verkkopistokkeen lukemisen odottamaan ikuisesti. Mumcord lukee tällaista dataa muilta ihmisiltä, joten joku olisi voinut yrittää hidastaa sitä näin. Lisäosien tekijät: kirjasto on osa jokaista lisäosatiedostoa, joten rakenna uudelleen lisäosat, jotka lukevat muiden viestejä, uudella SDK:lla.",
+            "Pelinsisäinen overlay ei enää käytä owned_ttf_parser 0.25.1:tä, jonka tekijät vetivät pois pakettirekisteristä. Se käyttää nyt versiota 0.25.3 ja ab_glyph 0.2.33:a. Poisvedetystä versiosta ei tunneta tietoturvaongelmaa.",
+            "css-what 8.1.0 korjaa kolme ongelmaa manipuloiduissa CSS-valitsimissa (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Tätä pakettia käyttävät vain Mumcordin automaattiset testit. Se ei kuulu sovellukseen, joten kukaan ei ollut vaarassa."
+          ]
+        },
+        {
+          "title": "Korjattu",
+          "items": [
+            "Kursori ei enää hyppää tekstikentästä kohtaan ”Valitse kuva”, kun kirjoitat Muokkaa profiilia -ikkunassa (#1051). Ikkuna siirsi kursorin takaisin ensimmäiseen painikkeeseensa aina, kun sen takana oleva käyttäjäpaneeli päivittyi, esimerkiksi kun aloit tai lopetit puhumisen. Nyt se tekee sen vain kerran, kun ikkuna avautuu. Sama on korjattu muissa samalla tavalla tehdyissä ikkunoissa, kuten palvelimelle rekisteröitymisessä. Kiitos @darthzapp raportista."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Äänitteet ilman naksahduksia, linkit puhelinsovellukseen ja tietoturvapäivitys JSONin lukemiseen.",

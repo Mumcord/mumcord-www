@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Direktno od Mumcorda do Mumcorda",
-            "body": "Šifrovane, direktne veze preko IPv6, prosljeđivanja porta na tvom ruteru ili tvoje vlastite mreže, bez ičijeg servera između. Slike u punoj veličini tako stižu mnogo brže. Mumcord prvo pita, jer drugi vide tvoju IP adresu.",
+            "body": "Šifrovane, direktne veze preko IPv6, prosljeđivanja porta na tvom ruteru ili tvoje vlastite mreže, bez ičijeg servera između. Slike u punoj veličini tako stižu mnogo brže. Mumcord prvo pita, jer drugi vide tvoju IP adresu. Od 0.13.0 razmjena ključeva izdržava i buduće kvantne računare, kad je obje strane podržavaju.",
             "alt": "Postavke, privatnost: dozvoli direktne veze s drugim korisnicima Mumcorda"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "End-to-end šifrovano",
-            "body": "Kroz relej ide posebna šifrovana veza između dva korisnika, vezana za njihove Mumble certifikate. Relej je ne može ni pročitati ni promijeniti."
+            "body": "Kroz relej ide posebna šifrovana veza između dva korisnika, vezana za njihove Mumble certifikate. Relej je ne može ni pročitati ni promijeniti. Od Mumcorda 0.13.0 ključevi su zaštićeni i od budućih kvantnih računara, pa se dijeljenje snimljeno danas ne može dešifrirati za nekoliko godina."
           },
           {
             "title": "Prolazi kroz skoro svaki firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i zvanični klijent pričaju istim protokolom, pa tvoj server ostaje tačno kakav jeste. Relej je opcionalan. Ako tvoja zajednica pokreće mumpeer s relej botom, dobiješ još i datoteke, više gledalaca i skrivene IP adrese.",
     "download": "Preuzmi Mumcord",
     "relay": "Postavi mumpeer",
-    "asOf": "Stanje za Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 i Mumble 1.5.",
+    "asOf": "Stanje za Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 i Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Šifriranje koje treba izdržati i buduće kvantne računare, za vezu sa serverom, direktne veze i relej.",
+      "summary": "0.13.0 je u cijelosti posvećena sigurnosti. Šifrirane veze sada koriste i razmjenu ključeva koja treba izdržati buduće kvantne računare, a dijeljenja preko releja štite svoje ključeve na isti način. Povrh toga stižu sigurnosna ažuriranja za dvije biblioteke i ispravka za skačući kursor u prozoru „Uredi profil“.",
+      "groups": [
+        {
+          "title": "Sigurnost",
+          "items": [
+            "Šifrirane veze sada koriste i razmjenu ključeva koja treba izdržati buduće kvantne računare (X25519MLKEM768), kad god je druga strana podržava (#1044). To obuhvata vezu sa Mumble serverom, direktne veze između korisnika Mumcorda, relej, preglede linkova, preuzimanja, plugine i updater. Službeni image Mumble 1.6 servera to već podržava, bez ikakve postavke. Stariji serveri i starije verzije Mumcorda i dalje rade, jer obje strane prelaze na dosadašnje metode. U pozadini su ove veze prešle s kriptografske biblioteke ring na aws-lc-rs, koju rustls sada preporučuje, a rustls je ažuriran na 0.23.49.",
+            "Dijeljenja ekrana, kamere i podaci plugina koji idu preko releja servera sada i svoje ključeve štite od budućih kvantnih računara (#1060). Gledalac i onaj ko dijeli dogovaraju ključ zajedno pomoću X25519 i ML-KEM-768. Tako ko god vodi relej ne može danas snimiti dijeljenje i dešifrirati ga za nekoliko godina. Za to obje strane trebaju Mumcord 0.13.0. Ako je jedna strana na starijoj verziji, sve radi kao do sada. Svi gledaoci jednog dijeljenja koriste isti ključ, pa jedan gledalac sa starijom verzijom čini to dijeljenje samo onoliko sigurnim koliko je bilo do sada.",
+            "Bovnar 2.2.1 popravlja tri problema s podmetnutim podacima. Bovnar je biblioteka koja čita podatke dijeljenja, kamera i poruka plugina. Najgori (GHSA-4j76-9w83-hf89, visok) omogućava da mali dokument s vrlo širokim brojevima drži procesor zauzetim mnogo sekundi. GHSA-pfrf-mfhm-36pj (srednji) je sličan problem pri pretvaranju jedinica, a GHSA-r7c3-97mv-9vgw (srednji) može natjerati čitanje iz mrežnog soketa da čeka zauvijek. Mumcord takve podatke čita od drugih ljudi, pa je neko mogao pokušati da ga uspori na ovaj način. Autori plugina: biblioteka je dio svakog fajla plugina, zato ponovo izgradite plugine koji čitaju poruke drugih ljudi pomoću novog SDK-a.",
+            "Overlay u igri više ne koristi owned_ttf_parser 0.25.1, koji su njegovi autori povukli iz registra paketa. Sada koristi 0.25.3 s ab_glyph 0.2.33. Za povučenu verziju nije poznat nikakav sigurnosni problem.",
+            "css-what 8.1.0 popravlja tri problema s izmanipuliranim CSS selektorima (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Ovaj paket koriste samo Mumcordovi automatski testovi. Nije dio aplikacije, pa niko nije bio pogođen."
+          ]
+        },
+        {
+          "title": "Ispravljeno",
+          "items": [
+            "Kursor više ne skače iz tekstualnog polja na „Odaberi sliku“ dok pišeš u prozoru „Uredi profil“ (#1051). Prozor je vraćao kursor na svoje prvo dugme kad god bi se osvježio korisnički panel iza njega, na primjer kad počneš ili prestaneš govoriti. Sada to radi samo jednom, pri otvaranju. Isto je ispravljeno i u ostalim prozorima napravljenim na isti način, poput registracije na serveru. Hvala @darthzapp na prijavi."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Snimci bez škljocanja, linkovi do aplikacije za telefon i sigurnosno ažuriranje za čitanje JSON-a.",

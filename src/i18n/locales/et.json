@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Otse Mumcordilt Mumcordile",
-            "body": "Krüptitud otseühendused IPv6 kaudu, ruuteri pordisuunamisega või sinu enda võrgus, ilma kellegi teise serverita vahel. Täissuuruses pildid jõuavad nii palju kiiremini kohale. Mumcord küsib enne, sest teised näevad sinu IP-aadressi.",
+            "body": "Krüptitud otseühendused IPv6 kaudu, ruuteri pordisuunamisega või sinu enda võrgus, ilma kellegi teise serverita vahel. Täissuuruses pildid jõuavad nii palju kiiremini kohale. Mumcord küsib enne, sest teised näevad sinu IP-aadressi. Alates 0.13.0 peab võtmevahetus vastu ka tulevastele kvantarvutitele, kui mõlemad pooled seda toetavad.",
             "alt": "Seaded, privaatsus: luba otseühendused teiste Mumcordi kasutajatega"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Otspunktkrüpteeritud",
-            "body": "Releeserveri kaudu käib kahe kasutaja vahel eraldi krüpteeritud ühendus, mis on seotud nende Mumble'i sertifikaatidega. Releeserver ei saa seda lugeda ega muuta."
+            "body": "Releeserveri kaudu käib kahe kasutaja vahel eraldi krüpteeritud ühendus, mis on seotud nende Mumble'i sertifikaatidega. Releeserver ei saa seda lugeda ega muuta. Alates Mumcordi 0.13.0 on võtmed kaitstud ka tulevaste kvantarvutite eest, nii et täna salvestatud jagamist ei saa aastate pärast dekrüptida."
           },
           {
             "title": "Läbi peaaegu iga tulemüüri",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord ja ametlik klient räägivad sama protokolli, nii et sinu server jääb täpselt selliseks, nagu ta on. Relee on valikuline. Kui sinu kogukond käitab mumpeeri koos releebotiga, saad lisaks failid, rohkem vaatajaid ja peidetud IP-aadressid.",
     "download": "Laadi Mumcord alla",
     "relay": "Seadista mumpeer",
-    "asOf": "Seisuga Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 ja Mumble 1.5.",
+    "asOf": "Seisuga Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 ja Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Krüptimine, mis peaks pidama vastu ka tulevastele kvantarvutitele: ühendusel serveriga, otseühendustel ja releel.",
+      "summary": "0.13.0 on täiesti turvalisuse ümber. Krüpteeritud ühendused kasutavad nüüd ka võtmevahetust, mis peaks pidama vastu tulevastele kvantarvutitele, ja releest läbi käivad jagamised kaitsevad oma võtmeid samamoodi. Lisaks tulevad turvauuendused kahele teegile ja parandus hüplevale kursorile aknas „Muuda profiili“.",
+      "groups": [
+        {
+          "title": "Turvalisus",
+          "items": [
+            "Krüpteeritud ühendused kasutavad nüüd ka võtmevahetust, mis peaks pidama vastu tulevastele kvantarvutitele (X25519MLKEM768), kui teine pool seda toetab (#1044). See hõlmab ühendust Mumble'i serveriga, otseühendusi Mumcordi kasutajate vahel, releed, lingieelvaateid, allalaadimisi, pluginaid ja uuendajat. Mumble 1.6 ametlik serveripilt toetab seda juba, ilma ühegi seadistuseta. Vanemad serverid ja Mumcordi vanemad versioonid töötavad edasi, sest mõlemad pooled lähevad tagasi seni kasutatud meetodite juurde. Peidus olevas osas läksid need ühendused krüptoteegilt ring üle teegile aws-lc-rs, mida rustls nüüd soovitab, ja rustls on uuendatud versioonile 0.23.49.",
+            "Ekraanijagamised, kaamerad ja pluginate andmed, mis käivad läbi serveri relee, kaitsevad nüüd oma võtmeid ka tulevaste kvantarvutite eest (#1060). Vaataja ja jagaja lepivad võtmes kokku koos X25519 ja ML-KEM-768 abil. Nii ei saa relee pidaja jagamist täna salvestada ja aastate pärast dekrüptida. Selleks on mõlemal poolel vaja Mumcordi 0.13.0. Kui ühel poolel on vanem versioon, töötab kõik nagu varem. Kõik jagamise vaatajad kasutavad sama võtit, nii et üksainus vanema versiooniga vaataja teeb selle jagamise vaid sama turvaliseks kui seni.",
+            "Bovnar 2.2.1 parandab kolm viga, mis on seotud välja mõeldud sisendiga. Bovnar on teek, mis loeb jagamiste, kaamerate ja pluginasõnumite andmeid. Halvim neist (GHSA-4j76-9w83-hf89, kõrge) laseb väikesel dokumendil väga laiade arvudega hoida protsessorit mitu sekundit hõivatud. GHSA-pfrf-mfhm-36pj (keskmine) on sarnane viga ühikute teisendamisel ja GHSA-r7c3-97mv-9vgw (keskmine) võib panna võrgupesast lugemise igavesti ootama. Mumcord loeb selliseid andmeid teistelt inimestelt, nii et keegi oleks võinud seda niimoodi aeglustada proovida. Pluginate autoritele: teek on iga plugina faili osa, seega ehitage pluginad, mis loevad teiste sõnumeid, uue SDK-ga uuesti.",
+            "Mängusisene kattekiht ei kasuta enam teeki owned_ttf_parser 0.25.1, mille autorid pakettide registrist tagasi võtsid. Nüüd kasutab see versiooni 0.25.3 koos ab_glyph 0.2.33. Tagasi võetud versioonis pole teada ühtegi turvaviga.",
+            "css-what 8.1.0 parandab kolm viga manipuleeritud CSS-i valijatega (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Seda paketti kasutavad ainult Mumcordi automaattestid. See ei ole rakenduse osa, seega ei puudutanud see kedagi."
+          ]
+        },
+        {
+          "title": "Parandatud",
+          "items": [
+            "Kursor ei hüppa enam tekstiväljalt nupule „Vali pilt“, kui kirjutad aknas „Muuda profiili“ (#1051). Aken tõi kursori tagasi oma esimesele nupule iga kord, kui selle taga olev kasutajapaneel värskendati, näiteks kui hakkasid rääkima või lõpetasid rääkimise. Nüüd teeb ta seda ainult üks kord, avamisel. Sama on parandatud teistes samamoodi ehitatud akendes, näiteks serverisse registreerumisel. Aitäh @darthzapp teate eest."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Salvestused ilma klõpsudeta, lingid telefonirakendusele ja turvauuendus JSON-i lugemiseks.",

@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Rechtstreeks van Mumcord naar Mumcord",
-            "body": "Versleutelde, directe verbindingen via IPv6, de poortdoorsturing van je router of je eigen netwerk, zonder andermans server ertussen. Afbeeldingen op volle grootte komen zo een stuk sneller aan. Mumcord vraagt het eerst, want de anderen krijgen je IP-adres te zien.",
+            "body": "Versleutelde, directe verbindingen via IPv6, de poortdoorsturing van je router of je eigen netwerk, zonder andermans server ertussen. Afbeeldingen op volle grootte komen zo een stuk sneller aan. Mumcord vraagt het eerst, want de anderen krijgen je IP-adres te zien. Vanaf 0.13.0 is de sleuteluitwisseling ook bestand tegen toekomstige kwantumcomputers, als beide kanten het ondersteunen.",
             "alt": "Instellingen, privacy: directe verbindingen met andere Mumcord-gebruikers toestaan"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "End-to-end versleuteld",
-            "body": "Door de relay loopt een aparte versleutelde verbinding tussen de twee gebruikers, vastgepind aan hun Mumble-certificaten. De relay kan die niet lezen en niet aanpassen."
+            "body": "Door de relay loopt een aparte versleutelde verbinding tussen de twee gebruikers, vastgepind aan hun Mumble-certificaten. De relay kan die niet lezen en niet aanpassen. Vanaf Mumcord 0.13.0 zijn de sleutels ook beschermd tegen toekomstige kwantumcomputers, zodat een deelsessie die nu wordt opgenomen over jaren niet te ontsleutelen is."
           },
           {
             "title": "Door bijna elke firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord en de officiële client spreken hetzelfde protocol, dus je server blijft precies zoals hij is. De relay is optioneel. Draait je community mumpeer met de relaybot, dan krijg je er bestanden, meer kijkers en verborgen IP-adressen bij.",
     "download": "Mumcord downloaden",
     "relay": "mumpeer opzetten",
-    "asOf": "Stand van zaken: Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 en Mumble 1.5.",
+    "asOf": "Stand van zaken: Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 en Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Versleuteling die bestand moet zijn tegen toekomstige kwantumcomputers, voor de verbinding met de server, directe verbindingen en de relay.",
+      "summary": "0.13.0 draait helemaal om beveiliging. Versleutelde verbindingen gebruiken nu ook een sleuteluitwisseling die toekomstige kwantumcomputers moet weerstaan, en wat via de relay wordt gedeeld beschermt zijn sleutels op dezelfde manier. Daarbovenop komen beveiligingsupdates voor twee bibliotheken en een oplossing voor de springende cursor in het venster Profiel bewerken.",
+      "groups": [
+        {
+          "title": "Beveiliging",
+          "items": [
+            "Versleutelde verbindingen gebruiken nu ook een sleuteluitwisseling die toekomstige kwantumcomputers moet weerstaan (X25519MLKEM768), zodra de andere kant dat ondersteunt (#1044). Dat geldt voor de verbinding met de Mumble-server, directe verbindingen tussen Mumcord-gebruikers, de relay, linkvoorbeelden, downloads, plug-ins en de updater. De officiële Mumble 1.6-serverimage ondersteunt het al, zonder instelling. Oudere servers en oudere Mumcord-versies blijven werken, omdat beide kanten terugvallen op de tot nu toe gebruikte methoden. Intern zijn deze verbindingen van de crypto-bibliotheek ring overgestapt op aws-lc-rs, die rustls nu aanbeveelt, en rustls is bijgewerkt naar 0.23.49.",
+            "Schermdelingen, camera's en plug-ingegevens die via de relay van de server lopen, beschermen hun sleutels nu ook tegen toekomstige kwantumcomputers (#1060). De kijker en degene die deelt spreken de sleutel af met X25519 en ML-KEM-768 samen. Wie de relay beheert, kan dus geen deelsessie van nu opnemen en jaren later ontsleutelen. Daarvoor hebben beide kanten Mumcord 0.13.0 nodig. Met een oudere versie aan één kant werkt alles zoals voorheen. Alle kijkers van een deelsessie gebruiken dezelfde sleutel, dus één kijker met een oudere versie maakt die deelsessie maar zo veilig als ze tot nu toe was.",
+            "Bovnar 2.2.1 lost drie problemen op met geknoeide invoer. Bovnar is de bibliotheek die de gegevens van schermdelingen, camera's en plug-inberichten leest. Het ergste probleem (GHSA-4j76-9w83-hf89, hoog) laat een klein document met zeer brede getallen de processor vele seconden bezighouden. GHSA-pfrf-mfhm-36pj (gemiddeld) is een vergelijkbaar probleem bij het omrekenen van eenheden, en GHSA-r7c3-97mv-9vgw (gemiddeld) kan ervoor zorgen dat het lezen van een netwerksocket eindeloos blijft wachten. Mumcord leest zulke gegevens van andere mensen, dus iemand had kunnen proberen Mumcord zo te vertragen. Plug-inauteurs: de bibliotheek zit in elk plug-inbestand, dus bouw plug-ins die berichten van andere mensen lezen opnieuw met de nieuwe SDK.",
+            "Het in-game-overlay gebruikt owned_ttf_parser 0.25.1 niet meer, die de auteurs uit het pakketregister hebben ingetrokken. Het gebruikt nu 0.25.3 met ab_glyph 0.2.33. Er is geen beveiligingsprobleem bekend in de ingetrokken versie.",
+            "css-what 8.1.0 lost drie problemen op met gemanipuleerde CSS-selectors (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Alleen de geautomatiseerde tests van Mumcord gebruiken dit pakket. Het maakt geen deel uit van de app, dus niemand was getroffen."
+          ]
+        },
+        {
+          "title": "Opgelost",
+          "items": [
+            "De cursor springt niet meer uit het tekstveld naar “Afbeelding kiezen” terwijl je schrijft in het venster Profiel bewerken (#1051). Het venster zette de cursor terug naar zijn eerste knop zodra het gebruikerspaneel erachter zich vernieuwde, bijvoorbeeld als je begon of ophield met praten. Nu doet het dat maar één keer, bij het openen. Hetzelfde is opgelost voor de andere vensters die zo gebouwd zijn, zoals registreren op een server. Met dank aan @darthzapp voor de melding."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Opnamen zonder geklik, links naar de telefoon-app en een beveiligingsupdate voor het lezen van JSON.",

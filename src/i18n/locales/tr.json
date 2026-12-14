@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Mumcord'dan doğrudan Mumcord'a",
-            "body": "IPv6, yönlendiricinin port eşleme özelliği ya da kendi ağın üzerinden şifreli, doğrudan bağlantılar, arada başkasının sunucusu olmadan. Tam boyutlu görseller böyle çok daha hızlı gelir. Mumcord önce sorar, çünkü karşı taraf IP adresini görür.",
+            "body": "IPv6, yönlendiricinin port eşleme özelliği ya da kendi ağın üzerinden şifreli, doğrudan bağlantılar, arada başkasının sunucusu olmadan. Tam boyutlu görseller böyle çok daha hızlı gelir. Mumcord önce sorar, çünkü karşı taraf IP adresini görür. 0.13.0'dan itibaren, iki taraf da destekliyorsa anahtar değişimi gelecekteki kuantum bilgisayarlara karşı da dayanıklı.",
             "alt": "Ayarlar, gizlilik: diğer Mumcord kullanıcılarıyla doğrudan bağlantılara izin ver"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Uçtan uca şifreli",
-            "body": "Aktarıcının içinden iki kullanıcı arasında ayrı bir şifreli bağlantı geçer ve bu bağlantı onların Mumble sertifikalarına sabitlenir. Aktarıcı onu ne okuyabilir ne de değiştirebilir."
+            "body": "Aktarıcının içinden iki kullanıcı arasında ayrı bir şifreli bağlantı geçer ve bu bağlantı onların Mumble sertifikalarına sabitlenir. Aktarıcı onu ne okuyabilir ne de değiştirebilir. Mumcord 0.13.0'dan itibaren anahtarlar gelecekteki kuantum bilgisayarlara karşı da korunuyor; bugün kaydedilen bir paylaşım yıllar sonra çözülemez."
           },
           {
             "title": "Neredeyse her güvenlik duvarından geçer",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord ve resmi istemci aynı protokolü konuşur, yani sunucun olduğu gibi kalır. Aktarıcı isteğe bağlı. Topluluğun mumpeer'i aktarıcı botuyla çalıştırıyorsa, üstüne dosyalar, daha fazla izleyici ve gizli IP adresleri gelir.",
     "download": "Mumcord'u indir",
     "relay": "mumpeer'i kur",
-    "asOf": "Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 ve Mumble 1.5 itibarıyla.",
+    "asOf": "Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 ve Mumble 1.5 itibarıyla.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Gelecekteki kuantum bilgisayarlara karşı dayanıklı olması hedeflenen şifreleme: sunucuya bağlantı, doğrudan bağlantılar ve aktarıcı için.",
+      "summary": "0.13.0 baştan sona güvenlikle ilgili. Şifreli bağlantılar artık gelecekteki kuantum bilgisayarlara dayanması hedeflenen bir anahtar değişimi de kullanıyor, aktarıcı üzerinden geçen paylaşımlar da anahtarlarını aynı şekilde koruyor. Buna iki kütüphane için güvenlik güncellemeleri ve Profili düzenle penceresindeki zıplayan imleç düzeltmesi ekleniyor.",
+      "groups": [
+        {
+          "title": "Güvenlik",
+          "items": [
+            "Şifreli bağlantılar artık karşı taraf destekliyorsa gelecekteki kuantum bilgisayarlara dayanması hedeflenen bir anahtar değişimi de kullanıyor (X25519MLKEM768) (#1044). Bu; Mumble sunucusuna bağlantıyı, Mumcord kullanıcıları arasındaki doğrudan bağlantıları, aktarıcıyı, bağlantı önizlemelerini, indirmeleri, eklentileri ve güncelleyiciyi kapsıyor. Resmi Mumble 1.6 sunucu imajı bunu zaten, hiçbir ayar gerekmeden destekliyor. Eski sunucular ve eski Mumcord sürümleri çalışmaya devam ediyor, çünkü iki taraf da şimdiye kadar kullanılan yöntemlere geri dönüyor. Arka planda bu bağlantılar ring şifreleme kütüphanesinden, rustls'ın artık önerdiği aws-lc-rs'ye taşındı ve rustls 0.23.49 sürümüne güncellendi.",
+            "Sunucunun aktarıcısı üzerinden geçen ekran paylaşımları, kameralar ve eklenti verileri de artık anahtarlarını gelecekteki kuantum bilgisayarlara karşı koruyor (#1060). İzleyen ve paylaşan kişi anahtar üzerinde X25519 ve ML-KEM-768'i birlikte kullanarak anlaşıyor. Böylece aktarıcıyı işleten biri bugün bir paylaşımı kaydedip yıllar sonra çözemez. Bunun için iki tarafın da Mumcord 0.13.0 kullanması gerekiyor. Bir tarafta eski sürüm varsa her şey eskisi gibi çalışıyor. Bir paylaşımın tüm izleyicileri aynı anahtarı kullanır; bu yüzden eski sürümdeki tek bir izleyici bile o paylaşımı yalnızca şimdiye kadarki kadar güvenli yapar.",
+            "Bovnar 2.2.1, özel hazırlanmış girdilerle ilgili üç sorunu düzeltiyor. Bovnar, paylaşımların, kameraların ve eklenti mesajlarının verisini okuyan kütüphane. En kötüsü (GHSA-4j76-9w83-hf89, yüksek), çok geniş sayılar içeren küçük bir belgenin işlemciyi uzun saniyelerce meşgul etmesine yol açıyor. GHSA-pfrf-mfhm-36pj (orta) birimleri dönüştürürken benzer bir sorun, GHSA-r7c3-97mv-9vgw (orta) ise bir ağ soketinden okumanın sonsuza dek beklemesine yol açabiliyor. Mumcord bu tür verileri başkalarından okuyor; yani biri onu bu yolla yavaşlatmaya çalışmış olabilirdi. Eklenti geliştiricileri için: kütüphane her eklenti dosyasının parçası, bu yüzden başkalarından gelen mesajları okuyan eklentileri yeni SDK ile yeniden derleyin.",
+            "Oyun içi katman artık yazarlarının paket kayıt defterinden geri çektiği owned_ttf_parser 0.25.1'i kullanmıyor. Şimdi ab_glyph 0.2.33 ile birlikte 0.25.3'ü kullanıyor. Geri çekilen sürümde bilinen bir güvenlik sorunu yok.",
+            "css-what 8.1.0, manipüle edilmiş CSS seçicileriyle ilgili üç sorunu düzeltiyor (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Bu paketi yalnızca Mumcord'un otomatik testleri kullanıyor. Uygulamanın parçası değil, bu yüzden kimse etkilenmedi."
+          ]
+        },
+        {
+          "title": "Düzeltmeler",
+          "items": [
+            "Profili düzenle penceresinde yazarken imleç artık metin alanından “Resim seç” düğmesine zıplamıyor (#1051). Pencere, arkasındaki kullanıcı paneli her yenilendiğinde, örneğin konuşmaya başladığında ya da bıraktığında, imleci ilk düğmesine geri taşıyordu. Şimdi bunu yalnızca açıldığında bir kez yapıyor. Bir sunucuya kayıt olmak gibi aynı şekilde yapılmış diğer pencereler için de aynısı düzeltildi. Bildirdiği için @darthzapp'e teşekkürler."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Tıkırtısız kayıtlar, telefon uygulamasına bağlantılar ve JSON okuma için bir güvenlik güncellemesi.",

@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Dritt minn Mumcord għal Mumcord",
-            "body": "Konnessjonijiet diretti u kriptati fuq IPv6, il-port mapping tar-router tiegħek jew in-netwerk tiegħek stess, mingħajr server ta’ ħadd ieħor fin-nofs. Hekk l-istampi fid-daqs sħiħ jaslu ħafna aktar malajr. Mumcord jistaqsi l-ewwel, għax l-oħrajn jaraw l-indirizz IP tiegħek.",
+            "body": "Konnessjonijiet diretti u kriptati fuq IPv6, il-port mapping tar-router tiegħek jew in-netwerk tiegħek stess, mingħajr server ta’ ħadd ieħor fin-nofs. Hekk l-istampi fid-daqs sħiħ jaslu ħafna aktar malajr. Mumcord jistaqsi l-ewwel, għax l-oħrajn jaraw l-indirizz IP tiegħek. Mill-0.13.0 l-iskambju taċ-ċwievet jirreżisti wkoll kompjuters kwantistiċi futuri, meta ż-żewġ naħat jappoġġjawh.",
             "alt": "Issettjar, privatezza: ippermetti konnessjonijiet diretti ma’ utenti oħra ta’ Mumcord"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Kriptat minn tarf sa tarf",
-            "body": "Mir-relay tgħaddi konnessjoni kriptata separata bejn iż-żewġ utenti, marbuta maċ-ċertifikati Mumble tagħhom. Ir-relay la jista' jaqraha u lanqas ibiddilha."
+            "body": "Mir-relay tgħaddi konnessjoni kriptata separata bejn iż-żewġ utenti, marbuta maċ-ċertifikati Mumble tagħhom. Ir-relay la jista' jaqraha u lanqas ibiddilha. Minn Mumcord 0.13.0 iċ-ċwievet huma protetti wkoll kontra kompjuters kwantistiċi futuri, u għalhekk kondiviżjoni rreġistrata llum ma tistax tiġi ddeċifrata snin wara."
           },
           {
             "title": "Jgħaddi minn kważi kull firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord u l-klijent uffiċjali jitkellmu bl-istess protokoll, mela s-server tiegħek jibqa' eżatt kif inhu. Ir-relay huwa fakultattiv. Jekk il-komunità tiegħek tħaddem mumpeer mal-bot tar-relay, tieħu wkoll fajls, aktar nies jaraw u indirizzi IP moħbija.",
     "download": "Niżżel Mumcord",
     "relay": "Issettja mumpeer",
-    "asOf": "Skont Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 u Mumble 1.5.",
+    "asOf": "Skont Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 u Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Kriptaġġ maħsub biex jirreżisti kompjuters kwantistiċi futuri, għall-konnessjoni mas-server, il-konnessjonijiet diretti u r-relay.",
+      "summary": "0.13.0 hi kollha dwar is-sigurtà. Il-konnessjonijiet ikkriptati issa jużaw ukoll skambju ta’ ċwievet maħsub biex jirreżisti kompjuters kwantistiċi futuri, u l-kondiviżjonijiet li jgħaddu mir-relay jipproteġu ċ-ċwievet tagħhom bl-istess mod. Barra minn hekk hemm aġġornamenti tas-sigurtà għal żewġ libreriji u fix għall-kursur li jaqbeż fit-tieqa “Editja l-profil”.",
+      "groups": [
+        {
+          "title": "Sigurtà",
+          "items": [
+            "Il-konnessjonijiet ikkriptati issa jużaw ukoll skambju ta’ ċwievet maħsub biex jirreżisti kompjuters kwantistiċi futuri (X25519MLKEM768), kull meta l-ġenb l-ieħor jappoġġjah (#1044). Dan ikopri l-konnessjoni mas-server ta’ Mumble, il-konnessjonijiet diretti bejn l-utenti ta’ Mumcord, ir-relay, il-previews tal-links, id-downloads, il-plugins u l-updater. L-immaġni uffiċjali tas-server ta’ Mumble 1.6 diġà tappoġġjah, mingħajr ebda setting. Servers eqdem u verżjonijiet eqdem ta’ Mumcord ikomplu jaħdmu, għax iż-żewġ naħat jirritornaw għall-metodi użati s’issa. Taħt il-kappa dawn il-konnessjonijiet qabżu mil-librerija tal-kriptaġġ ring għal aws-lc-rs, li rustls issa jirrakkomanda, u rustls ġie aġġornat għal 0.23.49.",
+            "Il-kondiviżjonijiet tal-iskrin, il-kameras u d-data tal-plugins li jgħaddu mir-relay tas-server issa jipproteġu ċ-ċwievet tagħhom ukoll kontra kompjuters kwantistiċi futuri (#1060). Min qed jara u min qed jaqsam jaqblu fuq iċ-ċavetta b’X25519 u ML-KEM-768 flimkien. Għalhekk min imexxi r-relay ma jistax jirreġistra kondiviżjoni llum u jiddeċifraha snin wara. Iż-żewġ naħat jeħtieġu Mumcord 0.13.0 għal dan. Jekk fuq naħa waħda tkun verżjoni eqdem, kollox jaħdem bħal qabel. Dawk kollha li jaraw kondiviżjoni jużaw l-istess ċavetta, u għalhekk spettatur wieħed biss b’verżjoni eqdem iżomm dik il-kondiviżjoni sigura biss daqs kemm kienet s’issa.",
+            "Bovnar 2.2.1 isewwi tliet problemi b’input manipulat. Bovnar hi l-librerija li taqra d-data tal-kondiviżjonijiet, tal-kameras u tal-messaġġi tal-plugins. L-agħar waħda (GHSA-4j76-9w83-hf89, għolja) tħalli dokument żgħir b’numri wesgħin ħafna iżomm il-proċessur okkupat għal ħafna sekondi. GHSA-pfrf-mfhm-36pj (medja) hi problema simili meta jinbidlu l-unitajiet, u GHSA-r7c3-97mv-9vgw (medja) tista’ tgħaddi qari minn socket tan-network jistenna għal dejjem. Mumcord jaqra tali data minn nies oħra, u għalhekk xi ħadd seta’ pprova jtaqqlu b’dan il-mod. Għall-awturi tal-plugins: il-librerija hi parti minn kull fajl ta’ plugin, għalhekk erġa’ ibni l-plugins li jaqraw messaġġi minn nies oħra bl-SDK il-ġdid.",
+            "L-overlay fil-logħba m’għadux juża owned_ttf_parser 0.25.1, li l-awturi tiegħu neħħew mir-registru tal-pakketti. Issa juża 0.25.3 b’ab_glyph 0.2.33. Ma hi magħrufa ebda problema ta’ sigurtà fil-verżjoni li tneħħiet.",
+            "css-what 8.1.0 isewwi tliet problemi b’selettur CSS manipulat (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Dan il-pakkett jużawh biss it-testijiet awtomatiċi ta’ Mumcord. Mhux parti mill-app, għalhekk ħadd ma kien affettwat."
+          ]
+        },
+        {
+          "title": "Imsewwi",
+          "items": [
+            "Il-kursur m’għadux jaqbeż mill-kaxxa tat-test għal “Agħżel stampa” waqt li tikteb fit-tieqa “Editja l-profil” (#1051). It-tieqa kienet tressaq il-kursur lura għall-ewwel buttuna tagħha kull darba li l-pannell tal-utenti warajha jiġi rfrexxat, pereżempju meta tibda jew tieqaf titkellem. Issa tagħmel dan darba biss, meta tinfetaħ. L-istess issewwa għal tieqa oħra mibnija bl-istess mod, bħar-reġistrazzjoni fuq server. Grazzi lil @darthzapp tar-rapport."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Reġistrazzjonijiet mingħajr klikkijiet, links għall-app tat-telefon u aġġornament tas-sigurtà għall-qari tal-JSON.",

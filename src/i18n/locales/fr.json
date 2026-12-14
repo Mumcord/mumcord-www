@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Directement de Mumcord à Mumcord",
-            "body": "Des connexions directes et chiffrées via IPv6, la redirection de ports de ton routeur ou ton propre réseau, sans le serveur de quelqu’un d’autre au milieu. Les images en taille réelle arrivent bien plus vite comme ça. Mumcord demande d’abord, parce que les autres voient ton adresse IP.",
+            "body": "Des connexions directes et chiffrées via IPv6, la redirection de ports de ton routeur ou ton propre réseau, sans le serveur de quelqu’un d’autre au milieu. Les images en taille réelle arrivent bien plus vite comme ça. Mumcord demande d’abord, parce que les autres voient ton adresse IP. Depuis la 0.13.0, l’échange de clés tient aussi face aux futurs ordinateurs quantiques, quand les deux côtés le gèrent.",
             "alt": "Paramètres, confidentialité : autoriser les connexions directes avec d’autres utilisateurs de Mumcord"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Chiffré de bout en bout",
-            "body": "À travers le relais passe une connexion chiffrée à part entre les deux utilisateurs, liée à leurs certificats Mumble. Le relais ne peut ni la lire ni la modifier."
+            "body": "À travers le relais passe une connexion chiffrée à part entre les deux utilisateurs, liée à leurs certificats Mumble. Le relais ne peut ni la lire ni la modifier. Depuis Mumcord 0.13.0, les clés sont aussi protégées contre les futurs ordinateurs quantiques : un partage enregistré aujourd’hui ne pourra pas être déchiffré dans des années."
           },
           {
             "title": "À travers presque tous les pare-feu",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord et le client officiel parlent le même protocole, ton serveur reste donc exactement comme il est. Le relais est facultatif. Si ta communauté fait tourner mumpeer avec le bot relais, tu as en plus les fichiers, plus de spectateurs et des adresses IP masquées.",
     "download": "Télécharger Mumcord",
     "relay": "Installer mumpeer",
-    "asOf": "État au moment de Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 et Mumble 1.5.",
+    "asOf": "État au moment de Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 et Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Un chiffrement pensé pour tenir face aux futurs ordinateurs quantiques, pour la connexion au serveur, les connexions directes et le relais.",
+      "summary": "La 0.13.0 est entièrement consacrée à la sécurité. Les connexions chiffrées utilisent maintenant aussi un échange de clés pensé pour résister aux futurs ordinateurs quantiques, et les partages qui passent par le relais protègent leurs clés de la même façon. S’y ajoutent des mises à jour de sécurité pour deux bibliothèques et une correction du curseur qui sautait dans la fenêtre « Modifier le profil ».",
+      "groups": [
+        {
+          "title": "Sécurité",
+          "items": [
+            "Les connexions chiffrées utilisent maintenant aussi un échange de clés pensé pour résister aux futurs ordinateurs quantiques (X25519MLKEM768), dès que l’autre côté le gère (#1044). Cela couvre la connexion au serveur Mumble, les connexions directes entre utilisateurs de Mumcord, le relais, les aperçus de liens, les téléchargements, les plugins et le programme de mise à jour. L’image officielle du serveur Mumble 1.6 le gère déjà, sans aucun réglage. Les anciens serveurs et les anciennes versions de Mumcord continuent de fonctionner, car les deux côtés reviennent aux méthodes utilisées jusqu’ici. En coulisses, ces connexions sont passées de la bibliothèque de chiffrement ring à aws-lc-rs, que rustls recommande désormais, et rustls est mis à jour en 0.23.49.",
+            "Les partages d’écran, les caméras et les données de plugins qui passent par le relais du serveur protègent maintenant aussi leurs clés contre les futurs ordinateurs quantiques (#1060). Le spectateur et la personne qui partage s’accordent sur la clé avec X25519 et ML-KEM-768 ensemble. Ainsi, celui qui fait tourner le relais ne peut pas enregistrer un partage aujourd’hui et le déchiffrer dans des années. Pour cela, les deux côtés ont besoin de Mumcord 0.13.0. Si un côté a une version plus ancienne, tout marche comme avant. Tous les spectateurs d’un partage utilisent la même clé : un seul spectateur avec une ancienne version rend donc ce partage aussi sûr qu’il l’était jusqu’ici.",
+            "Bovnar 2.2.1 corrige trois problèmes avec des données forgées. Bovnar est la bibliothèque qui lit les données des partages, des caméras et des messages de plugins. Le pire (GHSA-4j76-9w83-hf89, élevé) permet à un petit document contenant des nombres très larges de garder le processeur occupé pendant de nombreuses secondes. GHSA-pfrf-mfhm-36pj (moyen) est un problème semblable lors de la conversion d’unités, et GHSA-r7c3-97mv-9vgw (moyen) peut faire attendre indéfiniment une lecture sur un socket réseau. Mumcord lit de telles données venant d’autres personnes, donc quelqu’un aurait pu essayer de le ralentir ainsi. Auteurs de plugins : la bibliothèque fait partie de chaque fichier de plugin, donc recompilez les plugins qui lisent des messages d’autres personnes avec le nouveau SDK.",
+            "L’overlay en jeu n’utilise plus owned_ttf_parser 0.25.1, que ses auteurs ont retiré du registre de paquets. Il utilise maintenant la 0.25.3 avec ab_glyph 0.2.33. Aucun problème de sécurité n’est connu dans la version retirée.",
+            "css-what 8.1.0 corrige trois problèmes avec des sélecteurs CSS manipulés (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Seuls les tests automatiques de Mumcord utilisent ce paquet. Il ne fait pas partie de l’appli, donc personne n’était concerné."
+          ]
+        },
+        {
+          "title": "Corrigé",
+          "items": [
+            "Le curseur ne saute plus du champ de texte vers « Choisir une image » pendant que tu écris dans la fenêtre « Modifier le profil » (#1051). La fenêtre remettait le curseur sur son premier bouton chaque fois que le panneau des utilisateurs derrière elle se rafraîchissait, par exemple quand tu commençais ou arrêtais de parler. Maintenant elle ne le fait qu’une seule fois, à l’ouverture. C’est aussi corrigé pour les autres fenêtres construites de la même façon, comme l’inscription sur un serveur. Merci à @darthzapp pour le signalement."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Des enregistrements sans claquements, des liens vers l’appli mobile et une mise à jour de sécurité pour la lecture du JSON.",

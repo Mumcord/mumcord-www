@@ -17,7 +17,7 @@ export const TOOL_CODE: Record<ToolId, { file: string; code: string; terms?: str
     file: "docker-compose.yml",
     code: `services:
   mumpeer:
-    image: ghcr.io/mumcord/mumpeer:0.4.0
+    image: ghcr.io/mumcord/mumpeer:0.5.1
     restart: unless-stopped
     environment:
       MUMPEER_API_SECRET: \${PEER_API_SECRET:?set PEER_API_SECRET in .env}
@@ -97,7 +97,7 @@ const source: Record<"de" | "en", ToolsPage> = {
         features: [
           { title: "Neben deinem Mumble-Server", body: "Eine Community betreibt mumpeer neben ihrem Mumble-Server, zusammen mit dem Relay-Bot `mumbot peer`. Der Bot kündigt das Relay an und verteilt kurzlebige Tokens. Am Mumble-Server selbst änderst du nichts." },
           { title: "Nur für verifizierte Nutzer", body: "Ein Token gilt nur für genau zwei Zertifikate, einmal pro Seite und standardmäßig 120 Sekunden lang. Das Relay leitet nirgendwo anders hin und baut selbst keine Verbindungen auf. Ein offener Proxy ist es also nicht." },
-          { title: "Ende-zu-Ende verschlüsselt", body: "Durchs Relay läuft eine eigene verschlüsselte Verbindung zwischen den beiden, gebunden an ihre Mumble-Zertifikate. Das Relay kann sie weder lesen noch ändern." },
+          { title: "Ende-zu-Ende verschlüsselt", body: "Durchs Relay läuft eine eigene verschlüsselte Verbindung zwischen den beiden, gebunden an ihre Mumble-Zertifikate. Das Relay kann sie weder lesen noch ändern. Ab Mumcord 0.13.0 sind die Schlüssel dabei auch gegen künftige Quantencomputer geschützt. Wer heute eine Übertragung mitschneidet, kann sie also auch in Jahren nicht entschlüsseln." },
           { title: "Durch fast jede Firewall", body: "QUIC über UDP. Wo UDP blockiert ist, TLS über TCP. Beides läuft auf Port 443 mit TLS 1.3." },
           { title: "Komplett freiwillig", body: "Mumcord läuft auch ohne Bot und Relay. Ob du das Relay nutzt, stellst du in Mumcord ein. Aus, nur wenn's direkt nicht klappt, oder immer." },
           { title: "Bildschirm, Kameras und Plugin-Daten", body: "Eine Person sendet einmal, und das Relay verteilt's an alle Zuschauer, ohne reinzuschauen. Das gilt für Bildschirm und Kameras. Bis zu 18 Kameras gehen gleichzeitig, jede mit höchstens 2500 kbit/s Upload, und pro Übertragung schauen bis zu 25 Leute zu. Plugin-Daten gehen auch, sind aber standardmäßig aus und haben die niedrigste Priorität." },
@@ -160,7 +160,7 @@ const source: Record<"de" | "en", ToolsPage> = {
         features: [
           { title: "Next to your Mumble server", body: "A community runs mumpeer next to its Mumble server, together with the relay bot `mumbot peer`. The bot announces the relay and hands out short-lived tokens. You don't change anything on the Mumble server itself." },
           { title: "Verified users only", body: "A token only works for exactly two certificates, once per side, for 120 seconds by default. The relay never forwards anywhere else and never opens connections on its own. So it's not an open proxy." },
-          { title: "End-to-end encrypted", body: "Through the relay runs a separate encrypted connection between the two users, pinned to their Mumble certificates. The relay can't read it or change it." },
+          { title: "End-to-end encrypted", body: "Through the relay runs a separate encrypted connection between the two users, pinned to their Mumble certificates. The relay can't read it or change it. From Mumcord 0.13.0 the keys are protected against future quantum computers too, so a share recorded today can't be decrypted years from now." },
           { title: "Through almost any firewall", body: "QUIC over UDP, and where UDP is blocked, TLS over TCP. Both run on port 443 with TLS 1.3." },
           { title: "Entirely optional", body: "Mumcord works fine without bot and relay. Whether you use the relay is up to you in Mumcord. Off, only when a direct connection fails, or always." },
           { title: "Screen, cameras and plugin data", body: "One person sends once, and the relay hands it out to all viewers without looking inside. That goes for screen sharing and cameras. Up to 18 cameras can run at once, each with at most 2500 kbit/s upload, and up to 25 people can watch each broadcast. Plugin data works too, but it's off by default and gets the lowest priority." },

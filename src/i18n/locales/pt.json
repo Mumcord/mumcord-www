@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Direto de Mumcord para Mumcord",
-            "body": "Ligações diretas cifradas por IPv6, pelo mapeamento de portas do router ou pela tua própria rede, sem o servidor de ninguém pelo meio. As imagens em tamanho real chegam muito mais depressa assim. O Mumcord pergunta primeiro, porque os outros ficam a ver o teu endereço IP.",
+            "body": "Ligações diretas cifradas por IPv6, pelo mapeamento de portas do router ou pela tua própria rede, sem o servidor de ninguém pelo meio. As imagens em tamanho real chegam muito mais depressa assim. O Mumcord pergunta primeiro, porque os outros ficam a ver o teu endereço IP. A partir da 0.13.0, a troca de chaves também resiste aos futuros computadores quânticos, quando os dois lados a suportam.",
             "alt": "Definições, privacidade: permitir ligações diretas a outros utilizadores do Mumcord"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Cifrado de ponta a ponta",
-            "body": "Pelo relay passa uma ligação cifrada à parte entre os dois utilizadores, presa aos certificados Mumble de cada um. O relay não a consegue ler nem alterar."
+            "body": "Pelo relay passa uma ligação cifrada à parte entre os dois utilizadores, presa aos certificados Mumble de cada um. O relay não a consegue ler nem alterar. A partir do Mumcord 0.13.0, as chaves ficam também protegidas contra os futuros computadores quânticos, por isso uma partilha gravada hoje não pode ser desencriptada daqui a anos."
           },
           {
             "title": "Passa por quase qualquer firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "O Mumcord e o cliente oficial falam o mesmo protocolo, por isso o teu servidor fica exatamente como está. O relay é opcional. Se a tua comunidade correr o mumpeer com o bot de relay, ganhas ainda ficheiros, mais espectadores e endereços IP escondidos.",
     "download": "Obter o Mumcord",
     "relay": "Configurar o mumpeer",
-    "asOf": "Atualizado para o Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 e Mumble 1.5.",
+    "asOf": "Atualizado para o Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 e Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Encriptação pensada para resistir aos futuros computadores quânticos, para a ligação ao servidor, as ligações diretas e o relay.",
+      "summary": "A 0.13.0 é toda sobre segurança. As ligações encriptadas passam também a usar uma troca de chaves pensada para resistir aos futuros computadores quânticos, e as partilhas que passam pelo relay protegem as suas chaves da mesma forma. A isto juntam-se atualizações de segurança para duas bibliotecas e uma correção para o cursor que saltava na janela Editar perfil.",
+      "groups": [
+        {
+          "title": "Segurança",
+          "items": [
+            "As ligações encriptadas passam também a usar uma troca de chaves pensada para resistir aos futuros computadores quânticos (X25519MLKEM768), sempre que o outro lado a suporta (#1044). Isto abrange a ligação ao servidor Mumble, as ligações diretas entre utilizadores do Mumcord, o relay, as pré-visualizações de ligações, as transferências, os plugins e o atualizador. A imagem oficial do servidor Mumble 1.6 já a suporta, sem qualquer definição. Os servidores e as versões do Mumcord mais antigos continuam a funcionar, porque os dois lados recorrem aos métodos usados até agora. Por baixo, estas ligações passaram da biblioteca de criptografia ring para a aws-lc-rs, que o rustls agora recomenda, e o rustls foi atualizado para a 0.23.49.",
+            "As partilhas de ecrã, as câmaras e os dados de plugins que passam pelo relay do servidor protegem agora também as suas chaves contra os futuros computadores quânticos (#1060). Quem vê e quem partilha acordam a chave com X25519 e ML-KEM-768 em conjunto. Assim, quem gere o relay não pode gravar uma partilha hoje e desencriptá-la daqui a anos. Para isso, os dois lados precisam do Mumcord 0.13.0. Com uma versão mais antiga num dos lados, tudo funciona como antes. Todos os espectadores de uma partilha usam a mesma chave, por isso um único espectador com uma versão mais antiga faz dessa partilha apenas tão segura como era até agora.",
+            "A Bovnar 2.2.1 corrige três problemas com dados de entrada manipulados. A Bovnar é a biblioteca que lê os dados das partilhas, das câmaras e das mensagens de plugins. O pior (GHSA-4j76-9w83-hf89, alto) deixa um documento pequeno com números muito largos manter o processador ocupado durante muitos segundos. O GHSA-pfrf-mfhm-36pj (médio) é um problema semelhante na conversão de unidades, e o GHSA-r7c3-97mv-9vgw (médio) pode fazer com que uma leitura de um socket de rede espere para sempre. O Mumcord lê estes dados de outras pessoas, por isso alguém podia ter tentado abrandá-lo desta forma. Autores de plugins: a biblioteca faz parte de cada ficheiro de plugin, por isso reconstruam com o novo SDK os plugins que leem mensagens de outras pessoas.",
+            "A sobreposição no jogo já não usa o owned_ttf_parser 0.25.1, que os autores retiraram do registo de pacotes. Usa agora a 0.25.3 com a ab_glyph 0.2.33. Não se conhece nenhum problema de segurança na versão retirada.",
+            "A css-what 8.1.0 corrige três problemas com seletores CSS manipulados (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Só os testes automáticos do Mumcord usam este pacote. Não faz parte da aplicação, por isso ninguém foi afetado."
+          ]
+        },
+        {
+          "title": "Corrigido",
+          "items": [
+            "O cursor já não salta do campo de texto para “Escolher imagem” enquanto escreves na janela Editar perfil (#1051). A janela devolvia o cursor ao seu primeiro botão sempre que o painel de utilizadores por trás se atualizava, por exemplo quando começavas ou paravas de falar. Agora só o faz uma vez, quando abre. O mesmo foi corrigido nas outras janelas construídas da mesma maneira, como o registo num servidor. Obrigado a @darthzapp pelo relatório."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Gravações sem estalidos, ligações para a app de telemóvel e uma atualização de segurança na leitura de JSON.",

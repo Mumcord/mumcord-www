@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Beint frá Mumcord til Mumcord",
-            "body": "Dulkóðaðar, beinar tengingar yfir IPv6, gáttarvörpun beinisins þíns eða þitt eigið net, án netþjóns einhvers annars á milli. Myndir í fullri stærð berast miklu hraðar þannig. Mumcord spyr fyrst, því hinir fá að sjá IP-töluna þína.",
+            "body": "Dulkóðaðar, beinar tengingar yfir IPv6, gáttarvörpun beinisins þíns eða þitt eigið net, án netþjóns einhvers annars á milli. Myndir í fullri stærð berast miklu hraðar þannig. Mumcord spyr fyrst, því hinir fá að sjá IP-töluna þína. Frá 0.13.0 standast lyklaskiptin líka framtíðar skammtatölvur, þegar báðar hliðar styðja það.",
             "alt": "Stillingar, persónuvernd: leyfa beinar tengingar við aðra Mumcord-notendur"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Dulkóðað enda á milli",
-            "body": "Í gegnum endurvarpann liggur sér dulkóðuð tenging milli notendanna tveggja, bundin við Mumble-skilríkin þeirra. Endurvarpinn getur hvorki lesið hana né breytt henni."
+            "body": "Í gegnum endurvarpann liggur sér dulkóðuð tenging milli notendanna tveggja, bundin við Mumble-skilríkin þeirra. Endurvarpinn getur hvorki lesið hana né breytt henni. Frá Mumcord 0.13.0 eru lyklarnir líka varðir gegn framtíðar skammtatölvum, svo deiling sem er tekin upp í dag verður ekki afkóðuð eftir mörg ár."
           },
           {
             "title": "Kemst í gegnum nær alla eldveggi",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og opinberi biðlarinn tala sömu samskiptareglu, svo netþjónninn þinn helst nákvæmlega eins og hann er. Endurvarpinn er valfrjáls. Ef samfélagið þitt rekur mumpeer með endurvarpavélmenninu færðu skrár, fleiri áhorfendur og faldar IP-tölur ofan á það.",
     "download": "Ná í Mumcord",
     "relay": "Setja upp mumpeer",
-    "asOf": "Miðað við Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 og Mumble 1.5.",
+    "asOf": "Miðað við Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Dulkóðun sem er ætlað að standast framtíðar skammtatölvur, fyrir tenginguna við netþjóninn, beinar tengingar og endurvarpann.",
+      "summary": "0.13.0 snýst allt um öryggi. Dulkóðaðar tengingar nota nú líka lyklaskipti sem er ætlað að standast framtíðar skammtatölvur, og deilingar sem fara um endurvarpann vernda lyklana sína á sama hátt. Þar að auki koma öryggisuppfærslur fyrir tvö bókasöfn og lagfæring á bendlinum sem hoppaði í glugganum „Breyta prófíl“.",
+      "groups": [
+        {
+          "title": "Öryggi",
+          "items": [
+            "Dulkóðaðar tengingar nota nú líka lyklaskipti sem er ætlað að standast framtíðar skammtatölvur (X25519MLKEM768), alltaf þegar hin hliðin styður það (#1044). Það nær yfir tenginguna við Mumble-netþjóninn, beinar tengingar milli Mumcord-notenda, endurvarpann, forskoðanir tengla, niðurhal, viðbætur og uppfærslutólið. Opinbera Mumble 1.6 netþjónsmyndin styður það nú þegar, án nokkurrar stillingar. Eldri netþjónar og eldri Mumcord-útgáfur virka áfram, því báðar hliðar falla aftur á aðferðirnar sem hafa verið notaðar hingað til. Undir niðri færðust þessar tengingar frá dulritunarsafninu ring yfir í aws-lc-rs, sem rustls mælir nú með, og rustls er uppfært í 0.23.49.",
+            "Skjádeilingar, myndavélar og gögn viðbóta sem fara um endurvarpa netþjónsins vernda nú líka lyklana sína gegn framtíðar skammtatölvum (#1060). Áhorfandinn og sá sem deilir komast að samkomulagi um lykilinn með X25519 og ML-KEM-768 saman. Þannig getur sá sem rekur endurvarpann ekki tekið upp deilingu í dag og afkóðað hana eftir mörg ár. Til þess þurfa báðar hliðar Mumcord 0.13.0. Ef önnur hliðin er með eldri útgáfu virkar allt eins og áður. Allir áhorfendur deilingar nota sama lykilinn, svo einn áhorfandi með eldri útgáfu gerir þá deilingu aðeins jafn örugga og hún var hingað til.",
+            "Bovnar 2.2.1 lagar þrjú vandamál með útbúnu inntaki. Bovnar er bókasafnið sem les gögn deilinga, myndavéla og skilaboða viðbóta. Það versta (GHSA-4j76-9w83-hf89, alvarlegt) gerir lítið skjal með mjög breiðum tölum kleift að halda örgjörvanum uppteknum í margar sekúndur. GHSA-pfrf-mfhm-36pj (miðlungs) er svipað vandamál við umbreytingu eininga, og GHSA-r7c3-97mv-9vgw (miðlungs) getur fengið lestur úr netsökkli til að bíða að eilífu. Mumcord les slík gögn frá öðru fólki, svo einhver gat reynt að hægja á því á þennan hátt. Höfundar viðbóta: bókasafnið er hluti af hverri viðbótarskrá, svo byggið upp aftur viðbætur sem lesa skilaboð frá öðru fólki með nýja SDK.",
+            "Yfirlagið í leikjum notar ekki lengur owned_ttf_parser 0.25.1, sem höfundar þess drógu til baka úr pakkaskránni. Það notar nú 0.25.3 með ab_glyph 0.2.33. Ekkert öryggisvandamál er þekkt í útgáfunni sem var dregin til baka.",
+            "css-what 8.1.0 lagar þrjú vandamál með átt við CSS-veljara (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Aðeins sjálfvirk próf Mumcord nota þennan pakka. Hann er ekki hluti af forritinu, svo enginn varð fyrir áhrifum."
+          ]
+        },
+        {
+          "title": "Lagað",
+          "items": [
+            "Bendillinn hoppar ekki lengur úr textareitnum yfir á „Velja mynd“ á meðan þú skrifar í glugganum „Breyta prófíl“ (#1051). Glugginn færði bendilinn aftur á fyrsta hnappinn sinn í hvert sinn sem notendaspjaldið fyrir aftan hann endurnýjaðist, til dæmis þegar þú byrjaðir eða hættir að tala. Nú gerir hann það aðeins einu sinni, þegar hann opnast. Það sama er lagað í hinum gluggunum sem eru smíðaðir á sama hátt, eins og skráningu á netþjóni. Takk @darthzapp fyrir tilkynninguna."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Upptökur án smella, tenglar á símaappið og öryggisuppfærsla fyrir lestur á JSON.",

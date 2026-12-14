@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Tiesiai iš Mumcord į Mumcord",
-            "body": "Šifruoti tiesioginiai ryšiai per IPv6, tavo maršrutizatoriaus prievadų peradresavimą ar tavo paties tinklą, be jokio svetimo serverio tarp jūsų. Paveikslėliai visu dydžiu taip atkeliauja daug greičiau. Mumcord pirma paklausia, nes kiti pamato tavo IP adresą.",
+            "body": "Šifruoti tiesioginiai ryšiai per IPv6, tavo maršrutizatoriaus prievadų peradresavimą ar tavo paties tinklą, be jokio svetimo serverio tarp jūsų. Paveikslėliai visu dydžiu taip atkeliauja daug greičiau. Mumcord pirma paklausia, nes kiti pamato tavo IP adresą. Nuo 0.13.0 raktų mainai atsilaiko ir prieš būsimus kvantinius kompiuterius, kai juos palaiko abi pusės.",
             "alt": "Nustatymai, privatumas: leisti tiesioginius ryšius su kitais Mumcord naudotojais"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Šifruota nuo galo iki galo",
-            "body": "Per perdavimo mazgą eina atskiras užšifruotas ryšys tarp dviejų naudotojų, susietas su jų Mumble sertifikatais. Perdavimo mazgas jo nei perskaito, nei pakeičia."
+            "body": "Per perdavimo mazgą eina atskiras užšifruotas ryšys tarp dviejų naudotojų, susietas su jų Mumble sertifikatais. Perdavimo mazgas jo nei perskaito, nei pakeičia. Nuo Mumcord 0.13.0 raktai saugomi ir nuo būsimų kvantinių kompiuterių, todėl šiandien įrašyto bendrinimo po metų nebus galima iššifruoti."
           },
           {
             "title": "Pro beveik bet kokią užkardą",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord ir oficiali programa kalba tuo pačiu protokolu, tad tavo serveris lieka lygiai toks, koks yra. Perdavimo mazgas neprivalomas. Jei tavo bendruomenė paleidžia mumpeer su perdavimo botu, papildomai gauni failus, daugiau žiūrovų ir paslėptus IP adresus.",
     "download": "Gauk Mumcord",
     "relay": "Įsirenk mumpeer",
-    "asOf": "Pagal Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 ir Mumble 1.5.",
+    "asOf": "Pagal Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 ir Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Šifravimas, skirtas atsilaikyti prieš būsimus kvantinius kompiuterius, ryšiui su serveriu, tiesioginiams ryšiams ir relay.",
+      "summary": "0.13.0 skirta saugumui. Šifruoti ryšiai dabar naudoja ir raktų mainus, skirtus atsilaikyti prieš būsimus kvantinius kompiuterius, o per relay einantys bendrinimai savo raktus saugo taip pat. Be to, yra dviejų bibliotekų saugumo atnaujinimai ir ištaisytas šokinėjantis žymeklis lange „Redaguoti profilį“.",
+      "groups": [
+        {
+          "title": "Sauga",
+          "items": [
+            "Šifruoti ryšiai dabar naudoja ir raktų mainus, skirtus atsilaikyti prieš būsimus kvantinius kompiuterius (X25519MLKEM768), kai tik kita pusė juos palaiko (#1044). Tai apima ryšį su Mumble serveriu, tiesioginius ryšius tarp Mumcord naudotojų, relay, nuorodų peržiūras, atsisiuntimus, papildinius ir atnaujinimų įrankį. Oficialus Mumble 1.6 serverio vaizdas tai jau palaiko be jokio nustatymo. Senesni serveriai ir senesnės Mumcord versijos veikia toliau, nes abi pusės grįžta prie iki šiol naudotų metodų. Viduje šie ryšiai iš kriptografijos bibliotekos ring perėjo prie aws-lc-rs, kurią dabar rekomenduoja rustls, o rustls atnaujintas iki 0.23.49.",
+            "Per serverio relay einantys ekrano bendrinimai, kameros ir papildinių duomenys dabar savo raktus irgi saugo nuo būsimų kvantinių kompiuterių (#1060). Žiūrovas ir bendrinantysis raktą suderina kartu naudodami X25519 ir ML-KEM-768. Taigi tas, kas valdo relay, negali šiandien įrašyti bendrinimo ir po metų jo iššifruoti. Tam abi pusės turi turėti Mumcord 0.13.0. Jei vienoje pusėje senesnė versija, viskas veikia kaip anksčiau. Visi bendrinimo žiūrovai naudoja tą patį raktą, todėl vos vienas žiūrovas su senesne versija padaro tą bendrinimą tik tiek saugų, kiek jis buvo iki šiol.",
+            "Bovnar 2.2.1 ištaiso tris problemas, susijusias su suklastota įvestimi. Bovnar yra biblioteka, skaitanti bendrinimų, kamerų ir papildinių pranešimų duomenis. Pati rimčiausia (GHSA-4j76-9w83-hf89, didelė) leidžia mažam dokumentui su labai plačiais skaičiais daug sekundžių užimti procesorių. GHSA-pfrf-mfhm-36pj (vidutinė) yra panaši problema konvertuojant vienetus, o GHSA-r7c3-97mv-9vgw (vidutinė) gali priversti skaitymą iš tinklo lizdo laukti amžinai. Mumcord tokius duomenis skaito iš kitų žmonių, todėl kažkas galėjo bandyti taip jį sulėtinti. Papildinių autoriams: biblioteka yra kiekviename papildinio faile, todėl papildinius, skaitančius kitų žmonių pranešimus, perkompiliuokite su nauju SDK.",
+            "Žaidimo perdanga nebenaudoja owned_ttf_parser 0.25.1, kurį jo autoriai atšaukė iš paketų registro. Dabar ji naudoja 0.25.3 su ab_glyph 0.2.33. Jokios saugumo problemos atšauktoje versijoje nežinomos.",
+            "css-what 8.1.0 ištaiso tris problemas, susijusias su suklastotais CSS selektoriais (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Šį paketą naudoja tik automatiniai Mumcord testai. Jis nėra programos dalis, todėl niekas nenukentėjo."
+          ]
+        },
+        {
+          "title": "Ištaisyta",
+          "items": [
+            "Žymeklis nebešoka iš teksto lauko prie „Pasirinkti paveikslėlį“, kol rašai lange „Redaguoti profilį“ (#1051). Langas grąžindavo žymeklį prie pirmojo mygtuko kaskart, kai už jo esantis naudotojų skydelis atsinaujindavo, pavyzdžiui, kai pradėdavai ar nustodavai kalbėti. Dabar tai daroma tik vieną kartą, kai langas atsidaro. Tas pats ištaisyta ir kituose taip pat sukurtuose languose, pavyzdžiui, registruojantis serveryje. Ačiū @darthzapp už pranešimą."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Įrašai be spragtelėjimų, nuorodos į telefono programėlę ir saugumo atnaujinimas, skirtas JSON skaitymui.",

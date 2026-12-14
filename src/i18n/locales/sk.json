@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Priamo z Mumcordu do Mumcordu",
-            "body": "Šifrované priame pripojenia cez IPv6, presmerovanie portov na tvojom routeri alebo vlastnú sieť, bez cudzieho servera medzi vami. Obrázky v plnej veľkosti tak prídu oveľa rýchlejšie. Mumcord sa najprv opýta, pretože ostatní uvidia tvoju IP adresu.",
+            "body": "Šifrované priame pripojenia cez IPv6, presmerovanie portov na tvojom routeri alebo vlastnú sieť, bez cudzieho servera medzi vami. Obrázky v plnej veľkosti tak prídu oveľa rýchlejšie. Mumcord sa najprv opýta, pretože ostatní uvidia tvoju IP adresu. Od 0.13.0 výmena kľúčov odolá aj budúcim kvantovým počítačom, keď ju podporujú obe strany.",
             "alt": "Nastavenia, súkromie: povoliť priame pripojenia k ostatným používateľom Mumcordu"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Šifrované end-to-end",
-            "body": "Cez relay ide samostatné šifrované spojenie medzi dvoma používateľmi, naviazané na ich certifikáty Mumble. Relay ho nevie prečítať ani zmeniť."
+            "body": "Cez relay ide samostatné šifrované spojenie medzi dvoma používateľmi, naviazané na ich certifikáty Mumble. Relay ho nevie prečítať ani zmeniť. Od Mumcordu 0.13.0 sú kľúče chránené aj pred budúcimi kvantovými počítačmi, takže zdieľanie nahrané dnes sa o rokoch nedá dešifrovať."
           },
           {
             "title": "Prejde takmer cez každý firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord a oficiálny klient hovoria tým istým protokolom, takže tvoj server ostáva presne taký, aký je. Relay je dobrovoľný. Ak tvoja komunita prevádzkuje mumpeer s relay botom, dostaneš navyše súbory, viac divákov a skryté IP adresy.",
     "download": "Stiahni Mumcord",
     "relay": "Nastav mumpeer",
-    "asOf": "Stav k Mumcordu 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 a Mumble 1.5.",
+    "asOf": "Stav k Mumcordu 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Šifrovanie, ktoré má odolať budúcim kvantovým počítačom, pre pripojenie k serveru, priame spojenia a relay.",
+      "summary": "0.13.0 je celá o bezpečnosti. Šifrované spojenia teraz používajú aj výmenu kľúčov, ktorá má odolať budúcim kvantovým počítačom, a zdieľania, ktoré idú cez relay, chránia svoje kľúče rovnako. K tomu pribúdajú bezpečnostné aktualizácie dvoch knižníc a oprava skákajúceho kurzora v okne Upraviť profil.",
+      "groups": [
+        {
+          "title": "Bezpečnosť",
+          "items": [
+            "Šifrované spojenia teraz používajú aj výmenu kľúčov, ktorá má odolať budúcim kvantovým počítačom (X25519MLKEM768), vždy keď ju druhá strana podporuje (#1044). Týka sa to pripojenia k serveru Mumble, priamych spojení medzi používateľmi Mumcordu, relay, náhľadov odkazov, sťahovania, doplnkov a aktualizátora. Oficiálny obraz servera Mumble 1.6 ju už podporuje, bez akéhokoľvek nastavenia. Staršie servery a staršie verzie Mumcordu fungujú ďalej, pretože obe strany sa vrátia k doterajším metódam. Pod kapotou tieto spojenia prešli z kryptografickej knižnice ring na aws-lc-rs, ktorú rustls teraz odporúča, a rustls je aktualizovaný na 0.23.49.",
+            "Zdieľania obrazovky, kamery a údaje doplnkov, ktoré idú cez relay servera, teraz chránia svoje kľúče aj pred budúcimi kvantovými počítačmi (#1060). Divák a ten, kto zdieľa, sa na kľúči dohodnú spolu cez X25519 a ML-KEM-768. Takže kto prevádzkuje relay, nemôže dnes nahrať zdieľanie a o rokoch ho dešifrovať. Obe strany na to potrebujú Mumcord 0.13.0. Ak má jedna strana staršiu verziu, všetko funguje ako doteraz. Všetci diváci zdieľania používajú ten istý kľúč, takže jeden divák so staršou verziou robí z tohto zdieľania len takto bezpečné, aké bolo doteraz.",
+            "Bovnar 2.2.1 opravuje tri problémy so sfalšovaným vstupom. Bovnar je knižnica, ktorá číta údaje zdieľaní, kamier a správ doplnkov. Najhorší z nich (GHSA-4j76-9w83-hf89, vysoký) dovolí, aby malý dokument s veľmi širokými číslami zamestnával procesor mnoho sekúnd. GHSA-pfrf-mfhm-36pj (stredný) je podobný problém pri prevode jednotiek a GHSA-r7c3-97mv-9vgw (stredný) môže spôsobiť, že čítanie zo sieťového socketu bude čakať donekonečna. Mumcord číta takéto údaje od iných ľudí, takže sa ho niekto mohol takto pokúsiť spomaliť. Autori doplnkov: knižnica je súčasťou každého súboru doplnku, preto doplnky, ktoré čítajú správy od iných ľudí, prebuďte s novým SDK.",
+            "Overlay v hre už nepoužíva owned_ttf_parser 0.25.1, ktorý jej autori stiahli z registra balíkov. Teraz používa 0.25.3 s ab_glyph 0.2.33. V stiahnutej verzii nie je známy žiadny bezpečnostný problém.",
+            "css-what 8.1.0 opravuje tri problémy s manipulovanými selektormi CSS (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Tento balík používajú iba automatické testy Mumcordu. Nie je súčasťou aplikácie, takže nikoho sa to netýkalo."
+          ]
+        },
+        {
+          "title": "Opravené",
+          "items": [
+            "Kurzor už neskáče z textového poľa na „Vybrať obrázok“, keď píšeš v okne Upraviť profil (#1051). Okno vracalo kurzor na svoje prvé tlačidlo vždy, keď sa obnovil panel používateľov za ním, napríklad keď si začal alebo prestal rozprávať. Teraz to urobí len raz, pri otvorení. To isté je opravené aj v ostatných oknách postavených rovnako, ako je registrácia na serveri. Vďaka @darthzapp za nahlásenie."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Nahrávky bez praskania, odkazy na mobilnú aplikáciu a bezpečnostná aktualizácia pri čítaní JSON.",

@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Prosto z Mumcorda do Mumcorda",
-            "body": "Szyfrowane, bezpośrednie połączenia przez IPv6, przekierowanie portów na routerze albo twoją własną sieć, bez cudzego serwera po drodze. Obrazki w pełnym rozmiarze docierają tak dużo szybciej. Mumcord najpierw pyta, bo druga strona widzi twój adres IP.",
+            "body": "Szyfrowane, bezpośrednie połączenia przez IPv6, przekierowanie portów na routerze albo twoją własną sieć, bez cudzego serwera po drodze. Obrazki w pełnym rozmiarze docierają tak dużo szybciej. Mumcord najpierw pyta, bo druga strona widzi twój adres IP. Od 0.13.0 wymiana kluczy wytrzymuje też przyszłe komputery kwantowe, jeśli obie strony ją obsługują.",
             "alt": "Ustawienia, prywatność: zezwól na połączenia bezpośrednie z innymi użytkownikami Mumcorda"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Szyfrowanie end-to-end",
-            "body": "Przez przekaźnik biegnie osobne, zaszyfrowane połączenie między dwojgiem użytkowników, przypięte do ich certyfikatów Mumble. Przekaźnik nie może go odczytać ani zmienić."
+            "body": "Przez przekaźnik biegnie osobne, zaszyfrowane połączenie między dwojgiem użytkowników, przypięte do ich certyfikatów Mumble. Przekaźnik nie może go odczytać ani zmienić. Od Mumcorda 0.13.0 klucze są chronione także przed przyszłymi komputerami kwantowymi, więc udostępnienia nagranego dziś nie da się odszyfrować za kilka lat."
           },
           {
             "title": "Przez prawie każdy firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i oficjalny klient mówią tym samym protokołem, więc twój serwer zostaje dokładnie taki, jaki jest. Przekaźnik jest opcjonalny. Jeśli twoja społeczność uruchamia mumpeer z botem przekaźnika, dostajesz do tego pliki, więcej widzów i ukryte adresy IP.",
     "download": "Pobierz Mumcorda",
     "relay": "Skonfiguruj mumpeer",
-    "asOf": "Dotyczy Mumcorda 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 i Mumble 1.5.",
+    "asOf": "Dotyczy Mumcorda 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 i Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Szyfrowanie, które ma wytrzymać przyszłe komputery kwantowe: dla połączenia z serwerem, połączeń bezpośrednich i przekaźnika.",
+      "summary": "Wersja 0.13.0 jest w całości o bezpieczeństwie. Szyfrowane połączenia używają teraz także wymiany kluczy, która ma wytrzymać przyszłe komputery kwantowe, a udostępnienia przechodzące przez przekaźnik chronią swoje klucze w ten sam sposób. Do tego dochodzą aktualizacje bezpieczeństwa dwóch bibliotek i poprawka skaczącego kursora w oknie Edytuj profil.",
+      "groups": [
+        {
+          "title": "Bezpieczeństwo",
+          "items": [
+            "Szyfrowane połączenia używają teraz także wymiany kluczy, która ma wytrzymać przyszłe komputery kwantowe (X25519MLKEM768), o ile druga strona ją obsługuje (#1044). Dotyczy to połączenia z serwerem Mumble, połączeń bezpośrednich między użytkownikami Mumcorda, przekaźnika, podglądów linków, pobierania, wtyczek i aktualizatora. Oficjalny obraz serwera Mumble 1.6 już ją obsługuje, bez żadnego ustawienia. Starsze serwery i starsze wersje Mumcorda nadal działają, bo obie strony wracają do dotychczasowych metod. Pod spodem te połączenia przeszły z biblioteki kryptograficznej ring na aws-lc-rs, którą rustls teraz zaleca, a rustls zaktualizowano do 0.23.49.",
+            "Udostępniane ekrany, kamery i dane wtyczek przechodzące przez przekaźnik serwera chronią teraz swoje klucze także przed przyszłymi komputerami kwantowymi (#1060). Oglądający i osoba udostępniająca uzgadniają klucz razem przez X25519 i ML-KEM-768. Dzięki temu ten, kto prowadzi przekaźnik, nie może nagrać udostępnienia dziś i odszyfrować go za kilka lat. Potrzebują do tego obie strony Mumcorda 0.13.0. Jeśli jedna strona ma starszą wersję, wszystko działa jak dotąd. Wszyscy oglądający udostępnienie używają tego samego klucza, więc jeden oglądający ze starszą wersją sprawia, że to udostępnienie jest tylko tak bezpieczne, jak było do tej pory.",
+            "Bovnar 2.2.1 naprawia trzy problemy z spreparowanymi danymi wejściowymi. Bovnar to biblioteka, która czyta dane udostępnianych ekranów, kamer i wiadomości wtyczek. Najgorszy z nich (GHSA-4j76-9w83-hf89, wysoki) pozwala, by mały dokument z bardzo szerokimi liczbami zajmował procesor przez wiele sekund. GHSA-pfrf-mfhm-36pj (średni) to podobny problem przy przeliczaniu jednostek, a GHSA-r7c3-97mv-9vgw (średni) może sprawić, że odczyt z gniazda sieciowego czeka w nieskończoność. Mumcord czyta takie dane od innych osób, więc ktoś mógł próbować w ten sposób go spowolnić. Autorzy wtyczek: biblioteka jest częścią każdego pliku wtyczki, więc przebudujcie wtyczki, które czytają wiadomości od innych osób, z nowym SDK.",
+            "Nakładka w grze nie używa już owned_ttf_parser 0.25.1, który jego autorzy wycofali z rejestru pakietów. Używa teraz 0.25.3 z ab_glyph 0.2.33. W wycofanej wersji nie jest znany żaden problem z bezpieczeństwem.",
+            "css-what 8.1.0 naprawia trzy problemy z zmanipulowanymi selektorami CSS (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Tego pakietu używają tylko automatyczne testy Mumcorda. Nie jest częścią aplikacji, więc nikogo to nie dotyczyło."
+          ]
+        },
+        {
+          "title": "Naprawione",
+          "items": [
+            "Kursor nie wyskakuje już z pola tekstowego na „Wybierz zdjęcie”, gdy piszesz w oknie Edytuj profil (#1051). Okno przenosiło kursor z powrotem na swój pierwszy przycisk za każdym razem, gdy odświeżał się panel użytkowników za nim, na przykład gdy zaczynałeś(-aś) albo przestawałeś(-aś) mówić. Teraz robi to tylko raz, przy otwarciu. To samo naprawiono w innych oknach zbudowanych w ten sam sposób, jak rejestracja na serwerze. Dziękujemy @darthzapp za zgłoszenie."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Nagrania bez trzasków, linki do aplikacji na telefon i aktualizacja bezpieczeństwa przy odczycie JSON.",

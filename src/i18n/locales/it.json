@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Direttamente da Mumcord a Mumcord",
-            "body": "Connessioni dirette e cifrate su IPv6, mappatura delle porte del router o la tua rete, senza il server di nessun altro in mezzo. Le immagini a grandezza naturale arrivano molto più in fretta. Mumcord chiede prima, perché gli altri vedono il tuo indirizzo IP.",
+            "body": "Connessioni dirette e cifrate su IPv6, mappatura delle porte del router o la tua rete, senza il server di nessun altro in mezzo. Le immagini a grandezza naturale arrivano molto più in fretta. Mumcord chiede prima, perché gli altri vedono il tuo indirizzo IP. Dalla 0.13.0 lo scambio di chiavi regge anche ai futuri computer quantistici, quando lo supportano entrambe le parti.",
             "alt": "Impostazioni, privacy: consenti connessioni dirette con altri utenti Mumcord"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Cifrato end-to-end",
-            "body": "Attraverso il relay passa una connessione cifrata a parte tra i due utenti, legata ai loro certificati Mumble. Il relay non può né leggerla né modificarla."
+            "body": "Attraverso il relay passa una connessione cifrata a parte tra i due utenti, legata ai loro certificati Mumble. Il relay non può né leggerla né modificarla. Dalla 0.13.0 di Mumcord le chiavi sono protette anche dai futuri computer quantistici, quindi una condivisione registrata oggi non si potrà decifrare fra anni."
           },
           {
             "title": "Passa quasi ogni firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord e il client ufficiale parlano lo stesso protocollo, quindi il tuo server resta esattamente com'è. Il relay è facoltativo. Se la tua community fa girare mumpeer con il bot relay, in più hai i file, più spettatori e gli indirizzi IP nascosti.",
     "download": "Scarica Mumcord",
     "relay": "Configura mumpeer",
-    "asOf": "Aggiornato a Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 e Mumble 1.5.",
+    "asOf": "Aggiornato a Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 e Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Una crittografia pensata per reggere ai futuri computer quantistici, per la connessione al server, le connessioni dirette e il relay.",
+      "summary": "La 0.13.0 riguarda tutta la sicurezza. Le connessioni cifrate usano ora anche uno scambio di chiavi pensato per resistere ai futuri computer quantistici, e le condivisioni che passano dal relay proteggono le loro chiavi allo stesso modo. In più ci sono aggiornamenti di sicurezza per due librerie e una correzione per il cursore che salta nella finestra “Modifica profilo”.",
+      "groups": [
+        {
+          "title": "Sicurezza",
+          "items": [
+            "Le connessioni cifrate usano ora anche uno scambio di chiavi pensato per resistere ai futuri computer quantistici (X25519MLKEM768), quando l'altra parte lo supporta (#1044). Vale per la connessione al server Mumble, le connessioni dirette tra utenti di Mumcord, il relay, le anteprime dei link, i download, i plugin e il sistema di aggiornamento. L'immagine ufficiale del server Mumble 1.6 lo supporta già, senza alcuna impostazione. I server più vecchi e le versioni più vecchie di Mumcord continuano a funzionare, perché entrambe le parti ripiegano sui metodi usati finora. Sotto il cofano queste connessioni sono passate dalla libreria crittografica ring ad aws-lc-rs, che rustls ora consiglia, e rustls è aggiornato alla 0.23.49.",
+            "Le condivisioni dello schermo, le fotocamere e i dati dei plugin che passano dal relay del server ora proteggono le loro chiavi anche dai futuri computer quantistici (#1060). Chi guarda e chi condivide concordano la chiave con X25519 e ML-KEM-768 insieme. Così chi gestisce il relay non può registrare una condivisione oggi e decifrarla fra anni. Per questo servono entrambe le parti con Mumcord 0.13.0. Se da una parte c'è una versione più vecchia, tutto funziona come prima. Tutti gli spettatori di una condivisione usano la stessa chiave, quindi un solo spettatore con una versione più vecchia rende quella condivisione sicura solo quanto lo era finora.",
+            "Bovnar 2.2.1 corregge tre problemi con input manipolati. Bovnar è la libreria che legge i dati di condivisioni, fotocamere e messaggi dei plugin. Il peggiore (GHSA-4j76-9w83-hf89, alto) permette a un piccolo documento con numeri molto grandi di tenere occupato il processore per molti secondi. GHSA-pfrf-mfhm-36pj (medio) è un problema simile nella conversione delle unità, e GHSA-r7c3-97mv-9vgw (medio) può far aspettare per sempre una lettura da un socket di rete. Mumcord legge questi dati da altre persone, quindi qualcuno avrebbe potuto provare a rallentarlo così. Per chi scrive plugin: la libreria fa parte di ogni file di plugin, quindi ricompila con il nuovo SDK i plugin che leggono messaggi da altre persone.",
+            "L'overlay nel gioco non usa più owned_ttf_parser 0.25.1, che i suoi autori hanno ritirato dal registro dei pacchetti. Ora usa la 0.25.3 con ab_glyph 0.2.33. Non si conoscono problemi di sicurezza nella versione ritirata.",
+            "css-what 8.1.0 corregge tre problemi con selettori CSS manipolati (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Questo pacchetto lo usano solo i test automatici di Mumcord. Non fa parte dell'app, quindi nessuno era interessato."
+          ]
+        },
+        {
+          "title": "Corretto",
+          "items": [
+            "Il cursore non salta più fuori dal campo di testo su “Scegli immagine” mentre scrivi nella finestra “Modifica profilo” (#1051). La finestra riportava il cursore sul suo primo pulsante ogni volta che il pannello utenti dietro di lei si aggiornava, per esempio quando iniziavi o smettevi di parlare. Ora lo fa una sola volta, all'apertura. Lo stesso è corretto per le altre finestre costruite allo stesso modo, come la registrazione su un server. Grazie a @darthzapp per la segnalazione."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Registrazioni senza scatti, link all'app per il telefono e un aggiornamento di sicurezza per la lettura di JSON.",
