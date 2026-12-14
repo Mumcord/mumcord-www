@@ -241,7 +241,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord und der offizielle Client sprechen dasselbe Protokoll, an deinem Server änderst du also nichts. Das Relay ist optional. Betreibt eine Community mumpeer mit dem Relay-Bot, kommen Dateien, mehr Zuschauer und verborgene IP-Adressen dazu.",
     download: "Mumcord laden",
     relay: "mumpeer einrichten",
-    asOf: "Stand: Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 und Mumble 1.5.",
+    asOf: "Stand: Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 und Mumble 1.5.",
   },
   en: {
     title: "Mumble, Mumcord and mumpeer compared",
@@ -333,7 +333,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord and the official client speak the same protocol, so your server stays exactly as it is. The relay is optional. If your community runs mumpeer with the relay bot, you get files, more viewers and hidden IP addresses on top.",
     download: "Get Mumcord",
     relay: "Set up mumpeer",
-    asOf: "As of Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 and Mumble 1.5.",
+    asOf: "As of Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 and Mumble 1.5.",
   },
 };
 

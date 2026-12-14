@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Tieši no Mumcord uz Mumcord",
-            "body": "Šifrēti, tieši savienojumi caur IPv6, tava maršrutētāja portu pāradresāciju vai tavu tīklu, bez neviena cita servera pa vidu. Tā pilna izmēra attēli atnāk daudz ātrāk. Mumcord vispirms pajautā, jo pārējie redz tavu IP adresi.",
+            "body": "Šifrēti, tieši savienojumi caur IPv6, tava maršrutētāja portu pāradresāciju vai tavu tīklu, bez neviena cita servera pa vidu. Tā pilna izmēra attēli atnāk daudz ātrāk. Mumcord vispirms pajautā, jo pārējie redz tavu IP adresi. Kopš 0.13.0 atslēgu apmaiņa iztur arī nākotnes kvantu datorus, ja to atbalsta abas puses.",
             "alt": "Iestatījumi, privātums: atļaut tiešus savienojumus ar citiem Mumcord lietotājiem"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Šifrēts no gala līdz galam",
-            "body": "Caur releju iet atsevišķs šifrēts savienojums starp abiem lietotājiem, piesaistīts viņu Mumble sertifikātiem. Relejs to nevar ne izlasīt, ne izmainīt."
+            "body": "Caur releju iet atsevišķs šifrēts savienojums starp abiem lietotājiem, piesaistīts viņu Mumble sertifikātiem. Relejs to nevar ne izlasīt, ne izmainīt. Kopš Mumcord 0.13.0 atslēgas ir aizsargātas arī pret nākotnes kvantu datoriem, tāpēc šodien ierakstītu kopīgojumu pēc gadiem atšifrēt nevarēs."
           },
           {
             "title": "Cauri gandrīz jebkuram ugunsmūrim",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord un oficiālais klients runā vienā protokolā, tāpēc tavs serveris paliek tieši tāds, kāds ir. Relejs nav obligāts. Ja tava kopiena uztur mumpeer ar releja botu, tu papildus saņem failus, vairāk skatītāju un slēptas IP adreses.",
     "download": "Lejupielādēt Mumcord",
     "relay": "Uzstādīt mumpeer",
-    "asOf": "Stāvoklis uz Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 un Mumble 1.5.",
+    "asOf": "Stāvoklis uz Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 un Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Šifrēšana, kas paredzēta, lai izturētu nākotnes kvantu datorus, savienojumam ar serveri, tiešajiem savienojumiem un releju.",
+      "summary": "0.13.0 ir veltīts drošībai. Šifrētie savienojumi tagad izmanto arī atslēgu apmaiņu, kas paredzēta, lai izturētu nākotnes kvantu datorus, un kopīgošanas, kas iet caur releju, savas atslēgas aizsargā tāpat. Papildus ir drošības atjauninājumi divām bibliotēkām un labojums lecošajam kursoram logā „Rediģēt profilu”.",
+      "groups": [
+        {
+          "title": "Drošība",
+          "items": [
+            "Šifrētie savienojumi tagad izmanto arī atslēgu apmaiņu, kas paredzēta, lai izturētu nākotnes kvantu datorus (X25519MLKEM768), kad vien otra puse to atbalsta (#1044). Tas attiecas uz savienojumu ar Mumble serveri, tiešajiem savienojumiem starp Mumcord lietotājiem, releju, saišu priekšskatījumiem, lejupielādēm, spraudņiem un atjauninātāju. Oficiālais Mumble 1.6 servera attēls to jau atbalsta, bez jebkāda iestatījuma. Vecāki serveri un vecākas Mumcord versijas turpina darboties, jo abas puses pāriet uz līdz šim lietotajām metodēm. Zem pārsega šie savienojumi no kriptogrāfijas bibliotēkas ring pārgāja uz aws-lc-rs, ko rustls tagad iesaka, un rustls ir atjaunināts uz 0.23.49.",
+            "Ekrāna kopīgošanas, kameras un spraudņu dati, kas iet caur servera releju, tagad arī savas atslēgas aizsargā pret nākotnes kvantu datoriem (#1060). Skatītājs un kopīgotājs par atslēgu vienojas, izmantojot X25519 un ML-KEM-768 kopā. Tātad tas, kas uztur releju, nevar šodien ierakstīt kopīgojumu un pēc gadiem to atšifrēt. Tam abām pusēm vajag Mumcord 0.13.0. Ja vienā pusē ir vecāka versija, viss darbojas kā agrāk. Visi kopīgojuma skatītāji izmanto vienu un to pašu atslēgu, tāpēc pat viens skatītājs ar vecāku versiju padara šo kopīgojumu tikai tik drošu, cik tas bija līdz šim.",
+            "Bovnar 2.2.1 labo trīs problēmas ar safabricētu ievadi. Bovnar ir bibliotēka, kas nolasa kopīgojumu, kameru un spraudņu ziņojumu datus. Visnopietnākā (GHSA-4j76-9w83-hf89, augsta) ļauj nelielam dokumentam ar ļoti platiem skaitļiem uz daudzām sekundēm aizņemt procesoru. GHSA-pfrf-mfhm-36pj (vidēja) ir līdzīga problēma, pārveidojot vienības, un GHSA-r7c3-97mv-9vgw (vidēja) var likt lasīšanai no tīkla ligzdas gaidīt bezgalīgi. Mumcord šādus datus nolasa no citiem cilvēkiem, tāpēc kāds būtu varējis mēģināt to šādi palēnināt. Spraudņu autoriem: bibliotēka ir katrā spraudņa failā, tāpēc spraudņus, kas lasa citu cilvēku ziņojumus, pārveido ar jauno SDK.",
+            "Spēles pārklājums vairs neizmanto owned_ttf_parser 0.25.1, ko tā autori atsauca no pakotņu reģistra. Tagad tas izmanto 0.25.3 ar ab_glyph 0.2.33. Atsauktajā versijā nav zināmu drošības problēmu.",
+            "css-what 8.1.0 labo trīs problēmas ar safabricētiem CSS selektoriem (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Šo pakotni izmanto tikai Mumcord automātiskie testi. Tā nav lietotnes daļa, tāpēc neviens necieta."
+          ]
+        },
+        {
+          "title": "Labots",
+          "items": [
+            "Kursors vairs neizlec no teksta lauka uz „Izvēlēties attēlu”, kamēr raksti logā „Rediģēt profilu” (#1051). Logs kursoru atgrieza pie savas pirmās pogas ikreiz, kad aiz tā esošais lietotāju panelis atjaunojās, piemēram, kad sāki vai beidzi runāt. Tagad tas notiek tikai vienreiz, kad logs atveras. Tas pats ir salabots citos tādā pašā veidā veidotos logos, piemēram, reģistrējoties serverī. Paldies @darthzapp par ziņojumu."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Ieraksti bez klikšķiem, saites uz telefona lietotni un drošības atjauninājums JSON lasīšanai.",

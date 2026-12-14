@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Egyenesen Mumcordtól Mumcordig",
-            "body": "Titkosított, közvetlen kapcsolatok IPv6-on, a routered portleképezésén vagy a saját hálózatodon át, senki más szervere nélkül. A teljes méretű képek így sokkal gyorsabban érkeznek. A Mumcord előbb rákérdez, mert a többiek látják az IP-címedet.",
+            "body": "Titkosított, közvetlen kapcsolatok IPv6-on, a routered portleképezésén vagy a saját hálózatodon át, senki más szervere nélkül. A teljes méretű képek így sokkal gyorsabban érkeznek. A Mumcord előbb rákérdez, mert a többiek látják az IP-címedet. A 0.13.0-tól a kulcscsere a jövő kvantumszámítógépeivel szemben is kiáll, ha mindkét oldal támogatja.",
             "alt": "Beállítások, adatvédelem: közvetlen kapcsolatok engedélyezése más Mumcord-felhasználókkal"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Végpontok között titkosítva",
-            "body": "Az átjátszón át külön titkosított kapcsolat fut a két felhasználó között, a Mumble-tanúsítványaikhoz kötve. Az átjátszó nem tudja se elolvasni, se megváltoztatni."
+            "body": "Az átjátszón át külön titkosított kapcsolat fut a két felhasználó között, a Mumble-tanúsítványaikhoz kötve. Az átjátszó nem tudja se elolvasni, se megváltoztatni. A Mumcord 0.13.0-tól a kulcsok a jövő kvantumszámítógépei ellen is védettek, így egy ma rögzített megosztást évek múlva sem lehet visszafejteni."
           },
           {
             "title": "Szinte minden tűzfalon át",
@@ -3773,7 +3773,7 @@
     "outroBody": "A Mumcord és a hivatalos kliens ugyanazt a protokollt beszéli, így a szervered pontosan olyan marad, amilyen. Az átjátszó opcionális. Ha a közösséged futtatja a mumpeert az átjátszóbottal, ráadásként megkapod a fájlokat, a több nézőt és a rejtett IP-címeket.",
     "download": "Mumcord letöltése",
     "relay": "A mumpeer beállítása",
-    "asOf": "A Mumcord 0.12.1, a Mumcord Mobile 0.2.0, a mumpeer 0.4 és a Mumble 1.5 állapota szerint.",
+    "asOf": "A Mumcord 0.13.0, a Mumcord Mobile 0.2.0, a mumpeer 0.5 és a Mumble 1.5 állapota szerint.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Titkosítás, amelyet úgy terveztek, hogy kiálljon a jövő kvantumszámítógépeivel szemben, a szerverkapcsolatra, a közvetlen kapcsolatokra és az átjátszóra.",
+      "summary": "A 0.13.0 teljes egészében a biztonságról szól. A titkosított kapcsolatok mostantól olyan kulcscserét is használnak, amelyet úgy terveztek, hogy kiálljon a jövő kvantumszámítógépeivel szemben, és az átjátszón átmenő megosztások ugyanígy védik a kulcsaikat. Ezen felül biztonsági frissítések jönnek két könyvtárhoz, és javítás a „Profil szerkesztése” ablakban ugráló kurzorhoz.",
+      "groups": [
+        {
+          "title": "Biztonság",
+          "items": [
+            "A titkosított kapcsolatok mostantól olyan kulcscserét is használnak, amelyet úgy terveztek, hogy kiálljon a jövő kvantumszámítógépeivel szemben (X25519MLKEM768), amikor a másik oldal támogatja (#1044). Ez lefedi a Mumble-szerverhez való kapcsolatot, a Mumcord-felhasználók közötti közvetlen kapcsolatokat, az átjátszót, a hivatkozás-előnézeteket, a letöltéseket, a bővítményeket és a frissítőt. A hivatalos Mumble 1.6 szerverkép ezt már beállítás nélkül támogatja. A régebbi szerverek és a régebbi Mumcord-verziók tovább működnek, mert mindkét oldal visszavált az eddig használt módszerekre. A háttérben ezek a kapcsolatok a ring titkosítókönyvtárról az aws-lc-rs-re álltak át, amelyet a rustls ma már ajánl, a rustls pedig a 0.23.49-es verzióra frissült.",
+            "A szerver átjátszóján átmenő képernyőmegosztások, kamerák és bővítményadatok mostantól a kulcsaikat is védik a jövő kvantumszámítógépei ellen (#1060). A nézőn és a megosztón X25519 és ML-KEM-768 együtt egyezik meg a kulcsban. Így aki az átjátszót üzemelteti, nem rögzíthet ma egy megosztást, hogy évek múlva visszafejtse. Ehhez mindkét oldalon Mumcord 0.13.0 kell. Ha az egyik oldalon régebbi verzió van, minden úgy működik, mint eddig. Egy megosztás összes nézője ugyanazt a kulcsot használja, így egyetlen régebbi verziót használó néző is csak annyira teszi biztonságossá a megosztást, mint eddig volt.",
+            "A Bovnar 2.2.1 három hibát javít, amelyek kézzel összeállított bemenettel váltak ki. A Bovnar az a könyvtár, amely a megosztások, kamerák és bővítményüzenetek adatait olvassa. A legrosszabb (GHSA-4j76-9w83-hf89, magas) lehetővé teszi, hogy egy kis, nagyon széles számokat tartalmazó dokumentum sok másodpercig lefoglalja a processzort. A GHSA-pfrf-mfhm-36pj (közepes) hasonló hiba mértékegységek átváltásakor, a GHSA-r7c3-97mv-9vgw (közepes) pedig egy hálózati socketről való olvasást örökre várakoztathat. A Mumcord ilyen adatokat olvas másoktól, így valaki megpróbálhatta ilyen módon lelassítani. Bővítményszerzők: a könyvtár minden bővítményfájl része, ezért a mások üzeneteit olvasó bővítményeket építsd újra az új SDK-val.",
+            "A játékon belüli overlay már nem használja az owned_ttf_parser 0.25.1-et, amelyet a szerzői visszavontak a csomagnyilvántartásból. Mostantól a 0.25.3-at használja az ab_glyph 0.2.33-mal. A visszavont verzióban nem ismert biztonsági hiba.",
+            "A css-what 8.1.0 három hibát javít a manipulált CSS-szelektorokkal kapcsolatban (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Ezt a csomagot csak a Mumcord automatikus tesztjei használják. Nem része az alkalmazásnak, így senkit sem érintett."
+          ]
+        },
+        {
+          "title": "Javítva",
+          "items": [
+            "A kurzor már nem ugrik ki a szövegmezőből a „Kép kiválasztása” gombra, miközben a „Profil szerkesztése” ablakban írsz (#1051). Az ablak minden alkalommal visszatette a kurzort az első gombjára, amikor a mögötte lévő felhasználópanel frissült, például amikor elkezdtél vagy abbahagytad a beszédet. Most ezt csak egyszer teszi, amikor megnyílik. Ugyanez javítva van a hasonlóan épített többi ablakban is, például a szerveren való regisztrációnál. Köszönet @darthzapp-nak a jelentésért."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Kattogás nélküli felvételek, linkek a telefonos apphoz és biztonsági frissítés a JSON olvasásához.",

@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Direct de la Mumcord la Mumcord",
-            "body": "Conexiuni directe criptate prin IPv6, prin redirecționarea de porturi a routerului sau prin rețeaua ta, fără serverul altcuiva la mijloc. Imaginile la mărime completă ajung mult mai repede așa. Mumcord te întreabă întâi, pentru că ceilalți îți văd adresa IP.",
+            "body": "Conexiuni directe criptate prin IPv6, prin redirecționarea de porturi a routerului sau prin rețeaua ta, fără serverul altcuiva la mijloc. Imaginile la mărime completă ajung mult mai repede așa. Mumcord te întreabă întâi, pentru că ceilalți îți văd adresa IP. Din 0.13.0, schimbul de chei rezistă și viitoarelor computere cuantice, când ambele părți îl acceptă.",
             "alt": "Setări, confidențialitate: permite conexiuni directe cu alți utilizatori Mumcord"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Criptat end-to-end",
-            "body": "Prin releu trece o conexiune criptată separată între cei doi utilizatori, legată de certificatele lor Mumble. Releul n-o poate citi și n-o poate modifica."
+            "body": "Prin releu trece o conexiune criptată separată între cei doi utilizatori, legată de certificatele lor Mumble. Releul n-o poate citi și n-o poate modifica. Din Mumcord 0.13.0, cheile sunt protejate și împotriva viitoarelor computere cuantice, așa că o partajare înregistrată azi nu poate fi decriptată peste ani."
           },
           {
             "title": "Trece de aproape orice firewall",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord și clientul oficial vorbesc același protocol, deci serverul tău rămâne exact cum e. Releul e opțional. Dacă comunitatea ta rulează mumpeer cu botul de releu, primești în plus fișiere, mai mulți spectatori și IP-uri ascunse.",
     "download": "Ia Mumcord",
     "relay": "Instalează mumpeer",
-    "asOf": "Valabil pentru Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 și Mumble 1.5.",
+    "asOf": "Valabil pentru Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 și Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Criptare care ar trebui să reziste viitoarelor computere cuantice, pentru conexiunea la server, conexiunile directe și releu.",
+      "summary": "0.13.0 e despre securitate. Conexiunile criptate folosesc acum și un schimb de chei care ar trebui să reziste viitoarelor computere cuantice, iar partajările care trec prin releu își protejează cheile la fel. Pe lângă asta vin actualizări de securitate pentru două biblioteci și o reparație pentru cursorul care sărea în fereastra Editează profilul.",
+      "groups": [
+        {
+          "title": "Securitate",
+          "items": [
+            "Conexiunile criptate folosesc acum și un schimb de chei care ar trebui să reziste viitoarelor computere cuantice (X25519MLKEM768), ori de câte ori cealaltă parte îl acceptă (#1044). Asta acoperă conexiunea la serverul Mumble, conexiunile directe între utilizatorii Mumcord, releul, previzualizările de link-uri, descărcările, pluginurile și actualizatorul. Imaginea oficială a serverului Mumble 1.6 îl acceptă deja, fără nicio setare. Serverele mai vechi și versiunile mai vechi de Mumcord merg în continuare, pentru că ambele părți revin la metodele folosite până acum. În spate, aceste conexiuni au trecut de la biblioteca de criptografie ring la aws-lc-rs, pe care rustls o recomandă acum, iar rustls a fost actualizat la 0.23.49.",
+            "Partajările de ecran, camerele și datele pluginurilor care trec prin releul serverului își protejează acum cheile și împotriva viitoarelor computere cuantice (#1060). Cel care privește și cel care partajează stabilesc cheia împreună cu X25519 și ML-KEM-768. Așa, cine administrează releul nu poate înregistra azi o partajare și s-o decripteze peste ani. Pentru asta, ambele părți au nevoie de Mumcord 0.13.0. Dacă una dintre părți are o versiune mai veche, totul merge ca înainte. Toți spectatorii unei partajări folosesc aceeași cheie, așa că un singur spectator cu o versiune mai veche face partajarea respectivă doar la fel de sigură cât a fost până acum.",
+            "Bovnar 2.2.1 repară trei probleme cu date de intrare meșteșugite. Bovnar este biblioteca care citește datele partajărilor, ale camerelor și ale mesajelor pluginurilor. Cea mai gravă (GHSA-4j76-9w83-hf89, ridicată) lasă un document mic cu numere foarte late să țină procesorul ocupat multe secunde. GHSA-pfrf-mfhm-36pj (medie) e o problemă asemănătoare la conversia unităților, iar GHSA-r7c3-97mv-9vgw (medie) poate face o citire dintr-un socket de rețea să aștepte la nesfârșit. Mumcord citește astfel de date de la alți oameni, deci cineva ar fi putut încerca să-l încetinească așa. Autori de pluginuri: biblioteca face parte din fiecare fișier de plugin, așa că reconstruiți cu noul SDK pluginurile care citesc mesaje de la alți oameni.",
+            "Overlay-ul din joc nu mai folosește owned_ttf_parser 0.25.1, pe care autorii lui l-au retras din registrul de pachete. Acum folosește 0.25.3 cu ab_glyph 0.2.33. Nu se cunoaște nicio problemă de securitate în versiunea retrasă.",
+            "css-what 8.1.0 repară trei probleme cu selectori CSS manipulați (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Doar testele automate ale Mumcord folosesc acest pachet. Nu face parte din aplicație, așa că nimeni nu a fost afectat."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Cursorul nu mai sare din câmpul de text la „Alege poza” cât scrii în fereastra Editează profilul (#1051). Fereastra muta cursorul înapoi la primul ei buton de fiecare dată când panoul de utilizatori din spatele ei se reîmprospăta, de exemplu când începeai sau încetai să vorbești. Acum o face doar o dată, când se deschide. Același lucru a fost reparat și la celelalte ferestre construite la fel, ca înregistrarea pe un server. Mulțumim lui @darthzapp pentru raport."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Înregistrări fără pocnete, linkuri către aplicația de telefon și o actualizare de securitate pentru citirea JSON.",

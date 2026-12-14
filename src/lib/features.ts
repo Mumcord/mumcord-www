@@ -967,7 +967,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "direkt",
             title: "Direkt von Mumcord zu Mumcord",
-            body: "Verschlüsselte, direkte Verbindungen über IPv6, die Portfreigabe deines Routers oder euer eigenes Netz, ganz ohne fremden Server. Bilder in voller Größe kommen so viel schneller an. Mumcord fragt dich vorher, weil die anderen dabei deine IP-Adresse sehen.",
+            body: "Verschlüsselte, direkte Verbindungen über IPv6, die Portfreigabe deines Routers oder euer eigenes Netz, ganz ohne fremden Server. Bilder in voller Größe kommen so viel schneller an. Mumcord fragt dich vorher, weil die anderen dabei deine IP-Adresse sehen. Ab 0.13.0 hält der Schlüsselaustausch auch künftigen Quantencomputern stand, wenn beide Seiten das können.",
             shot: "settings-09c-privacy-dark",
             alt: "Einstellungen, Privatsphäre: direkte Verbindungen zu anderen Mumcord-Nutzern erlauben",
             since: "0.4.0",
@@ -2361,7 +2361,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "direct",
             title: "Straight from Mumcord to Mumcord",
-            body: "Encrypted, direct connections over IPv6, your router's port mapping or your own network, with nobody else's server in between. Full-size images arrive a lot faster that way. Mumcord asks first, because the others get to see your IP address.",
+            body: "Encrypted, direct connections over IPv6, your router's port mapping or your own network, with nobody else's server in between. Full-size images arrive a lot faster that way. Mumcord asks first, because the others get to see your IP address. From 0.13.0 the key exchange also holds up against future quantum computers, when both sides support it.",
             shot: "settings-09c-privacy-dark",
             alt: "Settings, privacy: allow direct connections to other Mumcord users",
             since: "0.4.0",

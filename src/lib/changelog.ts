@@ -34,6 +34,29 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.13.0",
+      teaser: "Verschlüsselung, die auch künftigen Quantencomputern standhalten soll, für die Verbindung zum Server, für direkte Verbindungen und fürs Relay.",
+      summary: "0.13.0 dreht sich um Sicherheit. Verschlüsselte Verbindungen nutzen jetzt zusätzlich einen Schlüsselaustausch, der auch künftigen Quantencomputern standhalten soll, und Übertragungen übers Relay schützen ihre Schlüssel genauso. Dazu kommen Sicherheitsupdates für zwei Bibliotheken und ein Fix für den springenden Cursor im Fenster „Profil bearbeiten“.",
+      groups: [
+        {
+          title: "Sicherheit",
+          items: [
+            "Verschlüsselte Verbindungen nutzen jetzt auch einen Schlüsselaustausch, der künftigen Quantencomputern standhalten soll (X25519MLKEM768), wann immer die Gegenseite ihn kann (#1044). Das gilt für die Verbindung zum Mumble-Server, direkte Verbindungen zwischen Mumcord-Nutzern, das Relay, Link-Vorschauen, Downloads, Plugins und den Updater. Das offizielle Image des Mumble-1.6-Servers kann das schon, ganz ohne Einstellung. Ältere Server und ältere Mumcord-Versionen funktionieren weiter, weil beide Seiten auf die bisherigen Verfahren zurückfallen. Unter der Haube sind diese Verbindungen von der Krypto-Bibliothek ring auf aws-lc-rs umgezogen, die rustls inzwischen empfiehlt, und rustls ist auf 0.23.49 aktualisiert.",
+            "Bildschirmfreigaben, Kameras und Plugin-Daten, die übers Relay des Servers laufen, schützen ihre Schlüssel jetzt auch gegen künftige Quantencomputer (#1060). Wer zuschaut und wer teilt, einigen sich mit X25519 und ML-KEM-768 zusammen auf den Schlüssel. Wer das Relay betreibt, kann also nicht heute eine Übertragung mitschneiden und sie in Jahren entschlüsseln. Dafür brauchen beide Seiten Mumcord 0.13.0. Hat eine Seite eine ältere Version, läuft alles wie bisher. Alle Zuschauer einer Übertragung nutzen denselben Schlüssel, ein einziger Zuschauer mit älterer Version macht sie also nur so sicher wie bisher.",
+            "Bovnar 2.2.1 behebt drei Probleme mit präparierten Daten. Bovnar ist die Bibliothek, die die Daten von Übertragungen, Kameras und Plugin-Nachrichten liest. Beim schlimmsten (GHSA-4j76-9w83-hf89, hoch) hält ein kleines Dokument mit sehr breiten Zahlen den Prozessor viele Sekunden lang beschäftigt. GHSA-pfrf-mfhm-36pj (mittel) ist ein ähnliches Problem beim Umrechnen von Einheiten, und bei GHSA-r7c3-97mv-9vgw (mittel) kann ein Lesevorgang von einem Netzwerk-Socket ewig warten. Mumcord liest solche Daten von anderen Leuten, jemand hätte es damit also ausbremsen können. Für Plugin-Autoren: Die Bibliothek steckt in jeder Plugin-Datei. Baut Plugins, die Nachrichten von anderen lesen, mit dem neuen SDK neu.",
+            "Das In-Game-Overlay nutzt nicht mehr owned_ttf_parser 0.25.1, das seine Autoren aus der Paket-Registry zurückgezogen haben. Jetzt ist es 0.25.3 mit ab_glyph 0.2.33. Ein Sicherheitsproblem in der zurückgezogenen Version ist nicht bekannt.",
+            "css-what 8.1.0 behebt drei Probleme mit manipulierten CSS-Selektoren (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Das Paket nutzen nur Mumcords automatische Tests, in der App steckt es nicht. Betroffen war also niemand.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Der Cursor springt im Fenster „Profil bearbeiten“ nicht mehr aus dem Textfeld zu „Bild auswählen“, während du schreibst (#1051). Das Fenster hat den Cursor jedes Mal auf seinen ersten Knopf zurückgesetzt, wenn sich das Nutzer-Panel dahinter aktualisiert hat, etwa wenn du angefangen oder aufgehört hast zu reden. Jetzt passiert das nur noch einmal, beim Öffnen. Dasselbe ist für die anderen Fenster behoben, die genauso gebaut sind, zum Beispiel das Registrieren auf einem Server. Danke an @darthzapp für die Meldung.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.12.1",
       teaser: "Aufnahmen ohne Knackser, Links zur Handy-App und ein Sicherheitsupdate fürs Lesen von JSON.",
       summary: "0.12.1 ist ein kleines Update. Aufnahmen von Gesprächen knacken und stottern nicht mehr, Mumcord zeigt dir, wo du die App fürs Handy bekommst, und ein Sicherheitsupdate schließt drei Lücken beim Lesen von JSON.",
@@ -1108,6 +1131,29 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.13.0",
+      teaser: "Encryption that's meant to hold up against future quantum computers, for the connection to the server, direct connections and the relay.",
+      summary: "0.13.0 is all about security. Encrypted connections now also use a key exchange that's meant to withstand future quantum computers, and shares that run through the relay protect their keys the same way. On top come security updates for two libraries and a fix for the jumping cursor in the Edit profile window.",
+      groups: [
+        {
+          title: "Security",
+          items: [
+            "Encrypted connections now also use a key exchange that's meant to withstand future quantum computers (X25519MLKEM768), whenever the other side supports it (#1044). That covers the connection to the Mumble server, direct connections between Mumcord users, the relay, link previews, downloads, plugins and the updater. The official Mumble 1.6 server image supports it already, without any setting. Older servers and older Mumcord versions keep working, because both sides fall back to the methods used so far. Under the hood these connections moved from the crypto library ring to aws-lc-rs, which rustls now recommends, and rustls is updated to 0.23.49.",
+            "Screen shares, cameras and plugin data that run through the server's relay now protect their keys against future quantum computers too (#1060). The viewer and the person sharing agree on the key with X25519 and ML-KEM-768 together. So whoever runs the relay can't record a share today and decrypt it years later. Both sides need Mumcord 0.13.0 for that. With an older version on one side, everything works as before. All viewers of a share use the same key, so a single viewer on an older version makes that share only as safe as it was until now.",
+            "Bovnar 2.2.1 fixes three problems with crafted input. Bovnar is the library that reads the data of shares, cameras and plugin messages. The worst one (GHSA-4j76-9w83-hf89, high) lets a small document with very wide numbers keep the processor busy for many seconds. GHSA-pfrf-mfhm-36pj (medium) is a similar problem when converting units, and GHSA-r7c3-97mv-9vgw (medium) can make a read from a network socket wait forever. Mumcord reads such data from other people, so someone could have tried to slow it down this way. Plugin authors: the library is part of every plugin file, so rebuild plugins that read messages from other people with the new SDK.",
+            "The in-game overlay no longer uses owned_ttf_parser 0.25.1, which its authors withdrew from the package registry. It now uses 0.25.3 with ab_glyph 0.2.33. No security problem is known in the withdrawn version.",
+            "css-what 8.1.0 fixes three problems with manipulated CSS selectors (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Only Mumcord's automated tests use this package. It isn't part of the app, so nobody was affected.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "The cursor no longer jumps out of the text field to “Choose picture” while you write in the Edit profile window (#1051). The window moved the cursor back to its first button whenever the user panel behind it refreshed, for example when you started or stopped talking. Now it does that only once, when it opens. The same is fixed for the other windows built the same way, like registering on a server. Thanks to @darthzapp for the report.",
+          ],
+        },
+      ],
+    },
     {
       version: "0.12.1",
       teaser: "Recordings without clicks, links to the phone app and a security update for reading JSON.",

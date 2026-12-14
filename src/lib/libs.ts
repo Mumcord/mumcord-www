@@ -65,7 +65,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
   hwcodecRun: { file: "Terminal", code: `cargo run --example detect\ncargo run --release --example encode_decode` },
   protocolInstall: {
     file: "Cargo.toml",
-    code: `[dependencies]\nmumble-client-protocol = "0.4"\ntokio = { version = "1", features = ["full"] }`,
+    code: `[dependencies]\nmumble-client-protocol = "0.5"\ntokio = { version = "1", features = ["full"] }`,
   },
   protocolConnect: {
     file: "src/main.rs",
@@ -371,7 +371,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         lead: "Die Client-Seite des Mumble-Protokolls für Rust. Drin sind der TLS-Steuerkanal, alle Protobuf-Nachrichten, der Serverzustand und die verschlüsselte Sprachübertragung über UDP. Mumcords ganze Verbindung zum Server läuft darauf, und du kannst damit eigene Clients und Bots bauen.",
         status: "Version 0.3. Bis 1.0 kann sich die Schnittstelle noch ändern, Änderungen stehen im Changelog.",
         highlights: [
-          { title: "Steuerkanal", body: "TLS mit optionalem Client-Zertifikat, Anmeldung und jede Protobuf-Nachricht. Befehle gehen über einen `Handle`, alles vom Server kommt als `Event`. Ob du einem Zertifikat traust, entscheidest du selbst." },
+          { title: "Steuerkanal", body: "TLS mit optionalem Client-Zertifikat, Anmeldung und jede Protobuf-Nachricht. Befehle gehen über einen `Handle`, alles vom Server kommt als `Event`. Ob du einem Zertifikat traust, entscheidest du selbst. Seit 0.5.0 nutzt die Verbindung den Post-Quanten-Schlüsselaustausch X25519MLKEM768, wenn der Server ihn kann (OpenSSL 3.5 oder neuer)." },
           { title: "Serverzustand", body: "Kanalbaum, Nutzer und Server-Einstellungen bleiben automatisch aktuell." },
           { title: "Befehle", body: "Textnachrichten, Kanäle betreten und verwalten, Flüstern und Rufen, Kanälen zuhören, ACLs, Kick und Bann, Bannliste, registrierte Nutzer, Rechte und Plugin-Daten." },
           { title: "Sprache über UDP", body: "Verschlüsselt mit OCB2-AES128, im alten und im Protobuf-Paketformat. Ist UDP blockiert, geht die Sprache durch den TCP-Tunnel und kehrt zurück, sobald UDP wieder geht." },
@@ -383,7 +383,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "installation",
             title: "Installation",
             blocks: [
-              { code: "protocolInstall", note: "Die Bibliothek braucht tokio. TLS läuft über rustls mit ring, ganz ohne OpenSSL, und die Protobuf-Dateien werden ohne installiertes protoc gebaut." },
+              { code: "protocolInstall", note: "Die Bibliothek braucht tokio. TLS läuft über rustls mit aws-lc-rs, ganz ohne OpenSSL. Seit 0.5.0 braucht der Build dafür einen C-Compiler und auf manchen Zielen CMake. Die Protobuf-Dateien werden ohne installiertes protoc gebaut." },
             ],
           },
           {
@@ -630,7 +630,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         lead: "The client side of the Mumble protocol for Rust. It covers the TLS control channel, every protobuf message, the server state and the encrypted voice transport over UDP. Mumcord's whole connection to the server runs on it, and you can build your own clients and bots with it too.",
         status: "Version 0.3. The interface may still change before 1.0, and changes are listed in the changelog.",
         highlights: [
-          { title: "Control channel", body: "TLS with an optional client certificate, login and every protobuf message. Commands go through a `Handle`, everything from the server arrives as an `Event`. Whether you trust a certificate is your call." },
+          { title: "Control channel", body: "TLS with an optional client certificate, login and every protobuf message. Commands go through a `Handle`, everything from the server arrives as an `Event`. Whether you trust a certificate is your call. Since 0.5.0 the connection uses the post-quantum key exchange X25519MLKEM768 when the server supports it (OpenSSL 3.5 or newer)." },
           { title: "Server state", body: "Channel tree, users and server settings stay up to date on their own." },
           { title: "Commands", body: "Text messages, joining and managing channels, whisper and shout, channel listening, ACLs, kick and ban, the ban list, registered users, permissions and plugin data." },
           { title: "Voice over UDP", body: "Encrypted with OCB2-AES128, in the legacy and the protobuf packet format. When UDP is blocked, voice goes through the TCP tunnel and returns as soon as UDP works again." },
@@ -642,7 +642,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             id: "installation",
             title: "Installation",
             blocks: [
-              { code: "protocolInstall", note: "The library needs tokio. TLS runs on rustls with ring, no OpenSSL, and the protobuf files build without an installed protoc." },
+              { code: "protocolInstall", note: "The library needs tokio. TLS runs on rustls with aws-lc-rs, no OpenSSL. Since 0.5.0 that takes a C compiler to build, and CMake on some targets. The protobuf files build without an installed protoc." },
             ],
           },
           {

@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Rett fra Mumcord til Mumcord",
-            "body": "Krypterte, direkte forbindelser over IPv6, portvideresending i ruteren eller ditt eget nettverk, uten noen andres server imellom. Bilder i full størrelse kommer mye raskere fram på den måten. Mumcord spør først, fordi de andre får se IP-adressen din.",
+            "body": "Krypterte, direkte forbindelser over IPv6, portvideresending i ruteren eller ditt eget nettverk, uten noen andres server imellom. Bilder i full størrelse kommer mye raskere fram på den måten. Mumcord spør først, fordi de andre får se IP-adressen din. Fra 0.13.0 tåler nøkkelutvekslingen også fremtidige kvantedatamaskiner, når begge sider støtter det.",
             "alt": "Innstillinger, personvern: tillat direkte forbindelser til andre Mumcord-brukere"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Ende-til-ende-kryptert",
-            "body": "Gjennom reléet går en egen kryptert forbindelse mellom de to brukerne, knyttet til Mumble-sertifikatene deres. Reléet kan verken lese eller endre den."
+            "body": "Gjennom reléet går en egen kryptert forbindelse mellom de to brukerne, knyttet til Mumble-sertifikatene deres. Reléet kan verken lese eller endre den. Fra Mumcord 0.13.0 er nøklene også beskyttet mot fremtidige kvantedatamaskiner, så en deling som tas opp i dag, kan ikke dekrypteres om mange år."
           },
           {
             "title": "Gjennom nesten alle brannmurer",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og den offisielle klienten snakker samme protokoll, så serveren din blir akkurat som den er. Reléet er valgfritt. Kjører fellesskapet ditt mumpeer med relébotten, får du filer, flere seere og skjulte IP-adresser i tillegg.",
     "download": "Last ned Mumcord",
     "relay": "Sett opp mumpeer",
-    "asOf": "Gjelder Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 og Mumble 1.5.",
+    "asOf": "Gjelder Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Kryptering som skal tåle fremtidige kvantedatamaskiner, for tilkoblingen til serveren, direkte tilkoblinger og reléet.",
+      "summary": "0.13.0 handler om sikkerhet. Krypterte tilkoblinger bruker nå også en nøkkelutveksling som skal tåle fremtidige kvantedatamaskiner, og delinger som går gjennom reléet beskytter nøklene sine på samme måte. I tillegg kommer sikkerhetsoppdateringer for to biblioteker og en fiks for markøren som hoppet i vinduet «Rediger profil».",
+      "groups": [
+        {
+          "title": "Sikkerhet",
+          "items": [
+            "Krypterte tilkoblinger bruker nå også en nøkkelutveksling som skal tåle fremtidige kvantedatamaskiner (X25519MLKEM768), når den andre siden støtter det (#1044). Det gjelder tilkoblingen til Mumble-serveren, direkte tilkoblinger mellom Mumcord-brukere, reléet, lenkeforhåndsvisninger, nedlastinger, tillegg og oppdateringsfunksjonen. Det offisielle Mumble 1.6-serverbildet støtter det allerede, uten noen innstilling. Eldre servere og eldre Mumcord-versjoner fungerer fortsatt, fordi begge sider faller tilbake til metodene som er brukt til nå. Under panseret byttet disse tilkoblingene fra kryptobiblioteket ring til aws-lc-rs, som rustls nå anbefaler, og rustls er oppdatert til 0.23.49.",
+            "Skjermdelinger, kameraer og tilleggsdata som går gjennom serverens relé beskytter nå også nøklene sine mot fremtidige kvantedatamaskiner (#1060). Seeren og den som deler blir enige om nøkkelen med X25519 og ML-KEM-768 sammen. Så den som driver reléet, kan ikke ta opp en deling i dag og dekryptere den om mange år. Begge sider må ha Mumcord 0.13.0 for dette. Med en eldre versjon på den ene siden fungerer alt som før. Alle seere av en deling bruker samme nøkkel, så én enkelt seer med en eldre versjon gjør at delingen bare er like sikker som den har vært til nå.",
+            "Bovnar 2.2.1 fikser tre problemer med konstruert input. Bovnar er biblioteket som leser dataene til delinger, kameraer og tilleggsmeldinger. Det verste (GHSA-4j76-9w83-hf89, høy) lar et lite dokument med svært brede tall holde prosessoren opptatt i mange sekunder. GHSA-pfrf-mfhm-36pj (middels) er et lignende problem ved konvertering av enheter, og GHSA-r7c3-97mv-9vgw (middels) kan få en lesing fra en nettverkssokkel til å vente for alltid. Mumcord leser slike data fra andre folk, så noen kunne ha prøvd å gjøre det tregt på denne måten. Til deg som lager tillegg: biblioteket er med i hver tilleggsfil, så bygg tillegg som leser meldinger fra andre folk, på nytt med den nye SDK-en.",
+            "Overlayet i spillet bruker ikke lenger owned_ttf_parser 0.25.1, som utviklerne trakk tilbake fra pakkeregisteret. Nå bruker det 0.25.3 med ab_glyph 0.2.33. Ingen sikkerhetsfeil er kjent i den tilbaketrukne versjonen.",
+            "css-what 8.1.0 fikser tre problemer med manipulerte CSS-velgere (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Bare Mumcords automatiske tester bruker denne pakken. Den er ikke en del av appen, så ingen var berørt."
+          ]
+        },
+        {
+          "title": "Fikset",
+          "items": [
+            "Markøren hopper ikke lenger ut av tekstfeltet til «Velg bilde» mens du skriver i vinduet «Rediger profil» (#1051). Vinduet flyttet markøren tilbake til den første knappen hver gang brukerpanelet bak det ble oppdatert, for eksempel når du begynte eller sluttet å snakke. Nå gjør det dette bare én gang, når det åpnes. Det samme er fikset for de andre vinduene som er bygd på samme måte, som registrering på en server. Takk til @darthzapp for rapporten."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Opptak uten klikk, lenker til mobilappen og en sikkerhetsoppdatering for lesing av JSON.",

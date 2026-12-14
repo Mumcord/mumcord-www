@@ -1691,7 +1691,7 @@
           {
             "id": "direct",
             "title": "Directo de Mumcord a Mumcord",
-            "body": "Conexiones directas cifradas por IPv6, por la asignación de puertos de tu router o por tu propia red, sin el servidor de nadie en medio. Así las imágenes a tamaño completo llegan mucho más rápido. Mumcord pregunta antes, porque los demás pueden ver tu dirección IP.",
+            "body": "Conexiones directas cifradas por IPv6, por la asignación de puertos de tu router o por tu propia red, sin el servidor de nadie en medio. Así las imágenes a tamaño completo llegan mucho más rápido. Mumcord pregunta antes, porque los demás pueden ver tu dirección IP. Desde la 0.13.0 el intercambio de claves también resiste a los futuros ordenadores cuánticos, cuando ambos lados lo admiten.",
             "alt": "Ajustes, privacidad: permitir conexiones directas con otros usuarios de Mumcord"
           },
           {
@@ -3414,7 +3414,7 @@
           },
           {
             "title": "Cifrado de extremo a extremo",
-            "body": "Por el relé pasa una conexión cifrada aparte entre los dos usuarios, ligada a sus certificados de Mumble. El relé no puede leerla ni modificarla."
+            "body": "Por el relé pasa una conexión cifrada aparte entre los dos usuarios, ligada a sus certificados de Mumble. El relé no puede leerla ni modificarla. Desde Mumcord 0.13.0 las claves también están protegidas contra los futuros ordenadores cuánticos, así que una pantalla compartida grabada hoy no se podrá descifrar dentro de años."
           },
           {
             "title": "Atraviesa casi cualquier cortafuegos",
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord y el cliente oficial hablan el mismo protocolo, así que tu servidor se queda tal cual. El relé es opcional. Si tu comunidad tiene mumpeer con el bot de relé, ganas además archivos, más espectadores y direcciones IP ocultas.",
     "download": "Descargar Mumcord",
     "relay": "Configurar mumpeer",
-    "asOf": "Según Mumcord 0.12.1, Mumcord Mobile 0.2.0, mumpeer 0.4 y Mumble 1.5.",
+    "asOf": "Según Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 y Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4279,6 +4279,29 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.13.0",
+      "teaser": "Un cifrado pensado para resistir a los futuros ordenadores cuánticos, en la conexión con el servidor, las conexiones directas y el relé.",
+      "summary": "La 0.13.0 trata solo de seguridad. Las conexiones cifradas ahora usan también un intercambio de claves pensado para resistir a los futuros ordenadores cuánticos, y las pantallas compartidas a través del relé protegen sus claves igual. Además llegan actualizaciones de seguridad de dos bibliotecas y una corrección del cursor que saltaba en la ventana «Editar perfil».",
+      "groups": [
+        {
+          "title": "Seguridad",
+          "items": [
+            "Las conexiones cifradas ahora usan también un intercambio de claves pensado para resistir a los futuros ordenadores cuánticos (X25519MLKEM768), siempre que el otro lado lo admita (#1044). Eso abarca la conexión con el servidor de Mumble, las conexiones directas entre usuarios de Mumcord, el relé, las vistas previas de enlaces, las descargas, los plugins y el actualizador. La imagen oficial del servidor de Mumble 1.6 ya lo admite, sin ningún ajuste. Los servidores más antiguos y las versiones anteriores de Mumcord siguen funcionando, porque ambos lados vuelven a los métodos usados hasta ahora. Por dentro, estas conexiones pasaron de la biblioteca criptográfica ring a aws-lc-rs, que rustls recomienda ahora, y rustls se actualiza a 0.23.49.",
+            "Las pantallas compartidas, las cámaras y los datos de plugins que pasan por el relé del servidor ahora protegen sus claves también contra los futuros ordenadores cuánticos (#1060). Quien mira y quien comparte acuerdan la clave con X25519 y ML-KEM-768 a la vez. Así, quien maneja el relé no puede grabar una pantalla compartida hoy y descifrarla dentro de años. Para eso ambos lados necesitan Mumcord 0.13.0. Si uno de los lados tiene una versión anterior, todo funciona como antes. Todos los espectadores de una pantalla compartida usan la misma clave, así que un solo espectador con una versión anterior deja esa pantalla compartida tan segura como lo era hasta ahora.",
+            "Bovnar 2.2.1 corrige tres problemas con datos manipulados. Bovnar es la biblioteca que lee los datos de las pantallas compartidas, las cámaras y los mensajes de plugins. El peor (GHSA-4j76-9w83-hf89, alto) permite que un documento pequeño con números muy anchos mantenga el procesador ocupado muchos segundos. GHSA-pfrf-mfhm-36pj (medio) es un problema parecido al convertir unidades, y GHSA-r7c3-97mv-9vgw (medio) puede hacer que una lectura de un socket de red espere para siempre. Mumcord lee esos datos de otras personas, así que alguien podría haber intentado ralentizarlo así. Para quienes hacen plugins: la biblioteca forma parte de cada archivo de plugin, así que vuelve a compilar con el nuevo SDK los plugins que leen mensajes de otras personas.",
+            "La superposición dentro del juego ya no usa owned_ttf_parser 0.25.1, que sus autores retiraron del registro de paquetes. Ahora usa 0.25.3 con ab_glyph 0.2.33. No se conoce ningún problema de seguridad en la versión retirada.",
+            "css-what 8.1.0 corrige tres problemas con selectores CSS manipulados (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Solo las pruebas automáticas de Mumcord usan este paquete. No forma parte de la app, así que nadie se vio afectado."
+          ]
+        },
+        {
+          "title": "Corregido",
+          "items": [
+            "El cursor ya no salta del campo de texto a «Elegir imagen» mientras escribes en la ventana «Editar perfil» (#1051). La ventana devolvía el cursor a su primer botón cada vez que se actualizaba el panel de usuarios que hay detrás, por ejemplo cuando empezabas o dejabas de hablar. Ahora lo hace solo una vez, al abrirse. Lo mismo se ha corregido en las demás ventanas construidas igual, como el registro en un servidor. Gracias a @darthzapp por el aviso."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.12.1",
       "teaser": "Grabaciones sin chasquidos, enlaces a la app del móvil y una actualización de seguridad para la lectura de JSON.",
