@@ -53,6 +53,18 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Die Audio-Bewertung in der Verbindungsinfo zeigt nicht mehr „Mittel“ oder „Schlecht“ mit „hohe CPU-Last“, während dein Rechner nichts zu tun hat (#1070). Mikrofone an Linux-Soundservern, die Ton in größeren Blöcken liefern, galten dauernd als zu spät, und ein einziger langsamer Moment hielt die Bewertung zwei Minuten lang auf „Mittel“. Jetzt senken nur wiederholte Verzögerungen die Bewertung, der Text sagt, was gemessen wurde („Deine Audioverarbeitung ist manchmal zu spät dran“), und die Details nennen die wahrscheinlichen Ursachen. In der ersten Minute nach dem Start der Sprachverbindung steht dort „Wird gemessen…“, und Aussetzer beim Öffnen der Geräte zählen nicht mehr. Außerdem wird die Rauschunterdrückung vorgewärmt, bevor sie gebraucht wird, damit ihre ersten Momente seltener zu spät dran sind.",
           ],
         },
+        {
+          title: "Noch in Arbeit",
+          items: [
+            "„Hilf, Mumcord zu verbessern“, eine freiwillige Datenspende (#908). Wenn du sie einschaltest, schickt Mumcord anonyme Berichte: seine Version, dein System und deine Hardware und wie gut Sprache und Übertragungen liefen. Kein Name, kein Server, kein Chat, kein Ton und keine Kennung. Sie ist aus, bis du sie einschaltest, und du kannst dir jeden Bericht vorher ansehen.",
+            "Mumble-Plugins von Dritten in einer Sandbox des Betriebssystems (#981). Bisher läuft jedes in einem eigenen Prozess, aber mit all deinen Rechten. Die Sandbox soll ein Plugin auf das beschränken, was es für seine Aufgabe braucht, zum Beispiel die Position im Spiel lesen und sonst nichts.",
+            "Mumcords Theme-Farben und fertige Bedienelemente für Plugin-Seiten (#691). Plugins mit eigenen Seiten sehen dann aus wie Mumcord und folgen deinem Theme, auch wenn du es wechselst, während die Seite offen ist.",
+            "Ein Plugin, das nach drei Fehlern automatisch abgeschaltet wurde, startet wieder, wenn du es sofort wieder einschaltest (#1061). Bisher passierte beim ersten Klick nichts.",
+            "Das In-Game-Overlay für Linux als eigenes Open-Source-Crate (#456), damit auch andere Programme in Spielen zeichnen können.",
+            "Zwei Bibliotheken, die nicht mehr gepflegt werden, fliegen raus: paste (über specta, #1075) und ttf-parser im In-Game-Overlay (#1076).",
+            "Tests, die absichtlich das Netz kappen, den Server abstürzen lassen oder die Platte füllen (#910), und feste Grenzen für Speicher, Audio-Verzögerung und Bildrate, gegen die jeder Build geprüft wird (#911).",
+          ],
+        },
       ],
     },
     {
@@ -1171,6 +1183,18 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           items: [
             "Entries that plugins add to the Apps menu and the command palette can now show up in your language (#1064). They always stayed English, even when the rest of the plugin was translated. They change with the language setting, and a plugin without a translation for its entry looks as before. Plugin authors: add the key app_menu.<id>.label to your i18n files.",
             "The audio rating in the connection info no longer shows Fair or Poor with “high CPU load” while your computer is idle (#1070). Microphones on Linux sound servers that deliver audio in larger blocks counted as running late all the time, and a single slow moment kept the rating at Fair for two minutes. Now only repeated delays lower the rating, the text says what was measured (“Your audio processing sometimes runs late”), and the details name the likely causes. For the first minute after voice starts the rating shows “Measuring…”, and hiccups while the devices open no longer count. Noise suppression is also warmed up before it's used, so its first moments are less likely to run late.",
+          ],
+        },
+        {
+          title: "Still in the works",
+          items: [
+            "“Help improve Mumcord”, an optional data donation (#908). If you switch it on, Mumcord sends anonymous reports: its version, your system and hardware, and how well voice and sharing ran. No name, no server, no chat, no audio and no ID. It stays off until you turn it on, and you can look at every report before it's sent.",
+            "Third-party Mumble plugins in a sandbox of the operating system (#981). Today each one runs in its own process, but with all of your rights. The sandbox is meant to limit a plugin to what its job needs, for example reading the position in the game and nothing else.",
+            "Mumcord's theme colours and ready-made controls for plugin pages (#691). Plugins with their own pages then look like Mumcord and follow your theme, also when you change it while the page is open.",
+            "A plugin that was turned off automatically after three failures starts again when you switch it back on right away (#1061). Until now the first click did nothing.",
+            "The in-game overlay for Linux as an open-source crate of its own (#456), so other apps can draw inside games too.",
+            "Two libraries that are no longer maintained get replaced: paste (through specta, #1075) and ttf-parser in the in-game overlay (#1076).",
+            "Tests that cut the network, crash the server or fill the disk on purpose (#910), and fixed limits for memory, audio delay and frame rate that every build is checked against (#911).",
           ],
         },
       ],
