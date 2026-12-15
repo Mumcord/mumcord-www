@@ -206,7 +206,7 @@ test('admin API lists, shows and updates reports with who and when', async () =>
   }
   const userId = store.createUser({ username: 'alex', displayName: 'Alex' });
   const token = 'abuse-admin-session';
-  store.createSession(hashToken(token), new Date(now + 3_600_000), null, userId);
+  store.createSession(hashToken(token), new Date(Date.now() + 3_600_000), null, userId);
   const cookie = `cr_session=${token}`;
 
   assert.equal((await app.request('/api/admin/abuse-reports')).status, 401);

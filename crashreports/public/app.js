@@ -31,6 +31,11 @@ const abuseHash = (id) => (id ? `#/abuse/${encodeURIComponent(id)}` : '#/abuse')
 
 /** Opens the view, group or report the hash names; called after login and on back/forward. */
 function route() {
+  if (location.hash === '#/insights') {
+    showView('insights');
+    loadInsights().catch((e) => toast(e.message, true));
+    return;
+  }
   const abuse = ABUSE_HASH.exec(location.hash);
   showView(abuse ? 'abuse' : 'crash');
   if (abuse) {
@@ -643,7 +648,8 @@ let abuseSelected = null;
 function showView(view) {
   $('crash-view').hidden = view !== 'crash';
   $('abuse-view').hidden = view !== 'abuse';
-  for (const [id, v] of [['view-crash', 'crash'], ['view-abuse', 'abuse']]) {
+  $('insights-view').hidden = view !== 'insights';
+  for (const [id, v] of [['view-crash', 'crash'], ['view-abuse', 'abuse'], ['view-insights', 'insights']]) {
     if (v === view) $(id).setAttribute('aria-current', 'page');
     else $(id).removeAttribute('aria-current');
   }
@@ -1082,6 +1088,11 @@ $('status-filter').addEventListener('change', loadGroups);
 $('refresh').addEventListener('click', () => { loadGroups(); if (selectedId) selectGroup(selectedId); });
 $('abuse-filter').addEventListener('change', () => loadAbuse().catch((e) => toast(e.message, true)));
 $('abuse-refresh').addEventListener('click', () => { loadAbuse().catch((e) => toast(e.message, true)); if (abuseSelected) selectAbuse(abuseSelected, false); });
+$('ins-refresh').addEventListener('click', () => loadInsights().catch((e) => toast(e.message, true)));
+$('ins-range').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-days]');
+  if (btn) setInsightsRange(Number(btn.dataset.days)).catch((e) => toast(e.message, true));
+});
 $('people-btn').addEventListener('click', togglePeople);
 $('invite-create').addEventListener('submit', createInvite);
 $('invite-copy').addEventListener('click', copyInvite);

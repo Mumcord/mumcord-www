@@ -24,6 +24,10 @@ export interface Config {
   reportRetentionDays: number;
   /** Abuse reports (email included) are deleted this many days after they arrive. */
   abuseReportRetentionDays: number;
+  /** Install and update reports of the data donation are deleted after this many days. */
+  telemetryInstallRetentionDays: number;
+  /** Ongoing measurements of the data donation are deleted after this many days. */
+  telemetryMetricsRetentionDays: number;
   /** Mumbot webhook `POST /message` URL; empty turns the channel notification off. */
   mumbotWebhookUrl: string;
   /** Mumbot API key, sent as `X-API-Key`. */
@@ -72,6 +76,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       .filter(Boolean),
     reportRetentionDays: Math.max(1, Number(env.REPORT_RETENTION_DAYS ?? 90)),
     abuseReportRetentionDays: Math.max(1, Number(env.ABUSE_REPORT_RETENTION_DAYS ?? 90)),
+    telemetryInstallRetentionDays: Math.max(1, Number(env.TELEMETRY_INSTALL_RETENTION_DAYS ?? 365)),
+    telemetryMetricsRetentionDays: Math.max(1, Number(env.TELEMETRY_METRICS_RETENTION_DAYS ?? 90)),
     githubRepo: env.GITHUB_REPO ?? 'Mumcord/mumcord',
     githubToken: secret(env.GITHUB_TOKEN),
     anthropicApiKey: secret(env.ANTHROPIC_API_KEY),

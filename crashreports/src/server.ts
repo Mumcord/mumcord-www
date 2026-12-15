@@ -11,6 +11,7 @@ import { GithubStats } from './githubstats.ts';
 import { SiteFeed } from './site.ts';
 import { Reactions } from './reactions.ts';
 import { AbuseReports } from './abuse.ts';
+import { Telemetry } from './telemetry.ts';
 
 const config = loadConfig();
 mkdirSync(config.dataDir, { recursive: true });
@@ -33,6 +34,7 @@ const siteFeed = new SiteFeed({
 
 const reactions = new Reactions(store.db);
 const abuseReports = new AbuseReports(store.db);
+const telemetry = new Telemetry(store.db);
 
 const { app } = createApp({
   config,
@@ -41,6 +43,7 @@ const { app } = createApp({
   siteFeed,
   reactions,
   abuseReports,
+  telemetry,
   githubMumbot,
   getClientIp: (c, _env) => {
     // Behind Traefik (TRUST_PROXY=1) the proxy appends the real client address as the last
@@ -76,6 +79,11 @@ const pruneOld = () => {
   }
   const abuse = abuseReports.prune(new Date(Date.now() - config.abuseReportRetentionDays * DAY_MS));
   if (abuse) console.log(`retention: deleted ${abuse} abuse reports`);
+  const donated = telemetry.prune(
+    new Date(Date.now() - config.telemetryInstallRetentionDays * DAY_MS),
+    new Date(Date.now() - config.telemetryMetricsRetentionDays * DAY_MS),
+  );
+  if (donated) console.log(`retention: deleted ${donated} data donation rows`);
 };
 pruneOld();
 const pruneTimer = setInterval(pruneOld, 6 * 3_600_000);
