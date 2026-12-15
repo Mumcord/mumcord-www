@@ -212,7 +212,7 @@ function healthPanel(health) {
 
 // ---------- pages, filter and deep links ----------
 
-const INSIGHT_PAGES = [['overview', 'Overview'], ['voice', 'Voice & audio'], ['connections', 'Connections'], ['sharing', 'Sharing'], ['hardware', 'Hardware'], ['compare', 'Compare'], ['raw', 'Raw data']];
+const INSIGHT_PAGES = [['overview', 'Overview'], ['voice', 'Voice & audio'], ['connections', 'Connections'], ['sharing', 'Sharing'], ['hardware', 'Hardware'], ['systems', 'Systems'], ['compare', 'Compare'], ['raw', 'Raw data']];
 const DIM_LABELS = { cpu_model: 'Processor model', cpu: 'Processor series', gpu_model: 'Graphics card model', gpu: 'Graphics card series', ram: 'Memory', os: 'System', os_distro: 'Distribution', os_version: 'System version', app_version: 'App version', transport: 'Transport', realtime: 'Real-time audio', codec: 'Codec', encoder: 'Encoder', resolution: 'Resolution', fps: 'Frame rate', kind: 'Source', mumpeer: 'mumpeer version', arch: 'Architecture' };
 const VOICE_DIMS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_distro', 'os_version', 'app_version', 'transport', 'realtime'];
 const SHARE_DIMS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'os_distro', 'kind', 'app_version', 'mumpeer'];
@@ -272,7 +272,7 @@ function groupTable(id, kind, dims, cols, title, hint) {
   const st = (tableState[id] ??= { dim: dims[0], sort: 'n', q: '' });
   const box = h('div', { class: 'panel compare' });
   const body = h('div', {});
-  const search = h('input', { type: 'search', placeholder: 'Search, e.g. 5800X3D or RTX 4070', value: st.q, autocomplete: 'off', 'aria-label': 'Search groups' });
+  const search = h('input', { type: 'search', placeholder: id.startsWith('systems') ? 'Search, e.g. Arch or Windows 11' : id === 'models' ? 'Search, e.g. 5800X3D or RTX 4070' : 'Search groups', value: st.q, autocomplete: 'off', 'aria-label': 'Search groups' });
   let timer, data = null;
   const draw = () => {
     if (!data) return;
@@ -468,11 +468,26 @@ const PAGES = {
         h('div', { class: 'grid cols' },
           panel('Processor series', null, barList(d.cpu, linked('cpu'))),
           panel('Graphics card series', null, barList(d.gpu, linked('gpu'))),
-          panel('Memory', 'Rounded to common sizes', barList(d.ram, { label: (n) => filterLink('ram', `${n} GB`) }))),
+          panel('Memory', 'Rounded to common sizes', barList(d.ram, { label: (n) => filterLink('ram', `${n} GB`) })))),
+    ];
+  },
+
+  systems(d) {
+    const share = (items, name) => { const t = items.reduce((n, i) => n + i.count, 0); const c = items.find((i) => i.name === name)?.count ?? 0; return t ? num((c / t) * 100, 0) : '–'; };
+    return [
+      h('div', { class: 'grid tiles' },
+        tile('Windows', share(d.os, 'windows'), '%', 'of all reports', true),
+        tile('Linux', share(d.os, 'linux'), '%', 'of all reports', true),
+        tile('macOS', share(d.os, 'macos'), '%', 'of all reports', true),
+        tile('Distributions and editions', nf.format(d.distro.filter((i) => i.name !== 'Other').length), null, 'with reports in this period', true)),
+      groupTable('systems', 'voice', ['os_distro', 'os', 'os_version'], VOICE_COLS, 'Find a system', 'Type part of a distribution or edition, e.g. Arch or Windows 11. Click a name to open every page for that system alone.'),
+      section('What people run',
         h('div', { class: 'grid cols' },
           panel('Operating system', null, barList(d.os, { label: (n) => filterLink('os', n) })),
           panel('Distribution', 'Linux distribution or system edition', barList(d.distro, linked('os_distro'))),
-          panel('Versions in use', null, barList(d.versions, { mono: true, ...linked('app_version') })))),
+          panel('Architecture', null, barList(d.arch, { mono: true })))),
+      section('Shares by system',
+        groupTable('systems-shares', 'shares', ['os_distro', 'os'], SHARE_COLS, 'Screen sharing and cameras by system', 'Medians per group. Click a column to sort, a name to see only those reports.')),
     ];
   },
 

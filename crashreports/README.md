@@ -252,7 +252,7 @@ The app must send fire-and-forget (short timeout, no retries, no queue), as the 
 here needs an answer to be read.
 
 The **Insights** tab of the admin page has one page per topic (`#/insights/overview`, `voice`,
-`connections`, `sharing`, `hardware`, `compare`, `raw`) for the last 7, 30 or 90 days. All calls
+`connections`, `sharing`, `hardware`, `systems`, `compare`, `raw`) for the last 7, 30 or 90 days. All calls
 need the session:
 
 - `GET /api/admin/telemetry?days=30` gives the totals: installs and updates per day, versions and
