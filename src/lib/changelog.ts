@@ -34,6 +34,28 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.14.0",
+      teaser: "Bilder in voller Größe, die stärkste Rauschunterdrückung und der Filter für den Ton anderer Programme sind keine Beta mehr, und die Audio-Bewertung gibt nicht mehr fälschlich der CPU die Schuld.",
+      summary: "0.14.0 räumt auf. Drei Funktionen sind keine Beta mehr: Bilder in voller Größe, die stärkste Rauschunterdrückung und der Schalter, der den Ton anderer Programme aus dem Mikrofon hält. Die Schnelleinstellungen bekommen eine Gruppe „Teilen“, die Audio-Bewertung meldet keine hohe CPU-Last mehr, während dein Rechner nichts zu tun hat, und Plugins können ihre Einträge im Apps-Menü übersetzen.",
+      groups: [
+        {
+          title: "Verbessert",
+          items: [
+            "Bilder in voller Größe sind keine Beta mehr (#1068). „Meine Bilder in Originalgröße anbieten“ und „Bilder anderer in Originalgröße laden“ haben ihre Beta-Markierung unter Einstellungen → Privatsphäre & Verbindungen, im Bildbetrachter und in den Schnelleinstellungen verloren und stehen nicht mehr in der Karte „Beta-Funktionen“. Was sie tun und wie sie voreingestellt sind, bleibt gleich.",
+            "Die Schnelleinstellungen haben eine aufklappbare Gruppe „Teilen“, direkt über „Beta“ (#1068). Darin stecken Link-Vorschauen, was du gerade hörst, das Spiel, das du spielst, und die beiden Schalter für Bilder in voller Größe. Wie die Beta-Gruppe ist sie anfangs zugeklappt und zeigt neben dem Namen, wie viele Schalter sie hat. Die Beta-Gruppe listet jetzt genau die Funktionen der Karte „Beta-Funktionen“ in den Einstellungen: Positional Audio (mit seiner Karte), den Modus für niedrige Latenz und Spiel-Plugins.",
+            "Die stärkste Rauschunterdrückung, „Erweitert (KI)“, und „Auch den Ton anderer Apps entfernen“ sind keine Beta mehr (#1069). Beide laufen inzwischen zuverlässig. Weg ist nur die Markierung, die Voreinstellungen und die empfohlene Stufe bleiben gleich.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Einträge, die Plugins ins Apps-Menü und in die Befehlspalette setzen, können jetzt in deiner Sprache erscheinen (#1064). Bisher blieben sie immer englisch, auch wenn der Rest des Plugins übersetzt war. Sie wechseln mit der Spracheinstellung, und ein Plugin ohne Übersetzung für seinen Eintrag sieht aus wie bisher. Für Plugin-Autoren: Tragt den Schlüssel app_menu.<id>.label in eure i18n-Dateien ein.",
+            "Die Audio-Bewertung in der Verbindungsinfo zeigt nicht mehr „Mittel“ oder „Schlecht“ mit „hohe CPU-Last“, während dein Rechner nichts zu tun hat (#1070). Mikrofone an Linux-Soundservern, die Ton in größeren Blöcken liefern, galten dauernd als zu spät, und ein einziger langsamer Moment hielt die Bewertung zwei Minuten lang auf „Mittel“. Jetzt senken nur wiederholte Verzögerungen die Bewertung, der Text sagt, was gemessen wurde („Deine Audioverarbeitung ist manchmal zu spät dran“), und die Details nennen die wahrscheinlichen Ursachen. In der ersten Minute nach dem Start der Sprachverbindung steht dort „Wird gemessen…“, und Aussetzer beim Öffnen der Geräte zählen nicht mehr. Außerdem wird die Rauschunterdrückung vorgewärmt, bevor sie gebraucht wird, damit ihre ersten Momente seltener zu spät dran sind.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.13.0",
       teaser: "Verschlüsselung, die auch künftigen Quantencomputern standhalten soll, für die Verbindung zum Server, für direkte Verbindungen und fürs Relay.",
       summary: "0.13.0 dreht sich um Sicherheit. Verschlüsselte Verbindungen nutzen jetzt zusätzlich einen Schlüsselaustausch, der auch künftigen Quantencomputern standhalten soll, und Übertragungen übers Relay schützen ihre Schlüssel genauso. Dazu kommen Sicherheitsupdates für zwei Bibliotheken und ein Fix für den springenden Cursor im Fenster „Profil bearbeiten“.",
@@ -1131,6 +1153,28 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.14.0",
+      teaser: "Full-size images, the strongest noise suppression and keeping other apps' sound out of the mic leave beta, and the audio rating stops blaming the CPU when it isn't at fault.",
+      summary: "0.14.0 tidies up. Three features are no longer beta: full-size images, the strongest noise suppression and the switch that keeps other apps' sound out of your microphone. The quick settings get a Sharing group, the audio rating no longer reports high CPU load while your computer is idle, and plugins can translate their entries in the Apps menu.",
+      groups: [
+        {
+          title: "Improved",
+          items: [
+            "Full-size images are no longer beta (#1068). “Offer my full-size images” and “Load full-size images from others” lost their Beta badge in Settings → Privacy & Connections, the image viewer and the quick settings, and they left the “Beta features” card. What they do and their defaults stay the same.",
+            "The quick settings have a collapsible “Sharing” group, right above “Beta” (#1068). It holds link previews, what you're listening to, the game you're playing and the two switches for full-size images. Like the Beta group it starts closed and shows the number of its switches next to the name. The Beta group now lists exactly the features of the “Beta features” card in the settings: positional audio (with its map), low-latency mode and game plugins.",
+            "The strongest noise suppression, “Advanced (AI)”, and “Also remove other apps' sound” are no longer beta (#1069). Both work reliably now. Only the badge is gone, the defaults and the recommended level stay the same.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Entries that plugins add to the Apps menu and the command palette can now show up in your language (#1064). They always stayed English, even when the rest of the plugin was translated. They change with the language setting, and a plugin without a translation for its entry looks as before. Plugin authors: add the key app_menu.<id>.label to your i18n files.",
+            "The audio rating in the connection info no longer shows Fair or Poor with “high CPU load” while your computer is idle (#1070). Microphones on Linux sound servers that deliver audio in larger blocks counted as running late all the time, and a single slow moment kept the rating at Fair for two minutes. Now only repeated delays lower the rating, the text says what was measured (“Your audio processing sometimes runs late”), and the details name the likely causes. For the first minute after voice starts the rating shows “Measuring…”, and hiccups while the devices open no longer count. Noise suppression is also warmed up before it's used, so its first moments are less likely to run late.",
+          ],
+        },
+      ],
+    },
     {
       version: "0.13.0",
       teaser: "Encryption that's meant to hold up against future quantum computers, for the connection to the server, direct connections and the relay.",

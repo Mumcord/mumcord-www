@@ -819,7 +819,7 @@
       "points": [
         "Suprimarea zgomotului pe trei niveluri, cel mai puternic folosind RNNoise",
         "Anularea ecoului, chiar și fără căști",
-        "Nou în 0.11.0: muzica și sunetul jocului din boxe nu mai intră în microfon (beta)",
+        "Nou în 0.11.0: muzica și sunetul jocului din boxe nu mai intră în microfon",
         "Calitate pentru muzică și un mod cu latență mică"
       ],
       "alt": "Setări pentru suprimarea zgomotului, anularea ecoului și calitatea muzicii"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Suprimarea zgomotului pe patru niveluri",
-            "body": "Setări → Voce are patru niveluri. Ușor se ocupă de zgomotul constant și abia atinge procesorul. Standard e cel implicit. Avansat (AI) folosește modelul RNNoise din 2024, e încă beta, scoate mai mult zgomot și consumă mai mult procesor. Și mai e Oprit. „?” de lângă fiecare nivel îți spune cât costă. Totul rulează pe calculatorul tău.",
+            "body": "Setări → Voce are patru niveluri. Ușor se ocupă de zgomotul constant și abia atinge procesorul. Standard e cel implicit. Avansat (AI) folosește modelul RNNoise din 2024, scoate mai mult zgomot și consumă mai mult procesor. Și mai e Oprit. „?” de lângă fiecare nivel îți spune cât costă. Totul rulează pe calculatorul tău.",
             "alt": "Setările de voce cu cele patru niveluri de suprimare a zgomotului"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord și clientul oficial vorbesc același protocol, deci serverul tău rămâne exact cum e. Releul e opțional. Dacă comunitatea ta rulează mumpeer cu botul de releu, primești în plus fișiere, mai mulți spectatori și IP-uri ascunse.",
     "download": "Ia Mumcord",
     "relay": "Instalează mumpeer",
-    "asOf": "Valabil pentru Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 și Mumble 1.5.",
+    "asOf": "Valabil pentru Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 și Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Suprimarea zgomotului și anularea ecoului",
-            "note": "Mumble folosește Speex sau RNNoise. În Mumcord alegi Ușor, Standard sau Avansat (modelul RNNoise din 2024, beta)."
+            "note": "Mumble folosește Speex sau RNNoise. În Mumcord alegi Ușor, Standard sau Avansat (modelul RNNoise din 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Sunetul altor aplicații rămâne în afara microfonului",
-            "note": "Muzica, videoclipurile și jocurile tale nu ajung la ceilalți, nici dacă n-ai căști. Pe Linux din 0.11.0, pe Windows și macOS din 0.12.0. Beta."
+            "note": "Muzica, videoclipurile și jocurile tale nu ajung la ceilalți, nici dacă n-ai căști. Pe Linux din 0.11.0, pe Windows și macOS din 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Imaginile la dimensiune completă, cea mai puternică reducere a zgomotului și ținerea sunetului altor aplicații departe de microfon nu mai sunt beta, iar evaluarea audio nu mai dă vina pe procesor când nu el e de vină.",
+      "summary": "0.14.0 pune lucrurile în ordine. Trei funcții nu mai sunt beta: imaginile la dimensiune completă, cea mai puternică reducere a zgomotului și comutatorul care ține sunetul altor aplicații departe de microfonul tău. Setările rapide primesc un grup „Partajare”, evaluarea audio nu mai raportează încărcare mare a procesorului cât timp calculatorul tău stă degeaba, iar pluginurile își pot traduce intrările din meniul „Aplicații”.",
+      "groups": [
+        {
+          "title": "Îmbunătățit",
+          "items": [
+            "Imaginile la dimensiune completă nu mai sunt beta (#1068). „Oferă imaginile mele la dimensiune completă” și „Încarcă imagini la dimensiune completă de la alții” au pierdut insigna Beta în Setări → Confidențialitate și conexiuni, în vizualizatorul de imagini și în setările rapide, și au ieșit din cardul „Funcții beta”. Ce fac și valorile implicite rămân la fel.",
+            "Setările rapide au un grup „Partajare” pliabil, chiar deasupra grupului „Beta” (#1068). Conține previzualizările de link-uri, ce asculți, jocul în care joci și cele două comutatoare pentru imaginile la dimensiune completă. Ca grupul Beta, pornește închis și arată lângă nume numărul comutatoarelor sale. Grupul Beta listează acum exact funcțiile din cardul „Funcții beta” din setări: audio pozițional (cu harta lui), modul cu latență mică și pluginurile pentru jocuri.",
+            "Cea mai puternică reducere a zgomotului, „Avansat (AI)”, și „Elimină și sunetul altor aplicații” nu mai sunt beta (#1069). Ambele funcționează acum fiabil. Dispare doar insigna, valorile implicite și nivelul recomandat rămân la fel."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Intrările pe care pluginurile le adaugă în meniul „Aplicații” și în paleta de comenzi pot apărea acum în limba ta (#1064). Rămâneau mereu în engleză, chiar dacă restul pluginului era tradus. Se schimbă odată cu setarea de limbă, iar un plugin fără traducere pentru intrarea lui arată ca înainte. Autori de pluginuri: adăugați cheia app_menu.<id>.label în fișierele voastre i18n.",
+            "Evaluarea audio din informațiile despre conexiune nu mai arată Acceptabil sau Slab cu „încărcare mare a procesorului” cât timp calculatorul tău stă degeaba (#1070). Microfoanele de pe serverele de sunet Linux care livrează audio în blocuri mai mari erau socotite mereu în întârziere, iar un singur moment lent ținea evaluarea la Acceptabil două minute. Acum doar întârzierile repetate scad evaluarea, textul spune ce s-a măsurat („Procesarea audio întârzie uneori”), iar detaliile numesc cauzele probabile. În primul minut după pornirea vocii evaluarea arată „Se măsoară…”, iar sughițurile cât timp se deschid dispozitivele nu mai contează. Reducerea zgomotului este și încălzită înainte de folosire, așa că primele ei momente întârzie mai rar."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Criptare care ar trebui să reziste viitoarelor computere cuantice, pentru conexiunea la server, conexiunile directe și releu.",

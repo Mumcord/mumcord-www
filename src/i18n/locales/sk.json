@@ -819,7 +819,7 @@
       "points": [
         "Potlačenie šumu v troch stupňoch, najsilnejší používa RNNoise",
         "Potlačenie ozveny, aj bez slúchadiel",
-        "Novinka vo verzii 0.11.0: hudba a zvuk hry z reproduktorov sa ti nedostanú do mikrofónu (beta)",
+        "Novinka vo verzii 0.11.0: hudba a zvuk hry z reproduktorov sa ti nedostanú do mikrofónu",
         "Kvalita hudby a režim nízkej latencie"
       ],
       "alt": "Nastavenia potlačenia šumu, potlačenia ozveny a kvality hudby"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Potlačenie šumu v štyroch úrovniach",
-            "body": "Nastavenia → Hlas má štyri úrovne. Ľahké zvládne stály šum a procesor takmer nezaťaží. Štandardné je predvolené. Pokročilé (AI) používa model RNNoise z roku 2024, je stále v bete, odstráni viac šumu a zaberie viac procesora. A je tu Vypnuté. „?“ pri každej úrovni ti povie, čo stojí. Všetko beží na tvojom počítači.",
+            "body": "Nastavenia → Hlas má štyri úrovne. Ľahké zvládne stály šum a procesor takmer nezaťaží. Štandardné je predvolené. Pokročilé (AI) používa model RNNoise z roku 2024, odstráni viac šumu a zaberie viac procesora. A je tu Vypnuté. „?“ pri každej úrovni ti povie, čo stojí. Všetko beží na tvojom počítači.",
             "alt": "Nastavenia hlasu so štyrmi úrovňami potlačenia šumu"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord a oficiálny klient hovoria tým istým protokolom, takže tvoj server ostáva presne taký, aký je. Relay je dobrovoľný. Ak tvoja komunita prevádzkuje mumpeer s relay botom, dostaneš navyše súbory, viac divákov a skryté IP adresy.",
     "download": "Stiahni Mumcord",
     "relay": "Nastav mumpeer",
-    "asOf": "Stav k Mumcordu 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
+    "asOf": "Stav k Mumcordu 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Potlačenie šumu a ozveny",
-            "note": "Mumble používa Speex alebo RNNoise. V Mumcorde si vyberieš Ľahké, Štandardné alebo Pokročilé (model RNNoise z roku 2024, beta)."
+            "note": "Mumble používa Speex alebo RNNoise. V Mumcorde si vyberieš Ľahké, Štandardné alebo Pokročilé (model RNNoise z roku 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Zvuk iných aplikácií sa nedostane do mikrofónu",
-            "note": "Tvoja hudba, videá a hry sa k ostatným nedostanú, ani keď nemáš slúchadlá. Na Linuxe od 0.11.0, na Windows a macOS od 0.12.0. Beta."
+            "note": "Tvoja hudba, videá a hry sa k ostatným nedostanú, ani keď nemáš slúchadlá. Na Linuxe od 0.11.0, na Windows a macOS od 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Obrázky v plnej veľkosti, najsilnejšie potlačenie šumu a udržanie zvuku iných aplikácií mimo mikrofónu už nie sú beta a hodnotenie zvuku prestáva obviňovať procesor, keď za nič nemôže.",
+      "summary": "0.14.0 upratuje. Tri funkcie už nie sú beta: obrázky v plnej veľkosti, najsilnejšie potlačenie šumu a prepínač, ktorý drží zvuk iných aplikácií mimo tvojho mikrofónu. Rýchle nastavenia dostávajú skupinu „Zdieľanie“, hodnotenie zvuku už nehlási vysoké zaťaženie procesora, keď tvoj počítač nič nerobí, a doplnky môžu prekladať svoje položky v ponuke „Aplikácie“.",
+      "groups": [
+        {
+          "title": "Vylepšené",
+          "items": [
+            "Obrázky v plnej veľkosti už nie sú beta (#1068). „Ponúkať moje obrázky v plnej veľkosti“ a „Načítať obrázky v plnej veľkosti od ostatných“ stratili odznak Beta v Nastavenia → Súkromie a pripojenia, v prehliadači obrázkov a v rýchlych nastaveniach a zmizli z karty „Funkcie beta“. To, čo robia, aj ich predvolené hodnoty zostávajú rovnaké.",
+            "Rýchle nastavenia majú rozbaľovaciu skupinu „Zdieľanie“, hneď nad „Beta“ (#1068). Obsahuje náhľady odkazov, to, čo počúvaš, hru, ktorú hráš, a dva prepínače pre obrázky v plnej veľkosti. Rovnako ako skupina Beta začína zbalená a vedľa názvu ukazuje počet svojich prepínačov. Skupina Beta teraz uvádza presne funkcie z karty „Funkcie beta“ v nastaveniach: priestorový zvuk (s jeho mapou), režim s nízkou latenciou a herné doplnky.",
+            "Najsilnejšie potlačenie šumu, „Pokročilé (AI)“, a „Odstrániť aj zvuk iných aplikácií“ už nie sú beta (#1069). Obe teraz fungujú spoľahlivo. Zmizol iba odznak, predvolené hodnoty a odporúčaná úroveň zostávajú rovnaké."
+          ]
+        },
+        {
+          "title": "Opravené",
+          "items": [
+            "Položky, ktoré doplnky pridávajú do ponuky „Aplikácie“ a do palety príkazov, sa teraz môžu zobrazovať vo tvojom jazyku (#1064). Vždy zostávali po anglicky, aj keď zvyšok doplnku bol preložený. Menia sa podľa nastavenia jazyka a doplnok bez prekladu svojej položky vyzerá ako predtým. Autori doplnkov: pridajte kľúč app_menu.<id>.label do svojich súborov i18n.",
+            "Hodnotenie zvuku v informáciách o pripojení už nezobrazuje Priemerné alebo Slabé s „vysokým zaťažením procesora“, keď tvoj počítač nič nerobí (#1070). Mikrofóny na zvukových serveroch Linuxu, ktoré dodávajú zvuk vo väčších blokoch, sa počítali ako stále meškajúce a jediná pomalá chvíľa držala hodnotenie na Priemerné dve minúty. Teraz hodnotenie znižuje iba opakované meškanie, text hovorí, čo sa namerilo („Spracovanie tvojho zvuku niekedy mešká“), a detaily uvádzajú pravdepodobné príčiny. Prvú minútu po spustení hlasu hodnotenie ukazuje „Meria sa…“ a zaváhania pri otváraní zariadení sa už nepočítajú. Potlačenie šumu sa tiež pred použitím zahrieva, takže jeho prvé chvíle meškajú menej často."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Šifrovanie, ktoré má odolať budúcim kvantovým počítačom, pre pripojenie k serveru, priame spojenia a relay.",

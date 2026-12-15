@@ -819,7 +819,7 @@
       "points": [
         "Dušenje šuma v treh stopnjah, najmočnejša z RNNoise",
         "Odpravljanje odmeva, tudi brez slušalk",
-        "Novo v 0.11.0: glasba in zvok iger iz zvočnikov ne prideta v mikrofon (beta)",
+        "Novo v 0.11.0: glasba in zvok iger iz zvočnikov ne prideta v mikrofon",
         "Kakovost glasbe in način z nizko zakasnitvijo"
       ],
       "alt": "Nastavitve za dušenje šuma, odpravljanje odmeva in kakovost glasbe"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Dušenje šuma v štirih stopnjah",
-            "body": "Nastavitve → Glas ima štiri stopnje. Rahlo poskrbi za enakomeren šum in procesorja skoraj ne obremeni. Standardno je privzeto. Napredno (UI) uporablja model RNNoise iz leta 2024, je še beta, odstrani več šuma in porabi več procesorja. Pa še Izklopljeno. »?« ob vsaki stopnji pove, koliko stane. Vse teče v tvojem računalniku.",
+            "body": "Nastavitve → Glas ima štiri stopnje. Rahlo poskrbi za enakomeren šum in procesorja skoraj ne obremeni. Standardno je privzeto. Napredno (UI) uporablja model RNNoise iz leta 2024, odstrani več šuma in porabi več procesorja. Pa še Izklopljeno. »?« ob vsaki stopnji pove, koliko stane. Vse teče v tvojem računalniku.",
             "alt": "Nastavitve glasu s štirimi stopnjami dušenja šuma"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord in uradni odjemalec govorita isti protokol, zato tvoj strežnik ostane natanko tak, kot je. Relej ni obvezen. Če tvoja skupnost poganja mumpeer z botom za relej, dobiš povrhu še datoteke, več gledalcev in skrite naslove IP.",
     "download": "Prenesi Mumcord",
     "relay": "Postavi mumpeer",
-    "asOf": "Stanje pri Mumcordu 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 in Mumble 1.5.",
+    "asOf": "Stanje pri Mumcordu 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 in Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Dušenje šuma in odpravljanje odmeva",
-            "note": "Mumble uporablja Speex ali RNNoise. V Mumcordu izbereš Lahko, Standardno ali Napredno (model RNNoise iz leta 2024, beta)."
+            "note": "Mumble uporablja Speex ali RNNoise. V Mumcordu izbereš Lahko, Standardno ali Napredno (model RNNoise iz leta 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Zvok drugih aplikacij ne pride v mikrofon",
-            "note": "Tvoja glasba, videi in igre ne pridejo do drugih, tudi če nimaš slušalk. Na Linuxu od 0.11.0, na Windows in macOS od 0.12.0. Beta."
+            "note": "Tvoja glasba, videi in igre ne pridejo do drugih, tudi če nimaš slušalk. Na Linuxu od 0.11.0, na Windows in macOS od 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Slike v polni velikosti, najmočnejše odstranjevanje šuma in zadrževanje zvoka drugih aplikacij zunaj mikrofona niso več beta, ocena zvoka pa ne krivi več procesorja, kadar ni on kriv.",
+      "summary": "0.14.0 pospravlja. Tri funkcije niso več beta: slike v polni velikosti, najmočnejše odstranjevanje šuma in stikalo, ki zvok drugih aplikacij zadrži zunaj tvojega mikrofona. Hitre nastavitve dobijo skupino »Deljenje«, ocena zvoka ne javlja več visoke obremenitve procesorja, medtem ko računalnik miruje, vtičniki pa lahko prevajajo svoje vnose v meniju »Aplikacije«.",
+      "groups": [
+        {
+          "title": "Izboljšano",
+          "items": [
+            "Slike v polni velikosti niso več beta (#1068). »Ponudi moje slike v polni velikosti« in »Naloži slike v polni velikosti od drugih« sta izgubili oznako Beta v Nastavitve → Zasebnost in povezave, v pregledovalniku slik in v hitrih nastavitvah ter sta izginili s kartice »Funkcije beta«. Kaj počneta in njuni privzeti vrednosti ostanejo enaki.",
+            "Hitre nastavitve imajo zložljivo skupino »Deljenje«, tik nad »Beta« (#1068). V njej so predogledi povezav, kaj poslušaš, igra, ki jo igraš, in obe stikali za slike v polni velikosti. Tako kot skupina Beta se začne zaprta in ob imenu pokaže število svojih stikal. Skupina Beta zdaj našteva natanko funkcije s kartice »Funkcije beta« v nastavitvah: pozicijski zvok (z njegovim zemljevidom), način z nizko zakasnitvijo in vtičnike za igre.",
+            "Najmočnejše odstranjevanje šuma, »Napredno (UI)«, in »Odstrani tudi zvok drugih aplikacij« niso več beta (#1069). Zdaj obe delujeta zanesljivo. Izginila je le oznaka, privzete vrednosti in priporočena stopnja ostanejo enake."
+          ]
+        },
+        {
+          "title": "Popravljeno",
+          "items": [
+            "Vnosi, ki jih vtičniki dodajo v meni »Aplikacije« in paleto ukazov, se lahko zdaj prikažejo v tvojem jeziku (#1064). Vedno so ostali angleški, tudi ko je bil preostanek vtičnika preveden. Spreminjajo se z jezikovno nastavitvijo, vtičnik brez prevoda svojega vnosa pa izgleda kot prej. Avtorji vtičnikov: dodajte ključ app_menu.<id>.label v svoje datoteke i18n.",
+            "Ocena zvoka v podatkih o povezavi ne kaže več Zmerno ali Slabo z »visoko obremenitvijo procesorja«, medtem ko računalnik miruje (#1070). Mikrofoni na linuxovih zvočnih strežnikih, ki zvok dostavljajo v večjih blokih, so se šteli za stalno zamujajoče, en sam počasen trenutek pa je oceno za dve minuti obdržal na Zmerno. Zdaj oceno znižajo le ponavljajoče se zamude, besedilo pove, kaj je bilo izmerjeno (»Obdelava tvojega zvoka včasih zamuja«), podrobnosti pa navedejo verjetne vzroke. Prvo minuto po začetku glasu ocena kaže »Merjenje …«, zatikanje med odpiranjem naprav pa se ne šteje več. Odstranjevanje šuma se pred uporabo tudi ogreje, zato njegovi prvi trenutki redkeje zamujajo."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Šifriranje, ki naj bi zdržalo prihodnje kvantne računalnike, za povezavo s strežnikom, neposredne povezave in rele.",

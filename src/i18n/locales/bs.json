@@ -819,7 +819,7 @@
       "points": [
         "Potiskivanje šuma u tri nivoa, najjači koristi RNNoise",
         "Poništavanje eha, čak i bez slušalica",
-        "Novo u 0.11.0: muzika i zvuk igre iz zvučnika ne ulaze u tvoj mikrofon (beta)",
+        "Novo u 0.11.0: muzika i zvuk igre iz zvučnika ne ulaze u tvoj mikrofon",
         "Muzički kvalitet i način s niskim kašnjenjem"
       ],
       "alt": "Postavke za potiskivanje šuma, poništavanje eha i muzički kvalitet"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Potiskivanje šuma u četiri nivoa",
-            "body": "Postavke → Glas imaju četiri nivoa. Lagano rješava ravnomjeran šum i jedva dira procesor. Standardno je zadano. Napredno (AI) koristi RNNoise model iz 2024, još je beta, uklanja više šuma i troši više procesora. I tu je Isključeno. „?“ pored svakog nivoa kaže koliko košta. Sve radi na tvom računaru.",
+            "body": "Postavke → Glas imaju četiri nivoa. Lagano rješava ravnomjeran šum i jedva dira procesor. Standardno je zadano. Napredno (AI) koristi RNNoise model iz 2024, uklanja više šuma i troši više procesora. I tu je Isključeno. „?“ pored svakog nivoa kaže koliko košta. Sve radi na tvom računaru.",
             "alt": "Postavke glasa s četiri nivoa potiskivanja šuma"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i zvanični klijent pričaju istim protokolom, pa tvoj server ostaje tačno kakav jeste. Relej je opcionalan. Ako tvoja zajednica pokreće mumpeer s relej botom, dobiješ još i datoteke, više gledalaca i skrivene IP adrese.",
     "download": "Preuzmi Mumcord",
     "relay": "Postavi mumpeer",
-    "asOf": "Stanje za Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 i Mumble 1.5.",
+    "asOf": "Stanje za Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 i Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Potiskivanje šuma i poništavanje eha",
-            "note": "Mumble koristi Speex ili RNNoise. U Mumcordu biraš Lagano, Standardno ili Napredno (RNNoise model iz 2024, beta)."
+            "note": "Mumble koristi Speex ili RNNoise. U Mumcordu biraš Lagano, Standardno ili Napredno (RNNoise model iz 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Zvuk drugih aplikacija ne ide u mikrofon",
-            "note": "Tvoja muzika, videi i igre ne dopiru do ostalih, čak ni kad nemaš slušalice. Na Linuxu od 0.11.0, na Windowsu i macOS-u od 0.12.0. Beta."
+            "note": "Tvoja muzika, videi i igre ne dopiru do ostalih, čak ni kad nemaš slušalice. Na Linuxu od 0.11.0, na Windowsu i macOS-u od 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Slike u punoj veličini, najjače potiskivanje šuma i zadržavanje zvuka drugih aplikacija van mikrofona izlaze iz bete, a ocjena zvuka više ne krivi procesor kad on nije kriv.",
+      "summary": "0.14.0 sve sređuje. Tri funkcije više nisu beta: slike u punoj veličini, najjače potiskivanje šuma i prekidač koji zvuk drugih aplikacija drži van tvog mikrofona. Brze postavke dobijaju grupu „Dijeljenje“, ocjena zvuka više ne prijavljuje veliko opterećenje procesora dok je tvoj računar neaktivan, a plugini mogu prevoditi svoje stavke u meniju „Aplikacije“.",
+      "groups": [
+        {
+          "title": "Poboljšano",
+          "items": [
+            "Slike u punoj veličini više nisu beta (#1068). „Nudi moje slike u punoj veličini“ i „Učitaj slike u punoj veličini od drugih“ izgubile su oznaku „Beta“ u Postavke → Privatnost i veze, u pregledniku slika i u brzim postavkama, a otišle su i iz kartice „Beta funkcije“. Šta rade i njihove zadane vrijednosti ostaju isti.",
+            "Brze postavke imaju grupu „Dijeljenje“ koja se može sklopiti, odmah iznad „Beta“ (#1068). U njoj su pregledi linkova, šta slušaš, igra koju igraš i dva prekidača za slike u punoj veličini. Kao i grupa Beta, počinje zatvorena i pored imena prikazuje broj svojih prekidača. Grupa Beta sada nabraja tačno funkcije iz kartice „Beta funkcije“ u postavkama: pozicioni zvuk (s njegovom mapom), način niske latencije i plugine za igre.",
+            "Najjače potiskivanje šuma, „Napredno (AI)“, i „Ukloni i zvuk drugih aplikacija“ više nisu beta (#1069). Oboje sada radi pouzdano. Nestala je samo oznaka, zadane vrijednosti i preporučeni nivo ostaju isti."
+          ]
+        },
+        {
+          "title": "Ispravljeno",
+          "items": [
+            "Stavke koje plugini dodaju u meni „Aplikacije“ i paletu komandi sada se mogu prikazati na tvom jeziku (#1064). Prije su uvijek ostajale na engleskom, čak i kad je ostatak plugina bio preveden. Mijenjaju se s postavkom jezika, a plugin bez prijevoda za svoju stavku izgleda kao i prije. Autorima plugina: dodajte ključ app_menu.<id>.label u svoje i18n datoteke.",
+            "Ocjena zvuka u informacijama o vezi više ne prikazuje Prihvatljivo ili Loše s „velikim opterećenjem procesora“ dok je tvoj računar neaktivan (#1070). Mikrofoni na Linux zvučnim serverima koji isporučuju zvuk u većim blokovima stalno su se računali kao zakašnjeli, a jedan spor trenutak držao je ocjenu na Prihvatljivo dvije minute. Sada ocjenu spuštaju samo ponovljena kašnjenja, tekst kaže šta je izmjereno („Obrada tvog zvuka ponekad kasni“), a detalji navode vjerovatne uzroke. Prvu minutu nakon početka glasa ocjena prikazuje „Mjerenje…“, a zastoji pri otvaranju uređaja se više ne računaju. Potiskivanje šuma se i zagrijava prije upotrebe, pa su njegovi prvi trenuci manje skloni kašnjenju."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Šifriranje koje treba izdržati i buduće kvantne računare, za vezu sa serverom, direktne veze i relej.",

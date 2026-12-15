@@ -819,7 +819,7 @@
       "points": [
         "Støjdæmpning i tre niveauer, hvoraf det stærkeste bruger RNNoise",
         "Ekkoannullering, også uden hovedtelefoner",
-        "Nyt i 0.11.0: musik og spillyd fra dine højttalere holder sig ude af din mikrofon (beta)",
+        "Nyt i 0.11.0: musik og spillyd fra dine højttalere holder sig ude af din mikrofon",
         "Musikkvalitet og en tilstand med lav latenstid"
       ],
       "alt": "Indstillinger for støjdæmpning, ekkoannullering og musikkvalitet"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Støjdæmpning i fire niveauer",
-            "body": "Indstillinger → Tale har fire niveauer. Let tager sig af jævn støj og rører næsten ikke CPU'en. Standard er standarden. Avanceret (AI) bruger RNNoise-modellen fra 2024, er stadig i beta, fjerner mere støj og koster mere CPU. Og så er der Fra. “?” ved hvert niveau fortæller, hvad det koster. Det hele kører på din computer.",
+            "body": "Indstillinger → Tale har fire niveauer. Let tager sig af jævn støj og rører næsten ikke CPU'en. Standard er standarden. Avanceret (AI) bruger RNNoise-modellen fra 2024, fjerner mere støj og koster mere CPU. Og så er der Fra. “?” ved hvert niveau fortæller, hvad det koster. Det hele kører på din computer.",
             "alt": "Taleindstillinger med de fire niveauer af støjdæmpning"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og den officielle klient taler samme protokol, så din server bliver præcis, som den er. Relæet er valgfrit. Hvis dit fællesskab kører mumpeer med relæbotten, får du filer, flere seere og skjulte IP-adresser oven i.",
     "download": "Hent Mumcord",
     "relay": "Sæt mumpeer op",
-    "asOf": "Gælder Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
+    "asOf": "Gælder Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Støjdæmpning og ekkoannullering",
-            "note": "Mumble bruger Speex eller RNNoise. I Mumcord vælger du Let, Standard eller Avanceret (RNNoise-modellen fra 2024, beta)."
+            "note": "Mumble bruger Speex eller RNNoise. I Mumcord vælger du Let, Standard eller Avanceret (RNNoise-modellen fra 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Hold andre programmers lyd ude af mikrofonen",
-            "note": "Din musik, dine videoer og spil når ikke frem til de andre, heller ikke hvis du ikke har høretelefoner på. På Linux siden 0.11.0, på Windows og macOS siden 0.12.0. Beta."
+            "note": "Din musik, dine videoer og spil når ikke frem til de andre, heller ikke hvis du ikke har høretelefoner på. På Linux siden 0.11.0, på Windows og macOS siden 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Billeder i fuld størrelse, den stærkeste støjdæmpning og at holde andre apps' lyd ude af mikrofonen forlader beta, og lydvurderingen skylder ikke længere på CPU'en, når den ikke har skylden.",
+      "summary": "0.14.0 rydder op. Tre funktioner er ikke længere beta: billeder i fuld størrelse, den stærkeste støjdæmpning og kontakten, der holder andre apps' lyd ude af din mikrofon. Hurtigindstillingerne får en gruppe »Deling«, lydvurderingen melder ikke længere høj CPU-belastning, mens din computer ikke har noget at lave, og plugins kan oversætte deres punkter i menuen »Apps«.",
+      "groups": [
+        {
+          "title": "Forbedret",
+          "items": [
+            "Billeder i fuld størrelse er ikke længere beta (#1068). »Tilbyd mine billeder i fuld størrelse« og »Indlæs billeder i fuld størrelse fra andre« har mistet deres Beta-mærke i Indstillinger → Privatliv og forbindelser, i billedvisningen og i hurtigindstillingerne, og de er forsvundet fra kortet »Betafunktioner«. Hvad de gør, og hvad de er sat til som standard, er uændret.",
+            "Hurtigindstillingerne har en sammenklappelig gruppe »Deling« lige over »Beta« (#1068). Den rummer linkforhåndsvisninger, hvad du lytter til, hvilket spil du spiller og de to kontakter til billeder i fuld størrelse. Ligesom Beta-gruppen starter den lukket og viser antallet af sine kontakter ved siden af navnet. Beta-gruppen viser nu præcis funktionerne fra kortet »Betafunktioner« i indstillingerne: positionslyd (med sit kort), tilstanden med lav latenstid og spilplugins.",
+            "Den stærkeste støjdæmpning, »Avanceret (AI)«, og »Fjern også andre apps' lyd« er ikke længere beta (#1069). Begge dele virker nu pålideligt. Kun mærket er væk, standardindstillingerne og det anbefalede niveau er uændrede."
+          ]
+        },
+        {
+          "title": "Rettet",
+          "items": [
+            "Punkter, som plugins tilføjer til menuen »Apps« og kommandopaletten, kan nu vises på dit sprog (#1064). De blev altid på engelsk, selv når resten af pluginet var oversat. De skifter med sprogindstillingen, og et plugin uden oversættelse af sit punkt ser ud som før. Til plugin-udviklere: tilføj nøglen app_menu.<id>.label til jeres i18n-filer.",
+            "Lydvurderingen i forbindelsesinfoen viser ikke længere Middel eller Dårlig med »høj CPU-belastning«, mens din computer ikke har noget at lave (#1070). Mikrofoner på Linux-lydservere, der leverer lyd i større blokke, talte hele tiden som forsinkede, og ét enkelt langsomt øjeblik holdt vurderingen på Middel i to minutter. Nu sænker kun gentagne forsinkelser vurderingen, teksten fortæller, hvad der blev målt (»Din lydbehandling kommer indimellem for sent«), og detaljerne nævner de sandsynlige årsager. I det første minut efter, at stemmen starter, viser vurderingen »Måler…«, og hik, mens enhederne åbnes, tæller ikke længere med. Støjdæmpningen bliver også varmet op, før den bruges, så dens første øjeblikke har mindre risiko for at komme for sent."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Kryptering, der skal kunne holde mod fremtidens kvantecomputere, til forbindelsen til serveren, direkte forbindelser og relæet.",

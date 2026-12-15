@@ -819,7 +819,7 @@
       "points": [
         "Suppression du bruit à trois niveaux, le plus fort utilisant RNNoise",
         "Annulation d’écho, même sans casque",
-        "Nouveau dans la 0.11.0 : la musique et le son des jeux de tes enceintes n’entrent plus dans ton micro (bêta)",
+        "Nouveau dans la 0.11.0 : la musique et le son des jeux de tes enceintes n’entrent plus dans ton micro",
         "Qualité musicale et mode faible latence"
       ],
       "alt": "Réglages de la suppression du bruit, de l’annulation d’écho et de la qualité musicale"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Suppression du bruit en quatre niveaux",
-            "body": "Paramètres → Voix propose quatre niveaux. Légère s’occupe des bruits constants et sollicite à peine le processeur. Standard est le réglage par défaut. Avancée (IA) utilise le modèle RNNoise de 2024, est encore en bêta, enlève plus de bruit et demande plus de processeur. Et il y a Désactivée. Le « ? » à côté de chaque niveau te dit ce qu’il coûte. Tout tourne sur ton ordinateur.",
+            "body": "Paramètres → Voix propose quatre niveaux. Légère s’occupe des bruits constants et sollicite à peine le processeur. Standard est le réglage par défaut. Avancée (IA) utilise le modèle RNNoise de 2024, enlève plus de bruit et demande plus de processeur. Et il y a Désactivée. Le « ? » à côté de chaque niveau te dit ce qu’il coûte. Tout tourne sur ton ordinateur.",
             "alt": "Paramètres de la voix avec les quatre niveaux de suppression du bruit"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord et le client officiel parlent le même protocole, ton serveur reste donc exactement comme il est. Le relais est facultatif. Si ta communauté fait tourner mumpeer avec le bot relais, tu as en plus les fichiers, plus de spectateurs et des adresses IP masquées.",
     "download": "Télécharger Mumcord",
     "relay": "Installer mumpeer",
-    "asOf": "État au moment de Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 et Mumble 1.5.",
+    "asOf": "État au moment de Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 et Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Suppression du bruit et annulation d’écho",
-            "note": "Mumble utilise Speex ou RNNoise. Dans Mumcord, tu choisis Léger, Standard ou Avancé (modèle RNNoise de 2024, bêta)."
+            "note": "Mumble utilise Speex ou RNNoise. Dans Mumcord, tu choisis Léger, Standard ou Avancé (modèle RNNoise de 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Garder le son des autres applis hors du micro",
-            "note": "Ta musique, tes vidéos et tes jeux n’arrivent pas chez les autres, même sans casque. Sous Linux depuis la 0.11.0, sous Windows et macOS depuis la 0.12.0. Bêta."
+            "note": "Ta musique, tes vidéos et tes jeux n’arrivent pas chez les autres, même sans casque. Sous Linux depuis la 0.11.0, sous Windows et macOS depuis la 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Les images en taille réelle, la suppression de bruit la plus forte et l’exclusion du son des autres applications du micro sortent de la bêta, et l’évaluation audio n’accuse plus le processeur quand il n’y est pour rien.",
+      "summary": "La 0.14.0 fait du rangement. Trois fonctions ne sont plus en bêta : les images en taille réelle, la suppression de bruit la plus forte et l’interrupteur qui garde le son des autres applications hors de ton micro. Les réglages rapides reçoivent un groupe « Partage », l’évaluation audio n’indique plus une forte charge du processeur quand ton ordinateur ne fait rien, et les plugins peuvent traduire leurs entrées dans le menu « Applications ».",
+      "groups": [
+        {
+          "title": "Amélioré",
+          "items": [
+            "Les images en taille réelle ne sont plus en bêta (#1068). « Proposer mes images en taille réelle » et « Charger les images en taille réelle des autres » ont perdu leur badge Bêta dans Paramètres → Confidentialité et connexions, dans la visionneuse d’images et dans les réglages rapides, et elles ont quitté la carte « Fonctions bêta ». Ce qu’elles font et leurs réglages par défaut restent les mêmes.",
+            "Les réglages rapides ont un groupe repliable « Partage », juste au-dessus de « Bêta » (#1068). Il contient les aperçus de liens, ce que tu écoutes, le jeu auquel tu joues et les deux interrupteurs des images en taille réelle. Comme le groupe Bêta, il démarre fermé et affiche le nombre de ses interrupteurs à côté de son nom. Le groupe Bêta liste maintenant exactement les fonctions de la carte « Fonctions bêta » des paramètres : l’audio positionnel (avec sa carte), le mode à faible latence et les plugins de jeux.",
+            "La suppression de bruit la plus forte, « Avancée (IA) », et « Retirer aussi le son des autres applications » ne sont plus en bêta (#1069). Les deux fonctionnent maintenant de façon fiable. Seul le badge a disparu, les réglages par défaut et le niveau recommandé restent les mêmes."
+          ]
+        },
+        {
+          "title": "Corrigé",
+          "items": [
+            "Les entrées que les plugins ajoutent au menu « Applications » et à la palette de commandes peuvent maintenant s’afficher dans ta langue (#1064). Elles restaient toujours en anglais, même quand le reste du plugin était traduit. Elles suivent le réglage de langue, et un plugin sans traduction pour son entrée s’affiche comme avant. Pour les auteurs de plugins : ajoutez la clé app_menu.<id>.label à vos fichiers i18n.",
+            "L’évaluation audio dans les infos de connexion n’affiche plus Moyenne ou Mauvaise avec « charge élevée du processeur » quand ton ordinateur ne fait rien (#1070). Les micros sur les serveurs de son Linux qui livrent l’audio par blocs plus gros comptaient tout le temps comme en retard, et un seul moment de lenteur gardait l’évaluation sur Moyenne pendant deux minutes. Maintenant, seuls les retards répétés baissent l’évaluation, le texte dit ce qui a été mesuré (« Ton traitement audio prend parfois du retard »), et les détails nomment les causes probables. Pendant la première minute après le début de la voix, l’évaluation affiche « Mesure en cours… », et les à-coups à l’ouverture des appareils ne comptent plus. La suppression de bruit est aussi préchauffée avant d’être utilisée, ses premiers instants risquent donc moins de prendre du retard."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Un chiffrement pensé pour tenir face aux futurs ordinateurs quantiques, pour la connexion au serveur, les connexions directes et le relais.",

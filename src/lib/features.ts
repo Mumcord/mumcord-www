@@ -786,7 +786,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "rauschunterdrueckung",
             title: "Rauschunterdrückung in vier Stufen",
-            body: "Unter Einstellungen → Stimme gibt's vier Stufen. Leicht nimmt gleichmäßiges Rauschen weg und braucht kaum CPU. Standard ist voreingestellt. Erweitert (KI) nutzt das RNNoise-Modell von 2024, ist noch Beta, filtert mehr weg und braucht mehr CPU. Und dann gibt's noch Aus. Das „?“ neben jeder Stufe sagt dir, was sie kostet. Alles läuft auf deinem Rechner.",
+            body: "Unter Einstellungen → Stimme gibt's vier Stufen. Leicht nimmt gleichmäßiges Rauschen weg und braucht kaum CPU. Standard ist voreingestellt. Erweitert (KI) nutzt das RNNoise-Modell von 2024, filtert mehr weg und braucht mehr CPU. Und dann gibt's noch Aus. Das „?“ neben jeder Stufe sagt dir, was sie kostet. Alles läuft auf deinem Rechner.",
             shot: "noise-suppression-dark",
             alt: "Spracheinstellungen mit den vier Stufen der Rauschunterdrückung",
             since: "0.5.0",
@@ -798,7 +798,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Spracheinstellungen mit dem Schalter „Auch Ton anderer Programme entfernen“",
             since: "0.11.0",
-            beta: true,
           },
           {
             id: "other-apps-ducking",
@@ -954,7 +953,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             title: "Bilder in voller Größe",
             body: "Mumcord-Nutzer laden im Bildbetrachter das ganze Bild direkt vom Absender. Offizielle Clients sehen die Vorschau. Anbieten und Laden kannst du getrennt abschalten.",
             since: "0.3.0",
-            beta: true,
           },
           {
             id: "freunde",
@@ -2180,7 +2178,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "noise-levels",
             title: "Noise suppression in four levels",
-            body: "Settings → Voice has four levels. Light handles steady noise and barely touches the CPU. Standard is the default. Advanced (AI) uses the 2024 RNNoise model, is still a beta, removes more noise and costs more CPU. And there's Off. The “?” next to each level tells you what it costs. It all runs on your computer.",
+            body: "Settings → Voice has four levels. Light handles steady noise and barely touches the CPU. Standard is the default. Advanced (AI) uses the 2024 RNNoise model, removes more noise and costs more CPU. And there's Off. The “?” next to each level tells you what it costs. It all runs on your computer.",
             shot: "noise-suppression-dark",
             alt: "Voice settings with the four noise suppression levels",
             since: "0.5.0",
@@ -2192,7 +2190,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Voice settings with the “Also remove other apps' sound” switch",
             since: "0.11.0",
-            beta: true,
           },
           {
             id: "other-apps-ducking",
@@ -2348,7 +2345,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             title: "Full-size images",
             body: "Mumcord users get the whole image in the image viewer straight from the sender. Official clients see the preview. You can turn off offering and loading separately.",
             since: "0.3.0",
-            beta: true,
           },
           {
             id: "friends",

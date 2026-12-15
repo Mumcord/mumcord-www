@@ -819,7 +819,7 @@
       "points": [
         "Potlačení šumu ve třech úrovních, nejsilnější využívá RNNoise",
         "Potlačení ozvěny, i bez sluchátek",
-        "Nově ve verzi 0.11.0: hudba a zvuk her z reproduktorů se nedostanou do mikrofonu (beta)",
+        "Nově ve verzi 0.11.0: hudba a zvuk her z reproduktorů se nedostanou do mikrofonu",
         "Kvalita hudby a režim s nízkou latencí"
       ],
       "alt": "Nastavení potlačení šumu, potlačení ozvěny a kvality hudby"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Potlačení šumu ve čtyřech úrovních",
-            "body": "Nastavení → Hlas má čtyři úrovně. Lehké zvládne stálý šum a procesor skoro nezatíží. Standardní je výchozí. Pokročilé (AI) používá model RNNoise z roku 2024, je pořád v betě, odstraní víc šumu a vezme si víc procesoru. A pak Vypnuto. „?“ u každé úrovně ti řekne, co stojí. Všechno běží na tvém počítači.",
+            "body": "Nastavení → Hlas má čtyři úrovně. Lehké zvládne stálý šum a procesor skoro nezatíží. Standardní je výchozí. Pokročilé (AI) používá model RNNoise z roku 2024, odstraní víc šumu a vezme si víc procesoru. A pak Vypnuto. „?“ u každé úrovně ti řekne, co stojí. Všechno běží na tvém počítači.",
             "alt": "Nastavení hlasu se čtyřmi úrovněmi potlačení šumu"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord i oficiální klient mluví stejným protokolem, takže tvůj server zůstane přesně takový, jaký je. Relay je dobrovolný. Když tvoje komunita provozuje mumpeer s relay botem, dostaneš navíc soubory, víc diváků a skryté IP adresy.",
     "download": "Stáhnout Mumcord",
     "relay": "Nastavit mumpeer",
-    "asOf": "Stav k Mumcordu 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
+    "asOf": "Stav k Mumcordu 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Potlačení šumu a potlačení ozvěny",
-            "note": "Mumble používá Speex nebo RNNoise. V Mumcordu si vybereš Lehké, Standardní nebo Pokročilé (model RNNoise z roku 2024, beta)."
+            "note": "Mumble používá Speex nebo RNNoise. V Mumcordu si vybereš Lehké, Standardní nebo Pokročilé (model RNNoise z roku 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Zvuk jiných aplikací nepouštět do mikrofonu",
-            "note": "Tvoje hudba, videa a hry se k ostatním nedostanou, ani když nemáš sluchátka. Na Linuxu od 0.11.0, na Windows a macOS od 0.12.0. Beta."
+            "note": "Tvoje hudba, videa a hry se k ostatním nedostanou, ani když nemáš sluchátka. Na Linuxu od 0.11.0, na Windows a macOS od 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Obrázky v plné velikosti, nejsilnější potlačení šumu a vypnutí zvuku jiných aplikací v mikrofonu opouštějí betu a hodnocení zvuku už neviní procesor, když za nic nemůže.",
+      "summary": "Verze 0.14.0 uklízí. Tři funkce už nejsou beta: obrázky v plné velikosti, nejsilnější potlačení šumu a přepínač, který drží zvuk jiných aplikací mimo tvůj mikrofon. Rychlá nastavení dostanou skupinu „Sdílení“, hodnocení zvuku už nehlásí vysoké zatížení procesoru, když je tvůj počítač v klidu, a pluginy mohou překládat své položky v nabídce „Aplikace“.",
+      "groups": [
+        {
+          "title": "Vylepšeno",
+          "items": [
+            "Obrázky v plné velikosti už nejsou beta (#1068). „Nabízet moje obrázky v plné velikosti“ a „Načítat obrázky v plné velikosti od ostatních“ přišly o odznak Beta v Nastavení → Soukromí a připojení, v prohlížeči obrázků i v rychlých nastaveních a opustily kartu „Beta funkce“. Co dělají a jejich výchozí hodnoty zůstávají stejné.",
+            "Rychlá nastavení mají sbalitelnou skupinu „Sdílení“, hned nad skupinou „Beta“ (#1068). Najdeš v ní náhledy odkazů, co posloucháš, jakou hru hraješ a dva přepínače pro obrázky v plné velikosti. Stejně jako skupina Beta začíná zavřená a vedle názvu ukazuje počet svých přepínačů. Skupina Beta teď uvádí přesně funkce z karty „Beta funkce“ v nastavení: prostorový zvuk (s jeho mapou), režim nízké latence a pluginy pro hry.",
+            "Nejsilnější potlačení šumu, „Pokročilé (AI)“, a „Odstranit i zvuk jiných aplikací“ už nejsou beta (#1069). Obojí teď funguje spolehlivě. Zmizel jen odznak, výchozí hodnoty a doporučená úroveň zůstávají."
+          ]
+        },
+        {
+          "title": "Opraveno",
+          "items": [
+            "Položky, které pluginy přidávají do nabídky „Aplikace“ a do palety příkazů, se teď mohou zobrazit ve tvém jazyce (#1064). Dřív zůstávaly vždy anglicky, i když byl zbytek pluginu přeložený. Mění se podle nastavení jazyka a plugin bez překladu své položky vypadá jako dřív. Autoři pluginů: přidejte klíč app_menu.<id>.label do svých souborů i18n.",
+            "Hodnocení zvuku v informacích o spojení už neukazuje Slušné nebo Špatné s „vysokým zatížením procesoru“, když je tvůj počítač v klidu (#1070). Mikrofony na linuxových zvukových serverech, které dodávají zvuk ve větších blocích, se pořád počítaly jako opožděné a jediný pomalý okamžik držel hodnocení na Slušné dvě minuty. Teď hodnocení snižují jen opakovaná zpoždění, text říká, co se změřilo („Zpracování tvého zvuku občas stíhá se zpožděním“), a podrobnosti uvádějí pravděpodobné příčiny. První minutu po začátku hlasu hodnocení ukazuje „Měření…“ a záseky při otevírání zařízení se už nepočítají. Potlačení šumu se navíc před použitím zahřeje, takže jeho první okamžiky se méně často opozdí."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Šifrování, které má obstát i před budoucími kvantovými počítači, pro spojení se serverem, přímá spojení a relay.",

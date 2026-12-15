@@ -819,7 +819,7 @@
       "points": [
         "Støydemping i tre nivåer, det sterkeste med RNNoise",
         "Ekkokansellering, selv uten hodetelefoner",
-        "Nytt i 0.11.0: musikk og spillyd fra høyttalerne holder seg unna mikrofonen (beta)",
+        "Nytt i 0.11.0: musikk og spillyd fra høyttalerne holder seg unna mikrofonen",
         "Musikkvalitet og en lavforsinkelsesmodus"
       ],
       "alt": "Innstillinger for støydemping, ekkokansellering og musikkvalitet"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Støydemping i fire nivåer",
-            "body": "Innstillinger → Tale har fire nivåer. Lett tar jevn støy og merkes nesten ikke på prosessoren. Standard er standardvalget. Avansert (KI) bruker RNNoise-modellen fra 2024, er fortsatt beta, fjerner mer støy og krever mer prosessorkraft. Og så finnes Av. «?» ved hvert nivå sier hva det koster. Alt kjører på datamaskinen din.",
+            "body": "Innstillinger → Tale har fire nivåer. Lett tar jevn støy og merkes nesten ikke på prosessoren. Standard er standardvalget. Avansert (KI) bruker RNNoise-modellen fra 2024, fjerner mer støy og krever mer prosessorkraft. Og så finnes Av. «?» ved hvert nivå sier hva det koster. Alt kjører på datamaskinen din.",
             "alt": "Taleinnstillinger med de fire nivåene for støydemping"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og den offisielle klienten snakker samme protokoll, så serveren din blir akkurat som den er. Reléet er valgfritt. Kjører fellesskapet ditt mumpeer med relébotten, får du filer, flere seere og skjulte IP-adresser i tillegg.",
     "download": "Last ned Mumcord",
     "relay": "Sett opp mumpeer",
-    "asOf": "Gjelder Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
+    "asOf": "Gjelder Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Støydemping og ekkokansellering",
-            "note": "Mumble bruker Speex eller RNNoise. I Mumcord velger du Lett, Standard eller Avansert (RNNoise-modellen fra 2024, beta)."
+            "note": "Mumble bruker Speex eller RNNoise. I Mumcord velger du Lett, Standard eller Avansert (RNNoise-modellen fra 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Hold lyd fra andre programmer unna mikrofonen",
-            "note": "Musikken, videoene og spillene dine når ikke de andre, selv uten hodetelefoner. På Linux siden 0.11.0, på Windows og macOS siden 0.12.0. Beta."
+            "note": "Musikken, videoene og spillene dine når ikke de andre, selv uten hodetelefoner. På Linux siden 0.11.0, på Windows og macOS siden 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Bilder i full størrelse, den sterkeste støyfjerningen og det å holde lyden fra andre apper unna mikrofonen er ikke lenger beta, og lydvurderingen slutter å skylde på prosessoren når den ikke har skyld.",
+      "summary": "0.14.0 rydder opp. Tre funksjoner er ikke lenger beta: bilder i full størrelse, den sterkeste støyfjerningen og bryteren som holder lyden fra andre apper unna mikrofonen din. Hurtiginnstillingene får en «Deling»-gruppe, lydvurderingen melder ikke lenger høy prosessorbelastning mens datamaskinen din er i ro, og tillegg kan oversette oppføringene sine i Apper-menyen.",
+      "groups": [
+        {
+          "title": "Forbedret",
+          "items": [
+            "Bilder i full størrelse er ikke lenger beta (#1068). «Tilby bildene mine i full størrelse» og «Last inn bilder i full størrelse fra andre» mistet Beta-merket i Innstillinger → Personvern og tilkoblinger, bildevisningen og hurtiginnstillingene, og de forsvant fra kortet «Betafunksjoner». Hva de gjør og standardvalgene er uendret.",
+            "Hurtiginnstillingene har en sammenleggbar «Deling»-gruppe, rett over «Beta» (#1068). Den inneholder lenkeforhåndsvisninger, hva du hører på, spillet du spiller og de to bryterne for bilder i full størrelse. Som Beta-gruppen starter den lukket og viser antall brytere ved siden av navnet. Beta-gruppen viser nå nøyaktig funksjonene i kortet «Betafunksjoner» i innstillingene: posisjonslyd (med kartet), lav-latens-modus og spilltillegg.",
+            "Den sterkeste støyfjerningen, «Avansert (KI)», og «Fjern også lyden fra andre apper» er ikke lenger beta (#1069). Begge fungerer pålitelig nå. Bare merket er borte, standardvalgene og det anbefalte nivået er uendret."
+          ]
+        },
+        {
+          "title": "Fikset",
+          "items": [
+            "Oppføringer som tillegg legger til i Apper-menyen og kommandopaletten kan nå vises på ditt språk (#1064). De ble alltid på engelsk, selv når resten av tillegget var oversatt. De følger språkinnstillingen, og et tillegg uten oversettelse for oppføringen ser ut som før. Tilleggsutviklere: legg nøkkelen app_menu.<id>.label til i i18n-filene dine.",
+            "Lydvurderingen i tilkoblingsinfoen viser ikke lenger Middels eller Dårlig med «høy prosessorbelastning» mens datamaskinen din er i ro (#1070). Mikrofoner på Linux-lydservere som leverer lyd i større blokker ble regnet som hele tiden forsinket, og ett enkelt tregt øyeblikk holdt vurderingen på Middels i to minutter. Nå senker bare gjentatte forsinkelser vurderingen, teksten sier hva som ble målt («Lydbehandlingen din går av og til sent»), og detaljene nevner de sannsynlige årsakene. Det første minuttet etter at stemmen starter viser vurderingen «Måler…», og hikke mens enhetene åpnes teller ikke lenger. Støyfjerningen varmes også opp før den brukes, så de første øyeblikkene er mindre utsatt for forsinkelser."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Kryptering som skal tåle fremtidige kvantedatamaskiner, for tilkoblingen til serveren, direkte tilkoblinger og reléet.",

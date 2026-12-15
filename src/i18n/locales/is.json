@@ -819,7 +819,7 @@
       "points": [
         "Suðdeyfing á þremur stigum, sú sterkasta notar RNNoise",
         "Bergmálseyðing, líka án heyrnartóla",
-        "Nýtt í 0.11.0: tónlist og leikjahljóð úr hátölurunum fara ekki inn í hljóðnemann (beta)",
+        "Nýtt í 0.11.0: tónlist og leikjahljóð úr hátölurunum fara ekki inn í hljóðnemann",
         "Tónlistargæði og lág-töf-hamur"
       ],
       "alt": "Stillingar fyrir suðdeyfingu, bergmálseyðingu og tónlistargæði"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Suðdeyfing á fjórum stigum",
-            "body": "Stillingar → Rödd hafa fjögur stig. Létt ræður við stöðugt suð og snertir örgjörvann varla. Staðlað er sjálfgefið. Ítarlegt (gervigreind) notar RNNoise-líkanið frá 2024, er enn í beta, fjarlægir meira suð og kostar meiri örgjörva. Og svo Slökkt. „?“ við hvert stig segir hvað það kostar. Þetta keyrir allt í tölvunni þinni.",
+            "body": "Stillingar → Rödd hafa fjögur stig. Létt ræður við stöðugt suð og snertir örgjörvann varla. Staðlað er sjálfgefið. Ítarlegt (gervigreind) notar RNNoise-líkanið frá 2024, fjarlægir meira suð og kostar meiri örgjörva. Og svo Slökkt. „?“ við hvert stig segir hvað það kostar. Þetta keyrir allt í tölvunni þinni.",
             "alt": "Raddstillingar með fjórum stigum suðdeyfingar"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord og opinberi biðlarinn tala sömu samskiptareglu, svo netþjónninn þinn helst nákvæmlega eins og hann er. Endurvarpinn er valfrjáls. Ef samfélagið þitt rekur mumpeer með endurvarpavélmenninu færðu skrár, fleiri áhorfendur og faldar IP-tölur ofan á það.",
     "download": "Ná í Mumcord",
     "relay": "Setja upp mumpeer",
-    "asOf": "Miðað við Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
+    "asOf": "Miðað við Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 og Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Suðdeyfing og bergmálsdeyfing",
-            "note": "Mumble notar Speex eða RNNoise. Í Mumcord velurðu Létt, Venjulegt eða Ítarlegt (RNNoise-líkan frá 2024, beta)."
+            "note": "Mumble notar Speex eða RNNoise. Í Mumcord velurðu Létt, Venjulegt eða Ítarlegt (RNNoise-líkan frá 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Halda hljóði annarra forrita frá hljóðnemanum",
-            "note": "Tónlistin þín, myndbönd og leikir berast ekki til hinna, jafnvel þótt þú sért ekki með heyrnartól. Á Linux frá 0.11.0, á Windows og macOS frá 0.12.0. Beta."
+            "note": "Tónlistin þín, myndbönd og leikir berast ekki til hinna, jafnvel þótt þú sért ekki með heyrnartól. Á Linux frá 0.11.0, á Windows og macOS frá 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Myndir í fullri stærð, öflugasta hávaðaminnkunin og að halda hljóði annarra forrita frá hljóðnemanum fara úr beta, og hljóðmatið hættir að kenna örgjörvanum um þegar hann á ekki sök.",
+      "summary": "0.14.0 er tiltekt. Þrír eiginleikar eru ekki lengur í beta: myndir í fullri stærð, öflugasta hávaðaminnkunin og rofinn sem heldur hljóði annarra forrita frá hljóðnemanum þínum. Flýtistillingar fá hópinn „Deiling“, hljóðmatið greinir ekki lengur frá miklu örgjörvaálagi þegar tölvan þín er aðgerðalaus, og viðbætur geta þýtt færslurnar sínar í Forritavalmyndinni.",
+      "groups": [
+        {
+          "title": "Bætt",
+          "items": [
+            "Myndir í fullri stærð eru ekki lengur í beta (#1068). „Bjóða myndirnar mínar í fullri stærð“ og „Hlaða myndum í fullri stærð frá öðrum“ misstu Beta-merkið í Stillingar → Persónuvernd og tengingar, í myndskoðaranum og í flýtistillingunum, og þær fóru úr spjaldinu „Beta-eiginleikar“. Hvað þær gera og sjálfgefnu gildin haldast óbreytt.",
+            "Flýtistillingarnar hafa samanbrjótanlegan hóp, „Deiling“, rétt fyrir ofan „Beta“ (#1068). Í honum eru forskoðanir tengla, hvað þú ert að hlusta á, leikurinn sem þú ert að spila og rofarnir tveir fyrir myndir í fullri stærð. Eins og Beta-hópurinn byrjar hann lokaður og sýnir fjölda rofanna sinna við hliðina á nafninu. Beta-hópurinn sýnir nú nákvæmlega eiginleikana á spjaldinu „Beta-eiginleikar“ í stillingunum: staðsetningarhljóð (með kortinu sínu), lágseinkunarham og leikjaviðbætur.",
+            "Öflugasta hávaðaminnkunin, „Ítarlegt (gervigreind)“, og „Fjarlægja líka hljóð úr öðrum forritum“ eru ekki lengur í beta (#1069). Hvort tveggja virkar nú áreiðanlega. Aðeins merkið er farið, sjálfgefnu gildin og ráðlagða stigið haldast óbreytt."
+          ]
+        },
+        {
+          "title": "Lagað",
+          "items": [
+            "Færslur sem viðbætur bæta við Forritavalmyndina og skipanaspjaldið geta nú birst á þínu tungumáli (#1064). Þær voru alltaf á ensku, jafnvel þegar restin af viðbótinni var þýdd. Þær breytast með tungumálsstillingunni, og viðbót án þýðingar fyrir færsluna sína lítur út eins og áður. Höfundar viðbóta: bætið lyklinum app_menu.<id>.label við i18n-skrárnar ykkar.",
+            "Hljóðmatið í tengingarupplýsingunum sýnir ekki lengur Sæmilegt eða Slæmt með „miklu örgjörvaálagi“ þegar tölvan þín er aðgerðalaus (#1070). Hljóðnemar á Linux-hljóðþjónum sem skila hljóði í stærri bútum töldust alltaf vera seinir, og ein hæg stund hélt matinu á Sæmilegt í tvær mínútur. Nú lækka aðeins endurteknar tafir matið, textinn segir hvað var mælt („Hljóðvinnslan þín er stundum sein“) og nánari upplýsingar nefna líklegar orsakir. Fyrstu mínútuna eftir að röddin byrjar sýnir matið „Mæli…“ og hökt á meðan tækin eru opnuð telst ekki lengur með. Hávaðaminnkunin er líka hituð upp áður en hún er notuð, svo fyrstu augnablikin hennar eru ólíklegri til að vera sein."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Dulkóðun sem er ætlað að standast framtíðar skammtatölvur, fyrir tenginguna við netþjóninn, beinar tengingar og endurvarpann.",

@@ -60,7 +60,7 @@ const source: Record<"de" | "en", HomeText> = {
       points: [
         "Rauschunterdrückung in drei Stufen, die stärkste mit RNNoise",
         "Echounterdrückung, auch ohne Kopfhörer",
-        "Neu in 0.11.0: Musik und Spielsound aus deinen Lautsprechern landen nicht mehr im Mikrofon (Beta)",
+        "Neu in 0.11.0: Musik und Spielsound aus deinen Lautsprechern landen nicht mehr im Mikrofon",
         "Musikqualität und ein Modus für niedrige Latenz",
       ],
       alt: "Einstellungen für Rauschunterdrückung, Echounterdrückung und Musikqualität",
@@ -168,7 +168,7 @@ const source: Record<"de" | "en", HomeText> = {
       points: [
         "Noise suppression in three levels, the strongest one using RNNoise",
         "Echo cancellation, even without headphones",
-        "New in 0.11.0: music and game audio from your speakers stays out of your mic (beta)",
+        "New in 0.11.0: music and game audio from your speakers stays out of your mic",
         "Music quality and a low-latency mode",
       ],
       alt: "Settings for noise suppression, echo cancellation and music quality",

@@ -819,7 +819,7 @@
       "points": [
         "Ruisonderdrukking in drie niveaus, het sterkste met RNNoise",
         "Echocancellation, ook zonder koptelefoon",
-        "Nieuw in 0.11.0: muziek en gamegeluid uit je speakers komt niet meer in je microfoon (beta)",
+        "Nieuw in 0.11.0: muziek en gamegeluid uit je speakers komt niet meer in je microfoon",
         "Muziekkwaliteit en een modus met lage latency"
       ],
       "alt": "Instellingen voor ruisonderdrukking, echocancellation en muziekkwaliteit"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Ruisonderdrukking in vier standen",
-            "body": "Onder Instellingen → Spraak zitten vier standen. Licht pakt constant geruis aan en merkt de processor amper. Standaard is de standaard. Geavanceerd (AI) gebruikt het RNNoise-model uit 2024, is nog beta, haalt meer ruis weg en kost meer processorkracht. En er is Uit. Het ‘?’ naast elke stand zegt wat het kost. Alles draait op je eigen computer.",
+            "body": "Onder Instellingen → Spraak zitten vier standen. Licht pakt constant geruis aan en merkt de processor amper. Standaard is de standaard. Geavanceerd (AI) gebruikt het RNNoise-model uit 2024, haalt meer ruis weg en kost meer processorkracht. En er is Uit. Het ‘?’ naast elke stand zegt wat het kost. Alles draait op je eigen computer.",
             "alt": "Steminstellingen met de vier standen voor ruisonderdrukking"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord en de officiële client spreken hetzelfde protocol, dus je server blijft precies zoals hij is. De relay is optioneel. Draait je community mumpeer met de relaybot, dan krijg je er bestanden, meer kijkers en verborgen IP-adressen bij.",
     "download": "Mumcord downloaden",
     "relay": "mumpeer opzetten",
-    "asOf": "Stand van zaken: Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 en Mumble 1.5.",
+    "asOf": "Stand van zaken: Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 en Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Ruisonderdrukking en echocancellation",
-            "note": "Mumble gebruikt Speex of RNNoise. In Mumcord kies je Licht, Standaard of Geavanceerd (RNNoise-model uit 2024, bèta)."
+            "note": "Mumble gebruikt Speex of RNNoise. In Mumcord kies je Licht, Standaard of Geavanceerd (RNNoise-model uit 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Geluid van andere apps uit de microfoon houden",
-            "note": "Je muziek, video's en games komen niet bij de anderen terecht, ook als je geen koptelefoon draagt. Op Linux sinds 0.11.0, op Windows en macOS sinds 0.12.0. Bèta."
+            "note": "Je muziek, video's en games komen niet bij de anderen terecht, ook als je geen koptelefoon draagt. Op Linux sinds 0.11.0, op Windows en macOS sinds 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Afbeeldingen op volledige grootte, de sterkste ruisonderdrukking en het weghouden van geluid van andere apps uit je microfoon zijn niet langer bèta, en de audiobeoordeling geeft de processor niet meer de schuld als die niets fout doet.",
+      "summary": "0.14.0 ruimt op. Drie functies zijn niet langer bèta: afbeeldingen op volledige grootte, de sterkste ruisonderdrukking en de schakelaar die het geluid van andere apps uit je microfoon houdt. De snelle instellingen krijgen een groep Delen, de audiobeoordeling meldt geen hoge processorbelasting meer terwijl je computer niets doet, en plug-ins kunnen hun items in het Apps-menu vertalen.",
+      "groups": [
+        {
+          "title": "Verbeterd",
+          "items": [
+            "Afbeeldingen op volledige grootte zijn niet langer bèta (#1068). “Mijn afbeeldingen op volledige grootte aanbieden” en “Afbeeldingen op volledige grootte van anderen laden” kregen geen Bèta-label meer in Instellingen → Privacy en verbindingen, de afbeeldingsviewer en de snelle instellingen, en ze verdwenen uit de kaart “Bètafuncties”. Wat ze doen en hun standaardwaarden blijven hetzelfde.",
+            "De snelle instellingen hebben een inklapbare groep “Delen”, direct boven “Bèta” (#1068). Daarin zitten linkvoorbeelden, waar je naar luistert, de game die je speelt en de twee schakelaars voor afbeeldingen op volledige grootte. Net als de Bèta-groep begint hij dicht en toont hij naast de naam het aantal schakelaars. De Bèta-groep toont nu precies de functies van de kaart “Bètafuncties” in de instellingen: positioneel geluid (met de kaart), de modus met lage latentie en gameplug-ins.",
+            "De sterkste ruisonderdrukking, “Geavanceerd (AI)”, en “Haal ook het geluid van andere apps weg” zijn niet langer bèta (#1069). Beide werken nu betrouwbaar. Alleen het label is weg, de standaardwaarden en het aanbevolen niveau blijven hetzelfde."
+          ]
+        },
+        {
+          "title": "Opgelost",
+          "items": [
+            "Items die plug-ins aan het Apps-menu en het opdrachtenpalet toevoegen, kunnen nu in jouw taal verschijnen (#1064). Ze bleven altijd Engels, ook als de rest van de plug-in vertaald was. Ze volgen de taalinstelling, en een plug-in zonder vertaling voor zijn item ziet er uit als eerst. Plug-inmakers: voeg de sleutel app_menu.<id>.label toe aan je i18n-bestanden.",
+            "De audiobeoordeling in de verbindingsinfo toont niet langer Matig of Slecht met “hoge processorbelasting” terwijl je computer niets doet (#1070). Microfoons op Linux-geluidsservers die audio in grotere blokken leveren, telden de hele tijd als te laat, en één enkel traag moment hield de beoordeling twee minuten op Matig. Nu verlagen alleen herhaalde vertragingen de beoordeling, de tekst zegt wat er gemeten is (“Je audioverwerking loopt soms achter”), en de details noemen de waarschijnlijke oorzaken. De eerste minuut nadat de stem start toont de beoordeling “Meten…”, en haperingen terwijl de apparaten openen tellen niet meer mee. Ruisonderdrukking wordt ook opgewarmd voordat ze wordt gebruikt, zodat de eerste momenten minder vaak achterlopen."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Versleuteling die bestand moet zijn tegen toekomstige kwantumcomputers, voor de verbinding met de server, directe verbindingen en de relay.",

@@ -170,13 +170,13 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "voice", title: "Sprache", rows: [
         { id: "low-latency-opus-voice-through-the-mumbl", feature: "Sprache mit Opus und niedriger Latenz über den Mumble-Server", note: "Sprache läuft nie übers Relay." },
         { id: "push-to-talk-with-keys-and-mouse-buttons", feature: "Push-to-Talk mit Tasten und Maustasten", note: "Mumcord kann das auch unter Wayland, übers Shortcuts-Portal.", mobile: "Auf dem Handy ist das ein Knopf auf dem Bildschirm, den du gedrückt hältst. Tasten oder Maustasten kannst du nicht belegen." },
-        { id: "noise-suppression-and-echo-cancellation", feature: "Rauschunterdrückung und Echounterdrückung", note: "Mumble nimmt Speex oder RNNoise. In Mumcord wählst du zwischen Leicht, Standard und Erweitert (RNNoise-Modell von 2024, Beta)." },
+        { id: "noise-suppression-and-echo-cancellation", feature: "Rauschunterdrückung und Echounterdrückung", note: "Mumble nimmt Speex oder RNNoise. In Mumcord wählst du zwischen Leicht, Standard und Erweitert (RNNoise-Modell von 2024)." },
         { id: "whisper-and-shout-to-people-or-channels", feature: "Flüstern und Rufen an Leute oder Kanäle" },
         { id: "music-quality-and-low-latency-mode", feature: "Musikqualität und Modus für niedrige Latenz", note: "In Mumble stellst du Bitrate und Paketgröße in den Audio-Einstellungen ein. In Mumcord ist es ein Schalter, und Kanäle können eigene Vorgaben haben." },
         { id: "always-transmit", feature: "Dauerhaft senden", note: "Heißt in Mumble „Kontinuierlich“ und in Mumcord seit 0.10.0 „Immer an“." },
         { id: "listen-to-a-channel-s-voice-without-join", feature: "Einem Kanal zuhören, ohne ihn zu betreten", note: "In Mumble heißt das Channel Listener. Mumcord kann's seit 0.11.0, mit eigener Lautstärke je Kanal, die auf Wunsch leiser wird, während in deinem Kanal jemand spricht." },
         { id: "recording-conversations", feature: "Gespräche aufnehmen", note: "Mumble hat einen Mehrspur-Rekorder eingebaut. Mumcord nimmt seit 0.11.0 auf, als eine Datei oder eine pro Person, und zwar nur auf deinem Computer." },
-        { id: "keep-other-applications-out-of-the-mic", feature: "Ton anderer Programme aus dem Mikrofon halten", note: "Musik, Videos und Spiele auf deinem Rechner hören die anderen nicht mit, auch wenn du ohne Kopfhörer dasitzt. Unter Linux seit 0.11.0, unter Windows und macOS seit 0.12.0. Beta." },
+        { id: "keep-other-applications-out-of-the-mic", feature: "Ton anderer Programme aus dem Mikrofon halten", note: "Musik, Videos und Spiele auf deinem Rechner hören die anderen nicht mit, auch wenn du ohne Kopfhörer dasitzt. Unter Linux seit 0.11.0, unter Windows und macOS seit 0.12.0." },
         { id: "lower-other-applications-while-people-t", feature: "Andere Programme leiser, während jemand spricht", note: "Im offiziellen Client heißt das „Attenuate other applications“. Mumcord kann's seit 0.12.0, unter Linux und Windows. macOS lässt es nicht zu." },
       ] },
       { id: "chat", title: "Chat", rows: [
@@ -241,7 +241,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord und der offizielle Client sprechen dasselbe Protokoll, an deinem Server änderst du also nichts. Das Relay ist optional. Betreibt eine Community mumpeer mit dem Relay-Bot, kommen Dateien, mehr Zuschauer und verborgene IP-Adressen dazu.",
     download: "Mumcord laden",
     relay: "mumpeer einrichten",
-    asOf: "Stand: Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 und Mumble 1.5.",
+    asOf: "Stand: Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 und Mumble 1.5.",
   },
   en: {
     title: "Mumble, Mumcord and mumpeer compared",
@@ -262,13 +262,13 @@ const source: Record<"de" | "en", ComparePage> = {
       { id: "voice", title: "Voice", rows: [
         { id: "low-latency-opus-voice-through-the-mumbl", feature: "Low-latency Opus voice through the Mumble server", note: "Voice never goes through the relay." },
         { id: "push-to-talk-with-keys-and-mouse-buttons", feature: "Push-to-talk with keys and mouse buttons", note: "Mumcord does this on Wayland too, through the shortcuts portal.", mobile: "On the phone it's a hold-to-talk button on screen. There are no keys or mouse buttons to bind." },
-        { id: "noise-suppression-and-echo-cancellation", feature: "Noise suppression and echo cancellation", note: "Mumble uses Speex or RNNoise. In Mumcord you pick Light, Standard or Advanced (2024 RNNoise model, beta)." },
+        { id: "noise-suppression-and-echo-cancellation", feature: "Noise suppression and echo cancellation", note: "Mumble uses Speex or RNNoise. In Mumcord you pick Light, Standard or Advanced (2024 RNNoise model)." },
         { id: "whisper-and-shout-to-people-or-channels", feature: "Whisper and shout to people or channels" },
         { id: "music-quality-and-low-latency-mode", feature: "Music quality and low-latency mode", note: "In Mumble you set bitrate and frame size in the audio settings. In Mumcord it's one switch, and channels can have their own presets." },
         { id: "always-transmit", feature: "Always transmit", note: "Mumble calls it “Continuous”, Mumcord calls it “Always on” (since 0.10.0)." },
         { id: "listen-to-a-channel-s-voice-without-join", feature: "Listen to a channel's voice without joining", note: "Mumble calls these channel listeners. Mumcord has them since 0.11.0, with a volume per channel that can drop while your own channel talks." },
         { id: "recording-conversations", feature: "Recording conversations", note: "Mumble has a multichannel recorder built in. Mumcord records since 0.11.0, as one file or one per person, and only on your computer." },
-        { id: "keep-other-applications-out-of-the-mic", feature: "Keep other applications' sound out of the microphone", note: "Your music, videos and games don't reach the others, even if you're not wearing headphones. On Linux since 0.11.0, on Windows and macOS since 0.12.0. Beta." },
+        { id: "keep-other-applications-out-of-the-mic", feature: "Keep other applications' sound out of the microphone", note: "Your music, videos and games don't reach the others, even if you're not wearing headphones. On Linux since 0.11.0, on Windows and macOS since 0.12.0." },
         { id: "lower-other-applications-while-people-t", feature: "Lower other applications while people talk", note: "The official client calls it “attenuate other applications”. Mumcord since 0.12.0, on Linux and Windows. macOS doesn't allow it." },
       ] },
       { id: "chat", title: "Chat", rows: [
@@ -333,7 +333,7 @@ const source: Record<"de" | "en", ComparePage> = {
     outroBody: "Mumcord and the official client speak the same protocol, so your server stays exactly as it is. The relay is optional. If your community runs mumpeer with the relay bot, you get files, more viewers and hidden IP addresses on top.",
     download: "Get Mumcord",
     relay: "Set up mumpeer",
-    asOf: "As of Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 and Mumble 1.5.",
+    asOf: "As of Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 and Mumble 1.5.",
   },
 };
 

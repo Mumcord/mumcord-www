@@ -819,7 +819,7 @@
       "points": [
         "Soppressione del rumore su tre livelli, quello più forte con RNNoise",
         "Cancellazione dell'eco, anche senza cuffie",
-        "Novità nella 0.11.0: la musica e l'audio dei giochi dagli altoparlanti restano fuori dal microfono (beta)",
+        "Novità nella 0.11.0: la musica e l'audio dei giochi dagli altoparlanti restano fuori dal microfono",
         "Qualità musicale e modalità a bassa latenza"
       ],
       "alt": "Impostazioni per soppressione del rumore, cancellazione dell'eco e qualità musicale"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Soppressione del rumore su quattro livelli",
-            "body": "Impostazioni → Voce ha quattro livelli. Leggero gestisce i rumori costanti e non pesa quasi sulla CPU. Standard è il predefinito. Avanzato (IA) usa il modello RNNoise del 2024, è ancora in beta, toglie più rumore e costa più CPU. E poi c'è Off. Il “?” accanto a ogni livello dice cosa costa. Tutto gira sul tuo computer.",
+            "body": "Impostazioni → Voce ha quattro livelli. Leggero gestisce i rumori costanti e non pesa quasi sulla CPU. Standard è il predefinito. Avanzato (IA) usa il modello RNNoise del 2024, toglie più rumore e costa più CPU. E poi c'è Off. Il “?” accanto a ogni livello dice cosa costa. Tutto gira sul tuo computer.",
             "alt": "Impostazioni vocali con i quattro livelli di soppressione del rumore"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "Mumcord e il client ufficiale parlano lo stesso protocollo, quindi il tuo server resta esattamente com'è. Il relay è facoltativo. Se la tua community fa girare mumpeer con il bot relay, in più hai i file, più spettatori e gli indirizzi IP nascosti.",
     "download": "Scarica Mumcord",
     "relay": "Configura mumpeer",
-    "asOf": "Aggiornato a Mumcord 0.13.0, Mumcord Mobile 0.2.0, mumpeer 0.5 e Mumble 1.5.",
+    "asOf": "Aggiornato a Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 e Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Soppressione del rumore e cancellazione dell'eco",
-            "note": "Mumble usa Speex o RNNoise. In Mumcord scegli tra Leggera, Standard o Avanzata (modello RNNoise del 2024, beta)."
+            "note": "Mumble usa Speex o RNNoise. In Mumcord scegli tra Leggera, Standard o Avanzata (modello RNNoise del 2024)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Tenere il suono delle altre applicazioni fuori dal microfono",
-            "note": "Musica, video e giochi non arrivano agli altri, anche se non porti le cuffie. Su Linux dalla 0.11.0, su Windows e macOS dalla 0.12.0. Beta."
+            "note": "Musica, video e giochi non arrivano agli altri, anche se non porti le cuffie. Su Linux dalla 0.11.0, su Windows e macOS dalla 0.12.0."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "Le immagini a dimensione intera, la soppressione del rumore più forte e il tenere fuori dal microfono l'audio delle altre app escono dalla beta, e la valutazione audio smette di dare la colpa alla CPU quando non c'entra.",
+      "summary": "La 0.14.0 fa un po' d'ordine. Tre funzioni non sono più in beta: le immagini a dimensione intera, la soppressione del rumore più forte e l'interruttore che tiene fuori dal microfono l'audio delle altre app. Le impostazioni rapide ricevono un gruppo “Condivisione”, la valutazione audio non segnala più un carico elevato della CPU mentre il computer è inattivo, e i plugin possono tradurre le loro voci nel menu App.",
+      "groups": [
+        {
+          "title": "Migliorato",
+          "items": [
+            "Le immagini a dimensione intera non sono più in beta (#1068). “Offri le mie immagini a dimensione intera” e “Carica le immagini a dimensione intera degli altri” hanno perso il badge Beta in Impostazioni → Privacy e connessioni, nel visualizzatore di immagini e nelle impostazioni rapide, e sono uscite dalla scheda “Funzioni beta”. Quello che fanno e i loro valori predefiniti restano uguali.",
+            "Le impostazioni rapide hanno un gruppo comprimibile “Condivisione”, subito sopra “Beta” (#1068). Contiene le anteprime dei link, che cosa stai ascoltando, il gioco a cui stai giocando e i due interruttori per le immagini a dimensione intera. Come il gruppo Beta, parte chiuso e mostra accanto al nome il numero dei suoi interruttori. Il gruppo Beta ora elenca esattamente le funzioni della scheda “Funzioni beta” nelle impostazioni: audio posizionale (con la sua mappa), modalità a bassa latenza e plugin per i giochi.",
+            "La soppressione del rumore più forte, “Avanzato (IA)”, e “Rimuovi anche l'audio delle altre app” non sono più in beta (#1069). Entrambe ora funzionano in modo affidabile. È sparito solo il badge, i valori predefiniti e il livello consigliato restano uguali."
+          ]
+        },
+        {
+          "title": "Corretto",
+          "items": [
+            "Le voci che i plugin aggiungono al menu App e alla palette dei comandi ora possono comparire nella tua lingua (#1064). Prima restavano sempre in inglese, anche quando il resto del plugin era tradotto. Cambiano con l'impostazione della lingua, e un plugin senza traduzione per la sua voce appare come prima. Autori di plugin: aggiungete la chiave app_menu.<id>.label ai vostri file i18n.",
+            "La valutazione audio nelle informazioni sulla connessione non mostra più Discreta o Scarsa con “carico elevato della CPU” mentre il computer è inattivo (#1070). I microfoni sui server audio Linux che consegnano l'audio in blocchi più grandi venivano contati sempre come in ritardo, e un solo momento lento teneva la valutazione su Discreta per due minuti. Ora solo i ritardi ripetuti abbassano la valutazione, il testo dice che cosa è stato misurato (“L'elaborazione audio a volte è in ritardo”), e i dettagli indicano le cause probabili. Per il primo minuto dopo l'avvio della voce la valutazione mostra “Misurazione…”, e i singhiozzi mentre si aprono i dispositivi non contano più. Anche la soppressione del rumore viene scaldata prima dell'uso, così i suoi primi momenti hanno meno probabilità di andare in ritardo."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Una crittografia pensata per reggere ai futuri computer quantistici, per la connessione al server, le connessioni dirette e il relay.",

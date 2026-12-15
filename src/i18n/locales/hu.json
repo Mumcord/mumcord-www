@@ -819,7 +819,7 @@
       "points": [
         "Zajszűrés három szinten, a legerősebb az RNNoise-t használja",
         "Visszhangszűrés, fejhallgató nélkül is",
-        "Újdonság a 0.11.0-ban: a hangszóróból szóló zene és játékhang nem kerül be a mikrofonodba (beta)",
+        "Újdonság a 0.11.0-ban: a hangszóróból szóló zene és játékhang nem kerül be a mikrofonodba",
         "Zenei minőség és kis késleltetésű mód"
       ],
       "alt": "A zajszűrés, a visszhangszűrés és a zenei minőség beállításai"
@@ -1550,7 +1550,7 @@
           {
             "id": "noise-levels",
             "title": "Zajszűrés négy szinten",
-            "body": "A Beállítások → Hang négy szintet kínál. A Könnyű az egyenletes zajjal birkózik meg, és alig terheli a processzort. A Standard az alapértelmezett. A Haladó (MI) a 2024-es RNNoise-modellt használja, még béta, több zajt szed ki, és több processzort fogyaszt. És van a Ki. Az egyes szintek melletti „?” megmondja, mibe kerül. Az egész a te gépeden fut.",
+            "body": "A Beállítások → Hang négy szintet kínál. A Könnyű az egyenletes zajjal birkózik meg, és alig terheli a processzort. A Standard az alapértelmezett. A Haladó (MI) a 2024-es RNNoise-modellt használja, több zajt szed ki, és több processzort fogyaszt. És van a Ki. Az egyes szintek melletti „?” megmondja, mibe kerül. Az egész a te gépeden fut.",
             "alt": "Hangbeállítások a zajszűrés négy szintjével"
           },
           {
@@ -3773,7 +3773,7 @@
     "outroBody": "A Mumcord és a hivatalos kliens ugyanazt a protokollt beszéli, így a szervered pontosan olyan marad, amilyen. Az átjátszó opcionális. Ha a közösséged futtatja a mumpeert az átjátszóbottal, ráadásként megkapod a fájlokat, a több nézőt és a rejtett IP-címeket.",
     "download": "Mumcord letöltése",
     "relay": "A mumpeer beállítása",
-    "asOf": "A Mumcord 0.13.0, a Mumcord Mobile 0.2.0, a mumpeer 0.5 és a Mumble 1.5 állapota szerint.",
+    "asOf": "A Mumcord 0.14.0, a Mumcord Mobile 0.2.0, a mumpeer 0.5 és a Mumble 1.5 állapota szerint.",
     "columns": [
       {
         "name": "Mumble",
@@ -3807,7 +3807,7 @@
           {
             "id": "noise-suppression-and-echo-cancellation",
             "feature": "Zajszűrés és visszhangszűrés",
-            "note": "A Mumble Speexet vagy RNNoise-t használ. A Mumcordban választhatsz: Enyhe, Normál vagy Speciális (2024-es RNNoise-modell, béta)."
+            "note": "A Mumble Speexet vagy RNNoise-t használ. A Mumcordban választhatsz: Enyhe, Normál vagy Speciális (2024-es RNNoise-modell)."
           },
           {
             "id": "whisper-and-shout-to-people-or-channels",
@@ -3836,7 +3836,7 @@
           {
             "id": "keep-other-applications-out-of-the-mic",
             "feature": "Más alkalmazások hangjának kiszűrése a mikrofonból",
-            "note": "A zenéd, a videóid és a játékaid nem jutnak el a többiekhez, akkor sem, ha nincs rajtad fejhallgató. Linuxon 0.11.0 óta, Windowson és macOS-en 0.12.0 óta. Béta."
+            "note": "A zenéd, a videóid és a játékaid nem jutnak el a többiekhez, akkor sem, ha nincs rajtad fejhallgató. Linuxon 0.11.0 óta, Windowson és macOS-en 0.12.0 óta."
           },
           {
             "id": "lower-other-applications-while-people-t",
@@ -4279,6 +4279,28 @@
     }
   },
   "changelog": [
+    {
+      "version": "0.14.0",
+      "teaser": "A teljes méretű képek, a legerősebb zajszűrés és a más alkalmazások hangjának a mikrofonból való kizárása kikerül a bétából, a hangminősítés pedig nem hibáztatja a processzort, ha nem ő a hibás.",
+      "summary": "A 0.14.0 rendrakás. Három funkció már nem béta: a teljes méretű képek, a legerősebb zajszűrés és a kapcsoló, amely kint tartja a más alkalmazások hangját a mikrofonodból. A gyorsbeállítások kapnak egy „Megosztás” csoportot, a hangminősítés már nem jelez magas processzorterhelést, miközben a géped tétlen, a bővítmények pedig lefordíthatják az Alkalmazások menüben lévő bejegyzéseiket.",
+      "groups": [
+        {
+          "title": "Továbbfejlesztve",
+          "items": [
+            "A teljes méretű képek már nem bétak (#1068). A „Teljes méretű képeim felajánlása” és a „Teljes méretű képek betöltése másoktól” elvesztette a Béta jelvényét a Beállítások → Adatvédelem és kapcsolatok oldalon, a képnézegetőben és a gyorsbeállításokban, és kikerült a „Béta funkciók” kártyáról is. Az, hogy mit csinálnak, és az alapértelmezéseik változatlanok.",
+            "A gyorsbeállításoknak van egy összecsukható „Megosztás” csoportja, közvetlenül a „Béta” fölött (#1068). Ebben vannak a hivatkozás-előnézetek, az, hogy mit hallgatsz, a játék, amivel játszol, és a két kapcsoló a teljes méretű képekhez. A Béta csoporthoz hasonlóan zárva indul, és a neve mellett mutatja a kapcsolói számát. A Béta csoport most pontosan a beállítások „Béta funkciók” kártyájának funkcióit sorolja fel: a pozícióalapú hang (a térképével), az alacsony késleltetésű mód és a játékbővítmények.",
+            "A legerősebb zajszűrés, a „Haladó (MI)”, és az „Más alkalmazások hangjának eltávolítása is” már nem béta (#1069). Mindkettő megbízhatóan működik. Csak a jelvény tűnt el, az alapértelmezések és az ajánlott szint maradnak."
+          ]
+        },
+        {
+          "title": "Javítva",
+          "items": [
+            "A bővítmények által az Alkalmazások menübe és a parancspalettára tett bejegyzések mostantól megjelenhetnek a te nyelveden (#1064). Eddig mindig angolul maradtak, még akkor is, ha a bővítmény többi része le volt fordítva. A nyelvbeállítással együtt változnak, és az a bővítmény, amelynek nincs fordítása a bejegyzéséhez, úgy néz ki, mint eddig. Bővítményszerzők: adjátok hozzá az app_menu.<id>.label kulcsot az i18n fájljaitokhoz.",
+            "A kapcsolatinfóban a hangminősítés már nem mutat Elfogadhatót vagy Gyengét „magas processzorterheléssel”, miközben a géped tétlen (#1070). A nagyobb blokkokban hangot szállító Linuxos hangszervereken a mikrofonok folyamatosan késve futónak számítottak, és egyetlen lassú pillanat két percig Elfogadhatón tartotta a minősítést. Most csak az ismétlődő késések rontják a minősítést, a szöveg megmondja, mit mértünk („A hangfeldolgozásod néha késve fut”), a részletek pedig megnevezik a valószínű okokat. A hang indulása utáni első percben a minősítés „Mérés…” feliratot mutat, és az eszközök megnyitása közbeni akadások már nem számítanak. A zajszűrést használat előtt be is melegítjük, így az első pillanataiban kisebb eséllyel fut késve."
+          ]
+        }
+      ]
+    },
     {
       "version": "0.13.0",
       "teaser": "Titkosítás, amelyet úgy terveztek, hogy kiálljon a jövő kvantumszámítógépeivel szemben, a szerverkapcsolatra, a közvetlen kapcsolatokra és az átjátszóra.",
