@@ -7,7 +7,8 @@
 // (RAM to a common size, numbers rounded). Unknown fields are refused, so a later app version
 // cannot start sending more without this file changing first.
 //
-// The admin page shows counts and medians only (`summary`); single reports are never listed.
+// The admin page shows counts and medians (`summary`, `groups`) and, for the signed-in team, the
+// stored rows as they are (`raw`).
 import type { DatabaseSync } from 'node:sqlite';
 import { Hono, type Context } from 'hono';
 import { bodyLimit } from 'hono/body-limit';
@@ -38,6 +39,8 @@ const MAX_ERROR_CODES = 8;
 const VERSION_RE = /^\d{1,4}\.\d{1,4}\.\d{1,4}(?:-[0-9A-Za-z.]{1,16})?$/;
 /** Family names such as "AMD Ryzen 7" or "NVIDIA GeForce RTX 40": plain words, no serials. */
 const FAMILY_RE = /^[A-Za-z0-9][A-Za-z0-9 ._()+/-]{0,47}$/;
+/** Model names such as "AMD Ryzen 7 5800X3D": the same plain characters, a little longer. */
+const MODEL_RE = /^[A-Za-z0-9][A-Za-z0-9 ._()+/-]{0,63}$/;
 const OS_VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9 ._()-]{0,31}$/;
 const CODE_RE = /^[a-z0-9][a-z0-9_.-]{0,39}$/;
 const CODEC_RE = /^[a-z0-9][a-z0-9.-]{0,15}$/;
@@ -67,8 +70,12 @@ export interface MetricsReport {
   os_version: string | null;
   arch: string;
   cpu: string | null;
+  /** The exact processor model, e.g. "AMD Ryzen 7 5800X3D". */
+  cpu_model: string | null;
   ram_gb: number | null;
   gpu: string | null;
+  /** The exact graphics card model, e.g. "NVIDIA GeForce RTX 4070 Ti". */
+  gpu_model: string | null;
   latency_ms: number | null;
   packet_loss_pct: number | null;
   jitter_ms: number | null;
@@ -195,7 +202,7 @@ export function validateMetrics(body: unknown): Parsed<MetricsReport> {
   if (!isObj(body)) return { ok: false, errors: ['body must be a JSON object'] };
   c.known(body, ['v', 'system', 'voice', 'connection', 'shares']);
   schemaVersion(c, body);
-  const sys = c.object(body, 'system', ['app_version', 'os', 'os_version', 'arch', 'cpu', 'ram_gb', 'gpu']);
+  const sys = c.object(body, 'system', ['app_version', 'os', 'os_version', 'arch', 'cpu', 'cpu_model', 'ram_gb', 'gpu', 'gpu_model']);
   const voice = c.object(body, 'voice', VOICE_FIELDS, false);
   const conn = c.object(body, 'connection', ['duration_s', 'reconnects', 'error_codes', 'mumpeer_version', 'mumbot_version'], false);
 
@@ -240,8 +247,10 @@ export function validateMetrics(body: unknown): Parsed<MetricsReport> {
     os_version: c.text(sys, 'os_version', OS_VERSION_RE, 'system.os_version'),
     arch: c.choice(sys, 'arch', TELEMETRY_ARCH, 'system.arch'),
     cpu: c.text(sys, 'cpu', FAMILY_RE, 'system.cpu'),
+    cpu_model: c.text(sys, 'cpu_model', MODEL_RE, 'system.cpu_model'),
     ram_gb: ram === null ? null : ramSize(ram),
     gpu: c.text(sys, 'gpu', FAMILY_RE, 'system.gpu'),
+    gpu_model: c.text(sys, 'gpu_model', MODEL_RE, 'system.gpu_model'),
     latency_ms: c.number(voice, 'latency_ms', 0, 10_000, 1, 'voice.latency_ms'),
     packet_loss_pct: c.number(voice, 'packet_loss_pct', 0, 100, 0.1, 'voice.packet_loss_pct'),
     jitter_ms: c.number(voice, 'jitter_ms', 0, 10_000, 1, 'voice.jitter_ms'),
@@ -309,7 +318,9 @@ CREATE TABLE IF NOT EXISTS telemetry_metrics (
   reconnects INTEGER,
   error_codes TEXT NOT NULL DEFAULT '[]',
   mumpeer_version TEXT,
-  mumbot_version TEXT
+  mumbot_version TEXT,
+  cpu_model TEXT,
+  gpu_model TEXT
 );
 CREATE INDEX IF NOT EXISTS telemetry_metrics_day ON telemetry_metrics(day);
 CREATE TABLE IF NOT EXISTS telemetry_shares (
@@ -326,7 +337,9 @@ CREATE TABLE IF NOT EXISTS telemetry_shares (
   duration_s INTEGER NOT NULL,
   cpu TEXT,
   gpu TEXT,
-  mumpeer_version TEXT
+  mumpeer_version TEXT,
+  cpu_model TEXT,
+  gpu_model TEXT
 );
 CREATE INDEX IF NOT EXISTS telemetry_shares_day ON telemetry_shares(day);
 `;
@@ -362,7 +375,18 @@ export function compareVersions(a: string, b: string): number {
 
 /** Groups with fewer reports than this are folded into "Other", so a rare combination shows no values of its own. */
 export const MIN_GROUP = 5;
-const MAX_GROUPS = 12;
+const MAX_GROUPS = 200;
+export interface GroupResult {
+  kind: 'voice' | 'shares';
+  by: string;
+  days: number;
+  q: string;
+  minGroup: number;
+  /** Groups that match and are large enough, largest first. */
+  groups: (VoiceGroup | ShareGroup)[];
+  /** Matching groups left out because they have fewer than `minGroup` reports. */
+  hidden: number;
+}
 
 export interface VoiceGroup {
   name: string;
@@ -388,16 +412,11 @@ export interface ShareGroup {
   /** Share encoded by the graphics card, in percent. */
   hardwarePct: number | null;
 }
-export const VOICE_DIMENSIONS = ['cpu', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime'] as const;
-export const SHARE_DIMENSIONS = ['codec', 'encoder', 'resolution', 'fps', 'gpu', 'cpu', 'os', 'kind', 'app_version', 'mumpeer'] as const;
+export const VOICE_DIMENSIONS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime'] as const;
+export const SHARE_DIMENSIONS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'kind', 'app_version', 'mumpeer'] as const;
 
 export interface TelemetrySummary {
-  /** The measurements grouped by one property at a time, for the comparison tables. */
-  breakdowns: {
-    minGroup: number;
-    voice: Record<(typeof VOICE_DIMENSIONS)[number], VoiceGroup[]>;
-    shares: Record<(typeof SHARE_DIMENSIONS)[number], ShareGroup[]>;
-  };
+  filter: SummaryFilter | null;
   days: number;
   from: string;
   to: string;
@@ -464,6 +483,34 @@ function tally(values: (string | number | null | undefined)[], limit = 8): Count
   return [...all.slice(0, limit - 1), { name: 'Other', count: rest }];
 }
 
+/** How each grouping reads its value from a row; undefined when the table has no such column. */
+const GROUP_KEYS: Record<string, (r: Row) => string | number | null | undefined> = {
+  cpu: (r) => r.cpu,
+  cpu_model: (r) => r.cpu_model,
+  gpu: (r) => r.gpu,
+  gpu_model: (r) => r.gpu_model,
+  ram: (r) => (r.ram_gb === null || r.ram_gb === undefined ? null : `${r.ram_gb} GB`),
+  os: (r) => r.os,
+  os_version: (r) => (r.os_version === null || r.os_version === undefined ? null : `${r.os} ${r.os_version}`),
+  app_version: (r) => r.app_version,
+  transport: (r) => r.transport,
+  realtime: (r) => (r.realtime_audio === null || r.realtime_audio === undefined ? null : r.realtime_audio ? 'on' : 'off'),
+  codec: (r) => r.codec,
+  encoder: (r) => r.encoder,
+  resolution: (r) => (r.width === undefined ? null : `${r.width}×${r.height}`),
+  fps: (r) => (r.fps === undefined ? null : `${r.fps} fps`),
+  kind: (r) => r.kind,
+  arch: (r) => r.arch,
+  mumpeer: (r) => r.mumpeer_version,
+};
+
+export const RAW_TABLES = { metrics: 'telemetry_metrics', shares: 'telemetry_shares', installs: 'telemetry_installs' } as const;
+export const RAW_PAGE = 100;
+export interface SummaryFilter {
+  by: string;
+  name: string;
+}
+
 export class Telemetry {
   private readonly db: DatabaseSync;
   constructor(db: DatabaseSync) {
@@ -484,22 +531,22 @@ export class Telemetry {
         `INSERT INTO telemetry_metrics (day, app_version, os, os_version, arch, cpu, ram_gb, gpu, latency_ms, packet_loss_pct,
            jitter_ms, duration_s, reconnects, error_codes, mumpeer_version, mumbot_version, transport, total_latency_ms,
            jitter_buffer_ms, send_bitrate_kbps, server_limit_kbps, audio_health, audio_issue, dropouts, late_frames,
-           concealed_frames, processing_avg_ms, processing_max_ms, realtime_audio)
-         VALUES (${Array(29).fill('?').join(', ')})`,
+           concealed_frames, processing_avg_ms, processing_max_ms, realtime_audio, cpu_model, gpu_model)
+         VALUES (${Array(31).fill('?').join(', ')})`,
       )
       .run(
         day, r.app_version, r.os, r.os_version, r.arch, r.cpu, r.ram_gb, r.gpu, r.latency_ms, r.packet_loss_pct,
         r.jitter_ms, r.duration_s, r.reconnects, JSON.stringify(r.error_codes), r.mumpeer_version, r.mumbot_version, r.transport, r.total_latency_ms,
         r.jitter_buffer_ms, r.send_bitrate_kbps, r.server_limit_kbps, r.audio_health, r.audio_issue, r.dropouts, r.late_frames,
-        r.concealed_frames, r.processing_avg_ms, r.processing_max_ms, r.realtime_audio === null ? null : Number(r.realtime_audio),
+        r.concealed_frames, r.processing_avg_ms, r.processing_max_ms, r.realtime_audio === null ? null : Number(r.realtime_audio), r.cpu_model, r.gpu_model,
       );
     // Shares are stored on their own, without a link to the report they came with; they keep the
     // processor and graphics card family and the relay version, so trouble can be told apart by them.
     const add = this.db.prepare(
-      `INSERT INTO telemetry_shares (day, app_version, os, kind, codec, width, height, fps, encoder, dropped_frames_pct, duration_s, cpu, gpu, mumpeer_version)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO telemetry_shares (day, app_version, os, kind, codec, width, height, fps, encoder, dropped_frames_pct, duration_s, cpu, gpu, mumpeer_version, cpu_model, gpu_model)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
-    for (const s of r.shares) add.run(day, r.app_version, r.os, s.kind, s.codec, s.width, s.height, s.fps, s.encoder, s.dropped_frames_pct, s.duration_s, r.cpu, r.gpu, r.mumpeer_version);
+    for (const s of r.shares) add.run(day, r.app_version, r.os, s.kind, s.codec, s.width, s.height, s.fps, s.encoder, s.dropped_frames_pct, s.duration_s, r.cpu, r.gpu, r.mumpeer_version, r.cpu_model, r.gpu_model);
   }
 
   /** Deletes install reports and measurements older than their retention; returns how many rows went. */
@@ -510,21 +557,95 @@ export class Telemetry {
     return n;
   }
 
+  /**
+   * The measurements of a period grouped by one property, for the comparison tables and the model
+   * search. `q` keeps the groups whose name contains it. A group below MIN_GROUP reports gets no
+   * values: it is only counted in `hidden`.
+   */
+  groups(kind: 'voice' | 'shares', by: string, days: number, now: Date, q = ''): GroupResult {
+    const to = dayOf(now);
+    const from = dayOf(new Date(now.getTime() - (days - 1) * DAY_MS));
+    const rows = this.rows(kind === 'voice' ? 'telemetry_metrics' : 'telemetry_shares', from, to);
+    const num = (rs: Row[], key: string) => rs.map((r) => r[key]).filter((v): v is number => typeof v === 'number');
+    const med = (rows: Row[], key: string) => quantiles(num(rows, key)).median;
+    const rate = (rows: Row[], key: string): number | null => {
+      const with_ = rows.filter((r) => typeof r[key] === 'number' && Number(r.duration_s) > 0);
+      const h = with_.reduce((a, r) => a + Number(r.duration_s), 0) / 3600;
+      return h > 0 ? Math.round((with_.reduce((a, r) => a + Number(r[key]), 0) / h) * 100) / 100 : null;
+    };
+    const pct = (part: number, all: number) => (all ? Math.round((part / all) * 1000) / 10 : null);
+    const voiceGroup = (name: string, g: Row[]): VoiceGroup => {
+      const rated = g.filter((r) => r.audio_health !== null);
+      return {
+        name,
+        n: g.length,
+        latency: med(g, 'latency_ms'),
+        totalLatency: med(g, 'total_latency_ms'),
+        loss: med(g, 'packet_loss_pct'),
+        jitter: med(g, 'jitter_ms'),
+        processing: med(g, 'processing_avg_ms'),
+        processingMax: med(g, 'processing_max_ms'),
+        dropoutsPerHour: rate(g, 'dropouts'),
+        lateFramesPerHour: rate(g, 'late_frames'),
+        notGoodPct: pct(rated.filter((r) => r.audio_health !== 'good').length, rated.length),
+        reconnectsPerHour: rate(g, 'reconnects'),
+      };
+    };
+    const shareGroup = (name: string, g: Row[]): ShareGroup => {
+      const q = quantiles(num(g, 'dropped_frames_pct'));
+      return { name, n: g.length, dropped: q.median, droppedP95: q.p95, duration: med(g, 'duration_s'), hardwarePct: pct(g.filter((r) => r.encoder === 'hardware').length, g.length) };
+    };
+
+    const key = GROUP_KEYS[by];
+    const needle = q.trim().toLowerCase();
+    const by_ = new Map<string, Row[]>();
+    for (const r of rows) {
+      const k = key(r);
+      if (k === null || k === undefined || k === '') continue;
+      if (needle && !String(k).toLowerCase().includes(needle)) continue;
+      const list = by_.get(String(k));
+      if (list) list.push(r);
+      else by_.set(String(k), [r]);
+    }
+    const all = [...by_].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+    const shown = all.filter(([, g]) => g.length >= MIN_GROUP).slice(0, MAX_GROUPS);
+    const make = kind === 'voice' ? voiceGroup : shareGroup;
+    return { kind, by, days, q: q.trim(), minGroup: MIN_GROUP, groups: shown.map(([name, g]) => make(name, g)), hidden: all.length - shown.length };
+  }
+
+  /** Single stored rows, newest day first, for the raw data view. `q` matches any text column. */
+  raw(table: keyof typeof RAW_TABLES, days: number, now: Date, q = '', offset = 0): { columns: string[]; rows: Row[]; total: number; offset: number; page: number } {
+    const name = RAW_TABLES[table];
+    const from = dayOf(new Date(now.getTime() - (days - 1) * DAY_MS));
+    const columns = (this.db.prepare(`PRAGMA table_info(${name})`).all() as { name: string; type: string }[]);
+    const needle = q.trim();
+    const text = columns.filter((c) => c.type === 'TEXT').map((c) => `${c.name} LIKE ? ESCAPE '!'`);
+    const where = `day >= ?${needle ? ` AND (${text.join(' OR ')})` : ''}`;
+    const like = `%${needle.replace(/[!%_]/g, '!$&')}%`;
+    const args = [from, ...(needle ? text.map(() => like) : [])];
+    const total = Number((this.db.prepare(`SELECT COUNT(*) AS n FROM ${name} WHERE ${where}`).get(...args) as { n: number }).n);
+    const rows = this.db.prepare(`SELECT * FROM ${name} WHERE ${where} ORDER BY day DESC, rowid DESC LIMIT ? OFFSET ?`).all(...args, RAW_PAGE, Math.max(0, offset)) as Row[];
+    return { columns: columns.map((c) => c.name), rows, total, offset: Math.max(0, offset), page: RAW_PAGE };
+  }
+
   private rows(table: string, from: string, to: string): Row[] {
     return this.db.prepare(`SELECT * FROM ${table} WHERE day >= ? AND day <= ?`).all(from, to) as Row[];
   }
 
-  summary(days: number, now: Date, retention: { installDays: number; metricsDays: number }): TelemetrySummary {
+  /** The totals of a period; with a filter only the reports of one group (one model, one codec, …). */
+  summary(days: number, now: Date, retention: { installDays: number; metricsDays: number }, filter: SummaryFilter | null = null): TelemetrySummary {
     const to = dayOf(now);
     const from = dayOf(new Date(now.getTime() - (days - 1) * DAY_MS));
     const prevTo = dayOf(new Date(now.getTime() - days * DAY_MS));
     const prevFrom = dayOf(new Date(now.getTime() - (2 * days - 1) * DAY_MS));
-    const installs = this.rows('telemetry_installs', from, to);
-    const metrics = this.rows('telemetry_metrics', from, to);
-    const shares = this.rows('telemetry_shares', from, to);
+    const key = filter ? GROUP_KEYS[filter.by] : null;
+    const only = (rows: Row[]) => (key ? rows.filter((r) => String(key(r) ?? '') === filter!.name) : rows);
+    const installs = only(this.rows('telemetry_installs', from, to));
+    const metrics = only(this.rows('telemetry_metrics', from, to));
+    const shares = only(this.rows('telemetry_shares', from, to));
+    const prevInstalls = only(this.rows('telemetry_installs', prevFrom, prevTo));
     const num = (rows: Row[], key: string) => rows.map((r) => r[key]).filter((v): v is number => typeof v === 'number');
-    const countIn = (table: string, where = '') =>
-      Number((this.db.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE day >= ? AND day <= ? ${where}`).get(prevFrom, prevTo) as { n: number }).n);
+    const prevCount = (table: string) => only(this.rows(table, prevFrom, prevTo)).length;
 
     const perDay = [];
     const voiceDay = [];
@@ -563,78 +684,8 @@ export class Telemetry {
       return h > 0 ? Math.round((rows.reduce((a, r) => a + Number(r[key]), 0) / h) * 100) / 100 : null;
     };
 
-    const med = (rows: Row[], key: string) => quantiles(num(rows, key)).median;
-    const rate = (rows: Row[], key: string): number | null => {
-      const with_ = rows.filter((r) => typeof r[key] === 'number' && Number(r.duration_s) > 0);
-      const h = with_.reduce((a, r) => a + Number(r.duration_s), 0) / 3600;
-      return h > 0 ? Math.round((with_.reduce((a, r) => a + Number(r[key]), 0) / h) * 100) / 100 : null;
-    };
-    const pct = (part: number, all: number) => (all ? Math.round((part / all) * 1000) / 10 : null);
-    /** Rows grouped by `key`; small and surplus groups become "Other", rows without the value are left out. */
-    const groups = <T>(rows: Row[], key: (r: Row) => string | number | null, make: (name: string, rows: Row[]) => T): T[] => {
-      const by = new Map<string, Row[]>();
-      for (const r of rows) {
-        const k = key(r);
-        if (k === null || k === undefined || k === '') continue;
-        by.set(String(k), [...(by.get(String(k)) ?? []), r]);
-      }
-      const sorted = [...by].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-      const keep = sorted.filter(([, g]) => g.length >= MIN_GROUP).slice(0, MAX_GROUPS);
-      const rest = sorted.filter((e) => !keep.includes(e)).flatMap(([, g]) => g);
-      const out = keep.map(([name, g]) => make(name, g));
-      if (rest.length >= MIN_GROUP) out.push(make('Other', rest));
-      return out;
-    };
-    const voiceGroup = (name: string, g: Row[]): VoiceGroup => {
-      const rated = g.filter((r) => r.audio_health !== null);
-      return {
-        name,
-        n: g.length,
-        latency: med(g, 'latency_ms'),
-        totalLatency: med(g, 'total_latency_ms'),
-        loss: med(g, 'packet_loss_pct'),
-        jitter: med(g, 'jitter_ms'),
-        processing: med(g, 'processing_avg_ms'),
-        processingMax: med(g, 'processing_max_ms'),
-        dropoutsPerHour: rate(g, 'dropouts'),
-        lateFramesPerHour: rate(g, 'late_frames'),
-        notGoodPct: pct(rated.filter((r) => r.audio_health !== 'good').length, rated.length),
-        reconnectsPerHour: rate(g, 'reconnects'),
-      };
-    };
-    const shareGroup = (name: string, g: Row[]): ShareGroup => {
-      const q = quantiles(num(g, 'dropped_frames_pct'));
-      return { name, n: g.length, dropped: q.median, droppedP95: q.p95, duration: med(g, 'duration_s'), hardwarePct: pct(g.filter((r) => r.encoder === 'hardware').length, g.length) };
-    };
-    const vBy = (key: (r: Row) => string | number | null) => groups(metrics, key, voiceGroup);
-    const sBy = (key: (r: Row) => string | number | null) => groups(shares, key, shareGroup);
-
     return {
-      breakdowns: {
-        minGroup: MIN_GROUP,
-        voice: {
-          cpu: vBy((r) => r.cpu),
-          gpu: vBy((r) => r.gpu),
-          ram: vBy((r) => (r.ram_gb === null ? null : `${r.ram_gb} GB`)),
-          os: vBy((r) => r.os),
-          os_version: vBy((r) => (r.os_version === null ? null : `${r.os} ${r.os_version}`)),
-          app_version: vBy((r) => r.app_version),
-          transport: vBy((r) => r.transport),
-          realtime: vBy((r) => (r.realtime_audio === null ? null : r.realtime_audio ? 'on' : 'off')),
-        },
-        shares: {
-          codec: sBy((r) => r.codec),
-          encoder: sBy((r) => r.encoder),
-          resolution: sBy((r) => `${r.width}×${r.height}`),
-          fps: sBy((r) => `${r.fps} fps`),
-          gpu: sBy((r) => r.gpu),
-          cpu: sBy((r) => r.cpu),
-          os: sBy((r) => r.os),
-          kind: sBy((r) => r.kind),
-          app_version: sBy((r) => r.app_version),
-          mumpeer: sBy((r) => r.mumpeer_version),
-        },
-      },
+      filter,
       days,
       from,
       to,
@@ -646,10 +697,10 @@ export class Telemetry {
         shares: shares.length,
       },
       previous: {
-        installs: countIn('telemetry_installs', "AND kind = 'install'"),
-        updates: countIn('telemetry_installs', "AND kind = 'update'"),
-        metrics: countIn('telemetry_metrics'),
-        shares: countIn('telemetry_shares'),
+        installs: prevInstalls.filter((r) => r.kind === 'install').length,
+        updates: prevInstalls.filter((r) => r.kind === 'update').length,
+        metrics: prevCount('telemetry_metrics'),
+        shares: prevCount('telemetry_shares'),
       },
       perDay,
       versions: tally([...installs, ...metrics].map((r) => r.app_version)).sort((a, b) =>
@@ -781,7 +832,27 @@ export function telemetryAdminRoutes(
   r.get('/', (c) => {
     const asked = Number(c.req.query('days') ?? 30);
     const days = (SUMMARY_RANGES as readonly number[]).includes(asked) ? asked : 30;
-    return c.json(store.summary(days, new Date(now()), retention));
+    const by = c.req.query('by');
+    const name = c.req.query('name');
+    const filter = by && name && by in GROUP_KEYS ? { by, name: name.slice(0, 80) } : null;
+    return c.json(store.summary(days, new Date(now()), retention, filter));
+  });
+  r.get('/raw', (c) => {
+    const table = c.req.query('table') ?? 'metrics';
+    if (!(table in RAW_TABLES)) return c.json({ error: `table must be one of ${Object.keys(RAW_TABLES).join(', ')}` }, 400);
+    const asked = Number(c.req.query('days') ?? 30);
+    const days = (SUMMARY_RANGES as readonly number[]).includes(asked) ? asked : 30;
+    const offset = Math.floor(Number(c.req.query('offset') ?? 0)) || 0;
+    return c.json(store.raw(table as keyof typeof RAW_TABLES, days, new Date(now()), (c.req.query('q') ?? '').slice(0, 64), offset));
+  });
+  r.get('/groups', (c) => {
+    const kind = c.req.query('kind') === 'shares' ? 'shares' : 'voice';
+    const dims: readonly string[] = kind === 'voice' ? VOICE_DIMENSIONS : SHARE_DIMENSIONS;
+    const by = c.req.query('by') ?? '';
+    if (!dims.includes(by)) return c.json({ error: `by must be one of ${dims.join(', ')}` }, 400);
+    const asked = Number(c.req.query('days') ?? 30);
+    const days = (SUMMARY_RANGES as readonly number[]).includes(asked) ? asked : 30;
+    return c.json(store.groups(kind, by, days, new Date(now()), (c.req.query('q') ?? '').slice(0, 64)));
   });
   return r;
 }

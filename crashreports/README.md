@@ -30,7 +30,8 @@ src/mcp.ts          read-only MCP server (POST /mcp)
 src/mcphelp.ts      client setup snippets and the /help/mcp page
 src/abuse.ts        abuse reports: intake, storage, channel card, admin API
 src/reactions.ts    reaction counter of the mumcord.app pages (/api/site/reactions)
-src/telemetry.ts    optional data donation of the app: intake, storage, totals for the Insights tab
+src/telemetry.ts    optional data donation of the app: intake, storage, totals, groups and raw rows for the Insights tab
+src/apihelp.ts      the /help/api page
 src/ratelimit.ts    in-memory rate limiters, one of them keyed by a hash instead of the address
 src/db.ts           SQLite schema and queries
 public/             admin UI (plain HTML/CSS/JS; insights.js draws the Insights tab, fonts/ holds the site's typefaces)
@@ -202,7 +203,8 @@ curl -X POST https://crash.mumcord.app/api/v1/telemetry/install -H 'content-type
 curl -X POST https://crash.mumcord.app/api/v1/telemetry/metrics -H 'content-type: application/json' -d '{
   "v": 1,
   "system": {"app_version":"0.14.0","os":"linux","os_version":"6.17","arch":"x86_64",
-             "cpu":"AMD Ryzen 7","ram_gb":32,"gpu":"NVIDIA GeForce RTX 40"},
+             "cpu":"AMD Ryzen 7","cpu_model":"AMD Ryzen 7 5800X3D","ram_gb":32,
+             "gpu":"NVIDIA GeForce RTX 40","gpu_model":"NVIDIA GeForce RTX 4070 Ti"},
   "voice": {"transport":"udp","latency_ms":11,"total_latency_ms":125,"packet_loss_pct":0,"jitter_ms":5,
             "jitter_buffer_ms":0,"send_bitrate_kbps":383,"server_limit_kbps":558,
             "audio_health":"medium","audio_issue":"high_cpu","dropouts":0,"late_frames":0,
@@ -219,7 +221,8 @@ curl -X POST https://crash.mumcord.app/api/v1/telemetry/metrics -H 'content-type
 | `v` | `1`, the version of this format |
 | `os`, `arch` | `windows`, `macos`, `linux`; `x86_64`, `aarch64` |
 | `kind` (install) | `install` or `update`; an update needs `from_version` |
-| `system.cpu`, `system.gpu` | The family, never the exact model: `AMD Ryzen 7`, `NVIDIA GeForce RTX 40` (letters, digits, space and `._()+/-`, at most 48) |
+| `system.cpu`, `system.gpu` | The series: `AMD Ryzen 7`, `NVIDIA GeForce RTX 40` (letters, digits, space and `._()+/-`, at most 48) |
+| `system.cpu_model`, `system.gpu_model` | The exact model: `AMD Ryzen 7 5800X3D`, `NVIDIA GeForce RTX 4070 Ti` (same characters, at most 64), never a serial number |
 | `system.ram_gb` | Any amount; stored as the nearest of 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 256 |
 | `system.os_version` | Short version such as `11` or `6.17` (at most 32 characters) |
 | `voice.*` | The numbers of the app's connection info: ping, estimated total latency, packet loss, jitter, jitter buffer, send bitrate, server limit, dropouts, late and bridged frames, audio processing (average and slowest block), `transport` (`udp`, `tcp`), `audio_health` (`good`, `medium`, `poor`), `audio_issue` (a code such as `high_cpu`) and `realtime_audio` |
@@ -247,12 +250,27 @@ What the service keeps and does not keep:
 The app must send fire-and-forget (short timeout, no retries, no queue), as the issue says; nothing
 here needs an answer to be read.
 
-The **Insights** tab of the admin page (`#/insights`) shows the totals for the last 7, 30 or 90
-days from `GET /api/admin/telemetry?days=30` (session needed): installs and updates per day,
-versions and systems in use, medians and 95th percentiles of the voice numbers, the audio rating,
-connections, shares, and the same measurements compared by processor, graphics card, memory, system,
-app version, codec, encoder, resolution, relay version and more. A group with fewer than 5 reports gets no values
-of its own and is folded into "Other". Single reports are never listed.
+The **Insights** tab of the admin page has one page per topic (`#/insights/overview`, `voice`,
+`connections`, `sharing`, `hardware`, `compare`, `raw`) for the last 7, 30 or 90 days. All calls
+need the session:
+
+- `GET /api/admin/telemetry?days=30` gives the totals: installs and updates per day, versions and
+  systems, medians and 95th percentiles of the voice numbers, the audio rating, connections and
+  shares. With `by=cpu_model&name=AMD%20Ryzen%207%205800X3D` (any grouping below) it gives the same
+  for the reports of that one group; the page does this when a name is clicked.
+- `GET /api/admin/telemetry/groups?kind=voice&by=cpu_model&q=x3d` compares groups and is the model
+  search: the measurements per processor or graphics card model or series, memory, system, app
+  version, transport (`kind=voice`), or per codec, encoder, resolution, frame rate, hardware and
+  relay version (`kind=shares`). A group with fewer than 5 reports gets no values, it is only
+  counted in `hidden`.
+- `GET /api/admin/telemetry/raw?table=metrics&q=…&offset=0` lists the stored rows as they are
+  (`metrics`, `shares`, `installs`), 100 per call.
+
+`/help/api` shows all of this with examples to copy.
+
+**Differs from the issue:** the issue asks for hardware by series only, so that a combination of
+values does not single out a computer. The exact model was added on the maintainer's request, to
+find problems of one model. The app's "Show what's sent" and PRIVACY.md have to say so.
 
 ## Admin page
 

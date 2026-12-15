@@ -16,9 +16,8 @@ function setup() {
       headers: { 'content-type': type, 'x-test-ip': ip },
       body: typeof body === 'string' ? body : JSON.stringify(body),
     });
-  let cookie = '';
   const summary = async (days?: number) =>
-    (await (await ctx.app.request(`/api/admin/telemetry${days ? `?days=${days}` : ''}`, { headers: { cookie: (cookie ||= adminCookie(ctx.store)) } })).json()) as any;
+    (await (await ctx.app.request(`/api/admin/telemetry${days ? `?days=${days}` : ''}`, { headers: { cookie: 'cr_session=test-session-token' } })).json()) as any;
   const rows = (table: string) => (ctx.store.db.prepare(`SELECT * FROM ${table}`).all() as Record<string, unknown>[]).map((r) => ({ ...r }));
   return { ...ctx, send, summary, rows, tick: (ms: number) => (clock += ms) };
 }
@@ -102,7 +101,7 @@ test('a metrics report is made coarse and its shares are stored without a link t
   assert.equal(m.realtime_audio, 1);
   assert.equal(m.transport, 'udp');
   const [s] = rows('telemetry_shares');
-  assert.deepEqual(Object.keys(s).sort(), ['app_version', 'codec', 'cpu', 'day', 'dropped_frames_pct', 'duration_s', 'encoder', 'fps', 'gpu', 'height', 'kind', 'mumpeer_version', 'os', 'width']);
+  assert.deepEqual(Object.keys(s).sort(), ['app_version', 'codec', 'cpu', 'cpu_model', 'day', 'dropped_frames_pct', 'duration_s', 'encoder', 'fps', 'gpu', 'gpu_model', 'height', 'kind', 'mumpeer_version', 'os', 'width']);
   assert.equal(s.dropped_frames_pct, 0.8);
   // only the system block is required
   assert.equal((await send('metrics', { v: 1, system: { app_version: '0.14.0', os: 'macos', arch: 'aarch64' } })).status, 204);
@@ -137,8 +136,9 @@ test('a body over the limit is refused', async () => {
 });
 
 test('the summary needs a session and gives totals, medians and the period before', async () => {
-  const { app, send, summary, tick } = setup();
+  const { app, send, summary, tick, store } = setup();
   assert.equal((await app.request('/api/admin/telemetry')).status, 401);
+  const cookie = adminCookie(store);
   await send('install', install(), 'a');
   tick(-40 * DAY); // one report in the period before
   await send('install', install({ kind: 'update', from_version: '0.12.1' }), 'b');
@@ -166,13 +166,37 @@ test('the summary needs a session and gives totals, medians and the period befor
   assert.deepEqual(s.shares.resolutions, [{ name: '1920×1080', count: 3 }]);
   assert.deepEqual(s.retention, { installDays: 365, metricsDays: 90 });
   // three reports are below the smallest group that gets values of its own
-  assert.equal(s.breakdowns.minGroup, 5);
-  assert.deepEqual(s.breakdowns.voice.cpu, []);
-  for (let i = 0; i < 4; i++) await send('metrics', { ...metrics(), system: { ...metrics().system, cpu: 'Intel Core i5' }, shares: [] }, `n${i}`);
-  const b = (await summary()).breakdowns;
-  assert.deepEqual(b.voice.cpu.map((g: any) => [g.name, g.n]), [['Other', 7]]);
-  assert.deepEqual(b.voice.os.map((g: any) => [g.name, g.n, g.notGoodPct, g.lateFramesPerHour]), [['linux', 7, 71.4, 2]]);
-  assert.deepEqual(b.shares.codec, []);
+  const groups = async (query: string) => (await (await app.request(`/api/admin/telemetry/groups?${query}`, { headers: { cookie } })).json()) as any;
+  assert.deepEqual(await groups('kind=voice&by=cpu'), { kind: 'voice', by: 'cpu', days: 30, q: '', minGroup: 5, groups: [], hidden: 1 });
+  for (let i = 0; i < 4; i++) {
+    await send('metrics', { ...metrics(), system: { ...metrics().system, cpu: 'Intel Core i5', cpu_model: 'Intel Core i5-12400F' } }, `n${i}`);
+  }
+  for (let i = 0; i < 5; i++) {
+    await send('metrics', { ...metrics(), system: { ...metrics().system, cpu_model: 'AMD Ryzen 7 5800X3D' }, voice: { latency_ms: 8 }, shares: [] }, `x${i}`);
+  }
+  const os = await groups('kind=voice&by=os');
+  assert.deepEqual(os.groups.map((g: any) => [g.name, g.n, g.lateFramesPerHour]), [['linux', 12, 2]]);
+  // the search finds a model by a part of its name; the group below five is only counted
+  const found = await groups('kind=voice&by=cpu_model&q=x3D');
+  assert.deepEqual(found.groups.map((g: any) => [g.name, g.n, g.latency]), [['AMD Ryzen 7 5800X3D', 5, 8]]);
+  assert.equal((await groups('kind=voice&by=cpu_model')).hidden, 1);
+  assert.deepEqual((await groups('kind=shares&by=codec')).groups.map((g: any) => [g.name, g.n, g.dropped, g.hardwarePct]), [['av1', 7, 0.8, 100]]);
+  assert.equal((await app.request('/api/admin/telemetry/groups?kind=voice&by=codec', { headers: { cookie } })).status, 400);
+  assert.equal((await app.request('/api/admin/telemetry/groups?kind=voice&by=cpu')).status, 401);
+  // the summary narrowed to one model
+  const one = await (await app.request('/api/admin/telemetry?by=cpu_model&name=AMD%20Ryzen%207%205800X3D', { headers: { cookie } })).json() as any;
+  assert.deepEqual(one.filter, { by: 'cpu_model', name: 'AMD Ryzen 7 5800X3D' });
+  assert.equal(one.totals.metrics, 5);
+  assert.equal(one.voice.latency.median, 8);
+  assert.equal(one.totals.installs, 0);
+  // raw rows, searched
+  const raw = await (await app.request('/api/admin/telemetry/raw?table=metrics&q=12400', { headers: { cookie } })).json() as any;
+  assert.equal(raw.total, 4);
+  assert.equal(raw.rows[0].cpu_model, 'Intel Core i5-12400F');
+  assert.ok(raw.columns.includes('day') && !raw.columns.includes('id'));
+  assert.equal(((await (await app.request('/api/admin/telemetry/raw?table=shares', { headers: { cookie } })).json()) as any).total, 7);
+  assert.equal((await app.request('/api/admin/telemetry/raw?table=users', { headers: { cookie } })).status, 400);
+  assert.equal((await app.request('/api/admin/telemetry/raw')).status, 401);
   assert.equal((await summary(90)).totals.updates, 1);
   assert.equal((await summary(12)).days, 30);
 });
@@ -205,7 +229,9 @@ test('helpers: RAM sizes, quantiles and version order', () => {
 
 test('the page has the Insights tab and the service serves its script and the fonts', async () => {
   const { app } = setup();
-  assert.match(await (await app.request('/')).text(), /id="view-insights" href="#\/insights"/);
+  assert.match(await (await app.request('/')).text(), /id="view-insights" href="#\/insights\/overview"/);
+  const api = await (await app.request('/help/api')).text();
+  for (const path of ['/api/v1/telemetry/install', '/api/v1/telemetry/metrics', '/api/admin/telemetry/groups', '/api/admin/telemetry/raw']) assert.ok(api.includes(path), path);
   const js = await app.request('/static/insights.js');
   assert.equal(js.status, 200);
   assert.match(js.headers.get('content-type') ?? '', /javascript/);

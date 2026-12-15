@@ -31,9 +31,9 @@ const abuseHash = (id) => (id ? `#/abuse/${encodeURIComponent(id)}` : '#/abuse')
 
 /** Opens the view, group or report the hash names; called after login and on back/forward. */
 function route() {
-  if (location.hash === '#/insights') {
+  if (location.hash.startsWith('#/insights')) {
     showView('insights');
-    loadInsights().catch((e) => toast(e.message, true));
+    openInsights().catch((e) => toast(e.message, true));
     return;
   }
   const abuse = ABUSE_HASH.exec(location.hash);

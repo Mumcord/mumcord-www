@@ -1,9 +1,15 @@
-// The Insights view: totals of the optional data donation (GET /api/admin/telemetry).
+// The Insights view: the optional data donation (GET /api/admin/telemetry, …/groups, …/raw), on sub-pages
+// (#/insights/<page>), optionally filtered to one group (?by=cpu_model&name=…).
 // Plain JS and hand-built SVG; uses h(), $() and api() from app.js. All text goes through textContent.
 'use strict';
 
 let insightsDays = 30;
 let insightsData = null;
+/** The same period without the filter, for the "all reports" notes; null when no filter is set. */
+let insightsAll = null;
+let insightsPage = 'overview';
+/** { by, name } when the pages show one group only (one model, one codec, …). */
+let insightsFilter = null;
 
 const SVG = 'http://www.w3.org/2000/svg';
 function s(tag, attrs, ...children) {
@@ -165,7 +171,7 @@ function barList(items, { mono = false, label = (n) => n } = {}) {
     fill.style.width = '0%';
     requestAnimationFrame(() => requestAnimationFrame(() => (fill.style.width = `${(i.count / max) * 100}%`)));
     return h('li', {},
-      h('span', { class: mono ? 'name mono' : 'name', title: label(i.name) }, label(i.name)),
+      h('span', { class: mono ? 'name mono' : 'name', title: typeof label(i.name) === 'string' ? label(i.name) : i.name }, label(i.name)),
       h('span', { class: 'val' }, h('b', {}, nf.format(i.count)), `${num((i.count / total) * 100, total >= 1000 ? 1 : 0)}%`),
       h('span', { class: 'track' }, fill));
   }));
@@ -204,22 +210,73 @@ function healthPanel(health) {
     h('ul', { class: 'key' }, ordered.map((i) => h('li', { class: i.name }, HEALTH[i.name], h('span', { class: 'val' }, h('b', {}, nf.format(i.count)), `${num((i.count / total) * 100, 1)}%`)))));
 }
 
-// ---------- comparisons: the measurements grouped by one property ----------
+// ---------- pages, filter and deep links ----------
 
-const VOICE_DIMS = [['cpu', 'Processor'], ['gpu', 'Graphics card'], ['ram', 'Memory'], ['os', 'System'], ['os_version', 'System version'], ['app_version', 'App version'], ['transport', 'Transport'], ['realtime', 'Real-time audio']];
-const SHARE_DIMS = [['codec', 'Codec'], ['encoder', 'Encoder'], ['resolution', 'Resolution'], ['fps', 'Frame rate'], ['gpu', 'Graphics card'], ['cpu', 'Processor'], ['os', 'System'], ['kind', 'Source'], ['app_version', 'App version'], ['mumpeer', 'mumpeer version']];
+const INSIGHT_PAGES = [['overview', 'Overview'], ['voice', 'Voice & audio'], ['connections', 'Connections'], ['sharing', 'Sharing'], ['hardware', 'Hardware'], ['compare', 'Compare'], ['raw', 'Raw data']];
+const DIM_LABELS = { cpu_model: 'Processor model', cpu: 'Processor series', gpu_model: 'Graphics card model', gpu: 'Graphics card series', ram: 'Memory', os: 'System', os_version: 'System version', app_version: 'App version', transport: 'Transport', realtime: 'Real-time audio', codec: 'Codec', encoder: 'Encoder', resolution: 'Resolution', fps: 'Frame rate', kind: 'Source', mumpeer: 'mumpeer version', arch: 'Architecture' };
+const VOICE_DIMS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime'];
+const SHARE_DIMS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'kind', 'app_version', 'mumpeer'];
 // [key, heading, unit, digits]; for every column but the count, lower is better
 const VOICE_COLS = [['n', 'Reports', '', 0], ['latency', 'Ping', ' ms', 0], ['totalLatency', 'Total latency', ' ms', 0], ['loss', 'Loss', '%', 1], ['jitter', 'Jitter', ' ms', 0], ['processing', 'Processing', ' ms', 1], ['processingMax', 'Slowest block', ' ms', 1], ['dropoutsPerHour', 'Dropouts/h', '', 2], ['lateFramesPerHour', 'Late frames/h', '', 1], ['notGoodPct', 'Not rated good', '%', 1], ['reconnectsPerHour', 'Reconnects/h', '', 2]];
 const SHARE_COLS = [['n', 'Shares', '', 0], ['dropped', 'Dropped frames', '%', 1], ['droppedP95', 'Dropped, 95th pct.', '%', 1], ['duration', 'Length', 'time', 0], ['hardwarePct', 'On the graphics card', '%', 1]];
-const compareState = { voice: { dim: 'cpu', sort: 'n' }, shares: { dim: 'codec', sort: 'n' } };
-const groupName = (dim, name) => (name === 'Other' ? 'Other' : dim === 'os' ? OS_NAMES[name] ?? name : dim === 'os_version' ? name.replace(/^(\w+)/, (m) => OS_NAMES[m] ?? m) : ['codec', 'transport'].includes(dim) ? name.toUpperCase() : ['encoder', 'kind', 'realtime'].includes(dim) ? pretty(name) : name);
+const groupName = (dim, name) => (dim === 'os' ? OS_NAMES[name] ?? name : dim === 'os_version' ? name.replace(/^(\w+)/, (m) => OS_NAMES[m] ?? m) : ['codec', 'transport'].includes(dim) ? name.toUpperCase() : ['encoder', 'kind', 'realtime'].includes(dim) ? pretty(name) : name);
 
-/** A sortable table of groups; the sorted column carries bars so the ranking reads at a glance. */
-function compareTable(kind, dims, cols, data, minGroup) {
-  const st = compareState[kind];
+function insightsHash(page = insightsPage, filter = insightsFilter) {
+  const q = filter ? `?by=${encodeURIComponent(filter.by)}&name=${encodeURIComponent(filter.name)}` : '';
+  return `#/insights/${page}${q}`;
+}
+
+/** Opens the page and filter the hash names: #/insights/voice?by=cpu_model&name=AMD%20Ryzen%207%205800X3D */
+async function openInsights() {
+  const m = /^#\/insights(?:\/([a-z]+))?(?:\?(.*))?$/.exec(location.hash) ?? [];
+  const page = INSIGHT_PAGES.some(([k]) => k === m[1]) ? m[1] : 'overview';
+  const params = new URLSearchParams(m[2] ?? '');
+  const filter = params.get('by') && params.get('name') && DIM_LABELS[params.get('by')] ? { by: params.get('by'), name: params.get('name') } : null;
+  const reload = !insightsData || JSON.stringify(filter) !== JSON.stringify(insightsFilter);
+  insightsPage = page;
+  insightsFilter = filter;
+  $('ins-nav').replaceChildren(...INSIGHT_PAGES.map(([k, label]) => h('a', { href: insightsHash(k), 'aria-current': k === page ? 'page' : null }, label)));
+  const chip = $('ins-filter');
+  chip.hidden = !filter;
+  if (filter) chip.replaceChildren(h('span', {}, h('small', {}, DIM_LABELS[filter.by]), groupName(filter.by, filter.name)), h('a', { href: insightsHash(page, null), class: 'x', 'aria-label': 'Remove the filter', title: 'Remove the filter' }, '×'));
+  if (reload) await loadInsights();
+  else renderInsights();
+}
+
+async function loadInsights() {
+  const f = insightsFilter ? `&by=${encodeURIComponent(insightsFilter.by)}&name=${encodeURIComponent(insightsFilter.name)}` : '';
+  [insightsData, insightsAll] = await Promise.all([
+    api('GET', `/api/admin/telemetry?days=${insightsDays}${f}`),
+    insightsFilter ? api('GET', `/api/admin/telemetry?days=${insightsDays}`) : null,
+  ]);
+  renderInsights();
+}
+
+async function setInsightsRange(days) {
+  insightsDays = days;
+  for (const b of $('ins-range').children) b.setAttribute('aria-pressed', String(Number(b.dataset.days) === days));
+  await loadInsights();
+}
+
+/** The link that filters every page to one group. */
+const filterLink = (by, name, label = groupName(by, name)) => h('a', { class: 'pick', href: insightsHash('overview', { by, name }), title: 'Show only these reports' }, label);
+
+// ---------- group tables: compare, and find a model ----------
+
+const tableState = {};
+/**
+ * A sortable table of groups from /groups with a search field. The sorted column carries bars so the
+ * ranking reads at a glance; a click on a name filters all pages to that group.
+ */
+function groupTable(id, kind, dims, cols, title, hint) {
+  const st = (tableState[id] ??= { dim: dims[0], sort: 'n', q: '' });
   const box = h('div', { class: 'panel compare' });
+  const body = h('div', {});
+  const search = h('input', { type: 'search', placeholder: 'Search, e.g. 5800X3D or RTX 4070', value: st.q, autocomplete: 'off', 'aria-label': 'Search groups' });
+  let timer, data = null;
   const draw = () => {
-    const rows = [...(data[st.dim] ?? [])].sort((a, b) => (a.name === 'Other') - (b.name === 'Other') || (b[st.sort] ?? -1) - (a[st.sort] ?? -1));
+    if (!data) return;
+    const rows = [...data.groups].sort((a, b) => (b[st.sort] ?? -1) - (a[st.sort] ?? -1));
     const max = Math.max(0, ...rows.map((r) => r[st.sort] ?? 0));
     const cell = (r, [key, , unit, digits]) => {
       const v = r[key];
@@ -229,58 +286,121 @@ function compareTable(kind, dims, cols, data, minGroup) {
       bar.style.width = `${max > 0 && v ? Math.max(2, (v / max) * 100) : 0}%`;
       return h('td', { class: 'num sorted' }, text, h('span', { class: 'cellbar' }, bar));
     };
-    box.replaceChildren(
-      h('div', { class: 'compare-head' },
-        h('div', {}, h('h4', {}, kind === 'voice' ? 'Voice and audio by …' : 'Screen sharing and cameras by …'),
-          h('p', { class: 'sub' }, `Medians per group. Click a column to sort by it. Groups with fewer than ${minGroup} reports are folded into "Other".`)),
-        h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Group by' },
-          dims.map(([key, label]) => h('button', { type: 'button', 'aria-pressed': String(key === st.dim), onclick: () => { st.dim = key; draw(); } }, label)))),
+    const hidden = data.hidden ? `${nf.format(data.hidden)} more ${data.hidden === 1 ? 'group has' : 'groups have'} fewer than ${data.minGroup} reports and no values of ${data.hidden === 1 ? 'its' : 'their'} own.` : '';
+    body.replaceChildren(
       rows.length
         ? h('div', { class: 'scroll-x' }, h('table', { class: 'mini cmp' },
-            h('thead', {}, h('tr', {}, h('th', {}, dims.find(([k]) => k === st.dim)[1]),
+            h('thead', {}, h('tr', {}, h('th', {}, DIM_LABELS[st.dim]),
               cols.map(([key, label]) => h('th', { class: 'num', 'aria-sort': key === st.sort ? 'descending' : null },
                 h('button', { type: 'button', class: 'sort', onclick: () => { st.sort = key; draw(); } }, label, key === st.sort ? ' ↓' : ''))))),
-            h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, groupName(st.dim, r.name)), cols.map((c) => cell(r, c)))))))
-        : h('p', { class: 'empty' }, `No group has ${minGroup} reports or more in this period.`));
+            h('tbody', {}, rows.map((r) => h('tr', {}, h('td', {}, filterLink(st.dim, r.name)), cols.map((c) => cell(r, c)))))))
+        : h('p', { class: 'empty' }, st.q ? `Nothing with at least ${data.minGroup} reports matches "${st.q}".` : `No group has ${data.minGroup} reports or more in this period.`),
+      h('p', { class: 'sub foot' }, `${nf.format(rows.length)} ${rows.length === 1 ? 'group' : 'groups'}. ${hidden}`));
   };
-  draw();
+  const load = async () => {
+    const params = new URLSearchParams({ kind, by: st.dim, days: insightsDays });
+    if (st.q) params.set('q', st.q);
+    data = await api('GET', `/api/admin/telemetry/groups?${params}`);
+    draw();
+  };
+  search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { st.q = search.value.trim(); load().catch((e) => toast(e.message, true)); }, 220); });
+  const seg = h('div', { class: 'seg wrap', role: 'group', 'aria-label': 'Group by' });
+  const drawSeg = () => seg.replaceChildren(...dims.map((key) => h('button', { type: 'button', 'aria-pressed': String(key === st.dim), onclick: () => { st.dim = key; drawSeg(); load().catch((e) => toast(e.message, true)); } }, DIM_LABELS[key])));
+  drawSeg();
+  box.append(
+    h('div', { class: 'compare-head' }, h('div', {}, h('h4', {}, title), h('p', { class: 'sub' }, hint)), search),
+    dims.length > 1 ? seg : null, body);
+  load().catch((e) => toast(e.message, true));
   return box;
 }
 
-function renderInsights(d) {
-  const root = $('insights');
-  const any = d.totals.installs + d.totals.updates + d.totals.metrics + d.previous.metrics + d.previous.installs + d.previous.updates;
-  if (!any) {
-    root.replaceChildren(h('div', { class: 'card ins-empty' },
-      h('h2', {}, 'No reports yet'),
-      h('p', {}, 'Nothing has arrived in this period. Reports come only from people who switched on "Help improve Mumcord" in the app; it is off by default.'),
-      h('p', { class: 'sub' }, 'The app sends to POST /api/v1/telemetry/install and POST /api/v1/telemetry/metrics. The README describes both.')));
-    return;
-  }
-  const v = d.voice, c = d.connections, sh = d.shares;
-  const os = { label: (n) => OS_NAMES[n] ?? n };
-  root.replaceChildren(
-    h('div', { class: 'grid tiles' },
-      tile('New installs', nf.format(d.totals.installs), null, change(d.totals.installs, d.previous.installs, d.days), true),
-      tile('Updates', nf.format(d.totals.updates), null, change(d.totals.updates, d.previous.updates, d.days), true),
-      tile('Connection reports', nf.format(d.totals.metrics), null, change(d.totals.metrics, d.previous.metrics, d.days), true),
-      tile('Screen and camera shares', nf.format(d.totals.shares), null, change(d.totals.shares, d.previous.shares, d.days), true)),
-    h('div', { class: 'grid wide' },
-      panel('Installs and updates per day', 'One report per install or update, counted by the day it arrived (UTC)',
-        h('div', { class: 'legend' }, h('span', {}, h('i', { class: 'c1' }), 'New installs'), h('span', {}, h('i', { class: 'c2' }), 'Updates')),
-        stackedBars(d.perDay, [['installs', 'New installs', 'c1'], ['updates', 'Updates', 'c2']]),
-        h('details', { class: 'astable' }, h('summary', {}, 'Show as table'),
-          h('div', { class: 'scroll' }, h('table', { class: 'mini' },
-            h('thead', {}, h('tr', {}, h('th', {}, 'Day'), h('th', { class: 'num' }, 'Installs'), h('th', { class: 'num' }, 'Updates'), h('th', { class: 'num' }, 'Connection reports'))),
-            h('tbody', {}, [...d.perDay].reverse().map((r) => h('tr', {}, h('td', {}, r.day), h('td', { class: 'num' }, r.installs), h('td', { class: 'num' }, r.updates), h('td', { class: 'num' }, r.metrics)))))))),
-      panel('Versions in use', 'Install, update and connection reports by app version', barList(d.versions, { mono: true }))),
+// ---------- raw data ----------
 
-    section('Voice quality',
+const rawState = { table: 'metrics', q: '', offset: 0 };
+const RAW_TABLES = [['metrics', 'Connection reports'], ['shares', 'Shares'], ['installs', 'Installs and updates']];
+function rawPage() {
+  const st = rawState;
+  const body = h('div', {});
+  const search = h('input', { type: 'search', placeholder: 'Search rows, e.g. 5800X3D or timeout', value: st.q, autocomplete: 'off', 'aria-label': 'Search rows' });
+  let timer;
+  const load = async () => {
+    const params = new URLSearchParams({ table: st.table, days: insightsDays, offset: st.offset });
+    if (st.q) params.set('q', st.q);
+    const d = await api('GET', `/api/admin/telemetry/raw?${params}`);
+    const go = (offset) => { st.offset = offset; load().catch((e) => toast(e.message, true)); };
+    body.replaceChildren(
+      d.rows.length
+        ? h('div', { class: 'scroll-x' }, h('table', { class: 'mini raw' },
+            h('thead', {}, h('tr', {}, d.columns.map((c) => h('th', {}, c.replace(/_/g, ' '))))),
+            h('tbody', {}, d.rows.map((r) => h('tr', {}, d.columns.map((c) => h('td', { class: r[c] === null ? 'nil' : null }, r[c] === null ? '–' : r[c])))))))
+        : h('p', { class: 'empty' }, 'No rows match.'),
+      h('div', { class: 'pager' },
+        h('span', { class: 'sub' }, d.total ? `${nf.format(d.offset + 1)}–${nf.format(d.offset + d.rows.length)} of ${nf.format(d.total)} rows, newest day first` : ''),
+        h('button', { type: 'button', class: 'ghost', disabled: d.offset === 0, onclick: () => go(Math.max(0, d.offset - d.page)) }, '← Newer'),
+        h('button', { type: 'button', class: 'ghost', disabled: d.offset + d.rows.length >= d.total, onclick: () => go(d.offset + d.page) }, 'Older →')));
+  };
+  search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { st.q = search.value.trim(); st.offset = 0; load().catch((e) => toast(e.message, true)); }, 220); });
+  const seg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Table' });
+  const drawSeg = () => seg.replaceChildren(...RAW_TABLES.map(([key, label]) => h('button', { type: 'button', 'aria-pressed': String(key === st.table), onclick: () => { st.table = key; st.offset = 0; drawSeg(); load().catch((e) => toast(e.message, true)); } }, label)));
+  drawSeg();
+  load().catch((e) => toast(e.message, true));
+  return [h('div', { class: 'panel compare' },
+    h('div', { class: 'compare-head' },
+      h('div', {}, h('h4', {}, 'Stored rows, as they are'), h('p', { class: 'sub' }, 'Every row the service keeps for the chosen period. A row has the day it arrived and no ID, address or time; shares are stored apart from the report they came with. The filter above does not apply here.')),
+      search),
+    seg, body)];
+}
+
+// ---------- the pages ----------
+
+/** "all reports: 106 ms" under a tile when a filter is set. */
+function versus(pick, unit, digits = 0) {
+  if (!insightsAll) return null;
+  const v = pick(insightsAll);
+  return v === null || v === undefined ? null : ['all reports: ', h('b', {}, `${num(v, digits)}${unit}`)];
+}
+const note = (...parts) => { const p = parts.filter(Boolean); return p.length ? p.flatMap((x, i) => (i ? [' · ', x] : [x])).flat() : null; };
+const linked = (by) => ({ label: (n) => (n === 'Other' ? 'Other' : filterLink(by, n)) });
+
+const PAGES = {
+  overview(d) {
+    const v = d.voice;
+    return [
       h('div', { class: 'grid tiles' },
-        tile('Ping to the server', num(v.latency.median), 'ms', p95(v.latency, ' ms')),
-        tile('Total latency, mouth to ear', num(v.totalLatency.median), 'ms', p95(v.totalLatency, ' ms')),
-        tile('Packet loss', num(v.loss.median, 1), '%', p95(v.loss, '%', 1)),
-        tile('Jitter', num(v.jitter.median), 'ms', p95(v.jitter, ' ms'))),
+        tile('New installs', nf.format(d.totals.installs), null, change(d.totals.installs, d.previous.installs, d.days), true),
+        tile('Updates', nf.format(d.totals.updates), null, change(d.totals.updates, d.previous.updates, d.days), true),
+        tile('Connection reports', nf.format(d.totals.metrics), null, change(d.totals.metrics, d.previous.metrics, d.days), true),
+        tile('Screen and camera shares', nf.format(d.totals.shares), null, change(d.totals.shares, d.previous.shares, d.days), true)),
+      h('div', { class: 'grid wide' },
+        panel('Installs and updates per day', 'One report per install or update, counted by the day it arrived (UTC)',
+          h('div', { class: 'legend' }, h('span', {}, h('i', { class: 'c1' }), 'New installs'), h('span', {}, h('i', { class: 'c2' }), 'Updates')),
+          stackedBars(d.perDay, [['installs', 'New installs', 'c1'], ['updates', 'Updates', 'c2']]),
+          h('details', { class: 'astable' }, h('summary', {}, 'Show as table'),
+            h('div', { class: 'scroll' }, h('table', { class: 'mini' },
+              h('thead', {}, h('tr', {}, h('th', {}, 'Day'), h('th', { class: 'num' }, 'Installs'), h('th', { class: 'num' }, 'Updates'), h('th', { class: 'num' }, 'Connection reports'))),
+              h('tbody', {}, [...d.perDay].reverse().map((r) => h('tr', {}, h('td', {}, r.day), h('td', { class: 'num' }, r.installs), h('td', { class: 'num' }, r.updates), h('td', { class: 'num' }, r.metrics)))))))),
+        panel('Versions in use', 'Install, update and connection reports by app version', barList(d.versions, { mono: true, ...linked('app_version') }))),
+      section('At a glance',
+        h('div', { class: 'grid tiles' },
+          tile('Total latency, mouth to ear', num(v.totalLatency.median), 'ms', note(p95(v.totalLatency, ' ms'), versus((a) => a.voice.totalLatency.median, ' ms'))),
+          tile('Packet loss', num(v.loss.median, 1), '%', note(p95(v.loss, '%', 1), versus((a) => a.voice.loss.median, '%', 1))),
+          tile('Reconnects', num(d.connections.reconnectsPerHour, 2), 'per hour', versus((a) => a.connections.reconnectsPerHour, '', 2)),
+          tile('Dropped frames in shares', num(d.shares.dropped.median, 1), '%', note(p95(d.shares.dropped, '%', 1), versus((a) => a.shares.dropped.median, '%', 1)))),
+        h('div', { class: 'grid cols' },
+          healthPanel(v.health),
+          panel('Operating system', null, barList(d.os, { label: (n) => filterLink('os', n) })),
+          panel('Updated from', 'The version people had before an update', barList(d.updatesFrom, { mono: true })))),
+    ];
+  },
+
+  voice(d) {
+    const v = d.voice;
+    return [
+      h('div', { class: 'grid tiles' },
+        tile('Ping to the server', num(v.latency.median), 'ms', note(p95(v.latency, ' ms'), versus((a) => a.voice.latency.median, ' ms')), true),
+        tile('Total latency, mouth to ear', num(v.totalLatency.median), 'ms', note(p95(v.totalLatency, ' ms'), versus((a) => a.voice.totalLatency.median, ' ms')), true),
+        tile('Packet loss', num(v.loss.median, 1), '%', note(p95(v.loss, '%', 1), versus((a) => a.voice.loss.median, '%', 1)), true),
+        tile('Jitter', num(v.jitter.median), 'ms', note(p95(v.jitter, ' ms'), versus((a) => a.voice.jitter.median, ' ms')), true)),
       h('div', { class: 'grid cols' },
         panel('Ping', 'Median per day, ms', lineChart(v.perDay, 'latency', ' ms')),
         panel('Packet loss', 'Median per day, %', lineChart(v.perDay, 'loss', '%', 1)),
@@ -292,68 +412,97 @@ function renderInsights(d) {
           v.byVersion.length
             ? h('table', { class: 'mini' },
                 h('thead', {}, h('tr', {}, h('th', {}, 'Version'), h('th', { class: 'num' }, 'Reports'), h('th', { class: 'num' }, 'Ping'), h('th', { class: 'num' }, 'Loss'), h('th', { class: 'num' }, 'Jitter'))),
-                h('tbody', {}, v.byVersion.map((r) => h('tr', {}, h('td', {}, r.version), h('td', { class: 'num' }, nf.format(r.n)), h('td', { class: 'num' }, `${num(r.latency)} ms`), h('td', { class: 'num' }, `${num(r.loss, 1)}%`), h('td', { class: 'num' }, `${num(r.jitter)} ms`)))))
-            : h('p', { class: 'empty' }, 'Nothing reported in this period.')))),
+                h('tbody', {}, v.byVersion.map((r) => h('tr', {}, h('td', {}, filterLink('app_version', r.version)), h('td', { class: 'num' }, nf.format(r.n)), h('td', { class: 'num' }, `${num(r.latency)} ms`), h('td', { class: 'num' }, `${num(r.loss, 1)}%`), h('td', { class: 'num' }, `${num(r.jitter)} ms`)))))
+            : h('p', { class: 'empty' }, 'Nothing reported in this period.'))),
+      section('Audio engine',
+        h('div', { class: 'grid tiles' },
+          tile('Audio dropouts', num(v.dropoutsPerHour, 2), 'per hour', note('over all connected time', versus((a) => a.voice.dropoutsPerHour, '', 2))),
+          tile('Late audio frames', num(v.lateFramesPerHour, 1), 'per hour', note('arrived after their slot', versus((a) => a.voice.lateFramesPerHour, '', 1))),
+          tile('Bridged audio frames', num(v.concealedFramesPerHour, 1), 'per hour', note('filled in for missing ones', versus((a) => a.voice.concealedFramesPerHour, '', 1))),
+          tile('Audio processing', num(v.processingAvg.median, 1), 'ms', note(v.processingMax.median === null ? null : [h('b', {}, `${num(v.processingMax.median, 1)} ms`), ' slowest block (median)'], versus((a) => a.voice.processingAvg.median, ' ms', 1))),
+          tile('Jitter buffer', num(v.jitterBuffer.median), 'ms', p95(v.jitterBuffer, ' ms')),
+          tile('Send bitrate', num(v.sendBitrate.median), 'kbit/s', v.serverLimit.median === null ? null : [h('b', {}, `${num(v.serverLimit.median)} kbit/s`), ' median server limit'])),
+        h('div', { class: 'grid two' },
+          panel('Transport', 'How voice reached the server', barList(v.transport, { label: (n) => filterLink('transport', n) })),
+          panel('Real-time audio thread', 'Whether the system granted real-time priority', barList(v.realtime, { label: (n) => filterLink('realtime', n) })))),
+    ];
+  },
 
-    section('Compare hardware, systems and codecs',
-      compareTable('voice', VOICE_DIMS, VOICE_COLS, d.breakdowns.voice, d.breakdowns.minGroup),
-      compareTable('shares', SHARE_DIMS, SHARE_COLS, d.breakdowns.shares, d.breakdowns.minGroup)),
-
-    section('Audio engine',
+  connections(d) {
+    const c = d.connections;
+    return [
       h('div', { class: 'grid tiles' },
-        tile('Audio dropouts', num(v.dropoutsPerHour, 2), 'per hour', 'over all connected time'),
-        tile('Late audio frames', num(v.lateFramesPerHour, 1), 'per hour', 'arrived after their slot'),
-        tile('Bridged audio frames', num(v.concealedFramesPerHour, 1), 'per hour', 'filled in for missing ones'),
-        tile('Audio processing', num(v.processingAvg.median, 1), 'ms', v.processingMax.median === null ? null : [h('b', {}, `${num(v.processingMax.median, 1)} ms`), ' median of the slowest block']),
-        tile('Jitter buffer', num(v.jitterBuffer.median), 'ms', p95(v.jitterBuffer, ' ms')),
-        tile('Send bitrate', num(v.sendBitrate.median), 'kbit/s', v.serverLimit.median === null ? null : [h('b', {}, `${num(v.serverLimit.median)} kbit/s`), ' median server limit'])),
-      h('div', { class: 'grid two' },
-        panel('Transport', 'How voice reached the server', barList(v.transport, { label: (n) => n.toUpperCase() })),
-        panel('Real-time audio thread', 'Whether the system granted real-time priority', barList(v.realtime, { label: (n) => (n === 'on' ? 'On' : 'Off') })))),
-
-    section('Connections',
-      h('div', { class: 'grid tiles' },
-        tile('Time connected', duration(c.duration.median), null, c.duration.p95 === null ? null : [h('b', {}, duration(c.duration.p95)), ' at the 95th percentile']),
-        tile('Reconnects', num(c.reconnectsPerHour, 2), 'per hour', d.totals.metrics ? [h('b', {}, `${num((c.withReconnect / d.totals.metrics) * 100, 1)}%`), ' of connections had one']: null)),
+        tile('Connection reports', nf.format(d.totals.metrics), null, change(d.totals.metrics, d.previous.metrics, d.days), true),
+        tile('Time connected', duration(c.duration.median), null, c.duration.p95 === null ? null : [h('b', {}, duration(c.duration.p95)), ' at the 95th percentile'], true),
+        tile('Reconnects', num(c.reconnectsPerHour, 2), 'per hour', note(d.totals.metrics ? [h('b', {}, `${num((c.withReconnect / d.totals.metrics) * 100, 1)}%`), ' of connections had one'] : null, versus((a) => a.connections.reconnectsPerHour, '', 2)), true)),
       h('div', { class: 'grid cols' },
         panel('Error codes', 'Why connections failed or dropped', barList(c.errors, { label: pretty })),
         panel('mumpeer on the server', 'Relay version, where the server has one', barList(c.mumpeer, { mono: true })),
-        panel('Mumbot on the server', 'Bot version, where the server has one', barList(c.mumbot, { mono: true })))),
+        panel('Mumbot on the server', 'Bot version, where the server has one', barList(c.mumbot, { mono: true }))),
+    ];
+  },
 
-    section('Screen sharing and cameras',
+  sharing(d) {
+    const sh = d.shares;
+    return [
       h('div', { class: 'grid tiles' },
-        tile('Dropped frames', num(sh.dropped.median, 1), '%', p95(sh.dropped, '%', 1)),
-        tile('Length of a share', duration(sh.duration.median), null, sh.duration.p95 === null ? null : [h('b', {}, duration(sh.duration.p95)), ' at the 95th percentile'])),
+        tile('Shares', nf.format(d.totals.shares), null, change(d.totals.shares, d.previous.shares, d.days), true),
+        tile('Dropped frames', num(sh.dropped.median, 1), '%', note(p95(sh.dropped, '%', 1), versus((a) => a.shares.dropped.median, '%', 1)), true),
+        tile('Length of a share', duration(sh.duration.median), null, sh.duration.p95 === null ? null : [h('b', {}, duration(sh.duration.p95)), ' at the 95th percentile'], true)),
       h('div', { class: 'grid two' },
-        panel('What was shared', null, barList(sh.kinds, { label: pretty })),
-        panel('Encoder', 'Graphics card or processor', barList(sh.encoders, { label: pretty }))),
+        panel('What was shared', null, barList(sh.kinds, { label: (n) => filterLink('kind', n) })),
+        panel('Encoder', 'Graphics card or processor', barList(sh.encoders, { label: (n) => filterLink('encoder', n) }))),
       h('div', { class: 'grid cols' },
-        panel('Codec', null, barList(sh.codecs, { label: (n) => n.toUpperCase() })),
-        panel('Resolution', null, barList(sh.resolutions, { mono: true })),
-        panel('Frame rate', null, barList(sh.fps, { label: (n) => `${n} fps` })))),
+        panel('Codec', null, barList(sh.codecs, linked('codec'))),
+        panel('Resolution', null, barList(sh.resolutions, { mono: true, ...linked('resolution') })),
+        panel('Frame rate', null, barList(sh.fps, { label: (n) => filterLink('fps', `${n} fps`) }))),
+      section('Compare shares',
+        groupTable('sharing', 'shares', SHARE_DIMS, SHARE_COLS, 'Shares by …', 'Medians per group. Click a column to sort, a name to see only those reports.')),
+    ];
+  },
 
-    section('Systems',
-      h('div', { class: 'grid cols' },
-        panel('Operating system', null, barList(d.os, os)),
-        panel('Processor', 'By family, never the exact model', barList(d.cpu)),
-        panel('Graphics card', 'By family, never the exact model', barList(d.gpu)),
-        panel('Memory', 'Rounded to common sizes', barList(d.ram, { label: (n) => `${n} GB` })),
-        panel('Architecture', null, barList(d.arch, { mono: true })),
-        panel('Updated from', 'The version people had before an update', barList(d.updatesFrom, { mono: true })))),
+  hardware(d) {
+    return [
+      groupTable('models', 'voice', ['cpu_model', 'gpu_model', 'cpu', 'gpu'], VOICE_COLS, 'Find a model', 'Type part of a processor or graphics card name. Click a name to open every page for that model alone.'),
+      section('What people run',
+        h('div', { class: 'grid cols' },
+          panel('Processor series', null, barList(d.cpu, linked('cpu'))),
+          panel('Graphics card series', null, barList(d.gpu, linked('gpu'))),
+          panel('Memory', 'Rounded to common sizes', barList(d.ram, { label: (n) => filterLink('ram', `${n} GB`) }))),
+        h('div', { class: 'grid cols' },
+          panel('Operating system', null, barList(d.os, { label: (n) => filterLink('os', n) })),
+          panel('Architecture', null, barList(d.arch, { mono: true })),
+          panel('Versions in use', null, barList(d.versions, { mono: true, ...linked('app_version') })))),
+    ];
+  },
 
+  compare() {
+    return [
+      groupTable('cmp-voice', 'voice', VOICE_DIMS, VOICE_COLS, 'Voice and audio by …', 'Medians per group. Click a column to sort, a name to see only those reports.'),
+      groupTable('cmp-shares', 'shares', SHARE_DIMS, SHARE_COLS, 'Screen sharing and cameras by …', 'Medians per group. Click a column to sort, a name to see only those reports.'),
+    ];
+  },
+
+  raw: rawPage,
+};
+
+function renderInsights() {
+  const d = insightsData;
+  const root = $('insights');
+  if (!d) return;
+  const any = d.totals.installs + d.totals.updates + d.totals.metrics + d.totals.shares + d.previous.metrics + d.previous.installs + d.previous.updates;
+  if (!any && insightsPage !== 'raw') {
+    root.replaceChildren(h('div', { class: 'card ins-empty' },
+      h('h2', {}, d.filter ? 'No reports for this selection' : 'No reports yet'),
+      h('p', {}, d.filter
+        ? 'Nothing in this period matches the filter. Remove it or pick a longer period.'
+        : 'Nothing has arrived in this period. Reports come only from people who switched on "Help improve Mumcord" in the app; it is off by default.'),
+      d.filter ? null : h('p', { class: 'sub' }, 'The app sends to POST /api/v1/telemetry/install and POST /api/v1/telemetry/metrics. The README describes both.')));
+    return;
+  }
+  root.replaceChildren(
+    ...PAGES[insightsPage](d),
     h('p', { class: 'ins-note' },
       `${dayLabel(d.from)} to ${dayLabel(d.to)} (UTC). Reports carry no ID and only the day they arrived, so they cannot be linked to each other or to a person. `,
-      `Install and update reports are deleted after ${d.retention.installDays} days, measurements after ${d.retention.metricsDays} days.`),
-  );
-}
-
-async function loadInsights() {
-  insightsData = await api('GET', `/api/admin/telemetry?days=${insightsDays}`);
-  renderInsights(insightsData);
-}
-
-async function setInsightsRange(days) {
-  insightsDays = days;
-  for (const b of $('ins-range').children) b.setAttribute('aria-pressed', String(Number(b.dataset.days) === days));
-  await loadInsights();
+      `Install and update reports are deleted after ${d.retention.installDays} days, measurements after ${d.retention.metricsDays} days.`));
 }

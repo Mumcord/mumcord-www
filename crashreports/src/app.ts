@@ -34,6 +34,7 @@ import { GITHUB_WEBHOOK_MAX_BODY, decide, verifySignature, type GhPayload } from
 import { handleMcpRequest } from './mcp.ts';
 import { clientSetups, helpPage, mcpUrl } from './mcphelp.ts';
 import { AbuseReports, abuseAdminRoutes, abuseCard, abuseIntakeRoutes } from './abuse.ts';
+import { apiHelpPage } from './apihelp.ts';
 import { Telemetry, telemetryAdminRoutes, telemetryIntakeRoutes } from './telemetry.ts';
 
 /** Expiry choices for API tokens in days; null means the token never expires. */
@@ -123,6 +124,7 @@ export function createApp(deps: AppDeps) {
     help: staticFile('../public/help.js'),
     insights: staticFile('../public/insights.js'),
     mcpHelp: helpPage(config.origin),
+    apiHelp: apiHelpPage(config.origin),
   };
   const version = (JSON.parse(staticFile('../package.json')) as { version: string }).version;
   const now = deps.now ?? Date.now;
@@ -651,6 +653,7 @@ export function createApp(deps: AppDeps) {
   app.get('/static/help.js', asset(files.help, 'text/javascript; charset=utf-8'));
   app.get('/help', (c) => c.redirect('/help/mcp'));
   app.get('/help/mcp', (c) => c.html(files.mcpHelp));
+  app.get('/help/api', (c) => c.html(files.apiHelp));
   app.get('/static/webauthn.js', asset(files.webauthn, 'text/javascript; charset=utf-8'));
 
   return { app, analyze, notificationsSettled };
