@@ -222,7 +222,7 @@ curl -X POST https://crash.mumcord.app/api/v1/telemetry/metrics -H 'content-type
 | Field | Values |
 |---|---|
 | `v` | `1`, the version of this format |
-| `os`, `arch` | `windows`, `macos`, `linux`; `x86_64`, `aarch64` |
+| `os`, `arch` | `windows`, `macos`, `linux`, `freebsd`; `x86_64`, `aarch64` |
 | `kind` (install) | `install` or `update`; an update needs `from_version` |
 | `system.cpu`, `system.gpu` | The series: `AMD Ryzen 7`, `NVIDIA GeForce RTX 40` (letters, digits, space and `._()+/-`, at most 48) |
 | `system.cpu_model`, `system.gpu_model` | The exact model: `AMD Ryzen 7 5800X3D`, `NVIDIA GeForce RTX 4070 Ti` (same characters, at most 64), never a serial number |

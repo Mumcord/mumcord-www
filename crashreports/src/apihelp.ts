@@ -27,7 +27,7 @@ const INSTALL: Endpoint = {
   fields: [
     ['v', '1, the version of this format. Required.'],
     ['app_version', 'The Mumcord version, e.g. 0.14.0. Required.'],
-    ['os', 'windows, macos or linux. Required.'],
+    ['os', 'windows, macos, linux or freebsd. Required.'],
     ['arch', 'x86_64 or aarch64. Required.'],
     ['kind', 'install or update. Required.'],
     ['from_version', 'The version before the update. Required for an update, not allowed for an install.'],

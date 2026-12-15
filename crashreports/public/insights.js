@@ -196,7 +196,7 @@ function change(now, before, days) {
   return [h('b', { class: pct >= 0 ? 'up' : 'down' }, `${pct >= 0 ? '▲ +' : '▼ '}${pct}%`), ` vs. the ${days} days before`];
 }
 const p95 = (q, unit, digits = 0) => (q.p95 === null ? null : [h('b', {}, `${num(q.p95, digits)}${unit}`), ' at the 95th percentile']);
-const OS_NAMES = { windows: 'Windows', macos: 'macOS', linux: 'Linux' };
+const OS_NAMES = { windows: 'Windows', macos: 'macOS', linux: 'Linux', freebsd: 'FreeBSD' };
 const HEALTH = { good: 'Good', medium: 'Medium', poor: 'Poor' };
 const pretty = (code) => { const t = String(code).replace(/[_.-]+/g, ' '); return t.charAt(0).toUpperCase() + t.slice(1); };
 
@@ -479,6 +479,7 @@ const PAGES = {
         tile('Windows', share(d.os, 'windows'), '%', 'of all reports', true),
         tile('Linux', share(d.os, 'linux'), '%', 'of all reports', true),
         tile('macOS', share(d.os, 'macos'), '%', 'of all reports', true),
+        tile('FreeBSD', share(d.os, 'freebsd'), '%', 'of all reports', true),
         tile('Distributions and editions', nf.format(d.distro.filter((i) => i.name !== 'Other').length), null, 'with reports in this period', true)),
       groupTable('systems', 'voice', ['os_distro', 'os', 'os_version'], VOICE_COLS, 'Find a system', 'Type part of a distribution or edition, e.g. Arch or Windows 11. Click a name to open every page for that system alone.'),
       section('What people run',
