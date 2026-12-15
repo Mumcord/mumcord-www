@@ -236,7 +236,7 @@ What the service keeps and does not keep:
 
 - No address, no ID per install or report, and only the **day** of arrival (UTC), not the time.
   Reports cannot be linked to each other. Shares are stored apart from the report they came with;
-  they keep the processor and graphics card family.
+  they keep the processor and graphics card family and the relay version.
 - Numbers are rounded on arrival and RAM is set to a common size, whatever the app sent.
 - Limits per client address (a keyed hash held in memory, never stored): 5 install reports a day,
   6 metrics reports a minute and 100 a day. Over the limit: `429` with `Retry-After`.
@@ -251,7 +251,7 @@ The **Insights** tab of the admin page (`#/insights`) shows the totals for the l
 days from `GET /api/admin/telemetry?days=30` (session needed): installs and updates per day,
 versions and systems in use, medians and 95th percentiles of the voice numbers, the audio rating,
 connections, shares, and the same measurements compared by processor, graphics card, memory, system,
-app version, codec, encoder, resolution and more. A group with fewer than 5 reports gets no values
+app version, codec, encoder, resolution, relay version and more. A group with fewer than 5 reports gets no values
 of its own and is folded into "Other". Single reports are never listed.
 
 ## Admin page

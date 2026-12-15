@@ -325,7 +325,8 @@ CREATE TABLE IF NOT EXISTS telemetry_shares (
   dropped_frames_pct REAL NOT NULL,
   duration_s INTEGER NOT NULL,
   cpu TEXT,
-  gpu TEXT
+  gpu TEXT,
+  mumpeer_version TEXT
 );
 CREATE INDEX IF NOT EXISTS telemetry_shares_day ON telemetry_shares(day);
 `;
@@ -387,8 +388,8 @@ export interface ShareGroup {
   /** Share encoded by the graphics card, in percent. */
   hardwarePct: number | null;
 }
-export const VOICE_DIMENSIONS = ['cpu', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime', 'mumpeer'] as const;
-export const SHARE_DIMENSIONS = ['codec', 'encoder', 'resolution', 'fps', 'gpu', 'cpu', 'os', 'kind', 'app_version'] as const;
+export const VOICE_DIMENSIONS = ['cpu', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime'] as const;
+export const SHARE_DIMENSIONS = ['codec', 'encoder', 'resolution', 'fps', 'gpu', 'cpu', 'os', 'kind', 'app_version', 'mumpeer'] as const;
 
 export interface TelemetrySummary {
   /** The measurements grouped by one property at a time, for the comparison tables. */
@@ -493,12 +494,12 @@ export class Telemetry {
         r.concealed_frames, r.processing_avg_ms, r.processing_max_ms, r.realtime_audio === null ? null : Number(r.realtime_audio),
       );
     // Shares are stored on their own, without a link to the report they came with; they keep the
-    // processor and graphics card family, so encoding trouble can be told apart by hardware.
+    // processor and graphics card family and the relay version, so trouble can be told apart by them.
     const add = this.db.prepare(
-      `INSERT INTO telemetry_shares (day, app_version, os, kind, codec, width, height, fps, encoder, dropped_frames_pct, duration_s, cpu, gpu)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO telemetry_shares (day, app_version, os, kind, codec, width, height, fps, encoder, dropped_frames_pct, duration_s, cpu, gpu, mumpeer_version)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
-    for (const s of r.shares) add.run(day, r.app_version, r.os, s.kind, s.codec, s.width, s.height, s.fps, s.encoder, s.dropped_frames_pct, s.duration_s, r.cpu, r.gpu);
+    for (const s of r.shares) add.run(day, r.app_version, r.os, s.kind, s.codec, s.width, s.height, s.fps, s.encoder, s.dropped_frames_pct, s.duration_s, r.cpu, r.gpu, r.mumpeer_version);
   }
 
   /** Deletes install reports and measurements older than their retention; returns how many rows went. */
@@ -620,7 +621,6 @@ export class Telemetry {
           app_version: vBy((r) => r.app_version),
           transport: vBy((r) => r.transport),
           realtime: vBy((r) => (r.realtime_audio === null ? null : r.realtime_audio ? 'on' : 'off')),
-          mumpeer: vBy((r) => r.mumpeer_version),
         },
         shares: {
           codec: sBy((r) => r.codec),
@@ -632,6 +632,7 @@ export class Telemetry {
           os: sBy((r) => r.os),
           kind: sBy((r) => r.kind),
           app_version: sBy((r) => r.app_version),
+          mumpeer: sBy((r) => r.mumpeer_version),
         },
       },
       days,

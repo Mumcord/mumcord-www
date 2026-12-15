@@ -206,8 +206,8 @@ function healthPanel(health) {
 
 // ---------- comparisons: the measurements grouped by one property ----------
 
-const VOICE_DIMS = [['cpu', 'Processor'], ['gpu', 'Graphics card'], ['ram', 'Memory'], ['os', 'System'], ['os_version', 'System version'], ['app_version', 'App version'], ['transport', 'Transport'], ['realtime', 'Real-time audio'], ['mumpeer', 'mumpeer']];
-const SHARE_DIMS = [['codec', 'Codec'], ['encoder', 'Encoder'], ['resolution', 'Resolution'], ['fps', 'Frame rate'], ['gpu', 'Graphics card'], ['cpu', 'Processor'], ['os', 'System'], ['kind', 'Source'], ['app_version', 'App version']];
+const VOICE_DIMS = [['cpu', 'Processor'], ['gpu', 'Graphics card'], ['ram', 'Memory'], ['os', 'System'], ['os_version', 'System version'], ['app_version', 'App version'], ['transport', 'Transport'], ['realtime', 'Real-time audio']];
+const SHARE_DIMS = [['codec', 'Codec'], ['encoder', 'Encoder'], ['resolution', 'Resolution'], ['fps', 'Frame rate'], ['gpu', 'Graphics card'], ['cpu', 'Processor'], ['os', 'System'], ['kind', 'Source'], ['app_version', 'App version'], ['mumpeer', 'mumpeer version']];
 // [key, heading, unit, digits]; for every column but the count, lower is better
 const VOICE_COLS = [['n', 'Reports', '', 0], ['latency', 'Ping', ' ms', 0], ['totalLatency', 'Total latency', ' ms', 0], ['loss', 'Loss', '%', 1], ['jitter', 'Jitter', ' ms', 0], ['processing', 'Processing', ' ms', 1], ['processingMax', 'Slowest block', ' ms', 1], ['dropoutsPerHour', 'Dropouts/h', '', 2], ['lateFramesPerHour', 'Late frames/h', '', 1], ['notGoodPct', 'Not rated good', '%', 1], ['reconnectsPerHour', 'Reconnects/h', '', 2]];
 const SHARE_COLS = [['n', 'Shares', '', 0], ['dropped', 'Dropped frames', '%', 1], ['droppedP95', 'Dropped, 95th pct.', '%', 1], ['duration', 'Length', 'time', 0], ['hardwarePct', 'On the graphics card', '%', 1]];

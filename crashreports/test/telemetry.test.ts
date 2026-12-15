@@ -102,7 +102,7 @@ test('a metrics report is made coarse and its shares are stored without a link t
   assert.equal(m.realtime_audio, 1);
   assert.equal(m.transport, 'udp');
   const [s] = rows('telemetry_shares');
-  assert.deepEqual(Object.keys(s).sort(), ['app_version', 'codec', 'cpu', 'day', 'dropped_frames_pct', 'duration_s', 'encoder', 'fps', 'gpu', 'height', 'kind', 'os', 'width']);
+  assert.deepEqual(Object.keys(s).sort(), ['app_version', 'codec', 'cpu', 'day', 'dropped_frames_pct', 'duration_s', 'encoder', 'fps', 'gpu', 'height', 'kind', 'mumpeer_version', 'os', 'width']);
   assert.equal(s.dropped_frames_pct, 0.8);
   // only the system block is required
   assert.equal((await send('metrics', { v: 1, system: { app_version: '0.14.0', os: 'macos', arch: 'aarch64' } })).status, 204);
