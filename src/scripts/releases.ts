@@ -118,7 +118,11 @@ if (cl) {
       if (dt) {
         dt.replaceChildren(`${d.released} `, el("time", undefined, date(r.publishedAt)));
       }
-      li.querySelector(".cl-links")?.replaceWith(links(r));
+      // The link to the version's own page stays, right after the download button.
+      const view = li.querySelector("[data-cl-view]");
+      const fresh = links(r);
+      if (view) fresh.firstElementChild?.after(" ", view);
+      li.querySelector(".cl-links")?.replaceWith(fresh);
     }
     for (const main of list.querySelectorAll<HTMLElement>("[data-cl-auto]")) fill(main, main.dataset.clAuto!);
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

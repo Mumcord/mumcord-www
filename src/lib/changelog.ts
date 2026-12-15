@@ -13,7 +13,7 @@ const people = () => (thanked ??= new Set(handlesIn(JSON.stringify(source.en))))
 /** A changelog line as HTML: escaped, with every "#123" linked to its GitHub issue and every thanked "@name" to that person. */
 export const issueLinks = (text: string) =>
   linkHandles(
-    esc(text).replace(/(^|[\s(])#(\d{1,5})\b/g, (_, pre: string, n: string) => `${pre}<a href="${REPO_URL}/issues/${n}" rel="noopener">#${n}</a>`),
+    esc(text).replace(/(^|[\s(（、，])#(\d{1,5})\b/g, (_, pre: string, n: string) => `${pre}<a href="${REPO_URL}/issues/${n}" rel="noopener">#${n}</a>`),
     people(),
   );
 
@@ -34,6 +34,73 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.14.0",
+      teaser: "Sandbox für Mumble-Plugins, freiwillige Datenspende, aufgeräumte Einstellungen mit eigener Seite für Benachrichtigungen, ein eigener Ton pro Benachrichtigung, und vier Funktionen sind keine Beta mehr.",
+      summary: "0.14.0 ist ein großes Update. Neu sind eine Sandbox für Mumble-Plugins von Dritten, eine freiwillige Datenspende und Mumcords Aussehen für Plugin-Seiten. Die Einstellungen werden aufgeräumt, mit eigenen Seiten für Benachrichtigungen, Teilen, Mikrofon und Audio, und jede Benachrichtigung bekommt ihren eigenen Ton. Bilder in voller Größe, die stärkste Rauschunterdrückung, der Schalter, der den Ton anderer Programme aus dem Mikrofon hält, und der Modus für niedrige Latenz sind keine Beta mehr. Dazu kommen viele Korrekturen im Chat, in der Kanalkopfzeile, in den Schnelleinstellungen und bei Watch-Partys. Ein Teil davon ist noch in Arbeit und steht unten in einer eigenen Gruppe.",
+      groups: [
+        {
+          title: "Neu",
+          items: [
+            "Mumble-Plugins können in einer Sandbox laufen (#981). Schalte in den Details „In einer Sandbox ausführen“ ein, dann kann das Plugin kein Netzwerk nutzen, keine Programme starten und deine Dateien nicht ändern.",
+            "„Hilf mit, Mumcord zu verbessern“ ist eine freiwillige Datenspende mit zwei Schaltern, beide anfangs aus (#908). Namen, Serveradressen, Chat, Ton oder Angaben zu Plugins werden nie gesendet.",
+            "Plugin-Seiten können aussehen wie Mumcord, ohne dessen Design nachzubauen (#691). Sie bekommen Mumcords Theme und können sein UI-Kit für Knöpfe, Schalter, Textfelder und Dialoge nutzen.",
+          ],
+        },
+        {
+          title: "Verbessert",
+          items: [
+            "Bilder in voller Größe sind keine Beta mehr (#1068). „Meine Bilder in Originalgröße anbieten“ und „Bilder anderer in Originalgröße laden“ haben ihre Beta-Markierung verloren, sonst bleibt alles gleich.",
+            "Die Schnelleinstellungen haben eine neue aufklappbare Gruppe „Teilen“ über „Beta“ (#1068). Darin stecken Link-Vorschauen, was du hörst, dein Spiel und die zwei Schalter für Bilder in voller Größe.",
+            "Die stärkste Rauschunterdrückung, „Erweitert (KI)“, und „Auch den Ton anderer Apps entfernen“ sind keine Beta mehr (#1069). Beide laufen inzwischen zuverlässig. Weg ist nur die Markierung, die Voreinstellungen und die empfohlene Stufe bleiben gleich.",
+            "Vulkan-Layer, OpenGL-Hook und Spielekanal des Linux-In-Game-Overlays liegen jetzt in einem eigenen Open-Source-Crate, ingame-overlay, das auch andere Programme nutzen können (#456). Für dich ändert sich nichts.",
+            "Das Projekt hat jetzt aufgeschrieben, wer was entscheidet, einen Verhaltenskodex, eine Übersicht, was Mumcord schützt, und ein Bedrohungsmodell (#1079). Die Testabdeckung wird bei jedem Pull Request gemessen (#1078).",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Einträge, die Plugins ins Apps-Menü und in die Befehlspalette setzen, können jetzt in deiner Sprache erscheinen (#1064). Bisher blieben sie immer englisch.",
+            "Ein Plugin, das Mumcord nach wiederholten Abstürzen abgeschaltet hat, startet jetzt wirklich, wenn du es sofort wieder einschaltest (#1061). Bisher blieb es bis zum zweiten Versuch aus.",
+            "Die Audio-Bewertung in der Verbindungsinfo zeigt auf einem ruhigen Rechner nicht mehr „Mittel“ oder „Schlecht“ mit „hohe CPU-Last“ (#1070). Nur wiederholte Verzögerungen senken sie, die erste Minute zeigt „Wird gemessen…“.",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "Die App nutzt paste 1.0.15 nicht mehr, das nicht mehr gepflegt wird (RUSTSEC-2024-0436) (#1075). Ein Sicherheitsproblem ist nicht bekannt, und es lief nur beim Bauen von Mumcord, betroffen war also niemand.",
+            "Das In-Game-Overlay nutzt ttf-parser und owned_ttf_parser nicht mehr, die nicht mehr gepflegt werden (RUSTSEC-2026-0192) (#1076). Es liest seine Schrift jetzt mit skrifa 0.50, der Text sieht gleich aus.",
+          ],
+        },
+        {
+          title: "Noch in Arbeit",
+          items: [
+            "Der Modus für niedrige Latenz soll keine Beta mehr sein (#1099).",
+            "In der Kanalkopfzeile soll der Knopf „Mithören“ bei schmalem Fenster nicht mehr die Symbole rechts daneben überdecken (#1098).",
+            "Die Emoji-Auswahl soll nicht mehr hinter der Seitenleiste mit Mitgliedern und Aktivität verschwinden (#1100).",
+            "Die Nachrichten im Chat sollen nicht mehr springen, wenn du ins Nachrichtenfeld klickst (#1101).",
+            "Die Formatierungsleiste über dem Nachrichtenfeld soll die Antwortleiste nicht mehr überdecken (#1102).",
+            "Der Hinweis „Link kopiert“ soll dort erscheinen, wo du geklickt hast, und nicht unter dem Nachrichtenfeld (#1103).",
+            "Während einer Watch-Party sollen sich Kanalname, Party-Etikett und Knöpfe in der Kanalkopfzeile nicht mehr überlappen (#1104).",
+            "Eine Watch-Party soll Zuschauer nicht mehr zurückziehen, die synchron sind (#1105). Die Position des Gastgebers kommt nur alle fünf Sekunden an, und dazwischen hielt Mumcord die Zuschauer für zu weit vorn.",
+            "Tastaturhinweise, die nur für Screenreader gedacht sind, sollen nicht mehr auf dem Bildschirm stehen (#1106).",
+            "Der Kopf des Fensters zur Sprachqualität soll aufgeräumter werden: Titel, Bewertung, Ping und Server in zwei bündigen Zeilen (#1107).",
+            "Die Sprachleiste soll statt des Aufnahmeknopfs einen Knopf für die Bildschirmfreigabe bekommen, die Aufnahme wandert ins Apps-Menü (#1108).",
+            "Eine Emoji-Auswahl, die du ganz unten im Chat öffnest, soll die Nachrichten nicht mehr nach oben schieben (#1110).",
+            "Dasselbe gilt für die Leiste zum Antworten und Bearbeiten (#1111).",
+            "Die Profilkarte, die beim Darüberfahren erscheint, soll im Fenster bleiben (#1112).",
+            "Eigene Soundpakete: ein ganzer Satz eigener Benachrichtigungstöne oder einzelne ersetzte Töne (#1113).",
+            "Die Einstellungen sollen eine eigene Seite „Benachrichtigungen“ bekommen, auf der du pro Ereignis zwischen Aus, Benachrichtigung, Ton oder beidem wählst (#1115).",
+            "Jede Benachrichtigung soll ihren eigenen Ton bekommen (#1116). Bisher teilen sich 21 Ereignisse 14 Töne.",
+            "Die Einstellungsseite „Sprache & Audio“ soll in „Mikrofon“ und „Audio“ geteilt und aufgeräumt werden (#1117).",
+            "Die Einstellungen sollen eine Seite „Teilen“ bekommen, passend zur Gruppe „Teilen“ in den Schnelleinstellungen (#1118).",
+            "Gruppen in den Schnelleinstellungen sollen sich als Untermenü zur Seite öffnen, damit das Menü nicht mehr wächst und nichts springt (#1119).",
+            "Menüeinträge, Knöpfe und Links sollen das „…“ am Ende verlieren (#1120).",
+            "Die Bildschirmfreigabe soll in den Einstellungen ihre Markierung „Neu“ verlieren (#1121).",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.13.0",
       teaser: "Verschlüsselung, die auch künftigen Quantencomputern standhalten soll, für die Verbindung zum Server, für direkte Verbindungen und fürs Relay.",
       summary: "0.13.0 dreht sich um Sicherheit. Verschlüsselte Verbindungen nutzen jetzt zusätzlich einen Schlüsselaustausch, der auch künftigen Quantencomputern standhalten soll, und Übertragungen übers Relay schützen ihre Schlüssel genauso. Dazu kommen Sicherheitsupdates für zwei Bibliotheken und ein Fix für den springenden Cursor im Fenster „Profil bearbeiten“.",
@@ -41,9 +108,9 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Sicherheit",
           items: [
-            "Verschlüsselte Verbindungen nutzen jetzt auch einen Schlüsselaustausch, der künftigen Quantencomputern standhalten soll (X25519MLKEM768), wann immer die Gegenseite ihn kann (#1044). Das gilt für die Verbindung zum Mumble-Server, direkte Verbindungen zwischen Mumcord-Nutzern, das Relay, Link-Vorschauen, Downloads, Plugins und den Updater. Das offizielle Image des Mumble-1.6-Servers kann das schon, ganz ohne Einstellung. Ältere Server und ältere Mumcord-Versionen funktionieren weiter, weil beide Seiten auf die bisherigen Verfahren zurückfallen. Unter der Haube sind diese Verbindungen von der Krypto-Bibliothek ring auf aws-lc-rs umgezogen, die rustls inzwischen empfiehlt, und rustls ist auf 0.23.49 aktualisiert.",
-            "Bildschirmfreigaben, Kameras und Plugin-Daten, die übers Relay des Servers laufen, schützen ihre Schlüssel jetzt auch gegen künftige Quantencomputer (#1060). Wer zuschaut und wer teilt, einigen sich mit X25519 und ML-KEM-768 zusammen auf den Schlüssel. Wer das Relay betreibt, kann also nicht heute eine Übertragung mitschneiden und sie in Jahren entschlüsseln. Dafür brauchen beide Seiten Mumcord 0.13.0. Hat eine Seite eine ältere Version, läuft alles wie bisher. Alle Zuschauer einer Übertragung nutzen denselben Schlüssel, ein einziger Zuschauer mit älterer Version macht sie also nur so sicher wie bisher.",
-            "Bovnar 2.2.1 behebt drei Probleme mit präparierten Daten. Bovnar ist die Bibliothek, die die Daten von Übertragungen, Kameras und Plugin-Nachrichten liest. Beim schlimmsten (GHSA-4j76-9w83-hf89, hoch) hält ein kleines Dokument mit sehr breiten Zahlen den Prozessor viele Sekunden lang beschäftigt. GHSA-pfrf-mfhm-36pj (mittel) ist ein ähnliches Problem beim Umrechnen von Einheiten, und bei GHSA-r7c3-97mv-9vgw (mittel) kann ein Lesevorgang von einem Netzwerk-Socket ewig warten. Mumcord liest solche Daten von anderen Leuten, jemand hätte es damit also ausbremsen können. Für Plugin-Autoren: Die Bibliothek steckt in jeder Plugin-Datei. Baut Plugins, die Nachrichten von anderen lesen, mit dem neuen SDK neu.",
+            "Verschlüsselte Verbindungen nutzen jetzt auch einen Schlüsselaustausch, der künftigen Quantencomputern standhalten soll (X25519MLKEM768), wenn die Gegenseite ihn kann (#1044). Ältere Server und Versionen funktionieren weiter.",
+            "Bildschirmfreigaben, Kameras und Plugin-Daten über das Relay schützen ihre Schlüssel jetzt auch gegen künftige Quantencomputer (#1060). Beide Seiten brauchen Mumcord 0.13.0, sonst läuft alles wie bisher.",
+            "Bovnar 2.2.1 behebt drei Probleme mit präparierten Daten (GHSA-4j76-9w83-hf89 und zwei weitere). Ein kleines Dokument konnte den Prozessor viele Sekunden beschäftigen. Plugin-Autoren: Baut mit dem neuen SDK neu.",
             "Das In-Game-Overlay nutzt nicht mehr owned_ttf_parser 0.25.1, das seine Autoren aus der Paket-Registry zurückgezogen haben. Jetzt ist es 0.25.3 mit ab_glyph 0.2.33. Ein Sicherheitsproblem in der zurückgezogenen Version ist nicht bekannt.",
             "css-what 8.1.0 behebt drei Probleme mit manipulierten CSS-Selektoren (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Das Paket nutzen nur Mumcords automatische Tests, in der App steckt es nicht. Betroffen war also niemand.",
           ],
@@ -51,7 +118,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Behoben",
           items: [
-            "Der Cursor springt im Fenster „Profil bearbeiten“ nicht mehr aus dem Textfeld zu „Bild auswählen“, während du schreibst (#1051). Das Fenster hat den Cursor jedes Mal auf seinen ersten Knopf zurückgesetzt, wenn sich das Nutzer-Panel dahinter aktualisiert hat, etwa wenn du angefangen oder aufgehört hast zu reden. Jetzt passiert das nur noch einmal, beim Öffnen. Dasselbe ist für die anderen Fenster behoben, die genauso gebaut sind, zum Beispiel das Registrieren auf einem Server. Danke an @darthzapp für die Meldung.",
+            "Der Cursor springt im Fenster „Profil bearbeiten“ nicht mehr aus dem Textfeld zu „Bild auswählen“, während du schreibst (#1051). Danke an @darthzapp für die Meldung.",
           ],
         },
       ],
@@ -64,19 +131,19 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Links zur Handy-App (#1037). „Ans Handy senden“ sagt dir jetzt, wo du Mumcord für Android und iOS bekommst: „Google Play“ und „App Store“ stehen direkt unter den Codes. Dieselben Links findest du unter Einstellungen → Über, unter „Was ist neu“. Sie öffnen sich im Browser. Solange Apple die Version für den App Store noch prüft, führt „App Store“ zur TestFlight-Einladung.",
+            "„Ans Handy senden“ verlinkt jetzt Mumcord für Android und iOS: „Google Play“ und „App Store“ stehen unter den Codes (#1037). Dieselben Links gibt es unter Einstellungen → Über.",
           ],
         },
         {
           title: "Sicherheit",
           items: [
-            "Mumcord nutzt jetzt serde_json 1.0.157. Das behebt drei Probleme beim Lesen von JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Beim schlimmsten konnte tief verschachteltes JSON aus einer fremden Quelle, etwa ein Serverkommentar oder ein Plugin, Mumcord zum Absturz bringen, weil der Stack überlief. Außerdem ist serde aktualisiert, die bisherige Version war zurückgezogen worden.",
+            "Mumcord nutzt jetzt serde_json 1.0.157. Das behebt drei Probleme beim Lesen von JSON (RUSTSEC-2026-0649 und zwei weitere). Tief verschachteltes JSON aus fremder Quelle konnte Mumcord zum Absturz bringen.",
           ],
         },
         {
           title: "Behoben",
           items: [
-            "Aufnahmen von Gesprächen knacken und stottern nicht mehr (#1041). Audiogeräte reichen Mumcord mehrere 10-ms-Stücke Ton auf einmal. Die Aufnahme hat jedes Stück nach dem Moment einsortiert, in dem es ankam, und dabei manche verloren und zwischen anderen kurze stille Lücken gelassen. Jetzt folgen die Stücke jeder Stimme lückenlos aufeinander, und auch in langen Gesprächen bleiben alle im Takt.",
+            "Aufnahmen von Gesprächen knacken und stottern nicht mehr (#1041). Die Stücke jeder Stimme folgen jetzt lückenlos aufeinander, und in langen Gesprächen bleiben alle im Takt.",
           ],
         },
       ],
@@ -89,32 +156,32 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Emoji-Auswahl im Eingabefeld (#991). Du suchst in deiner Sprache, englische Namen gehen immer auch. Dazu gibt's Kategorien, zuletzt verwendete Emoji und eine Hautfarbe, die überall gilt. Tippst du : und zwei Buchstaben, schlägt Mumcord passende Emoji vor (:thu → 👍), und ein ganzer Code wie :thumbs_up: oder :+1: wird sofort zum Emoji. In Nachrichten, Antwortköpfen, Titeln von Linkvorschauen und der Liste der privaten Chats zeichnet Mumcord Emoji mit dem mitgelieferten Noto-Satz. Sie sehen also unter Windows, macOS und Linux gleich aus, auch auf Linux-Systemen ohne Farb-Emoji-Schrift. Kopierst du eine Nachricht, bekommst du weiterhin die Emoji-Zeichen. Mumble-Nutzer sehen die Emoji als ganz normale Zeichen.",
-            "Reaktionen auf Chatnachrichten, in Kanälen und privaten Chats (#991). „Reaktion hinzufügen“ (oder + auf einer ausgewählten Nachricht) öffnet eine Reihe mit deinen sechs meistgenutzten Emoji, „Weitere Reaktionen“ die ganze Auswahl. Reaktionen stehen als Chips unter der Nachricht. Ein Klick auf einen Chip setzt oder entfernt deine, und wenn du drüberfährst oder ihn auswählst, siehst du, wer reagiert hat. „Reaktionen ansehen“ im Kontextmenü listet alle auf. Andere Mumcord-Nutzer sehen sie innerhalb einer Sekunde. Ist dein Gegenüber im privaten Chat offline, kommen deine Reaktionen an, wenn es innerhalb von 30 Tagen wieder da ist. Reaktionen benachrichtigen nie jemanden, bleiben an bearbeiteten Nachrichten und verschwinden mit gelöschten. Niemand kann in fremdem Namen reagieren, und eine Nachricht nimmt höchstens 20 verschiedene Emoji, 10 pro Person. Mumble-Nutzer und ältere Mumcord-Versionen sehen davon nichts.",
-            "Wer offline war, bekommt die Reaktionen auf Kanalnachrichten über den Verlauf nach (#991). Sie kommen vom Client der Person, die reagiert hat, von jemandem, der sie gesehen hat, oder vom Verlaufs-Bot. Hat jemand anderes eine Reaktion weitergereicht, steht sein Name im Tooltip, bis der Client der reagierenden Person sie bestätigt. So eine Reaktion ersetzt nie, was du selbst gesehen hast, und Mumcord reicht sie nicht weiter.",
-            "Andere Programme werden leiser, während jemand redet (#866), so wie das Dämpfen anderer Anwendungen im offiziellen Mumble-Client. Musik, Spiele und Browser werden leiser, sobald in deinem Sprachkanal jemand spricht, und kommen danach sanft zurück. Die neue Karte „Andere Anwendungen“ unter Einstellungen → Sprache & Audio hat den Schalter (standardmäßig aus), die „Gesenkte Lautstärke“ (standardmäßig 30 %, derselbe Regler wie bei „Videoton“), „Auch leiser stellen, während ich spreche“ (standardmäßig aus) und „Diese Apps nie leiser stellen“. Diese Liste füllst du mit Apps, die gerade Ton spielen, oder du tippst einen Namen ein. Leute, die du stummgeschaltet hast, und andere Kanäle zählen nicht, und solange du taub geschaltet bist, wird nichts leiser. Mumcord ändert nur die Lautstärke je App, die auch der Lautstärkemixer deines Systems zeigt. Seinen eigenen Ton, dein Mikrofon und die Gesamtlautstärke fasst es nie an. Stellst du eine gesenkte App selbst lauter oder leiser, lässt Mumcord sie in Ruhe. Die Lautstärken kommen zurück, wenn du den Kanal verlässt oder Mumcord beendest. Stürzt Mumcord ab, stellt es sie beim nächsten Start wieder her, auch für eine App, die in der Zwischenzeit geschlossen wurde. Das geht unter Linux mit PipeWire oder PulseAudio und unter Windows. macOS lässt eine App nicht die Lautstärke einer anderen ändern, deshalb steht dort (und unter FreeBSD) „Nicht verfügbar“.",
-            "„Auch den Ton anderer Apps entfernen“ gibt's jetzt auch unter Windows und macOS (Beta, #978). Unter Windows 10 und 11 liest Mumcord zurück, was das Ausgabegerät abspielt, ohne Nachfrage. Ab macOS 14.2 nutzt es einen System-Audio-Tap. Beim ersten Einschalten erklärt Mumcord, dass macOS gleich um Erlaubnis fragt, den Systemton aufzunehmen, und macOS fragt genau einmal. Hat macOS es nicht erlaubt, steht das unter dem Schalter, zusammen mit „Systemeinstellungen öffnen“. Bis dahin entfernt Mumcord wie bisher nur seinen eigenen Ton. Auf älteren macOS-Versionen steht am Schalter „Benötigt macOS 14.2 oder neuer“. Wie unter Linux richtet sich das nach dem Ausgabegerät, auf dem Mumcord spielt. Der mitgeschnittene Ton dient nur dazu, ihn von deinem Mikrofon abzuziehen, und wird nie gesendet, aufgenommen, gespeichert oder protokolliert. Klappt das Mitschneiden nicht mehr, entfernt Mumcord still wieder nur seinen eigenen Ton.",
-            "Zehn neue Sprachen für die Oberfläche, in der Sprachauswahl und im Tray-Menü: Bosnisch (Bosanski), Isländisch (Íslenska), Japanisch (日本語), Koreanisch (한국어), Norwegisch Bokmål (Norsk bokmål), Serbisch (Српски, in kyrillischer Schrift), traditionelles Chinesisch für Hongkong (繁體中文（香港）) und für Taiwan (繁體中文（台灣）), Türkisch (Türkçe) und Ukrainisch (Українська). Damit spricht Mumcord 37 Sprachen. Folgt die Sprache dem System, wählt Mumcord jede davon automatisch. Allgemeines Norwegisch (no) und Nynorsk (nn) bekommen Bokmål. Chinesisch für Taiwan (zh-TW, zh-Hant-TW) und schlichtes traditionelles Chinesisch (zh-Hant) bekommen die Taiwan-Variante, Chinesisch für Hongkong und Macau (zh-HK, zh-MO, zh-Hant-HK, zh-Hant-MO) die Hongkong-Variante. Bisher fielen Systeme mit traditionellem Chinesisch auf ihre nächste bevorzugte Sprache zurück. Vereinfachtes Chinesisch (zh-CN, zh-Hans-HK) bleibt vereinfacht, und fehlt ein Text auf traditionellem Chinesisch, kommt Englisch, nie vereinfachtes Chinesisch. Serbisch steht in kyrillischer Schrift und wird auch gewählt, wenn dein System auf Serbisch in lateinischer Schrift steht. Ein russisches System wählt nie Ukrainisch. Alle zehn sind maschinell übersetzt und warten noch auf eine Durchsicht durch Muttersprachler.",
-            "Mumble-Plugins mit eingeschaltetem „Tastatur“-Schalter bekommen jetzt deine Tastendrücke mit, wie im offiziellen Mumble-Client (#980). Allerdings nur Tasten, die du drückst, während das Mumcord-Fenster vorne ist, und nie, während du in einem Textfeld von Mumcord tippst, etwa im Chat oder in einem Passwortfeld. Tasten in anderen Programmen beobachtet Mumcord nicht, und es fragt nach keiner Systemberechtigung. Ein Tastatur-Chip im Benutzerbereich zeigt, welche Plugins Tasten bekommen, und öffnet ihre Einstellungen.",
-            "Ein Klick auf eine Systembenachrichtigung zu einer neuen Nachricht öffnet jetzt genau diese Nachricht (#1006). Mumcord kommt nach vorn, auch wenn es minimiert, im Tray oder hinter anderen Fenstern war, und zeigt den Kanalchat, in dem die Nachricht steht, oder den privaten Chat mit der Person, zur Nachricht gescrollt und hervorgehoben. Wurde die Nachricht inzwischen gelöscht, öffnet sich der Chat ohne Sprung. Gibt's den Kanal nicht mehr, kommt Mumcord nur nach vorn. Das klappt jetzt auch unter Windows und macOS, wo ein Klick bisher gar nichts tat.",
+            "Emoji-Auswahl im Eingabefeld (#991). Du suchst in deiner Sprache, blätterst durch Kategorien, findest zuletzt verwendete Emoji und wählst eine Hautfarbe. Tippe : und zwei Buchstaben für Vorschläge oder einen Code wie :+1:.",
+            "Reaktionen auf Chatnachrichten, in Kanälen und privaten Chats (#991). Mit „Reaktion hinzufügen“ oder + wählst du ein Emoji, ein Klick auf einen Chip setzt oder entfernt deine. Mumble-Nutzer sehen nichts davon.",
+            "Wer offline war, bekommt die Reaktionen auf Kanalnachrichten über den Verlauf nach (#991).",
+            "Andere Programme werden leiser, während jemand redet (#866), wie das Dämpfen anderer Anwendungen im offiziellen Mumble-Client. Einschalten unter Einstellungen → Sprache & Audio. Es geht unter Linux und Windows, nicht unter macOS.",
+            "„Auch den Ton anderer Apps entfernen“ gibt es jetzt auch unter Windows und macOS (Beta, #978). Ab macOS 14.2 fragt das System einmal, ob es den Systemton aufnehmen darf.",
+            "Zehn neue Sprachen für die Oberfläche: Bosnisch, Isländisch, Japanisch, Koreanisch, Norwegisch Bokmål, Serbisch, traditionelles Chinesisch (Hongkong, Taiwan), Türkisch und Ukrainisch. Maschinell übersetzt, noch ohne Durchsicht.",
+            "Mumble-Plugins mit eingeschaltetem „Tastatur“-Schalter bekommen jetzt deine Tastendrücke, wie im offiziellen Mumble-Client (#980). Nur bei vorderem Mumcord-Fenster und nie, während du in einem Textfeld tippst.",
+            "Ein Klick auf eine Systembenachrichtigung zu einer neuen Nachricht öffnet jetzt genau diese Nachricht (#1006). Mumcord kommt nach vorn und scrollt zu ihr, auch unter Windows und macOS, wo ein Klick bisher nichts tat.",
           ],
         },
         {
           title: "Sicherheit",
           items: [
-            "Mumcord-Plugins laufen jetzt auf wasmtime 51.0.1. Das behebt 13 Sicherheitsprobleme in der Plugin-Sandbox (RUSTSEC-2026-0633 bis RUSTSEC-2026-0648). Unter anderem konnte ein bösartiges Plugin Mumcord zum Absturz bringen, Speicher außerhalb seiner Sandbox lesen oder beschädigen oder Mumcord trotz der Zeitlimits hängen lassen. In der Sandbox laufen nur Plugins, die du installiert hast. Am meisten zählt das Update also bei Plugins aus Repositories von Dritten.",
+            "Mumcord-Plugins laufen jetzt auf wasmtime 51.0.1, das 13 Sicherheitsprobleme der Plugin-Sandbox behebt (RUSTSEC-2026-0633 und 12 weitere). Ein bösartiges Plugin konnte sonst Mumcord abstürzen lassen oder ausbrechen.",
           ],
         },
         {
           title: "Behoben",
           items: [
-            "Die Kamera einer Person bleibt nicht mehr für immer schwarz, wenn sie sie schnell aus- und wieder einschaltet. Kam eine Verbindung für die vorige Kamera zu spät an und schloss sich sofort, konnte die Kachel trotzdem auf Wiedergabe springen und auf ein Bild warten, das nie kam, ohne nach der neuen Kamera zu fragen. Die Person mit der Kamera sah dich dann auch nicht unter ihren Zuschauern. Jetzt fragt die Kachel noch mal nach der neuen Kamera.",
-            "Nachrichten, die der Verlauf in früheren Versionen doppelt gezeigt hat, räumt Mumcord nach dem Update einmal auf. Eine Kopie aus dem Verlauf einer anderen Person fliegt nur raus, wenn sie zu einer anderen Kopie derselben Nachricht von derselben Person passt und höchstens ein paar Sekunden abweicht. Jede Kopie, die bleibt, steht dabei für höchstens eine Kopie aus dem Verlauf jeder anderen Person. Eine Nachricht, die wirklich zweimal geschickt wurde, behält also beide. Eine Kopie, die Dutzende Sekunden danebenliegt, fliegt nur raus, wenn die Uhr dieser Person bei vielen Nachrichten um genau so viel falsch ging. Nachrichten, die du selbst empfangen hast, entfernt Mumcord nie. Ausgeblendete Linkvorschauen und fertige Downloads wandern zur Kopie, die bleibt. Danke an @timothysu für die Korrektur.",
-            "Die Stimme hakt nicht mehr so schnell, wenn Steam oder eine andere App die ganze Leitung belegt (#1000). Mumcord markiert seine Sprache jetzt als Echtzeit-Verkehr, wie der ursprüngliche Mumble-Client, damit dein Computer, dein WLAN und dein Router sie vor großen Downloads schicken können. Das geht unter Linux, macOS und Windows, unter Windows über den eingebauten Quality-of-Service-Dienst des Systems. Eine Internetleitung, die beim Anbieter schon voll ist, macht das nicht schneller. Da hilft es, die Download-Geschwindigkeit in Steam zu begrenzen oder im Router QoS einzuschalten (oft SQM oder „Gaming-Priorität“ genannt).",
-            "Eine Bildschirmfreigabe füllt den Viewer in „Einpassen“ jetzt aus, wenn sie kleiner ist als der Viewer, etwa eine 720p-Freigabe im Vollbild auf einem größeren Monitor. Bisher blieb sie in ihrer eigenen Größe in der Mitte, mit schwarzen Balken an allen vier Seiten. Jetzt wächst sie, bis sie zwei gegenüberliegende Ränder berührt, und schwarze Balken bleiben nur noch auf einer Achse, wenn die Formate nicht passen. „Füllen“ und „1:1“ bleiben, wie sie sind. Danke an @timothysu für die Korrektur.",
-            "Ein Bild, das ohne Text geschickt wurde, taucht über den Verlauf nicht mehr doppelt auf, wenn eine Kopie vom Verlaufs-Bot des Servers kommt. Der Bot hebt eine Nachricht genau so auf, wie sie ankam, Mumcord dagegen eine bereinigte Fassung. Bei Nachrichten mit Text werden nur die Wörter verglichen, ein Bild ohne Text hat aber keine, also sahen die beiden Kopien verschieden aus. Jetzt vergleicht Mumcord die bereinigte Form jeder Kopie, die ankommt. Wer so eine Extra-Kopie schon hat, hat die Nachricht einmal live gesehen und einmal aus dem Verlauf von jemand anderem bekommen. Die weitergereichte Kopie bleibt jetzt außen vor, wenn sie höchstens ein paar Sekunden neben der live gesehenen liegt, und verbreitet sich so nicht weiter. Danke an @timothysu für die Korrektur.",
-            "„Zuschauen beenden“ im Viewer für Bildschirmfreigaben ist in hellen Themes wieder lesbar. Der Knopf hatte dunkle Schrift auf der dunklen Leiste über dem Bild und war kaum zu sehen, vor allem im Vollbild. Jetzt hat er in jedem Theme helle Schrift, wie die anderen Bedienelemente auf dem Bild. Danke an @timothysu für die Korrektur.",
-            "Einer Bildschirmfreigabe zuzuschauen, füllt nicht mehr den Speicher und friert Mumcord nicht mehr ein, wenn dein Computer mit dem Bild nicht hinterherkommt (#995). Bilder, die schneller ankamen, als sie gezeigt werden konnten, stauten sich auf, bis zu mehreren Gigabyte, und die App reagierte noch lange nach dem Ende der Freigabe nicht auf Klicks. Jetzt überspringt Mumcord die verspäteten Bilder und macht beim nächsten vollständigen Bild weiter.",
+            "Die Kamera einer Person bleibt nicht mehr schwarz, wenn sie sie schnell aus- und wieder einschaltet. Die Kachel fragt jetzt noch mal nach der neuen Kamera.",
+            "Nachrichten, die der Verlauf früher doppelt gezeigt hat, räumt Mumcord nach dem Update einmal auf, doch eine wirklich doppelt geschickte Nachricht behält beide Kopien. Danke an @timothysu für die Korrektur.",
+            "Die Stimme hakt nicht mehr so schnell, wenn Steam oder eine andere App die ganze Leitung belegt (#1000). Mumcord markiert seine Sprache jetzt als Echtzeit-Verkehr, damit sie vor großen Downloads geschickt wird.",
+            "Eine Bildschirmfreigabe, die kleiner ist als der Viewer, füllt ihn in „Einpassen“ jetzt aus, statt mit schwarzen Balken ringsum in der Mitte zu sitzen. Danke an @timothysu für die Korrektur.",
+            "Ein Bild ohne Text taucht über den Verlauf nicht mehr doppelt auf. Danke an @timothysu für die Korrektur.",
+            "„Zuschauen beenden“ im Viewer für Bildschirmfreigaben ist in hellen Themes wieder lesbar. Danke an @timothysu für die Korrektur.",
+            "Einer Bildschirmfreigabe zuzuschauen füllt nicht mehr den Speicher und friert Mumcord nicht mehr ein, wenn dein Computer nicht hinterherkommt (#995). Verspätete Bilder werden jetzt übersprungen.",
           ],
         },
       ],
@@ -127,20 +194,20 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Du kannst einem anderen Kanal zuhören, ohne ihn zu betreten (#873). Das geht über „Kanal zuhören“ im Rechtsklickmenü oder den Knopf „Zuhören“ neben dem Kanalnamen. Deine Stimme landet weiterhin nur in deinem eigenen Kanal, und ein Ohr in der Kanalliste zeigt, wem du gerade zuhörst.",
+            "Du kannst einem anderen Kanal zuhören, ohne ihn zu betreten (#873). Das geht über „Kanal zuhören“ im Rechtsklickmenü oder den Knopf „Zuhören“ neben dem Kanalnamen.",
             "Jeder Kanal, dem du zuhörst, bekommt seine eigene Lautstärke von 0 bis 150 %. Wenn du willst, wird er leiser, sobald in deinem Kanal jemand redet (#863).",
-            "Gespräche aufnehmen, und zwar nur auf deinem eigenen Rechner (#860). Starten kannst du das über den Aufnahmeknopf in der Sprachleiste, im Sprachmenü oder per Tastenkürzel. Raus kommt eine Datei (Opus oder WAV) oder eine Datei pro Person, praktisch etwa für einen Podcast.",
-            "Vorlesen (#861). Mumcord liest dir neue Nachrichten vor, auf Wunsch auch Ereignisse wie Beitritte, mit einer Stimme deines Systems und ohne Cloud-Dienst. Einstellen kannst du das unter Chat & Benachrichtigungen und in den Schnelleinstellungen. Läuft ein Screenreader, liest Mumcord jede Nachricht nur einmal.",
+            "Gespräche aufnehmen, und zwar nur auf deinem eigenen Rechner (#860). Starten kannst du das in der Sprachleiste, im Sprachmenü oder per Tastenkürzel.",
+            "Vorlesen (#861): Mumcord liest dir neue Nachrichten mit einer Stimme deines Systems vor, ganz ohne Cloud-Dienst. Einstellen kannst du das unter Chat & Benachrichtigungen.",
             "Eigene Nachrichten kannst du bis zu 24 Stunden lang bearbeiten und löschen (#971), sie bekommen dann den Hinweis „(bearbeitet)“. Wer gerade offline war, kriegt die Änderungen später über den Verlauf mit.",
-            "„Ältere Nachrichten laden“ blättert jetzt Seite für Seite zurück, die 7-Tage-Grenze ist weg (#970). Zwischen zwei Mumcord-Nutzern kommt der Verlauf über die direkte Verbindung oder das Relay. 500 Nachrichten dauern ungefähr eine Sekunde, die Bilder kommen gleich hinterher.",
+            "„Ältere Nachrichten laden“ blättert jetzt beliebig weit zurück, die 7-Tage-Grenze ist weg (#970). Zwischen zwei Mumcord-Nutzern dauern 500 Nachrichten ungefähr eine Sekunde.",
             "Suche im Chat (#970). Die Lupe oben im Chat durchsucht Kanäle und private Chats auf deinem Gerät, im Kanal auf Wunsch auch den Verlauf des Verlaufs-Bots. Gelöschte Nachrichten tauchen über den Verlauf nie wieder auf.",
-            "Mumble-Plugins von Dritten (Beta, #869) findest du unter Einstellungen → Plugins. Installiert wird nur aus einer Datei, die du selbst auswählst, und erst, wenn du zustimmst. Jedes Recht, etwa in deinem Namen handeln oder auf Audio zugreifen, hat einen eigenen Schalter und ist nach der Installation aus.",
+            "Mumble-Plugins von Dritten (Beta, #869) findest du unter Einstellungen → Plugins. Sie werden nur aus einer Datei installiert, die du auswählst, und erst, wenn du zustimmst, und jedes Recht ist anfangs aus.",
             "Positional-Audio-Ansicht (Beta, #868). Auf einer Karte siehst du, wo die Leute, die du hörst, im Spiel um dich herum stehen. Mit zwei neuen Tastenkürzeln schaltest du Positional Audio um und öffnest die Ansicht.",
             "„Auch Ton anderer Programme entfernen“ (Beta, #900) hält Musik, Videos und Spiele aus deinen Lautsprechern aus deinem Mikrofon raus. Den Schalter findest du unter Einstellungen → Sprache, direkt unter der Echounterdrückung.",
             "Läuft auf deinem Server ein veralteter Mumbot oder mumpeer, erfährst du das als Admin jetzt (#962). Es gibt einen ruhigen Hinweis mit Link zu den Release Notes, und die Serverinfo hat die neue Zeile „Mumbot-Version“.",
             "Auf Mumble-1.6-Servern legst du im Bann-Dialog fest, was ein Bann trifft. Zertifikat und IP-Adresse, nur die IP-Adresse oder nur das Zertifikat (#963).",
             "Menüeinträge vom Server (#867). Was Server-Skripte in die Menüs für Personen, Kanäle und den Server eintragen, steht jetzt unter „Server-Aktionen“. Nachrichten, die vom Server selbst kommen, erscheinen im Chat als „Server“.",
-            "Mumcord lässt sich aus Skripten fernsteuern (#865), mit mumcord rpc mute, starttalking und den anderen Befehlen des offiziellen Clients, dazu show, hide und status. Unter Linux und FreeBSD geht das auch über D-Bus, praktisch etwa für Push-to-Talk unter Wayland. Das Ganze funktioniert nur lokal und nur, wenn du es erlaubst.",
+            "Mumcord lässt sich aus Skripten fernsteuern (#865), mit mumcord rpc mute, starttalking und den anderen Befehlen des offiziellen Clients. Das funktioniert nur lokal und nur, wenn du es erlaubst.",
           ],
         },
         {
@@ -172,7 +239,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Klingonisch (tlhIngan Hol, in lateinischer Umschrift) gibt's jetzt als Sprache der Oberfläche, im Sprachwähler und im Tray-Menü (#947). Mumcord nimmt es nur, wenn du es unter Einstellungen → Allgemein auswählst, nie automatisch über die Systemsprache. Ist eher zum Spaß gedacht, Korrekturen von Leuten, die Klingonisch sprechen, nehmen wir gern.",
+            "Klingonisch (tlhIngan Hol) gibt's jetzt als Sprache der Oberfläche (#947). Mumcord nimmt es nur, wenn du es unter Einstellungen → Allgemein wählst, und Korrekturen von Klingonisch-Sprechern sind willkommen.",
           ],
         },
         {
@@ -191,22 +258,22 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Paket-Repository für Linux und FreeBSD (#620). Unter Debian, Ubuntu und Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) und FreeBSD 15.x (pkg) richtest du es einmal ein und bekommst danach jedes stabile Release mit dem normalen Systemupdate. Pakete und Metadaten sind mit einem eigenen Mumcord-Schlüssel signiert, ein verändertes Paket wird abgelehnt.",
-            "Das Installskript fragt jetzt, wie du Mumcord haben willst. Aus dem Paket-Repository (der Standard, wo das System es kann), als heruntergeladenes Paket oder als AppImage. Mit --method repo|package|appimage entscheidest du das ohne Nachfrage, und --uninstall räumt auch die Einrichtung des Repositorys wieder weg.",
+            "Paket-Repository für Linux und FreeBSD (#620). Du richtest es einmal unter Debian, Ubuntu, Mint, Fedora, openSUSE, Arch oder FreeBSD ein und bekommst danach jedes stabile Release mit dem normalen Systemupdate.",
+            "Das Installskript fragt jetzt, wie du Mumcord haben willst: aus dem Paket-Repository, als heruntergeladenes Paket oder als AppImage. Mit --method repo|package|appimage entscheidest du das ohne Nachfrage.",
             "Hast du Mumcord aus dem Paket-Repository, zeigt dir der Update-Dialog den passenden Befehl für deine Paketverwaltung, statt dich auf die Release-Seite zu schicken.",
             "Zurück zum vorherigen Kanal (#871), per Tastenkürzel oder über den neuen Eintrag im Servermenü. Egal, ob du selbst gewechselt bist oder verschoben wurdest. Gibt's den vorherigen Kanal nicht mehr oder darfst du nicht rein, sagt dir ein Hinweis Bescheid.",
             "„Immer an“ ist der dritte Sprachmodus neben Sprachaktivierung und Push-to-Talk (#862), so wie „Kontinuierlich“ in Mumble. Stumm- und Taubschalten beenden das Senden weiterhin. Beim Import aus Mumble wird dieser Modus jetzt mit übernommen.",
-            "Zugangstokens pro Server (#870). Im Dialog zum Bearbeiten eines Servers trägst du die Tokens ein, die du von einem Serverbetreiber bekommst, etwa für eine Moderatorenrolle oder einen privaten Kanal. Sie liegen im sicheren Speicher deines Systems, gehen bei jeder Verbindung mit raus und werden danach nur noch maskiert angezeigt.",
+            "Zugangstokens pro Server (#870): Im Dialog zum Bearbeiten eines Servers trägst du die Tokens ein, die du von einem Serverbetreiber bekommst, und sie liegen im sicheren Speicher deines Systems.",
             "Lokale Stummschaltungen beim Start vergessen (#872). Schaltest du das ein, hebt Mumcord bei jedem Start alle lokalen Stummschaltungen auf, auf allen Servern. Lautstärken, Blockierte und Freunde bleiben erhalten. Standardmäßig ist es aus.",
             "Wird jemand gekickt oder gebannt, steht im Aktivitätsprotokoll und in den Hinweisen jetzt, wer das war, und nicht nur „getrennt“.",
-            "Vereinfachtes Chinesisch (简体中文) gibt's jetzt als Sprache der Oberfläche, im Sprachwähler und im Tray-Menü. Ist dein System auf Chinesisch (China, Singapur oder vereinfachte Schrift) eingestellt, wählt Mumcord es von selbst. Danke an zenggetothere für die Übersetzung (#933).",
-            "„An dein Handy senden …“ unter Konto & Identität ist für die kommende Android-App gedacht. Mumcord zeigt die Identitäten, die du auswählst, und auf Wunsch deine Serverliste als QR-Codes an, mit einem 8-stelligen Code, der 2 Minuten gilt. Dabei geht nichts übers Netz, und gespeicherte Passwörter oder Kanal-Tokens sind nie dabei.",
+            "Vereinfachtes Chinesisch (简体中文) gibt's jetzt als Sprache der Oberfläche, automatisch gewählt bei Chinesisch als Systemsprache. Danke an zenggetothere für die Übersetzung (#933).",
+            "„An dein Handy senden …“ unter Konto & Identität ist für die kommende Android-App gedacht. Es zeigt die gewählten Identitäten als QR-Codes mit einem 8-stelligen Code, der 2 Minuten gilt, und nichts geht übers Netz.",
           ],
         },
         {
           title: "Verbessert",
           items: [
-            "Bildschirm teilen hält jetzt auch auf langsameren Rechnern die Bildrate. Das Bild wird in einem Rutsch ins Format des Encoders gebracht, ohne Umweg über eine Kopie in voller Größe. Ein 6144×3456-Desktop in 1080p braucht so etwa 8 statt 19 ms pro Bild, und das Bild bleibt Byte für Byte dasselbe.",
+            "Bildschirm teilen hält jetzt auch auf langsameren Rechnern die Bildrate. Ein 6144×3456-Desktop in 1080p braucht so etwa 8 statt 19 ms pro Bild.",
             "Wayland: Einen großen Bildschirm zu teilen kostet viel weniger CPU, weil nicht mehr jedes Bild vom Compositor komplett kopiert wird.",
             "FreeBSD: Bildschirm teilen schafft etwa 19 % mehr Bilder pro Sekunde, und die Suche nach Spielen für Plugins kommt mit rund 77 % weniger Abfragen aus.",
             "Die Hintergrundeffekte der Kamera (Weichzeichnen und Hintergrundbilder) stammen jetzt aus der Open-Source-Bibliothek bgmatte, die das Mumcord-Team in einem eigenen Repository pflegt (#454). Für dich sieht alles aus wie vorher und verhält sich auch so.",
@@ -244,8 +311,8 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Kamera und Bildschirm im neuen Medienformat (#492, #814). Bild und Ton von Kamera und Bildschirmfreigabe laufen jetzt in einem neuen Medienstrom, direkt zwischen euch oder übers Relay. Die Beschreibung des Stroms ist auf dem Relay verschlüsselt. Ältere Mumcord-Versionen bekommen weiter das alte Format, und wo das nicht reicht, sagt dir ein Hinweis, dass ein neueres Mumcord nötig ist.",
-            "Direkt oder übers Relay, für jeden Zuschauer einzeln. Den Weg für deine Kamera wählst du pro Sitzung, und der Kameraraum zeigt bei jedem Zuschauer, ob das Bild direkt oder übers Relay ankommt. Sieht jemand deine Kamera nicht, erklärt Mumcord dir den Grund, auch per Tastatur und Screenreader.",
+            "Kamera und Bildschirm im neuen Medienformat (#492, #814). Bild und Ton laufen jetzt in einem neuen Medienstrom, und ältere Mumcord-Versionen bekommen weiter das alte Format.",
+            "Direkt oder übers Relay, für jeden Zuschauer einzeln. Den Weg für deine Kamera wählst du pro Sitzung, und der Kameraraum zeigt, wie das Bild jeden Zuschauer erreicht.",
             "Der Paket-Inspektor versteht den neuen Medienstrom und zeigt Format, Beschreibung, Kanäle und Frames.",
             "Berichte bei Hängern (Linux). Reagiert das Fenster etwa 8 Sekunden lang nicht, speichert Mumcord einen Bericht der Art „Hänger“ mit den Stacks aller Threads. Die App läuft dabei weiter, und hochgeladen wird der Bericht nur, wenn du das willst.",
             "Berichte bei Zeitüberschreitung (Linux). Läuft ein Audio-Thread über sein Echtzeit-Budget hinaus, zeigt dir ein Bericht unter Einstellungen → Absturzberichte, womit er beschäftigt war. Abgestürzt ist dabei nichts, die App läuft weiter.",
@@ -280,7 +347,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Sicherheit",
           items: [
-            "Flüstern geht nur noch an die Leute, die du ausgewählt hast. Bisher wurde das Ziel jedes Mal neu über den Namen gesucht, und jemand mit demselben Namen hätte mithören können. Jetzt hängt ein Flüstern fest an genau diesen Personen. Wer später dazukommt, hört nichts, egal wie er heißt.",
+            "Flüstern geht nur noch an die Leute, die du ausgewählt hast, sodass niemand mit demselben Namen oder später Dazukommende mithören kann.",
             "Chat-HTML und Plugin-SVGs laufen über eine abgesicherte Version von ammonia (RUSTSEC-2026-0533, #819).",
             "Neue Identitätsschlüssel entstehen mit der korrigierten Bibliothek rsa 0.10 (#131). Bestehende Identitäten und Zertifikate bleiben, wie sie sind.",
           ],
@@ -295,21 +362,21 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Admin-Befehle im Chat (#378). Tippst du „/“ ins Eingabefeld, siehst du die Admin-Befehle, die dir der Server erlaubt, über den Plugin-Befehlen und als „Eingebaut“ markiert. Das sind /kick, /ban, /mute, /unmute, /deaf, /undeaf, /priority, /register, /move, /moveall und /unban. Namen und Kanäle ergänzt Mumcord beim Tippen. Kick, Bann, Entbannen und „Alle verschieben“ fragen trotzdem noch mal nach, und nach jedem Befehl kommt eine kurze Ergebniszeile, die nur du siehst. Der Befehlstext selbst wird nie gesendet.",
-            "Registrierte Nutzer (#256). Über „Registrierte Nutzer“ im Server-Menü öffnest du einen Reiter neben der Bannliste mit allen Konten des Servers, samt Konto-ID, wann zuletzt gesehen und letztem Kanal. Du kannst suchen, nach „Online“ oder „Seit 90+ Tagen inaktiv“ filtern, umbenennen, abmelden und Leute registrieren, die gerade online sind. Gespeichert wird alles auf einmal, und übernimmt der Server eine Änderung nicht, sagt Mumcord dir das klar. Du brauchst dafür das Recht „Registrieren“.",
-            "Admin-Bereich in den Server-Infos (#258). Hast du Admin-Rechte, erklären dir die Server-Infos deine Rechte in normalen Worten und zeigen die Grenzen des Servers und die Willkommensnachricht. Dazu kommt der Server-Hinweis (die Beschreibung des Hauptkanals), den du dort auch gleich bearbeiten kannst, und ein Link zur Server-Verwaltung.",
-            "Kanäle ziehen (#676). Zieh einen Kanal auf einen anderen, dann wandert er mit allen Unterkanälen und Leuten dorthin. Ziehst du ihn zwischen zwei Kanäle, änderst du die Reihenfolge. Bekommt er einen neuen Elternkanal, fragt Mumcord vorher und zeigt dir den Pfad davor und danach. Lehnt der Server ab, erklärt ein Hinweis den Grund, und der Baum bleibt, wie er war.",
-            "Neuer Texteditor für deinen Profilkommentar und Kanalbeschreibungen (#666). Er kann fett, kursiv, unterstrichen, durchgestrichen, Textfarbe, Links, Bilder und Listen und hat eine Quelltext-Ansicht. Bilder werden so weit verkleinert, bis alles ins Limit des Servers passt, und unter dem Text siehst du, wie viel Platz noch übrig ist. Andere Mumble-Clients zeigen dieselbe Formatierung.",
+            "Admin-Befehle im Chat (#378). Tippe „/“, um die Admin-Befehle zu sehen, die dir der Server erlaubt, etwa /kick, /ban und /move.",
+            "Registrierte Nutzer (#256): „Registrierte Nutzer“ im Server-Menü listet alle Konten des Servers, und mit dem Recht „Registrieren“ kannst du suchen, umbenennen, abmelden und registrieren.",
+            "Admin-Bereich in den Server-Infos (#258). Mit Admin-Rechten erklären dir die Server-Infos deine Rechte in normalen Worten und zeigen Grenzen, Willkommensnachricht und Server-Hinweis des Servers, den du dort bearbeiten kannst.",
+            "Kanäle ziehen (#676). Zieh einen Kanal auf einen anderen, um ihn samt Unterkanälen und Leuten zu verschieben, oder zwischen zwei Kanäle, um die Reihenfolge zu ändern. Bei neuem Elternkanal fragt Mumcord vorher.",
+            "Neuer Texteditor für deinen Profilkommentar und Kanalbeschreibungen (#666). Er kann fett, Farben, Links, Bilder und Listen und zeigt, wie viel Platz noch bleibt. Andere Mumble-Clients zeigen dieselbe Formatierung.",
             "#Kanal-Erwähnungen. Tippst du „#“ ins Eingabefeld, schlägt Mumcord die Kanäle des Servers vor. Ein #Kanal in einer Nachricht wird zum Link, über den du „Kanal betreten“, „In der Kanalliste zeigen“ oder „Namen kopieren“ wählen kannst.",
             "Benachrichtigungen pro Art (#660). Für neue Nachrichten und jede Art von Aktivität stellst du einzeln ein, ob sie Aus, In der App, System oder Beides sein sollen. Das geht in den Einstellungen und in einem neuen Schritt der Einrichtung.",
-            "Aaron ist ein Axolotl in Mumcords Farben. Nach der Einrichtung zeigt er neuen Leuten in einer kurzen Tour das Hauptfenster (#637), Tipp für Tipp, mit Zurück, Weiter und Überspringen. In der Einrichtung sitzt er neben dem Feld jedes Schritts. Unter Einstellungen → Über → Tipps kannst du die Tour jederzeit noch mal starten.",
-            "Weniger Schreibzugriffe auf die Festplatte. Unter Diagnose kannst du das Log auf der Festplatte abschalten, und die neue Karte „Schreibzugriffe reduzieren“ fasst sichere Speicherungen, Linkvorschauen und den Plugin-Cache zusammen. Log und Chatverlauf schreibt Mumcord jetzt gesammelt statt bei jeder einzelnen Zeile.",
+            "Aaron ist ein Axolotl in Mumcords Farben. Nach der Einrichtung zeigt er neuen Leuten in einer kurzen Tour das Hauptfenster (#637), Tipp für Tipp. Unter Einstellungen → Über → Tipps startest du sie jederzeit neu.",
+            "Weniger Schreibzugriffe. Unter Diagnose kannst du das Log auf der Festplatte abschalten, und die neue Karte „Schreibzugriffe reduzieren“ bündelt passende Optionen.",
             "Bildschirmübertragung: Die Live-Leiste nennt jetzt das geteilte Fenster, etwa „Fenster · VS Code“ (#558), unter Windows und macOS 15.2 und neuer. Der Titel bleibt auf deinem Gerät.",
             "„Läuft gerade“ auf macOS (#658). Mumcord holt sich den Titel von derselben Stelle wie das Kontrollzentrum, also aus Musik, Spotify, Browsern und anderen Playern, und muss dafür nicht nach Rechten fragen.",
             "Homebrew (#662). Auf macOS mit brew install --cask mumcord/tap/mumcord, auf Linux mit brew install mumcord/tap/mumcord.",
             "Release-Kandidaten (#686). Kommende Versionen kannst du vorab als Vorabversion ausprobieren. Updater, Homebrew und AUR bieten weiterhin nur fertige Versionen an.",
             "Plugin-Rechte auf einmal erlauben (#708). Beim Installieren schaltet „Alle erlauben“ alle optionalen Rechte mit einem Klick ein. Sind riskante dabei, fragt Mumcord vorher nach und sagt dir, welche.",
-            "Update-Kanal (#741). Unter Einstellungen → Updates wählst du Stabil (nur fertige Versionen, der Standard) oder Release-Kandidaten (frühe Builds der nächsten Version). Release-Kandidaten haben ein eigenes Abzeichen, und der Updater bietet sie nur noch an, wenn du diesen Kanal gewählt hast.",
+            "Update-Kanal (#741). Unter Einstellungen → Updates wählst du Stabil (Standard) oder Release-Kandidaten, also frühe Builds der nächsten Version. Der Updater bietet sie nur an, wenn du diesen Kanal gewählt hast.",
             "Plugin-Links im Chat (#755). Ein mumcord://plugins/…-Link zu einem offiziellen Plugin wird zu einer Karte mit Symbol, Name und Kurzbeschreibung. Darauf gibt's Knöpfe zum Installieren, zum Öffnen und für die Details.",
             "FreeBSD 15 (amd64) ist jetzt eine Desktop-Plattform. Es gibt ein .pkg, das du mit pkg add installierst und mit pkg upgrade aktualisierst. Mit dabei sind Sprache, Chat, Dateien, Watch-Party, Plugins, Push-to-Talk, Positionsaudio und Bildschirmübertragung unter X11.",
             "Jedes Release bringt seine signierte Build-Herkunft (mumcord-<version>.intoto.jsonl) mit. Damit kannst du die Downloads auch offline mit gh attestation verify prüfen.",
@@ -318,7 +385,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Verbessert",
           items: [
-            "Für macOS gibt's jetzt zwei Downloads statt einer Universal-App (#663), „macOS (Apple Silicon)“ und „macOS (Intel)“. Beide sind nativ gebaut, signiert und notarisiert. Download und App sind ungefähr halb so groß, und eine schon installierte Universal-App aktualisiert sich auf den Build, der zu ihrem Mac passt.",
+            "Für macOS gibt's jetzt zwei Downloads (#663), „macOS (Apple Silicon)“ und „macOS (Intel)“. Beide sind nativ und ungefähr halb so groß, und eine installierte Universal-App wechselt auf die passende.",
             "Linux: H.264-Videos (Twitch, .mp4-Links) und AAC-Ton laufen auf jeder Distribution ohne Zusatzpakete (#678). AppImage, .deb und .rpm haben ihre eigenen Decoder dabei, und Fedora braucht kein RPM Fusion mehr.",
             "Aktivitätsverlauf nur, wenn du willst (#661). Nach einem Neustart ist der Verlauf nur noch da, wenn du „Aktivitätsverlauf nach Neustart behalten“ einschaltest. Standardmäßig ist das aus, und beim Ausschalten wird gelöscht, was gespeichert war.",
             "Dateien teilen (#673). Die Dateidaten reisen jetzt als Bovnar-Dokumente. Mit Mumcord 0.7.x klappt Senden und Empfangen weiter wie gehabt.",
@@ -331,7 +398,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "„Bots auf diesem Server“ zeigt bei jedem Bot den Kanal an, auch bei Bots, die nie etwas sagen.",
             "Blockierte Leute lösen keine Benachrichtigungen für Beitritt, Austritt und Wechsel mehr aus, alle anderen höchstens eine alle 30 Sekunden.",
             "Hält dein Rechner mit der KI-Rauschunterdrückung nicht mit, wird deine Stimme nicht mehr zu Rauschen (#753). Braucht sie zu lange, schaltet Mumcord von selbst aufs Standard-Modell um.",
-            "Sicherheit: „Testen“ im Serverdialog schickt kein Passwort mehr an einen Server mit fremdem Zertifikat. Ein präpariertes Sprachpaket oder eine Kanalliste mit Schleifen lassen Mumcord nicht mehr abstürzen, und Bilder über 8K werden abgelehnt. Speichern und Anhängen klappt nur noch mit Dateien und Ordnern, die du selbst ausgewählt hast. Und auf Hallo-Anfragen derselben Person antwortet Mumcord höchstens alle 30 Sekunden.",
+            "Sicherheit: „Testen“ im Serverdialog schickt kein Passwort mehr an einen Server mit fremdem Zertifikat, und präparierte Sprachpakete oder Kanallisten mit Schleifen lassen Mumcord nicht mehr abstürzen.",
           ],
         },
         {
@@ -353,7 +420,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Admin-Befehle wie /mute Bob Smith treffen genau die Person mit diesem Namen und nicht „Bob“. Tippst du einen Namen nur halb, geht die Auswahl auf.",
             "Rechte → „Wer darf was“: Die geprüfte Person wählst du mit einem kleinen „×“ wieder ab, und die Prüfung endet, sobald sie den Server verlässt (#710).",
             "Linux: Auch beim Abmelden, Herunterfahren, kill oder Strg+C werden Plugins sauber gestoppt (#748).",
-            "macOS: Plugin-Dialoge, Panels und Bühnen gehen nicht mehr nach fünf Sekunden zu. Tray-Symbol und Benachrichtigungen holen das Fenster zurück, auch wenn ein Plugin offen ist (#705). Und Plugin-Inhalte bleiben genau im Rahmen, wenn sich die Fensterhöhe ändert (#706).",
+            "macOS: Plugin-Dialoge, Panels und Bühnen gehen nicht mehr nach fünf Sekunden zu, und das Tray-Symbol holt das Fenster zurück (#705). Plugin-Inhalte bleiben bei neuer Fensterhöhe im Rahmen (#706).",
           ],
         },
       ],
@@ -366,15 +433,15 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Leute verschieben findest du unter Admin ▸ im Personen- und Kanalmenü. Mit „In meinen Kanal verschieben“ holst du jemanden zu dir, „Verschieben nach“ hat eine filterbare Kanalliste mit Nutzerlimit, und „Alle verschieben nach“ nimmt einen ganzen Kanal mit. Per Strg-Klick (oder Strg+Leertaste) und Umschalt-Klick wählst du mehrere Leute aus und ziehst sie zusammen rüber. Hinterher steht da, wie viele angekommen sind („28 von 30 Leuten nach Raid verschoben. Die übrigen wurden abgelehnt.“).",
-            "Moderation im Personenmenü unter „Admin ▸“. Für alle stumm schalten, für alle taub schalten, Vorrang beim Sprechen (ein Stern neben dem Namen) und Stummschaltung aufheben wirken sofort. Bevor Kommentar oder Profilbild zurückgesetzt werden, fragt Mumcord nach. Jede Aktion siehst du nur, wenn der Server dir das Recht dazu gibt.",
+            "Leute verschieben findest du unter Admin ▸ im Personen- und Kanalmenü. Hol jemanden in deinen oder einen anderen Kanal, oder einen ganzen Kanal. Mit Strg oder Umschalt wählst du mehrere aus und ziehst sie zusammen.",
+            "Moderation im Personenmenü unter „Admin ▸“. Für alle stumm oder taub schalten, Vorrang beim Sprechen und Stummschaltung aufheben wirken sofort, Zurücksetzen von Kommentar oder Bild fragt nach. Du siehst nur erlaubte Aktionen.",
             "Kanal-Passwort. Im Reiter „Passwort“ des Kanalfensters setzt oder löschst du das Passwort zum Betreten, genau wie im offiziellen Mumble-Client.",
-            "Kanal-Rechte. Im Reiter „Rechte“ siehst du, wer im Kanal was darf (✓, ✗ oder ? pro Gruppe und Person). Admins bearbeiten dort Regeln und Gruppen, und ein „Warum?“-Fenster erklärt jede Antwort. Bevor du dich selbst aussperrst, warnt Mumcord dich. Vor Änderungen an den Regeln des ganzen Servers fragt es nach, und es überschreibt nie, was jemand anderes geändert hat.",
-            "Kanäle verwalten. Im Kanalmenü unter „Admin ▸“ legst du einen Unterkanal oder temporären Kanal an und bearbeitest einen Kanal (Name, Beschreibung, Eltern, Position, Nutzerlimit) samt seinen Verknüpfungen. Du kannst ihn mit deinem Kanal verknüpfen oder löschen, wobei Mumcord vorher nachfragt und die betroffenen Unterkanäle und Leute nennt. F2 bearbeitet den gewählten Kanal, Entf löscht ihn.",
+            "Kanal-Rechte. Im Reiter „Rechte“ siehst du, wer im Kanal was darf, und Admins bearbeiten dort Regeln und Gruppen. Ein „Warum?“-Fenster erklärt jede Antwort, und Mumcord warnt dich, bevor du dich selbst aussperrst.",
+            "Kanäle verwalten. Im Kanalmenü unter „Admin ▸“ legst du Kanäle an, bearbeitest, verknüpfst und löschst sie, und beim Löschen nennt Mumcord vorher die betroffenen Unterkanäle und Leute. F2 bearbeitet, Entf löscht.",
             "Menüs haben jetzt Untermenüs. Admin-Aktionen im Server-Menü ⋯ stehen unter „Admin ▸“ (vorerst „Bannliste“), aber nur, wenn du ein Recht dafür hast. Rote Aktionen kommen zuletzt, hinter einem Trenner. Mit → öffnest du ein Untermenü, mit ← oder Esc geht's zurück.",
             "Wechselt das Relay eines Servers, sagt Mumcord dir das in der Benachrichtigungszentrale und per Benachrichtigung, mit „Neuem Relay vertrauen“ und „Details“. In den Details siehst du alten und neuen Fingerabdruck nebeneinander.",
             "Aktivitätsverlauf. Jede Art von Ereignis hat ein Symbol, und der Verlauf bleibt auf diesem Gerät, auch über einen Neustart hinweg. Unter Einstellungen → Privatsphäre löschst du ihn für alle Server.",
-            "Aktivitäts-Benachrichtigungen. Startet jemand eine Bildschirmübertragung, eine Watch-Party oder eine Plugin-Aktivität, meldet Mumcord das wie eine Nachricht. Unter Einstellungen → Chat & Benachrichtigungen schaltest du jede Art einzeln. Beitritte, Austritte und Wechsel sind standardmäßig aus.",
+            "Aktivitäts-Benachrichtigungen. Startet jemand eine Bildschirmübertragung, Watch-Party oder Plugin-Aktivität, meldet Mumcord das wie eine Nachricht. Unter Einstellungen → Chat & Benachrichtigungen schaltest du jede Art einzeln.",
             "Windows: Mumcord hält native Abstürze fest (Ausnahmecode, Modul und Stack), damit man sie im Absturzbericht auswerten kann.",
           ],
         },
@@ -383,14 +450,14 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           items: [
             "Menüeinträge hören in keiner Sprache mehr mit „…“ auf.",
             "Lehnt der Server etwas ab, sagt Mumcord dir klar, was und wo („Du darfst in Raid keine Leute verschieben.“). Ändert ein Admin deine Rechte, während du verbunden bist, gelten sie sofort, ohne dass du neu verbinden musst.",
-            "Lehnt das Relay Kamera, Bildschirmübertragung oder Dateien ab, nennt Mumcord den Grund. Etwa, dass du nicht registriert bist, nicht in einer erlaubten Gruppe, nicht im selben Kanal, oder dass du neu verbinden musst. Dazu gibt's einen Ausweg wie „So registrierst du dich“ oder „Neu verbinden“. Auf einem Relay nur für Registrierte sehen Gäste schon vorher, warum Kamera und Büroklammer nicht gehen.",
+            "Lehnt das Relay Kamera, Bildschirmübertragung oder Dateien ab, nennt Mumcord den Grund und bietet einen Ausweg wie „So registrierst du dich“ oder „Neu verbinden“. Gäste sehen vorher, warum die Kamera nicht geht.",
             "Radiobuttons und Kontrollkästchen haben überall Mumcords eigenes Design, mit gut sichtbarem Fokusring und Unterstützung für hohen Kontrast. Auswahlkarten wie „Private Nachrichten von“ leuchten als ganze Karte auf.",
             "Einrichtung, „Wie möchtest du sprechen?“. Es gibt jetzt zwei klare Karten mit kurzer Erklärung. Die Empfindlichkeit sitzt unter der Sprachaktivierung, die Push-to-Talk-Taste direkt in ihrer Karte, und „Weiter“ wartet, bis eine Taste gesetzt ist.",
             "Peer-to-Peer: „Direkt + Relay (immer Relay, verbirgt meine IP)“ ist jetzt der empfohlene Modus und der Standard bei neuen Installationen. Hast du schon einen Modus gewählt, bleibt der.",
             "Den Hinweis „Dieser Server hat kein Relay, daher gibt es kein Dateiteilen“ kannst du pro Server wegklicken. Er kommt wieder, wenn der Server ein Relay bekommt und es dann wieder verliert.",
             "„Bots auf diesem Server“ ist am Anfang eingeklappt, und Mumcord merkt sich, ob du es aufgemacht hast.",
             "Plugin-Leiste: Plugin-Symbole haben keinen Rahmen mehr, das eigene Bild oder die Farbkachel füllt das ganze Symbol.",
-            "Neue Nachrichtenleiste. Der Text fängt am linken Rand in einer Zeile an, wächst bis etwa sechs Zeilen und scrollt dann. Die Symbole für Apps, Datei, Bild und GIF passen jetzt zusammen. Der Senden-Knopf ist erst gedämpft und wird zum Hauptknopf, sobald es etwas zu senden gibt. Die Formatierung sitzt in einer kleinen Leiste am oberen Rand, solange der Cursor im Feld ist. Darfst du in einem Kanal nicht schreiben, siehst du einen Hinweis statt eines leeren Felds.",
+            "Neue Nachrichtenleiste. Der Text wächst von einer Zeile bis etwa sechs, die Symbole passen jetzt zusammen, und die Formatierung sitzt beim Tippen in einer Leiste. Ohne Schreibrecht siehst du einen Hinweis statt des Felds.",
           ],
         },
         {
@@ -398,7 +465,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           items: [
             "Das Kanal-Suchfeld oben in der Seitenleiste steht jetzt bündig mit dem Kanalnamen im Chat-Kopf.",
             "Aktivitätsverlauf: Namen funktionieren wie im Chat (ein Klick öffnet Profil und Menü, ein Doppelklick eine private Nachricht), und Bots tauchen nicht mehr bei Beitritten, Austritten und Wechseln auf.",
-            "Eingebettete Player für YouTube und Twitch: Vollbild und „Link kopieren“ funktionieren. Twitch läuft nur auf einer Website, und Mumcords Fenster ist auf macOS und Linux keine. Die Karte behält deshalb ihr Bild, erklärt das, und „Abspielen“ öffnet den Stream im Browser (#419).",
+            "Eingebettete Player für YouTube und Twitch: Vollbild und „Link kopieren“ funktionieren. Twitch läuft unter macOS und Linux nicht in Mumcord, deshalb erklärt die Karte das, und „Abspielen“ öffnet den Stream im Browser (#419).",
             "Einstellungen: Karten nebeneinander sind gleich hoch, und ein „?“ bleibt bei seiner langen Beschriftung.",
             "Einstellungen → Bildschirmübertragung → Hardwarebeschleunigung: Ein langer Status wie „Software, hält bis zu 1080p30“ bleibt rechtsbündig.",
             "Kamera- und Bildschirmdialoge: Die Auswahllisten sehen jetzt aus wie der Rest der App, so wie in den Einstellungen.",
@@ -426,7 +493,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Behoben",
           items: [
-            "Manche Kameras bieten einen Modus an, in dem sie nie Bilder schicken (etwa eine Logitech StreamCam mit 720p und 30 fps). Die starten jetzt trotzdem, weil Mumcord eine niedrigere Bildrate oder ein kleineres Bild probiert, statt mit „Die Kamera sendet keine Bilder“ aufzugeben.",
+            "Manche Kameras bieten einen Modus an, in dem sie nie Bilder schicken, etwa eine Logitech StreamCam mit 720p und 30 fps. Die starten jetzt, weil Mumcord eine niedrigere Bildrate oder ein kleineres Bild probiert, statt aufzugeben.",
             "Kameras über das Kamera-Portal des Desktops brechen nicht mehr mit „Die Kamera sendet unlesbare Bilder“ ab.",
             "Kameravorschau: Wählst du „Bild“, sind die eingebauten Hintergrundbilder sofort da und nicht bei jedem Öffnen erst mal kurz leer.",
           ],
@@ -592,24 +659,24 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Plugins sind kleine Erweiterungen, die Mumcord neue Funktionen geben. Unter Einstellungen → Plugins gibt's die Reiter Installiert, Durchsuchen, Updates, Repositories und im Entwicklermodus noch Entwickler. Vorinstalliert ist nichts, Plugins laufen auch ohne Serververbindung, und „Plugins“ findest du auch in der Befehlspalette.",
-            "Vor jeder Installation sagt dir Mumcord in klaren Worten, was ein Plugin vorhat. Jede Berechtigung ist grün, gelb oder rot markiert, nötige sind fest, optionale haben einen Schalter. Du kannst Berechtigungen später ändern, und das gilt sofort. An deinen Chat, deine Dateien, dein Mikrofon, Zertifikate und Passwörter kommt ein Plugin nie.",
+            "Plugins sind kleine Erweiterungen, die Mumcord neue Funktionen geben. Du findest sie unter Einstellungen → Plugins oder in der Befehlspalette. Vorinstalliert ist nichts, und Plugins laufen auch ohne Serververbindung.",
+            "Vor jeder Installation sagt dir Mumcord in klaren Worten, was ein Plugin vorhat, jede Berechtigung grün, gelb oder rot markiert. Optionale änderst du später. An deinen Chat und deine Dateien kommt ein Plugin nie.",
             "Beim Installieren und Aktualisieren siehst du einen Fortschrittsbalken mit Größe, danach „Signatur prüfen“, „Entpacken“ und „Starten“. Schlägt ein Download fehl, kannst du ihn wiederholen.",
-            "Plugins tauchen da auf, wo du Mumcord benutzt. Es gibt eine Plugin-Leiste unter der Kanalliste, Karten im Chat, Slash-Befehle wie /roll, ein kleines Abzeichen neben Namen, einen Bereich in Profilkarten, Einträge im Rechtsklick-Menü einer Person und eigene Fenster. Nachrichten von einem Plugin sind mit „via“ markiert.",
-            "Eine Plugin-Karte ersetzt die Chatnachricht, zu der sie gehört, etwa ein eingefügtes Fitting oder eine Umfrage. Ersetzte Nachrichten zeigen Icon und Name des Plugins, und über „Originaltext anzeigen“ holst du sie zurück. Auch ältere Nachrichten bekommen ihre Karten, ohne dass Stimmen doppelt zählen.",
-            "Ein Plugin kann bestimmte Chatnachrichten erkennen, etwa ein eingefügtes Spiel-Fitting. Was es erkennt, steht bei der Installation in den Worten des Plugins. Es bekommt dann nur passende Nachrichten aus deinem Kanal, nie von Leuten, die du blockiert hast, und sonst keinen Chattext.",
-            "Plugins tauschen Daten mit demselben Plugin bei anderen im Kanal aus, zum Beispiel für eine gemeinsame Umfrage. Das läuft über den normalen Sprachserver. Standard-Mumble-Server brauchen dafür nichts, andere Clients ignorieren es, und du bestimmst, wer es sieht. Plugin-Funktionen im Chat laufen auf jedem verbundenen Server.",
+            "Plugins tauchen da auf, wo du Mumcord benutzt: unter der Kanalliste, als Karten im Chat, als Slash-Befehle wie /roll, neben Namen, in Profilkarten und Menüs. Ihre Nachrichten sind mit „via“ markiert.",
+            "Eine Plugin-Karte ersetzt die Chatnachricht, zu der sie gehört, etwa ein eingefügtes Fitting oder eine Umfrage. Mit „Originaltext anzeigen“ holst du die Nachricht zurück, und auch ältere Nachrichten bekommen ihre Karten.",
+            "Ein Plugin kann bestimmte Chatnachrichten erkennen, etwa ein eingefügtes Spiel-Fitting. Was es erkennt, steht bei der Installation, und es bekommt nur passende Nachrichten aus deinem Kanal, nie von blockierten Leuten.",
+            "Plugins tauschen Daten mit demselben Plugin bei anderen im Kanal aus, etwa für eine gemeinsame Umfrage. Das läuft über den normalen Sprachserver, andere Mumble-Clients und Server ignorieren es einfach.",
             "Plugins können Benachrichtigungen schicken. Die landen in der Benachrichtigungszentrale unter „Plugins“, lassen sich pro Plugin abschalten und bleiben bei „Nicht stören“ still.",
-            "Für Plugin-Updates gibt's eine eigene Einstellung, nämlich automatisch (Standard), nur benachrichtigen oder aus. Will ein Update mehr Rechte oder kommt es von jemand anderem, wartet es immer auf dein Okay. Startet ein Plugin nach einem Update nicht, geht es auf die alte Version zurück, und du kannst jedes Plugin auf seine Version festpinnen. Neue optionale Rechte bleiben aus und werden dir unter Updates angeboten.",
+            "Für Plugin-Updates gibt's eine eigene Einstellung: automatisch (Standard), nur benachrichtigen oder aus. Ein Update, das mehr Rechte will, wartet auf dein Okay, und startet ein Plugin danach nicht, geht es zurück.",
             "Server können Plugins empfehlen. Der Mumbot eines Servers schlägt Plugins vor, die dann in der Benachrichtigungszentrale auftauchen, mit Installieren, Details, Nicht jetzt und Für diesen Server nicht mehr fragen. Ohne dein Okay wird nichts installiert.",
-            "Eigene Repositories, bis zu zehn, trägst du unter Einstellungen → Plugins → Repositories mit Name und Schlüssel-Fingerabdruck ein. Ihre Plugins sind überall als „Inoffiziell“ markiert, bei der ersten Installation gibt's eine Warnung, und ändert sich der Signaturschlüssel, pausiert das Repository, bis du es bestätigst.",
-            "Der Entwicklermodus (Einstellungen → Erweitert) schaltet den Reiter Entwickler frei. Dort lädst du ein Plugin aus einem Ordner, lädst es neu oder entlädst es, mit Log. Für Autoren gibt's das Plugin-SDK, eine Vorlage und das Kommandozeilen-Tool mumcord-plugin auf crates.io (cargo install mumcord-plugin).",
+            "Eigene Repositories, bis zu zehn, trägst du unter Einstellungen → Plugins → Repositories ein. Ihre Plugins sind „Inoffiziell“ markiert, das Installieren warnt, und ein geänderter Signaturschlüssel pausiert das Repository.",
+            "Der Entwicklermodus (Einstellungen → Erweitert) bringt einen Reiter Entwickler, um ein Plugin aus einem Ordner zu laden, neu zu laden und zu entladen. Autoren bekommen das Plugin-SDK, eine Vorlage und mumcord-plugin auf crates.io.",
             "Links mit mumcord://plugins/<id> öffnen die Details eines offiziellen Plugins. Installiert wird dabei nie etwas.",
-            "Die offiziellen Plugins gibt's jeweils in allen 24 Sprachen. Umfrage hat 2 bis 10 Antworten, ein Live-Ergebnis und eine Stimme pro Person. Würfel kann /roll mit d20, 2d6+3, Vorteil und Nachteil, gemeinsam gewürfelt und geprüft. Die Echolinge sind ein Wesen mit 5 Arten, 4 Stufen und 3 Farben, das nie stirbt und dir nichts verkauft, mit zwei Minispielen. Mumbot Music zeigt, was läuft, und kann Überspringen, Lautstärke, Warteschlange und Titel hinzufügen (Rechtsklick auf den Bot → „Bot einrichten“). EVE Fit zeigt Schiffskarte und Fitting-Rad für eingefügte EVE-Online-Fittings.",
+            "Die offiziellen Plugins gibt's in allen 24 Sprachen: Umfrage, Würfel, Echolinge (ein Wesen, das nie stirbt und dir nichts verkauft), Mumbot Music für den Musikbot und EVE Fit für eingefügte EVE-Online-Fittings.",
             "Mumbot stellt sich Mumcord vor. Mumcord weiß also, welche Nutzer Bots sind und was sie können, und „Bot einrichten“ taucht nur bei Bots mit Musik auf.",
-            "Sicherheit: Plugins laufen in einer abgeschotteten Sandbox mit Grenzen für Speicher und Zeit. Stürzt eins ständig ab, wird es abgeschaltet, und deine Sprache bleibt davon unberührt. „Alle Plugins ausschalten“ (in den Einstellungen und der Befehlspalette) stoppt alle auf einmal, und mumcord --no-plugins startet ganz ohne. Offizielle Plugins sind signiert und werden bei der Installation und nach jedem Update geprüft. Für ein schädliches Plugin gibt's einen Notschalter, der täglich geprüft wird.",
+            "Plugins laufen jetzt in einer abgeschotteten Sandbox mit Grenzen, und eins, das ständig abstürzt, wird abgeschaltet, ohne deine Sprache zu stören. „Alle Plugins ausschalten“ und mumcord --no-plugins stoppen alle.",
             "Privatsphäre: Die Suche nach Plugins schickt keine Kennungen und keine Liste deiner Plugins mit. Plugin-Daten bleiben auf deinem Rechner, nach dem Entfernen noch 30 Tage, wenn du sie nicht löschst.",
-            "Ein zweites Klangthema. „Reich“ mit neuen, volleren Tönen für Verbinden, Nachrichten, Erwähnungen, Stummschalten, Kommen und Gehen, Kick und Bann ist jetzt der Standard. Unter Einstellungen → Töne wechselst du mit Vorschau zu „Klassisch“, den vertrauten kurzen Tönen (#325).",
+            "Ein zweites Klangthema: das neue, vollere „Reich“ ist Standard, und unter Einstellungen → Töne wechselst du mit Vorschau zurück zu „Klassisch“ (#325).",
             "Beendest du Mumcord mitten im Sprachkanal, verabschiedet es sich mit einem kurzen Ton, damit du merkst, dass du raus bist. Der spielt nur beim echten Beenden, nie beim Minimieren in den Tray, und hat einen eigenen Schalter (#325).",
             "Wechselst du im Sprachkanal den Kanal, gibt's dafür jetzt einen eigenen kurzen Ton statt des Verbindungstons, mit eigenem Schalter und in beiden Klangthemen (#325).",
           ],
@@ -644,24 +711,24 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Hinter der Glocke im Chat-Kopf (Strg+Umschalt+N) sitzt jetzt eine Benachrichtigungszentrale. Sie sammelt alles von allen verbundenen Servern, was deine Aufmerksamkeit will. Erwähnungen, Antworten, Chat- und Nachrichtenanfragen mit Annehmen und Ablehnen, Einladungen zu Watch-Partys und Bildschirmfreigaben und Server, die nicht mehr erreichbar sind. Ein Klick bringt dich zur Nachricht.",
-            "„Nicht stören“. Ein Schalter in den Schnelleinstellungen, den Einstellungen und im Tray-Menü schaltet Benachrichtigungstöne und -fenster auf allen Servern stumm. Sprache läuft weiter, und ungelesene Nachrichten werden weiter gezählt. Wenn du willst, hält sich Mumcord an das „Nicht stören“ des Systems, unter KDE Plasma, GNOME und Windows.",
-            "Im Tray-Menü steht jeder verbundene Server mit Kanal, dazu Stummschalten, Taubschalten und „Nicht stören“. Von dort wechselst du mit der Sprache auf einen anderen Server oder Kanal und öffnest deine letzten privaten Chats. Am Tray-Symbol siehst du, wenn jemand spricht, du stumm bist oder Nachrichten ungelesen sind.",
-            "Alle privaten Nachrichten an einem Ort. Der Knopf „Nachrichten“ oben in der Serverleiste listet jede Unterhaltung von jedem verbundenen Server, mit Suche, Filtern, Anheften und Stummschalten. Er ersetzt die Liste „Direktnachrichten“ unter dem Kanalbaum. Im Menü einer Person stehen jetzt Nachricht senden, Kanal beitreten und Freund hinzufügen ganz oben.",
-            "Du entscheidest, wer dir privat schreiben darf, also alle, nur Freunde oder niemand, auf Wunsch pro Server. Leute in deinem Kanal und Unterhaltungen, die du angenommen hast, kommen immer durch. Alle anderen landen unter „Nachrichtenanfragen“, und Mumcord-Nutzer können dir eine Chatanfrage mit kurzer Notiz schicken. Gefiltert wird bei dir, der Absender merkt davon nichts. Eine angenommene Unterhaltung kannst du später auch wieder zurücknehmen.",
-            "Leute blockieren. Ihre privaten Nachrichten und Anfragen verschwinden, ihre Nachrichten im Kanal werden eingeklappt, und ihre Stimme ist für dich stumm. Die Sperre hängt am Zertifikat der Person, gilt also auf jedem Server, und ein neuer Name hilft ihr nicht. Weder der Server noch die Person erfahren davon. Unter Einstellungen → Datenschutz findest du alle Sperren.",
+            "Die Glocke im Chat-Kopf (Strg+Umschalt+N) öffnet eine Benachrichtigungszentrale. Sie sammelt Erwähnungen, Antworten, Anfragen und Einladungen von allen Servern, und ein Klick bringt dich zur Nachricht.",
+            "„Nicht stören“ schaltet Benachrichtigungstöne und -fenster auf allen Servern mit einem Schalter stumm, Sprache läuft weiter. Mumcord kann auch dem „Nicht stören“ des Systems folgen, unter KDE Plasma, GNOME und Windows.",
+            "Das Tray-Menü listet jeden verbundenen Server mit Kanal, dazu Stummschalten, Taubschalten und „Nicht stören“. Dort wechselst du auch Server oder Kanal, und das Tray-Symbol zeigt, wer spricht.",
+            "Alle privaten Nachrichten sind jetzt an einem Ort: Der Knopf „Nachrichten“ in der Serverleiste listet jede Unterhaltung von jedem Server, mit Suche, Filtern, Anheften und Stummschalten.",
+            "Du entscheidest, wer dir privat schreiben darf: alle, nur Freunde oder niemand. Alle anderen landen unter „Nachrichtenanfragen“, und der Absender erfährt nichts davon.",
+            "Du kannst Leute blockieren. Ihre privaten Nachrichten verschwinden und ihre Stimme ist für dich stumm, auf jedem Server, und sie erfahren nie davon. Unter Einstellungen → Datenschutz findest du alle Sperren.",
             "@channel und @all erreichen alle in einem Kanal und zählen wie eine persönliche Erwähnung. Andere Mumble-Clients sehen einfach die Wörter, und du kannst sie pro Server stummschalten.",
-            "Audio und Musik im Chat. Direkte Links zu Audiodateien wie mp3, ogg, wav oder flac bekommen einen kleinen Player. Links zu Spotify, SoundCloud und YouTube Music spielen im Player des Dienstes, sobald du auf Play drückst. Apple Music, Tidal, Deezer und Bandcamp bekommen eine Karte mit Link. Nichts spielt von selbst los, und ohne Link-Vorschauen wird nichts geladen.",
+            "Audio-Links im Chat bekommen jetzt einen Player. Direkte Audiodateien sowie Spotify, SoundCloud und YouTube Music spielen, sobald du auf Play drückst, und ohne Link-Vorschauen wird nichts geladen.",
             "Links mit mumble:// im Chat werden zu einer Karte mit Server, Kanal, Ping und wie viele online sind, dazu Beitreten und Zu Servern hinzufügen. Steht ein Passwort im Link, wird es nie angezeigt.",
-            "Kanäle besser im Griff. Ein Rechtsklick auf einen Kanal öffnet ein Menü mit Beitreten, Folgen, Kanallink kopieren, Kanalinfo und mehr. Kanäle zeigen ihr Limit, etwa Raid (1/10), und volle sind abgeblendet. Hast du das passende Recht, ziehst du Leute in einen anderen Kanal. Die Kanalinfo zeigt Beschreibung, Leute, deine Rechte und verlinkte Kanäle.",
+            "Kanäle sind besser im Griff. Ein Rechtsklick öffnet ein Menü mit Beitreten, Folgen, Kanallink kopieren und mehr, und Kanäle zeigen jetzt ihr Limit.",
             "Modus für niedrige Latenz zum gemeinsamen Musikmachen (Beta). Vom Mund bis zum Ohr sind es etwa 40 statt 100 Millisekunden, plus Netzwerk. Er schaltet ohne Neuverbinden um und läuft mit normalen Servern. Kopfhörer sind empfohlen.",
             "Audio pro Kanal. Mit „Audio für diesen Kanal…“ bekommt ein Kanal eigene Einstellungen, mit den Vorlagen Sprache, Musik und Jam. Die gelten, sobald du beitrittst, und wenn du gehst, sind deine normalen Einstellungen wieder da.",
-            "Schnellmenüs in der Sprachleiste. Ein Rechtsklick auf Mikrofon oder Kopfhörer bringt dich zu Geräten, Lautstärke und Pegelanzeige, einer auf die Verbindungsinfo zu Sprachqualität und Bitrate. Auf Auflegen gibt's „Sprache verlassen“ (verbunden bleiben und weiter chatten) oder „Von allen Servern trennen“.",
+            "Ein Rechtsklick auf Mikrofon oder Kopfhörer in der Sprachleiste zeigt Geräte, Lautstärke und Pegelanzeige. Mit Auflegen verlässt du die Sprache oder trennst alle Server.",
             "Ein Server-Browser in der Serverleiste listet öffentliche Mumble-Server, mit Suche und Filtern nach Land und Ping. „Verbinden“ speichert und verbindet mit einem Klick. Geladen wird die Liste erst, wenn du den Browser öffnest.",
-            "Der Server-Dialog ist in vier Tabs aufgeteilt und hat „Verbindung testen“. Das prüft Ping, Serverversion und Zertifikat, ohne etwas zu speichern. Die Server-Info zeigt Version, Grenzen, deine Rechte und das TLS-Zertifikat. Bei gespeicherten Kanalpasswörtern siehst du, zu welchem Kanal sie gehören.",
+            "Der Server-Dialog hat jetzt vier Tabs und „Verbindung testen“, das Ping, Version und Zertifikat prüft, ohne etwas zu speichern.",
             "Mehrere Identitäten. Unter Einstellungen → Identität verwaltest du mehrere Zertifikate, mit Import, Export, Umbenennen und einem Standard. Jeder Server kann seine eigene Identität nutzen. Deine bisherige heißt dann „Standard“, und alles verbindet sich wie gewohnt.",
-            "Aus Mumble importieren. Ist der offizielle Mumble-Client installiert, holt der Einrichtungsassistent (oder Einstellungen → Server) deine Lieblingsserver, gespeicherten Passwörter, dein Zertifikat, die Audiogeräte und die Push-to-Talk-Taste rüber. Überschrieben wird nichts, Mumbles Dateien werden nur gelesen, und du kannst den Import rückgängig machen.",
-            "Community-Relay. Bilder in voller Größe und Bildschirm teilen können über ein Relay laufen, das die Community eines Servers neben ihrem Mumble-Server betreibt. Es reicht nur die verschlüsselte Verbindung weiter und versteckt auf Wunsch deine IP-Adresse vor der anderen Person. Bildschirm teilen klappt damit auch ohne direkte Verbindung. Sprache läuft nie über das Relay.",
+            "Du kannst aus Mumble importieren. Der Einrichtungsassistent holt Lieblingsserver, Passwörter, Zertifikat, Audiogeräte und Push-to-Talk-Taste rüber, und du kannst es rückgängig machen.",
+            "Ein Community-Relay kann jetzt Bilder in voller Größe und Bildschirm teilen übertragen und auf Wunsch deine IP-Adresse verstecken. Sprache läuft nie darüber.",
             "Unter Windows gibt's Mumcord auch als portables Zip. Auspacken, starten, fertig, ohne Installation. Daten und Einstellungen bleiben im Ordner neben dem Programm.",
             "Die Mitgliederspalte lässt sich ausblenden, dann hat der Chat die volle Breite. Das geht per Knopf im Chat-Kopf oder mit Strg+Umschalt+M. Im schmalen Fenster schiebt sie sich über den Chat.",
             "Gekickt oder gebannt? Dann spielt Mumcord einen Ton dazu, eine Ohrfeige beim Kick und einen Slapstick-Tritt beim Bann. Beide kannst du abschalten.",
@@ -669,7 +736,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Flüstern und Rufen. Du sprichst mit ausgewählten Leuten oder mit allen in einem Kanal, ohne dorthin zu wechseln. Jedes Ziel bekommt seine eigene Taste, und ein Banner über dem Chat zeigt, mit wem du gerade sprichst.",
             "Updates in der App. Mumcord sucht nach neuen Versionen, zeigt dir, was sich geändert hat, und installiert sie mit einem Klick. Jeder Download wird gegen Signatur und Prüfsummen geprüft.",
             "Rauschunterdrückung in vier Stufen, nämlich Leicht, Standard, Erweitert (KI, Beta, mit dem RNNoise-Modell von 2024) und Aus. Jede wird hinter einem „?“ erklärt.",
-            "Globale Tastenkürzel unter Einstellungen → Tastenkürzel. Neben Push-to-Talk gibt's Tasten für Stumm, Taub, „Nicht stören“, Sprachkanal betreten und verlassen, Server oder Kanal wechseln, die Mitgliederspalte, die Schnelleinstellungen und Mumcord öffnen. Ab Werk ist nichts belegt, und eine schon vergebene Taste legst du mit einem Klick um.",
+            "Globale Tastenkürzel unter Einstellungen → Tastenkürzel gibt's jetzt für Stumm, Taub, „Nicht stören“, Kanalwechsel und mehr. Ab Werk ist nichts belegt, und eine vergebene Taste legst du mit einem Klick um.",
             "Watch Together öffnet eine Kinoansicht. Oben läuft der Player, darunter der Kanalchat, die Steuerung liegt auf dem Bild, und eine Liste zeigt, wer synchron ist, puffert oder hinterherhängt. Verlässt du die Ansicht, bleibt ein Mini-Player oben im Chat.",
             "Die Bildschirmfreigabe ist in die Hauptspalte umgezogen, mit Auflösung, Bildrate und „Stream-Details“. Wer teilt, bekommt oben im Chat eine Steuerleiste mit Pause, Ton, Fenster wechseln, Zuschauern und Beenden.",
             "„Chat-Freigabe zurückziehen…“ im Personenmenü und in der Übersicht der privaten Nachrichten. Danach muss die Person erst eine neue Nachrichtenanfrage schicken, bevor ihre Nachrichten dich wieder erreichen.",
@@ -684,7 +751,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "„Einrichtung erneut ausführen“ unter Einstellungen → Über geht die Einrichtung noch einmal mit dir durch. Deine Identität bleibt, wie sie ist, und gespeichert wird nur, was du änderst.",
             "Der Paketinspektor folgt neuen Paketen, hält an, wenn du nach oben scrollst, und zeichnet nur auf, solange er offen ist.",
             "Der Server- und Kanalbaum ist standardmäßig ein Viertel breiter, damit auch längere Kanalnamen passen. Breiten, die du selbst eingestellt hast, bleiben.",
-            "Einstellungen und Einrichtungsassistent sind neu gestaltet. Es gibt zehn Gruppen mit Abschnittskarten und eine Suche, die auch Beschreibungen und Synonyme findet. Markierungen zeigen Beta, Geändert und Empfohlen, und mit „Abschnitt zurücksetzen“ stellst du einen Abschnitt auf den Anfang zurück. Der Assistent bietet Einrichtungsstile, die sinnvolle Entscheidungen auf einmal treffen, und die Sprache suchst du dir aus einer durchsuchbaren Liste aus.",
+            "Einstellungen und Einrichtungsassistent sind neu gestaltet, mit zehn Gruppen und einer Suche, die auch Beschreibungen findet. Der Assistent bietet Einrichtungsstile, die sinnvolle Entscheidungen auf einmal treffen.",
             "Der Kanalkopf ist aufgeräumter. Ein Auge vor dem Kanalnamen zeigt, ob du dem Kanal folgst, und schaltet das um. Ein Klick auf den Namen öffnet ein Menü mit Kanallink kopieren, Kanalpasswort…, Kanalinfo und Chatverlauf leeren….",
             "Im Personenmenü stehen Nachricht senden, ‹Kanal› beitreten und Freund hinzufügen ganz oben. Ist der Kanal voll oder gesperrt, sagt Beitreten dir, warum es nicht geht.",
             "Ein neues Mumcord-Logo. Ein M aus zwei Personen, eine mit Cap und eine mit Mütze.",
@@ -713,7 +780,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Code-Blöcke haben in der Ecke Knöpfe zum Kopieren und Herunterladen. Die Sprache hinter den drei Backticks, etwa sql, rust oder php, wird genau so hervorgehoben und in der Ecke angezeigt. Neu dabei sind unter anderem PHP, Ruby, Kotlin, Swift, Lua, PowerShell, cmd, Dockerfile, TOML, nginx und Hex-Dumps.",
+            "Code-Blöcke haben Knöpfe zum Kopieren und Herunterladen, und die Sprache hinter den drei Backticks wird genau so hervorgehoben. Neu sind unter anderem PHP, Ruby, Kotlin, Swift und Lua.",
             "Ein Rechtsklick auf ein Bild im Chat bietet Bild kopieren, Bild speichern, Bildadresse kopieren und Öffnen im Bildbetrachter. Der Bildbetrachter hat dieselben Knöpfe. Gespeichert wird immer das Original, bei einem GIF also mit Animation.",
             "Unter Einstellungen → Datenschutz siehst du, wie viel Platz die Caches belegen, und leerst sie per Knopfdruck, auch einzeln. Chatverlauf, Einstellungen, Server, Zertifikate, Freunde und Notizen bleiben dabei, wie sie sind.",
           ],
@@ -721,7 +788,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Verbessert",
           items: [
-            "Unter hoher Last knackt die Sprache seltener und bricht seltener ab. Mumcord bittet das System für Aufnahme und Wiedergabe um Echtzeit-Priorität, und ein kurzer Aussetzer startet nicht mehr den ganzen Ton neu. In Verbindungsinfo und Diagnosedatei siehst du Aussetzer, verspätete Pakete und ob Echtzeit-Audio aktiv ist.",
+            "Unter hoher Last knackt die Sprache seltener und bricht seltener ab, und ein kurzer Aussetzer startet nicht mehr den ganzen Ton neu. Die Verbindungsinfo zeigt jetzt Aussetzer und verspätete Pakete.",
             "Große GIFs von GIPHY bremsen die App nicht mehr aus, weil der Chat eine kleinere, passende Version zeigt.",
           ],
         },
@@ -746,7 +813,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Neu",
           items: [
-            "Nachrichtenkarten. Bots und Menschen posten eine kompakte Karte mit Titel, Statusfarbe (Info, Erfolg, Warnung, Fehler, immer auch als Text), Symbol, formatiertem Text, Bild und Link. Geschrieben wird sie als einfacher [card]-Block. Offizielle Mumble-Clients sehen dieselbe Nachricht als lesbaren Text. Bilder laden nur, wenn Link-Vorschauen an sind, und nur über Mumcord.",
+            "Bots und Menschen können Nachrichtenkarten mit Titel, Statusfarbe, Text, Bild und Link posten, geschrieben als einfacher [card]-Block. Offizielle Mumble-Clients sehen lesbaren Text.",
           ],
         },
         {
@@ -766,7 +833,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Für die Fehlersuche",
           items: [
-            "Ein versteckter Paketinspektor. Klick sieben Mal auf die Version unter Einstellungen → Über, dann ist er freigeschaltet. In einem eigenen Fenster zeigt er die Mumcord-Daten, die gesendet und empfangen werden, mit Filtern, Zählern und Export als JSON oder Markdown. Das bleibt alles lokal, verschickt wird nichts.",
+            "Es gibt einen versteckten Paketinspektor. Klick sieben Mal auf die Version unter Einstellungen → Über, dann ist er freigeschaltet und zeigt die gesendeten und empfangenen Mumcord-Daten, nur lokal.",
           ],
         },
         {
@@ -788,7 +855,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           title: "Behoben",
           items: [
             "YouTube-Videos in Watch-Partys spielen im Linux-AppImage wieder und zeigen nicht mehr „Dieses Video kann in deinem Browser nicht abgespielt werden“. Das AppImage hat jetzt den Opus-Audio-Parser dabei, den YouTube braucht.",
-            "Unter macOS gibt's nach einem Update keine Flut von Schlüsselbund-Abfragen mehr. Ein abgelehnter oder fehlgeschlagener Zugriff wird nicht mehr bei jeder Aktualisierung der Serverliste, jeder Benachrichtigung und jedem Neuverbinden wiederholt, und die Identität wird nur einmal pro Sitzung gelesen.",
+            "Unter macOS gibt's nach einem Update keine Flut von Schlüsselbund-Abfragen mehr. Ein abgelehnter Zugriff wird nicht mehr wiederholt, und die Identität wird nur einmal pro Sitzung gelesen.",
             "Trittst du einem Sprachkanal bei, während jemand seinen Bildschirm teilt oder eine Watch-Party läuft, siehst du das jetzt zuverlässiger. Die Ankündigung geht ein zweites Mal raus, falls der Server die erste verschluckt hat.",
           ],
         },
@@ -874,7 +941,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Verbindungsqualität",
           items: [
-            "Im Profil siehst du die Verbindung auf einen Blick (gut, mittel, schwach). Aufgeklappt gibt's Ping, Paketverlust, Bandbreite und UDP oder TCP, auch für dich selbst. Im Menü einer Person stehen kurz Ping und Verbindungsart. Admins sehen zusätzlich Client und Betriebssystem.",
+            "Im Profil siehst du die Verbindung auf einen Blick (gut, mittel, schwach), aufgeklappt gibt's Ping, Paketverlust und Bandbreite. Admins sehen zusätzlich Client und Betriebssystem.",
             "Leute mit schwacher Verbindung bekommen ein kleines Signal-Symbol. Lässt sich abschalten.",
           ],
         },
@@ -954,18 +1021,18 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Im Spiel",
           items: [
-            "Positional Audio (Beta). Stimmen von Leuten im selben Spiel kommen aus ihrer Richtung und werden mit der Entfernung leiser. Die Positionen kommen über Mumble Link oder die offiziellen Spiel-Plugins von Mumble, die du einzeln schalten kannst. In den Einstellungen siehst du, woher die Positionen gerade kommen.",
+            "Positional Audio (Beta): Stimmen von Leuten im selben Spiel kommen aus ihrer Richtung und werden mit der Entfernung leiser. Die Positionen kommen über Mumble Link oder Mumbles offizielle Spiel-Plugins.",
             "Ein „3D“-Symbol zeigt, wer gerade Positionsdaten sendet, auch bei offiziellen Mumble-Clients und bei dir selbst. Positional Audio kannst du auch in den Schnelleinstellungen schalten.",
-            "Overlay im Spiel unter Linux, als Vulkan-Layer mit OpenGL als Ausweichweg, auch in Steam- und Proton-Spielen. Getestet haben wir es unter anderem mit Tyr und Supermarket Simulator. Du schaltest es pro Spiel oder global auf „An“ oder „Aus“, kannst es im Wizard wählen, und standardmäßig ist es aus. Bevor du es einschaltest, gibt's einen Hinweis zu Anti-Cheat.",
-            "Manche Spiele haben standardmäßig kein Overlay, weil ihr Anti-Cheat Overlays sperrt oder meldet. Das sind VALORANT und League of Legends (Riot Vanguard), Call of Duty mit Modern Warfare II/III, Warzone und Black Ops 6 (Ricochet), Counter-Strike 2 in FACEIT-Matches (FACEIT Anti-Cheat), PUBG: BATTLEGROUNDS (BattlEye) und Apex Legends (Easy Anti-Cheat). Mumcord zeigt dir den Grund an, und einschalten geht nur, wenn du es ausdrücklich bestätigst.",
-            "Overlay-Fenster unter Linux und Windows. Es ist durchsichtig, lässt sich durchklicken und bleibt immer im Vordergrund. Ecke, Größe und Deckkraft stellst du ein, schalten kannst du es im Tray. Es zeigt nur Leute aus deinem Kanal. Unter KDE Wayland legt Mumcord die passende Fensterregel mit einem Klick an.",
+            "Overlay im Spiel unter Linux, als Vulkan-Layer mit OpenGL als Ausweichweg, auch in Steam- und Proton-Spielen. Es ist standardmäßig aus, und vor dem Einschalten gibt's einen Hinweis zu Anti-Cheat.",
+            "Spiele, deren Anti-Cheat Overlays sperrt, etwa VALORANT, Call of Duty und Apex Legends, haben standardmäßig kein Overlay. Mumcord zeigt den Grund, und einschalten geht nur mit deiner ausdrücklichen Bestätigung.",
+            "Das Overlay-Fenster unter Linux und Windows ist durchsichtig, lässt sich durchklicken und bleibt im Vordergrund. Ecke, Größe und Deckkraft stellst du ein, und unter KDE Wayland legt Mumcord die Fensterregel mit einem Klick an.",
             "„Spielt gerade“, wenn du willst. Andere sehen, was du spielst, mit Steam-Bild und Spielzeit. Für Steam-Spiele, die das unterstützen, gibt's „Spiel beitreten“.",
           ],
         },
         {
           title: "Mumcord unter sich",
           items: [
-            "Geteilter Chatverlauf. Mumcord-Clients geben bis zu 7 Tage Kanalverlauf weiter, damit du nachlesen kannst, was vor deinem Beitreten geschrieben wurde. Private Nachrichten sind nie dabei. Die Nachrichten sind als „aus dem Verlauf von …“ markiert, kommen nicht doppelt, und du kannst das Ganze abschalten.",
+            "Mumcord-Clients geben jetzt bis zu 7 Tage Kanalverlauf weiter, damit du nachlesen kannst, was vor deinem Beitreten geschrieben wurde. Private Nachrichten sind nie dabei, und du kannst es abschalten.",
             "Liest du weiter oben, bringt dich ein Knopf „Zu den neuesten“ mit Zähler wieder runter.",
             "Ein Mumcord-Abzeichen zeigt, wer Mumcord nutzt, auch bei dir selbst.",
             "Bilder in voller Größe (Beta). Offizielle Clients bekommen eine Vorschau im Rahmen des Server-Limits, Mumcord-Nutzer laden das ganze Bild im Bildbetrachter direkt vom Absender. Anbieten und Laden lassen sich einzeln abschalten.",
@@ -1132,6 +1199,73 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
   ],
   en: [
     {
+      version: "0.14.0",
+      teaser: "A sandbox for Mumble plugins, an optional data donation, tidier settings with a Notifications page of their own, a sound of its own for every notification, and four features leave beta.",
+      summary: "0.14.0 is a big update. New are a sandbox for third-party Mumble plugins, an optional data donation and Mumcord's look for plugin pages. The settings get tidied up, with pages of their own for notifications, sharing, the microphone and audio, and every notification gets its own sound. Full-size images, the strongest noise suppression, the switch that keeps other apps' sound out of your microphone and low-latency mode are no longer beta. On top come many fixes in the chat, the channel header, the quick settings and watch parties. Part of this is still in the works and listed in a group of its own below.",
+      groups: [
+        {
+          title: "New",
+          items: [
+            "Mumble plugins can run in a sandbox (#981). Switch on “Run in a sandbox” in a plugin's details and it can no longer use the network, start other programs or change your files.",
+            "“Help improve Mumcord” is an optional data donation with two switches, both off to start with (#908). It never sends names, server addresses, chat, audio or anything about plugins.",
+            "Plugin pages can look like Mumcord without copying its design (#691). They get Mumcord's theme and can use its UI kit for buttons, switches, text fields and dialogs.",
+          ],
+        },
+        {
+          title: "Improved",
+          items: [
+            "Full-size images are no longer beta (#1068). “Offer my full-size images” and “Load full-size images from others” lost their Beta badge. They work and are set as before.",
+            "The quick settings have a new collapsible “Sharing” group above “Beta” (#1068). It holds link previews, what you're listening to, your game and the two full-size image switches.",
+            "The strongest noise suppression, “Advanced (AI)”, and “Also remove other apps' sound” are no longer beta (#1069). Both work reliably now. Only the badge is gone, the defaults and the recommended level stay the same.",
+            "The Linux in-game overlay's Vulkan layer, OpenGL hook and game channel now live in an open-source crate, ingame-overlay, that other programs can use too (#456). Nothing changes for you.",
+            "The project now has a written governance, a code of conduct, an overview of what Mumcord protects and a threat model (#1079). Test coverage is measured on every pull request (#1078).",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Entries that plugins add to the Apps menu and the command palette can now show up in your language (#1064). Before, they always stayed English.",
+            "A plugin that Mumcord turned off after repeated crashes now really starts when you switch it back on right away (#1061). Before, it stayed off until the second try.",
+            "The audio rating in the connection info no longer shows Fair or Poor with “high CPU load” on an idle computer (#1070). Only repeated delays lower it now, and the first minute shows “Measuring…”.",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "The app no longer uses paste 1.0.15, which is no longer maintained (RUSTSEC-2024-0436) (#1075). No security problem is known, and it only ran while building Mumcord, so nobody was affected.",
+            "The in-game overlay no longer uses ttf-parser and owned_ttf_parser, which are no longer maintained (RUSTSEC-2026-0192) (#1076). It reads its font with skrifa 0.50 now, and the text looks the same.",
+          ],
+        },
+        {
+          title: "Still in the works",
+          items: [
+            "Low-latency mode is meant to leave beta too (#1099).",
+            "In the channel header, the “Listen in” button is meant to stop covering the icons to its right when the window is narrow (#1098).",
+            "The emoji picker is meant to stop slipping behind the side panel with members and activity (#1100).",
+            "The messages in the chat are meant to stop jumping when you click into the message field (#1101).",
+            "The formatting bar above the message field is meant to stop covering the reply bar (#1102).",
+            "The “Link copied” notice is meant to appear where you clicked, not under the message field (#1103).",
+            "During a watch party, the channel name, the party chip and the buttons in the channel header are meant to stop overlapping (#1104).",
+            "A watch party is meant to stop pulling back viewers who are in sync (#1105). The host's position only arrives every five seconds, and in between Mumcord took viewers for being ahead.",
+            "Keyboard hints that are only there for screen readers are meant to disappear from the screen (#1106).",
+            "The top of the voice quality panel is meant to get tidier: title, rating, ping and server in two aligned lines (#1107).",
+            "The voice bar is meant to get a screen share button in place of the record button, and recording moves to the Apps menu (#1108).",
+            "An emoji picker that you open at the very bottom of the chat is meant to stop pushing the messages up (#1110).",
+            "The same goes for the bar for replying and editing (#1111).",
+            "The profile card that shows when you hover is meant to stay inside the window (#1112).",
+            "Your own sound packs: a whole set of your own notification sounds, or single sounds replaced (#1113).",
+            "The settings are meant to get a “Notifications” page of their own, where you pick per event between off, notification, sound or both (#1115).",
+            "Every notification is meant to get its own sound (#1116). Today 21 events share 14 sounds.",
+            "The “Voice & Audio” settings page is meant to be split into “Microphone” and “Audio” and tidied up (#1117).",
+            "The settings are meant to get a “Sharing” page that matches the Sharing group in the quick settings (#1118).",
+            "Groups in the quick settings are meant to open to the side as submenus, so the menu no longer grows and nothing jumps (#1119).",
+            "Menu items, buttons and links are meant to lose the “…” at their end (#1120).",
+            "Screen sharing is meant to lose its “New” badge in the settings (#1121).",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.13.0",
       teaser: "Encryption that's meant to hold up against future quantum computers, for the connection to the server, direct connections and the relay.",
       summary: "0.13.0 is all about security. Encrypted connections now also use a key exchange that's meant to withstand future quantum computers, and shares that run through the relay protect their keys the same way. On top come security updates for two libraries and a fix for the jumping cursor in the Edit profile window.",
@@ -1139,9 +1273,9 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Security",
           items: [
-            "Encrypted connections now also use a key exchange that's meant to withstand future quantum computers (X25519MLKEM768), whenever the other side supports it (#1044). That covers the connection to the Mumble server, direct connections between Mumcord users, the relay, link previews, downloads, plugins and the updater. The official Mumble 1.6 server image supports it already, without any setting. Older servers and older Mumcord versions keep working, because both sides fall back to the methods used so far. Under the hood these connections moved from the crypto library ring to aws-lc-rs, which rustls now recommends, and rustls is updated to 0.23.49.",
-            "Screen shares, cameras and plugin data that run through the server's relay now protect their keys against future quantum computers too (#1060). The viewer and the person sharing agree on the key with X25519 and ML-KEM-768 together. So whoever runs the relay can't record a share today and decrypt it years later. Both sides need Mumcord 0.13.0 for that. With an older version on one side, everything works as before. All viewers of a share use the same key, so a single viewer on an older version makes that share only as safe as it was until now.",
-            "Bovnar 2.2.1 fixes three problems with crafted input. Bovnar is the library that reads the data of shares, cameras and plugin messages. The worst one (GHSA-4j76-9w83-hf89, high) lets a small document with very wide numbers keep the processor busy for many seconds. GHSA-pfrf-mfhm-36pj (medium) is a similar problem when converting units, and GHSA-r7c3-97mv-9vgw (medium) can make a read from a network socket wait forever. Mumcord reads such data from other people, so someone could have tried to slow it down this way. Plugin authors: the library is part of every plugin file, so rebuild plugins that read messages from other people with the new SDK.",
+            "Encrypted connections now also use a key exchange meant to withstand future quantum computers (X25519MLKEM768) when the other side supports it (#1044). Older servers and versions keep working.",
+            "Screen shares, cameras and plugin data through the server's relay now protect their keys against future quantum computers too (#1060). Both sides need Mumcord 0.13.0, otherwise all works as before.",
+            "Bovnar 2.2.1 fixes three problems with crafted input (GHSA-4j76-9w83-hf89 and two more). A small document could keep the processor busy for many seconds. Plugin authors: rebuild with the new SDK.",
             "The in-game overlay no longer uses owned_ttf_parser 0.25.1, which its authors withdrew from the package registry. It now uses 0.25.3 with ab_glyph 0.2.33. No security problem is known in the withdrawn version.",
             "css-what 8.1.0 fixes three problems with manipulated CSS selectors (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Only Mumcord's automated tests use this package. It isn't part of the app, so nobody was affected.",
           ],
@@ -1149,7 +1283,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Fixed",
           items: [
-            "The cursor no longer jumps out of the text field to “Choose picture” while you write in the Edit profile window (#1051). The window moved the cursor back to its first button whenever the user panel behind it refreshed, for example when you started or stopped talking. Now it does that only once, when it opens. The same is fixed for the other windows built the same way, like registering on a server. Thanks to @darthzapp for the report.",
+            "The cursor no longer jumps out of the text field to “Choose picture” while you write in the Edit profile window (#1051). Thanks to @darthzapp for the report.",
           ],
         },
       ],
@@ -1162,19 +1296,19 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Links to the phone app (#1037). “Send to your phone” now tells you where to get Mumcord for Android and iOS: “Google Play” and “App Store” sit right under the codes. You'll find the same links in Settings → About, under “What's new”. They open in your browser. Until Apple has approved the App Store release, “App Store” opens the TestFlight invitation.",
+            "“Send to your phone” now links to Mumcord for Android and iOS: “Google Play” and “App Store” sit under the codes (#1037). The same links are in Settings → About.",
           ],
         },
         {
           title: "Security",
           items: [
-            "Mumcord now uses serde_json 1.0.157, which fixes three problems in reading JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). The worst one let deeply nested JSON from an untrusted source, like a server comment or a plugin, crash Mumcord by overflowing its stack. serde is updated too, because the release used before had been yanked.",
+            "Mumcord now uses serde_json 1.0.157, which fixes three problems in reading JSON (RUSTSEC-2026-0649 and two more). Deeply nested JSON from an untrusted source could crash Mumcord.",
           ],
         },
         {
           title: "Fixed",
           items: [
-            "Call recordings no longer click or stutter (#1041). Audio devices hand Mumcord several 10 ms pieces of sound at once. The recording placed each piece by the moment it arrived, so it dropped some and left short silent gaps between others. Now the pieces of each voice follow each other without gaps, and everyone still stays in step over long calls.",
+            "Call recordings no longer click or stutter (#1041). Pieces of each voice now follow each other without gaps, and everyone stays in step over long calls.",
           ],
         },
       ],
@@ -1187,32 +1321,32 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "An emoji picker in the message field (#991). Search in your own language (English names always work too), browse categories, find your recently used emoji and pick a skin tone that applies everywhere. Type : and two letters and Mumcord suggests emoji (:thu → 👍), and a full code like :thumbs_up: or :+1: turns into its emoji right away. In chat messages, reply headers, link preview titles and the private chat list, emoji are drawn with the bundled Noto set, so they look the same on Windows, macOS and Linux, even on Linux systems without a colour emoji font. Copying a message still gives you the emoji characters. Mumble users see the emoji as ordinary characters.",
-            "Reactions on chat messages, in channels and private chats (#991). “Add reaction” (or + on a focused message) opens a row of your six most-used emoji, and “More reactions” opens the full picker. Reactions show up as chips under the message. Click a chip to add or remove yours, and hover or focus it to see who reacted. “View reactions” in the context menu lists everyone. Other Mumcord users see them within a second. If your private chat partner is offline, your reactions reach them when they're back within 30 days. Reactions never notify anyone, stay on edited messages and go away with deleted ones. Nobody can react in someone else's name, and a message takes at most 20 different emoji, 10 per person. Mumble users and older Mumcord versions see none of it.",
-            "If you were offline, you get the reactions on channel messages through history sync (#991). They come from the reactor's own client, from anyone who saw them, or from the history bot. A reaction someone else passed on shows that person's name in the tooltip until the reactor's own client confirms it. It never replaces what you saw yourself, and Mumcord never passes it on.",
-            "Other apps get quieter while people talk (#866), like the official Mumble client's “attenuate other applications”. Music, games and browsers turn down while someone in your voice channel talks and come back smoothly afterwards. The new “Other applications” card in Settings → Voice & Audio has the switch (off by default), the “Lowered volume” (30 % by default, the same slider as “Video sound”), “Also lower them while I talk” (off by default) and “Never lower these apps”. You fill that list from the apps making sound right now, or by typing a name. People you muted and other channels don't count, and nothing gets lowered while you're deafened. Mumcord only changes the per-app volume your system's volume mixer shows. It never touches its own sound, your microphone or the master volume. If you change a lowered app's volume yourself, Mumcord leaves it alone. Volumes come back when you leave the channel or quit, and if Mumcord crashes they're restored at the next start, even for an app that was closed while lowered. It works on Linux with PipeWire or PulseAudio and on Windows. macOS doesn't let one app change another app's volume, so the card says “Not available” there (and on FreeBSD).",
-            "“Also remove other apps' sound” now works on Windows and macOS too (beta, #978). On Windows 10 and 11 Mumcord reads back what the output device plays, without a prompt. On macOS 14.2 and newer it uses a system audio tap. The first time you switch it on, Mumcord explains that macOS will ask to “record system audio”, and macOS asks once. If macOS hasn't allowed it, the line below the switch says so and offers “Open System Settings”. Until then only Mumcord's own sound is removed, as before. On older macOS versions the switch says “Needs macOS 14.2 or newer”. As on Linux, it follows the output device Mumcord plays to. The captured sound is only used to subtract it from your microphone and is never sent, recorded, stored or logged. If the capture stops working, Mumcord quietly goes back to removing only its own sound.",
-            "Ten new interface languages, in the language picker and the tray menu: Bosnian (Bosanski), Icelandic (Íslenska), Japanese (日本語), Korean (한국어), Norwegian Bokmål (Norsk bokmål), Serbian (Српски, in the Cyrillic script), Traditional Chinese for Hong Kong (繁體中文（香港）) and for Taiwan (繁體中文（台灣）), Turkish (Türkçe) and Ukrainian (Українська). That makes 37 languages. When the language follows the system, Mumcord picks each of them automatically. Generic Norwegian (no) and Nynorsk (nn) get Norwegian Bokmål. Chinese for Taiwan (zh-TW, zh-Hant-TW) and plain Traditional Chinese (zh-Hant) get the Taiwan variant, Chinese for Hong Kong and Macau (zh-HK, zh-MO, zh-Hant-HK, zh-Hant-MO) the Hong Kong variant. Before, Traditional Chinese systems fell back to their next preferred language. Simplified Chinese (zh-CN, zh-Hans-HK) stays Simplified, and a text missing in Traditional Chinese falls back to English, never to Simplified Chinese. Serbian is written in Cyrillic and is also picked for a system set to Serbian in the Latin script. A Russian system language never selects Ukrainian. All ten are machine translations still waiting for a review by native speakers.",
-            "Mumble plugins with the “Keyboard” switch on now get your key presses, as in the official Mumble client (#980). Only keys you press while the Mumcord window is in front, though, and never while you type in a Mumcord text field like the chat or a password field. Mumcord doesn't watch keys in other programs and asks for no system permission. A keyboard chip in the user panel shows which plugins get keys and opens their settings.",
-            "Clicking a system notification for a new message now opens that message (#1006). Mumcord comes to the front, even when it's minimised, in the tray or behind other windows, and shows the channel chat the message was written in, or the private chat with that person, scrolled to the message and highlighted. If the message was deleted in the meantime, the chat opens without the jump. If the channel is gone, Mumcord just comes to the front. This works on Windows and macOS now too, where a click used to do nothing.",
+            "An emoji picker in the message field (#991). Search in your own language, browse categories, find recent emoji and pick a skin tone. Type : and two letters for suggestions, or a code like :+1:.",
+            "Reactions on chat messages, in channels and private chats (#991). Use “Add reaction” or + on a focused message, and click a chip to add or remove yours. Mumble users and older versions see none of it.",
+            "If you were offline, you get the reactions on channel messages through history sync (#991).",
+            "Other apps get quieter while people talk (#866), like “attenuate other applications” in the official Mumble client. Switch it on in Settings → Voice & Audio. It works on Linux and Windows, not on macOS.",
+            "“Also remove other apps' sound” now works on Windows and macOS too (beta, #978). On macOS 14.2 and newer, the system asks once to “record system audio”.",
+            "Ten new interface languages: Bosnian, Icelandic, Japanese, Korean, Norwegian Bokmål, Serbian, Traditional Chinese (Hong Kong, Taiwan), Turkish and Ukrainian. All ten are machine translated.",
+            "Mumble plugins with the “Keyboard” switch on now get your key presses, as in the official Mumble client (#980). Only while the Mumcord window is in front, and never while you type in a text field.",
+            "Clicking a system notification for a new message now opens that message (#1006). Mumcord comes to the front and scrolls to it, also on Windows and macOS, where a click did nothing before.",
           ],
         },
         {
           title: "Security",
           items: [
-            "Mumcord plugins now run on wasmtime 51.0.1, which fixes 13 security problems in the plugin sandbox (RUSTSEC-2026-0633 to RUSTSEC-2026-0648). Among them, a malicious plugin could crash Mumcord, read or corrupt memory outside its sandbox, or stall it despite the time limits. Only plugins you installed run in the sandbox, so this matters most for plugins from third-party repositories.",
+            "Mumcord plugins now run on wasmtime 51.0.1, which fixes 13 plugin sandbox security problems (RUSTSEC-2026-0633 and 12 more). A malicious plugin could otherwise crash Mumcord or escape its sandbox.",
           ],
         },
         {
           title: "Fixed",
           items: [
-            "Someone's camera no longer stays black forever after they turn it off and on again quickly. When a connection meant for their previous camera arrived late and closed right away, the camera tile could still switch to playing and wait for a picture that never came, without asking for the new camera. The person sending didn't see you among their viewers either. The tile now asks to join the new camera again.",
-            "Messages that history sync showed twice in earlier versions get cleaned up once after the update. A copy from someone's history is only removed when it matches another copy of the same message from the same person within a few seconds, and each copy you keep stands in for at most one copy from each other person's history. So a message that really was sent twice keeps both copies. A copy that's tens of seconds off is only removed when that person's clock was wrong by the same amount on many messages. Messages you received yourself are never removed. Link previews you hid and finished downloads move to the copy that stays. Thanks to @timothysu for the fix.",
-            "Voice doesn't turn laggy as easily anymore while Steam or another app uses the whole connection (#1000). Mumcord now marks its voice as real-time traffic, like the original Mumble client, so your computer, Wi-Fi and router can send it ahead of large downloads. This works on Linux, macOS and Windows, where it uses the system's built-in quality-of-service service. It can't speed up an internet line that's already full at your provider. There, limiting the download speed in Steam or turning on QoS in your router (often called SQM or “gaming priority”) helps.",
-            "A screen share now fills the viewer in “Fit” mode when it's smaller than the viewer, say a 720p share in full screen on a bigger monitor. It used to sit at its own size in the middle with black bars on all four sides. Now it grows until it touches two opposite edges, so black bars only remain on one axis when the shapes differ. “Fill” and “1:1” are unchanged. Thanks to @timothysu for the fix.",
-            "A picture sent on its own no longer shows up twice through history sync when one copy comes from the server's history bot. The bot keeps a message exactly as it arrived, while Mumcord keeps a cleaned-up copy. For a message with text only the words are compared, but a picture without text has no words, so the two copies looked different. Mumcord now compares the cleaned-up form of every copy it receives. If you already picked up such an extra copy, you hold the message once as seen live and once as passed on from someone else's history. The passed-on copy is now left out when it sits within a few seconds of the one you saw live, so it doesn't spread any further. Thanks to @timothysu for the fix.",
-            "“Stop watching” in the screen share viewer is readable again in light themes. It had dark text on the dark bar over the picture, so it was nearly invisible, most of all in full screen. Now it has light text in every theme, like the other controls on the picture. Thanks to @timothysu for the fix.",
-            "Watching a screen share no longer fills up memory and freezes Mumcord when your computer can't keep up with the picture (#995). Frames that came in faster than they could be shown piled up, to several gigabytes, and the app ignored clicks until long after the share ended. Mumcord now skips the late frames and picks up again at the next full picture.",
+            "Someone's camera no longer stays black after they turn it off and on again quickly. The tile now asks to join the new camera again.",
+            "Messages that history sync showed twice in earlier versions get cleaned up once after the update, but a message really sent twice keeps both copies. Thanks to @timothysu for the fix.",
+            "Voice doesn't turn laggy as easily while Steam or another app uses the whole connection (#1000). Mumcord now marks its voice as real-time traffic, so it can go ahead of large downloads.",
+            "A screen share that's smaller than the viewer now fills it in “Fit” mode instead of sitting in the middle with black bars on all sides. Thanks to @timothysu for the fix.",
+            "A picture sent without text no longer shows up twice through history sync. Thanks to @timothysu for the fix.",
+            "“Stop watching” in the screen share viewer is readable again in light themes. Thanks to @timothysu for the fix.",
+            "Watching a screen share no longer fills up memory and freezes Mumcord when your computer can't keep up (#995). Late frames are now skipped.",
           ],
         },
       ],
@@ -1225,20 +1359,20 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "You can listen to another channel without joining it (#873). Use “Listen to channel” in the right-click menu or the “Listen” button next to the channel name. Your voice still only goes to your own channel, and an ear in the channel list shows who you're listening to.",
+            "You can listen to another channel without joining it (#873). Use “Listen to channel” in the right-click menu or the “Listen” button next to the channel name.",
             "Every channel you listen to gets its own volume, from 0 to 150 %. If you like, it gets quieter whenever someone in your own channel talks (#863).",
-            "Record calls, only on your own computer (#860). Start it from the record button in the voice bar, the voice menu or a hotkey. You get one file (Opus or WAV) or one file per person, handy for a podcast.",
-            "Read aloud (#861). Mumcord reads new messages to you with a voice from your system, no cloud service involved, and events like joins too if you want. Set it up under Chat & Notifications and in the quick settings. If a screen reader is running, Mumcord reads each message only once.",
+            "Record calls, only on your own computer (#860). Start it from the voice bar, the voice menu or a hotkey.",
+            "Read aloud (#861): Mumcord reads new messages to you with a voice from your system, no cloud service involved. Set it up under Chat & Notifications.",
             "You can edit and delete your own messages for up to 24 hours (#971), and edited ones get marked “(edited)”. Anyone who was offline picks up the changes later through the history.",
-            "“Load earlier messages” now pages back as far as you like, the 7-day limit is gone (#970). Between two Mumcord users the history comes over the direct connection or the relay. 500 messages take about a second, and the pictures follow right after.",
+            "“Load earlier messages” now pages back as far as you like, the 7-day limit is gone (#970). Between two Mumcord users 500 messages take about a second.",
             "Chat search (#970). The magnifier in the chat header searches channels and private chats on your device, and in a channel it can search the history bot's history too. Deleted messages never come back through the history.",
-            "Third-party Mumble plugins (beta, #869) live under Settings → Plugins. They only install from a file you pick yourself, and only after you say yes. Every right, like acting for you or getting at audio, has its own switch and starts out off.",
+            "Third-party Mumble plugins (beta, #869) live under Settings → Plugins. They install only from a file you pick and only after you say yes, and every right starts out off.",
             "Positional audio viewer (beta, #868). A map shows where the people you hear are standing around you in the game. Two new hotkeys toggle positional audio and open the viewer.",
             "“Also remove other apps' sound” (beta, #900) keeps music, videos and games from your speakers out of your microphone. You'll find the switch under Settings → Voice, right below echo cancellation.",
             "If the Mumbot or mumpeer on your server is out of date, you'll now hear about it as an admin (#962). You get a quiet notice with a link to the release notes, and the server info has a new “Mumbot version” row.",
             "On Mumble 1.6 servers the ban dialog lets you choose what a ban covers. Certificate and IP address, IP address only or certificate only (#963).",
             "Menu entries from the server (#867). Whatever server scripts add to the person, channel and server menus now shows up under “Server actions”. Messages from the server itself appear in the chat as “Server”.",
-            "Scripts can remote-control Mumcord (#865) with mumcord rpc mute, starttalking and the other commands of the official client, plus show, hide and status. On Linux and FreeBSD it works over D-Bus too, which is nice for push-to-talk on Wayland. It's local only, and only when you allow it.",
+            "Scripts can remote-control Mumcord (#865) with mumcord rpc mute, starttalking and the other commands of the official client. It's local only, and only when you allow it.",
           ],
         },
         {
@@ -1270,7 +1404,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Klingon (tlhIngan Hol, in the Latin transcription) is now a UI language, in the language picker and the tray menu (#947). Mumcord only uses it if you pick it in Settings → General, never based on your system language. It's mostly for fun, and we'd be glad of corrections from actual Klingon speakers.",
+            "Klingon (tlhIngan Hol) is now a UI language (#947). Mumcord only uses it if you pick it in Settings → General, and corrections from Klingon speakers are welcome.",
           ],
         },
         {
@@ -1289,22 +1423,22 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Package repository for Linux and FreeBSD (#620). On Debian, Ubuntu and Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) and FreeBSD 15.x (pkg) you set it up once, and after that every stable release comes with your normal system update. Packages and metadata are signed with a dedicated Mumcord key, so a tampered package gets rejected.",
-            "The install script now asks how you want Mumcord. From the package repository (the default, where your system supports it), as a downloaded package or as an AppImage. --method repo|package|appimage picks without asking, and --uninstall also removes the repository setup.",
+            "Package repository for Linux and FreeBSD (#620). Set it up once on Debian, Ubuntu, Mint, Fedora, openSUSE, Arch or FreeBSD, and every stable release comes with your normal system update.",
+            "The install script now asks how you want Mumcord: from the package repository, as a downloaded package or as an AppImage. --method repo|package|appimage picks without asking.",
             "If you got Mumcord from the package repository, the update dialog shows you the right package manager command instead of sending you to the release page.",
             "Back to the previous channel (#871), by hotkey or from the new entry in the server menu. It doesn't matter whether you switched yourself or someone moved you. If the previous channel is gone or you're not allowed in, a notice tells you.",
             "\"Always on\" is a third talk mode next to voice activation and push-to-talk (#862), like Mumble's \"Continuous\". Muting or deafening yourself still stops sending, and importing from Mumble now brings this mode along.",
-            "Access tokens per server (#870). In the edit-server dialog you add the tokens a server owner gives you, say for a moderator role or a private channel. They're kept in your system's secure storage, sent on every connect and only shown masked after that.",
+            "Access tokens per server (#870): in the edit-server dialog you add the tokens a server owner gives you, and they're kept in your system's secure storage.",
             "Forget local mutes on start (#872). Turn this on and Mumcord clears every local mute on all servers each time it starts. Volumes, blocked users and friends stay put. It's off by default.",
             "When someone gets kicked or banned, the activity log and notices now say who did it, not just \"disconnected\".",
-            "Simplified Chinese (简体中文) is now a UI language, in the language picker and the tray menu. Mumcord picks it on its own when your system language is Chinese (China, Singapore or Simplified script). Thanks to zenggetothere for the translation (#933).",
-            "\"Send to your phone…\" under Account & Identity is there for the upcoming Android app. Mumcord shows the identities you choose, and your server list if you want, as QR codes with an 8-digit code that's valid for 2 minutes. Nothing goes over the network, and saved passwords and channel tokens are never included.",
+            "Simplified Chinese (简体中文) is now a UI language, picked automatically when your system language is Chinese. Thanks to zenggetothere for the translation (#933).",
+            "\"Send to your phone…\" under Account & Identity is there for the upcoming Android app. It shows your chosen identities as QR codes with an 8-digit code valid for 2 minutes, and nothing goes over the network.",
           ],
         },
         {
           title: "Improved",
           items: [
-            "Screen sharing keeps its frame rate on slower computers too. The picture gets converted for the encoder in one pass, without a full-size copy in between. A 6144×3456 desktop shared at 1080p now takes about 8 ms per frame instead of 19 ms, and the picture comes out the same, byte for byte.",
+            "Screen sharing keeps its frame rate on slower computers too. A 6144×3456 desktop shared at 1080p now takes about 8 ms per frame instead of 19 ms.",
             "Wayland: sharing a big screen costs much less CPU, because the compositor's frames aren't copied in full every time any more.",
             "FreeBSD: screen sharing sends about 19 % more frames per second, and the game scan for plugins gets by with about 77 % fewer lookups.",
             "The camera background effects (blur and background images) now come from the open-source bgmatte library, which the Mumcord team maintains in its own repository (#454). They look and behave just like before.",
@@ -1342,8 +1476,8 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Camera and screen share in a new media format (#492, #814). Picture and sound from your camera and screen share now travel in a new media stream, directly between you or through the relay. The stream description is encrypted on the relay. Older Mumcord versions still get the old format, and where that isn't enough, a note tells you a newer Mumcord is needed.",
-            "Direct or relay, per viewer. You pick the path for your camera per session, and the camera room shows for each viewer whether the picture arrives directly or through the relay. If someone can't see your camera, Mumcord tells you why, by keyboard and screen reader too.",
+            "Camera and screen share in a new media format (#492, #814). Picture and sound now travel in a new media stream, and older Mumcord versions still get the old format.",
+            "Direct or relay, per viewer. You pick the path for your camera per session, and the camera room shows how the picture reaches each viewer.",
             "The packet inspector understands the new media stream and shows format, description, channels and frames.",
             "Freeze reports (Linux). If the window hasn't responded for about 8 seconds, Mumcord saves a report of kind \"freeze\" with the stacks of all threads. The app keeps running, and the report only gets uploaded if you want it to.",
             "Real-time overrun reports (Linux). When an audio thread runs over its real-time budget, a report under Settings → Crash reports shows what it was busy with. Nothing crashed, the app keeps running.",
@@ -1378,7 +1512,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Security",
           items: [
-            "A whisper now only reaches the people you picked. Until now the target was looked up by name every time, so someone with the same name could have listened in. A whisper is now tied to exactly those people. Anyone who joins later hears nothing, whatever they're called.",
+            "A whisper now only reaches the people you picked, so someone with the same name or who joins later can't listen in.",
             "Chat HTML and plugin SVGs go through a patched version of ammonia (RUSTSEC-2026-0533, #819).",
             "New identity keys are created with the fixed rsa 0.10 library (#131). Existing identities and certificates stay as they are.",
           ],
@@ -1393,21 +1527,21 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Admin commands in the chat (#378). Type “/” and you’ll see the admin commands the server allows you, above the plugin commands and marked “Built-in”. They are /kick, /ban, /mute, /unmute, /deaf, /undeaf, /priority, /register, /move, /moveall and /unban. Mumcord fills in names and channels as you type. Kick, ban, unban and move-everyone still ask before they go, and every command ends with a short result line only you can see. The command text itself is never sent.",
-            "Registered users (#256). “Registered users” in the server menu opens a tab next to the ban list with every account the server knows, showing account id, last seen and last channel. You can search, filter by “Online” or “Inactive 90+ days”, rename, unregister, and register people who are online right now. Everything gets saved in one go, and if the server didn’t take a change, Mumcord tells you clearly. You need the Register right for this.",
-            "Admin section in the server info (#258). If you have admin rights, the server info explains your rights in plain words and shows the server’s limits and the welcome text. You also get the server notice (the root channel’s description), which you can edit right there, and a link to the server administration.",
-            "Drag channels (#676). Drop a channel onto another one and it moves there with all its sub-channels and people. Drop it between two channels to change the order. If it’s getting a new parent, Mumcord asks first and shows you the path before and after. If the server says no, a notice tells you why and the tree stays as it was.",
-            "New text editor for your profile comment and channel descriptions (#666). It does bold, italic, underline, strikethrough, text colour, links, images and lists, and has a source view. Images get scaled down until everything fits the server’s limit, and a meter under the text shows how much room you’ve got left. Other Mumble clients see the same formatting.",
+            "Admin commands in the chat (#378). Type “/” to see the admin commands the server allows you, like /kick, /ban and /move.",
+            "Registered users (#256): “Registered users” in the server menu lists every account the server knows, and with the Register right you can search, rename, unregister and register people.",
+            "Admin section in the server info (#258). With admin rights, the server info explains your rights in plain words and shows the server's limits, welcome text and server notice, which you can edit there.",
+            "Drag channels (#676). Drop a channel onto another to move it with its sub-channels and people, or between two channels to reorder. Mumcord asks first when the parent changes.",
+            "New text editor for your profile comment and channel descriptions (#666). It supports bold, colours, links, images and lists, and shows how much room is left. Other Mumble clients see the same formatting.",
             "#channel mentions. Type “#” and Mumcord suggests the server’s channels. A #Channel in a message turns into a link with Join channel, Show in channel list and Copy name.",
             "Notifications per kind (#660). For new messages and each kind of activity you pick Off, In-app, System or Both, in Settings and in a new step of the setup wizard.",
-            "Aaron is an axolotl in Mumcord’s colours. After setup it gives new people a short tour of the main window (#637), one tip at a time, with Back, Next and Skip. In the setup wizard it sits next to the field of each step. Settings → About → Tips starts the tour again whenever you like.",
-            "Fewer disk writes. Under Diagnostics you can turn off the log on disk, and a new “Reduce disk writes” card groups durable saves, link previews and the plugin cache. Mumcord now writes the log and chat history in batches instead of on every single line.",
+            "Aaron is an axolotl in Mumcord’s colours. After setup he gives new people a short tour of the main window (#637), one tip at a time. Settings → About → Tips starts the tour again whenever you like.",
+            "Fewer disk writes. Under Diagnostics you can turn off the log on disk, and a new “Reduce disk writes” card gathers related options.",
             "Screen share: the live bar now names the shared window, e.g. “Window · VS Code” (#558), on Windows and macOS 15.2 and newer. The title stays on your device.",
             "Now playing on macOS (#658). Mumcord reads the track from the same place Control Center does, so Music, Spotify, browsers and other players all work, without a permission prompt.",
             "Homebrew (#662). On macOS it’s brew install --cask mumcord/tap/mumcord, on Linux brew install mumcord/tap/mumcord.",
             "Release candidates (#686). You can try upcoming versions early as pre-releases. The updater, Homebrew and the AUR still only offer final releases.",
             "Allow all plugin permissions at once (#708). When you install, “Allow all” turns on every optional permission in one click. If high-risk ones are in there, Mumcord asks first and tells you which.",
-            "Update channel (#741). Under Settings → Updates you choose Stable (final releases only, the default) or Release candidates (early builds of the next version). Release candidates get their own badge, and the updater only offers them if you picked that channel.",
+            "Update channel (#741). Under Settings → Updates you choose Stable (the default) or Release candidates, which are early builds of the next version. The updater only offers them if you picked that channel.",
             "Plugin links in chat (#755). A mumcord://plugins/… link to an official plugin turns into a card with icon, name and short description, plus buttons to install, open or see the details.",
             "FreeBSD 15 (amd64) is now a desktop platform. There’s a .pkg you install with pkg add and update with pkg upgrade. It comes with voice, chat, files, watch party, plugins, push-to-talk, positional audio and screen sharing under X11.",
             "Every release comes with its signed build provenance (mumcord-<version>.intoto.jsonl), so you can check the downloads offline with gh attestation verify.",
@@ -1416,7 +1550,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Improved",
           items: [
-            "macOS now comes as two downloads instead of one universal app (#663), “macOS (Apple Silicon)” and “macOS (Intel)”. Each is built natively, signed and notarized. Download and app are about half the size, and an installed universal app updates to the build for its own Mac.",
+            "macOS now comes as two downloads (#663), “macOS (Apple Silicon)” and “macOS (Intel)”. Both are native and about half the size, and an installed universal app updates to the right one.",
             "Linux: H.264 videos (Twitch, .mp4 links) and AAC sound play on every distribution without extra packages (#678). The AppImage, .deb and .rpm bring their own decoders, so Fedora doesn’t need RPM Fusion any more.",
             "Activity history only if you want it (#661). The history only survives a restart if you turn on “Keep activity history after a restart”. It’s off by default, and turning it off deletes whatever was saved.",
             "File sharing (#673). File data now travels as Bovnar documents. Sending to and receiving from Mumcord 0.7.x works just like before.",
@@ -1429,7 +1563,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "“Bots on this server” shows every bot’s channel, even for bots that never say a word.",
             "People you’ve blocked no longer trigger join, leave and move notifications, and everyone else triggers at most one every 30 seconds.",
             "If your computer can’t keep up with Advanced (AI) noise suppression, your voice no longer turns into static (#753). When it takes too long, Mumcord switches to the Standard model on its own.",
-            "Security: “Test” in the server dialog no longer sends a password to a server with a different certificate. A crafted voice packet or a channel list with loops can’t crash Mumcord any more, and pictures larger than 8K are refused. Saving and attaching only works with files and folders you picked yourself. And Mumcord answers hello requests from the same person at most once every 30 seconds.",
+            "Security fixes: “Test” in the server dialog no longer sends a password to a server with a different certificate, and crafted voice packets or looping channel lists can’t crash Mumcord.",
           ],
         },
         {
@@ -1451,7 +1585,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Admin commands like /mute Bob Smith now hit exactly the person with that name, not “Bob”, and a half-typed name opens the picker.",
             "Permissions → “Who can do what”: you can uncheck the person you’re checking with a small “×”, and the check ends when they leave the server (#710).",
             "Linux: plugins also get stopped properly on logout, shutdown, kill or Ctrl+C (#748).",
-            "macOS: plugin dialogs, panels and stage pages no longer close after five seconds. The tray icon and notifications bring the window back while a plugin is open (#705), and plugin content stays exactly in its frame when the window height changes (#706).",
+            "macOS: plugin dialogs, panels and stage pages no longer close after five seconds, and the tray icon brings the window back (#705). Plugin content stays in its frame when the window height changes (#706).",
           ],
         },
       ],
@@ -1464,15 +1598,15 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Moving people lives under Admin ▸ in the person and channel menus. “Move to my channel” brings someone over, “Move to” has a filterable channel list that shows the user limit, and “Move everyone to” takes a whole channel. Ctrl-click (or Ctrl+Space) and Shift-click select several people so you can drag them together. Afterwards it tells you how many made it (“Moved 28 of 30 people to Raid. The rest were refused.”).",
-            "Moderation in the person menu under “Admin ▸”. Server mute, server deafen, priority speaker (a star next to their name) and un-suppress happen right away. Reset comment and reset avatar ask first. You only see an action if the server gives you the right for it.",
+            "Moving people lives under Admin ▸ in the person and channel menus. Move someone to your channel or another, or a whole channel. Select several people with Ctrl or Shift and drag them together.",
+            "Moderation in the person menu under “Admin ▸”. Server mute, server deafen, priority speaker and un-suppress work right away, resetting a comment or avatar asks first. You only see actions you may use.",
             "Channel password. In the Password tab of the channel window you set or clear the password for joining a channel, the same way as in the official Mumble client.",
-            "Channel permissions. The Permissions tab shows who can do what in the channel (✓, ✗ or ? per group and person). Admins edit rules and groups there, and a “Why?” panel explains every answer. Mumcord warns you before you’d lock yourself out, asks before changing the whole server’s rules and never overwrites a change someone else made.",
-            "Channel management. In the channel menu under “Admin ▸” you create a sub-channel or a temporary channel, and edit a channel (name, description, parent, position, user limit) and its links. You can link it with your channel, or delete it after a confirmation that names the sub-channels and people affected. F2 edits the selected channel, Delete deletes it.",
+            "Channel permissions. The Permissions tab shows who can do what in a channel, and admins edit rules and groups there. A “Why?” panel explains every answer, and Mumcord warns you before you’d lock yourself out.",
+            "Channel management. In the channel menu under “Admin ▸” you create, edit, link and delete channels, and deleting names the sub-channels and people affected first. F2 edits the channel, Delete deletes it.",
             "Menus can have sub-menus now. Admin actions in the server ⋯ menu sit under “Admin ▸” (“Ban list” for now), and only show up if you have a right in there. Red actions come last, behind a divider. → opens a sub-menu, ← or Escape goes back.",
             "When a server’s relay changes, Mumcord tells you in the notification centre and with a notification, offering “Trust new relay” and “Details”. The details put the old and new fingerprint side by side.",
             "Activity history. Each kind of event has an icon, and the history stays on this device, even across restarts. In Settings → Privacy you clear it for all servers.",
-            "Activity notifications. When someone starts a screen share, a watch party or a plugin activity, Mumcord notifies you just like for a message. Settings → Chat & Notifications has a switch for each kind. Joins, leaves and moves are off by default.",
+            "Activity notifications. When someone starts a screen share, a watch party or a plugin activity, Mumcord notifies you like for a message. Settings → Chat & Notifications has a switch for each.",
             "Windows: Mumcord records native crashes (exception code, module and stack) so they can be analysed in the crash report.",
           ],
         },
@@ -1481,14 +1615,14 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           items: [
             "Menu entries no longer end in “…”, in any language.",
             "When the server refuses something, Mumcord tells you plainly what and where (“You may not move people in Raid.”). If an admin changes your rights while you’re connected, they apply right away, no reconnect needed.",
-            "When the relay refuses the camera, screen sharing or files, Mumcord tells you why. Maybe you’re not registered, not in an allowed group or not in the same channel, or you need to reconnect. It also shows you a way out, like “How to register” or “Reconnect”. On a relay for registered users only, guests can see why the camera and the paperclip are unavailable before they even try.",
+            "When the relay refuses the camera, screen sharing or files, Mumcord now tells you why and offers a way out like “How to register” or “Reconnect”. Guests see up front why the camera is unavailable.",
             "Radio buttons and checkboxes have Mumcord’s own design everywhere, with a clear focus ring and high-contrast support. Option cards like “Private messages from” light up as a whole card.",
             "Setup, “How do you want to talk?”. There are now two clear cards with a short explanation each. The sensitivity sits under voice activation, the push-to-talk key right in its card, and Continue waits until a key is set.",
             "Peer-to-peer: “Direct + relay (always relay, hides my IP)” is now the recommended mode and the default for new installs. If you already use a mode, it stays as it is.",
             "You can close the hint “This server has no relay, so file sharing isn’t available” per server. It comes back if the server gets a relay and then loses it again.",
             "“Bots on this server” starts collapsed, and Mumcord remembers whether you opened it.",
             "Plugins strip: plugin icons have no frame any more, the plugin’s own image or colour tile fills the whole icon.",
-            "New message bar. The text starts at the left edge on one line, grows to about six lines and then scrolls. The icons for Apps, file, picture and GIF finally match, and the send button stays muted until there’s something to send. The formatting buttons sit in a small pill on the top edge while the cursor is in the field. In a channel you may not write in, you see a note instead of an empty field.",
+            "New message bar. The text grows from one line to about six, the icons now match, and the formatting buttons sit in a small bar while you type. Without write access you see a note instead of an empty field.",
           ],
         },
         {
@@ -1496,7 +1630,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           items: [
             "The channel search field at the top of the sidebar now lines up with the channel name in the chat header.",
             "Activity history: names work like in the chat (a click opens the profile and menu, a double-click a private message), and bots no longer show up with joins, leaves and moves.",
-            "Embedded YouTube and Twitch players: full screen and copy link work. Twitch only runs on a website, and on macOS and Linux Mumcord’s window isn’t one. So the card keeps its picture, explains why, and Play opens the stream in your browser (#419).",
+            "Embedded YouTube and Twitch players: full screen and copy link work. Twitch can’t play inside Mumcord on macOS and Linux, so the card explains that and Play opens the stream in your browser (#419).",
             "Settings: cards side by side are the same height, and a “?” stays next to its long label.",
             "Settings → Screen sharing → Hardware acceleration: a long status like “Software, keeps up to 1080p30” stays right-aligned.",
             "Camera and screen share dialogs: the dropdowns now look like the rest of the app, same as in Settings.",
@@ -1524,7 +1658,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Fixed",
           items: [
-            "Some cameras list a mode they never actually send pictures in (a Logitech StreamCam at 720p and 30 fps, for example). Those start now, because Mumcord tries a lower frame rate or a smaller picture instead of giving up with “the camera sends no pictures”.",
+            "Some cameras list a mode they never send pictures in, like a Logitech StreamCam at 720p and 30 fps. These now start, because Mumcord tries a lower frame rate or a smaller picture instead of giving up.",
             "Cameras through the desktop camera portal no longer stop with “the camera sends unreadable pictures”.",
             "Camera preview: when you choose Image, the built-in background images show up right away instead of leaving the tiles empty for a moment every time the preview opens.",
           ],
@@ -1690,24 +1824,24 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Plugins are small add-ons that give Mumcord new features. Settings → Plugins has the tabs Installed, Browse, Updates, Repositories and, in Developer mode, Developer. Nothing comes preinstalled, plugins work even when you’re not connected, and “Plugins” is in the command palette too.",
-            "Before every install Mumcord tells you in plain words what a plugin wants to do. Each permission is marked green, yellow or red, required ones are fixed and optional ones get a switch. You can change permissions later and it applies right away. A plugin never gets your chat, files, microphone, certificates or passwords.",
+            "Plugins are small add-ons that give Mumcord new features. Find them under Settings → Plugins or in the command palette. Nothing comes preinstalled, and plugins work even when you’re not connected.",
+            "Before every install Mumcord tells you in plain words what a plugin wants to do, each permission marked green, yellow or red. You can change optional ones later. A plugin never gets your chat or files.",
             "Installing and updating show a progress bar with the size, then “Checking signature”, “Unpacking” and “Starting”. If a download fails, you can retry it.",
-            "Plugins show up wherever you use Mumcord. There’s a plugins strip under the channel list, cards in the chat, slash commands like /roll, a small badge next to names, a section in profile cards, entries in a person’s right-click menu and windows of their own. Messages sent by a plugin are marked “via”.",
-            "A plugin card replaces the chat message it belongs to, like a pasted fit or a poll. Replaced messages show the plugin’s icon and name, and “Show original text” brings them back. Older messages get their cards too, without votes counting twice.",
-            "A plugin can recognise certain chat messages, like a pasted game fit. The install prompt tells you in the plugin’s own words what it recognises. After that it only gets matching messages in your channel, never from people you’ve blocked, and no other chat text.",
-            "Plugins exchange data with the same plugin on other people’s Mumcord in your channel, say for a shared poll. It travels over the normal voice server. Standard Mumble servers need nothing for it, other clients ignore it, and you decide who sees it. Plugin chat features work on every server you’re connected to.",
+            "Plugins show up wherever you use Mumcord: under the channel list, as cards in the chat, as slash commands like /roll, next to names, in profile cards and menus. Their messages are marked “via”.",
+            "A plugin card replaces the chat message it belongs to, like a pasted fit or a poll. “Show original text” brings the message back, and older messages get their cards too.",
+            "A plugin can recognise certain chat messages, like a pasted game fit. The install prompt says what it recognises, and it only gets matching messages from your channel, never from blocked people.",
+            "Plugins exchange data with the same plugin on other people’s Mumcord in your channel, say for a shared poll. It travels over the normal voice server, and other Mumble clients and servers simply ignore it.",
             "Plugins can send notifications. They land in the notification centre under “Plugins”, can be switched off per plugin and keep quiet on Do Not Disturb.",
-            "Plugin updates have their own setting, either automatic (the default), notify only, or off. An update that wants more permissions or comes from someone else always waits for your OK. If a plugin won’t start after an update, it gets rolled back, and you can pin any plugin to its version. New optional permissions stay off and get offered to you under Updates.",
+            "Plugin updates have their own setting: automatic (the default), notify only or off. An update that wants more permissions always waits for your OK, and a plugin that won’t start after an update is rolled back.",
             "Servers can suggest plugins. A server’s Mumbot recommends plugins, and they show up in the notification centre with Install, Details, Not now and Don’t ask again for this server. Nothing gets installed without your OK.",
-            "You can add up to ten repositories of your own in Settings → Plugins → Repositories, with name and key fingerprint. Their plugins are marked “Unofficial” everywhere, the first install comes with a warning, and if the signing key changes the repository is paused until you confirm.",
-            "Developer mode (Settings → Advanced) adds a Developer tab where you load, reload and unload a plugin from a folder, with its log. For authors there’s the plugin SDK, a template and the mumcord-plugin command-line tool on crates.io (cargo install mumcord-plugin).",
+            "You can add up to ten repositories of your own in Settings → Plugins → Repositories. Their plugins are marked “Unofficial”, installing warns you, and a changed signing key pauses the repository.",
+            "Developer mode (Settings → Advanced) adds a Developer tab to load, reload and unload a plugin from a folder. Authors get the plugin SDK, a template and the mumcord-plugin tool on crates.io.",
             "mumcord://plugins/<id> links open the details of an official plugin. They never install anything.",
-            "The official plugins each come in all 24 languages. Poll has 2 to 10 options, live results and one vote per person. Dice roller does /roll with d20, 2d6+3, advantage and disadvantage, rolled together and verified. Echolings is a creature with 5 species, 4 stages and 3 colours that never dies and never tries to sell you anything, with two mini-games. Mumbot Music shows what’s playing and does skip, volume, queue and adding tracks (right-click the bot → “Configure bot”). EVE Fit shows a ship card and fitting wheel for pasted EVE Online fits.",
+            "The official plugins come in all 24 languages: Poll, Dice roller, Echolings (a creature that never dies and never sells you anything), Mumbot Music for the music bot, and EVE Fit for pasted EVE Online fits.",
             "Mumbot introduces itself to Mumcord. So Mumcord knows which users are bots and what they can do, and “Configure bot” only shows up on bots that offer music.",
-            "Safety: plugins run in a sealed sandbox with limits on memory and time. One that keeps crashing gets turned off, and your voice is never affected. “Turn off all plugins” (in Settings and the command palette) stops them all at once, and mumcord --no-plugins starts without any. Official plugins are signed and checked on install and after every update. There’s also a kill switch for a harmful plugin, checked daily.",
+            "Plugins now run in a sealed sandbox with limits, and one that keeps crashing gets turned off without touching your voice. “Turn off all plugins” and mumcord --no-plugins stop them all.",
             "Privacy: checking for plugins sends no identifiers and no list of your plugins. Plugin data stays on your computer, and sticks around for 30 days after you remove a plugin unless you delete it.",
-            "A second sound theme. “Rich” has new, fuller sounds for connecting, messages, mentions, muting, people coming and going, kicks and bans, and it’s now the default. In Settings → Sounds you can switch to “Classic”, the familiar short tones, with a preview (#325).",
+            "A second sound theme: the new, fuller “Rich” is the default, and in Settings → Sounds you can switch back to “Classic” with a preview (#325).",
             "If you quit Mumcord while you’re in voice, it plays a short goodbye sound so you notice you just left. It only plays on a real quit, never when minimising to the tray, and has its own switch (#325).",
             "Switching channels while in voice now has its own short sound instead of the connect sound, with its own switch and in both sound themes (#325).",
           ],
@@ -1742,24 +1876,24 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Behind the bell in the chat header (Ctrl+Shift+N) there’s now a notification centre. It collects everything that wants your attention from all connected servers. Mentions, replies, chat and message requests with Accept and Decline, invites to watch parties and screen shares, and servers that can’t be reached any more. One click takes you to the message.",
-            "Do Not Disturb. One switch in quick settings, the settings and the tray menu silences notification sounds and pop-ups on all servers. Voice keeps working and unread messages keep counting. If you like, Mumcord follows the system’s Do Not Disturb on KDE Plasma, GNOME and Windows.",
-            "The tray menu shows every connected server with its channel, plus Mute, Deafen and Do Not Disturb. From there you can move your voice to another server or channel and open your recent private chats. The tray icon shows when someone’s talking, when you’re muted and when there are unread messages.",
-            "All private messages in one place. The Messages button at the top of the server bar lists every conversation from every connected server, with search, filters, pinning and muting. It replaces the Direct messages list under the channel tree. A person’s menu now starts with Send message, Join channel and Add friend.",
-            "You decide who can message you privately, whether that’s everyone, friends only or nobody, per server if you like. People in your channel and conversations you’ve accepted always get through. Everyone else waits under Message requests, and Mumcord users can send you a chat request with a short note. The filtering happens on your side, so the sender isn’t told. You can also take back an accepted conversation later.",
-            "Block people. Their private messages and requests disappear, their channel messages get collapsed, and their voice is muted for you. A block follows the person’s certificate, so it covers every server and a new name won’t get around it. Neither the server nor the person finds out. Settings → Privacy lists all your blocks.",
+            "The bell in the chat header (Ctrl+Shift+N) opens a notification centre. It collects mentions, replies, requests and invites from all your servers, and one click takes you to the message.",
+            "Do Not Disturb silences notification sounds and pop-ups on all servers with one switch, while voice keeps working. Mumcord can also follow the system’s Do Not Disturb on KDE Plasma, GNOME and Windows.",
+            "The tray menu lists every connected server with its channel, plus Mute, Deafen and Do Not Disturb. You can also switch server or channel from there, and the tray icon shows who’s talking.",
+            "All private messages now live in one place: the Messages button in the server bar lists every conversation from every server, with search, filters, pinning and muting.",
+            "You decide who can message you privately: everyone, friends only or nobody. Everyone else waits under Message requests, and the sender isn’t told.",
+            "You can block people. Their private messages disappear and their voice is muted for you, on every server, and they never find out. Settings → Privacy lists all your blocks.",
             "@channel and @all reach everyone in a channel and count like a personal mention. Other Mumble clients just see the words, and you can mute them per server.",
-            "Audio and music in the chat. Direct links to audio files like mp3, ogg, wav or flac get a small player. Links to Spotify, SoundCloud and YouTube Music play in the service’s own player once you hit Play. Apple Music, Tidal, Deezer and Bandcamp get a card with a link. Nothing plays by itself, and with link previews off nothing gets loaded.",
+            "Audio links in chat now get a player. Direct audio files and Spotify, SoundCloud and YouTube Music play once you hit Play, and nothing loads with link previews off.",
             "mumble:// links in the chat turn into a card with the server, channel, ping and how many people are online, plus Join and Add to servers. A password in the link is never shown.",
-            "Channels are easier to handle. Right-click a channel for a menu with Join, Follow, Copy channel link, Channel info and more. Channels show their user limit, like Raid (1/10), and full ones are dimmed. With the right permission you can drag people into another channel. Channel info shows the description, users, your permissions and linked channels.",
+            "Channels are easier to handle. Right-click one for a menu with Join, Follow, Copy channel link and more, and channels now show their user limit.",
             "Low-latency mode for making music together (Beta). It’s about 40 instead of 100 milliseconds from mouth to ear, plus the network. It switches without reconnecting and works with standard servers. Headphones recommended.",
             "Audio per channel. “Audio for this channel…” gives a channel its own settings, with the presets Voice, Music and Jam. They kick in when you join, and your normal settings come back when you leave.",
-            "Quick menus in the voice bar. Right-click the microphone or headphones for devices, volume and a level meter, or the connection info for voice quality and bitrate. The hang-up button gives you Leave voice (stay connected and keep chatting) or Disconnect from all servers.",
+            "Right-click the microphone or headphones in the voice bar for devices, volume and a level meter. The hang-up button lets you leave voice or disconnect from all servers.",
             "A server browser in the server bar lists public Mumble servers, with search and filters for country and ping. Connect saves and connects in one click. The list only loads when you open the browser.",
-            "The server dialog is split into four tabs and has Test connection, which checks ping, server version and certificate without saving anything. Server info shows the version, limits, your permissions and the TLS certificate. Saved channel passwords show which channel they belong to.",
+            "The server dialog now has four tabs and a Test connection button that checks ping, version and certificate without saving anything.",
             "Several identities. Settings → Identity manages several certificates, with import, export, renaming and a default. Each server can use its own identity. Your current one becomes “Default”, and everything connects just like before.",
-            "Import from Mumble. If the official Mumble client is installed, the setup wizard (or Settings → Servers) brings over your favourite servers, saved passwords, your certificate, audio devices and push-to-talk key. Nothing gets overwritten, Mumble’s files are only read, and you can undo the import.",
-            "Community relay. Full-size images and screen sharing can go through a relay that a server’s community runs next to its Mumble server. It only passes the encrypted connection along and, if you like, hides your IP address from the other person. Screen sharing then works without a direct connection too. Voice never goes through the relay.",
+            "You can import from Mumble. The setup wizard brings over your favourite servers, passwords, certificate, audio devices and push-to-talk key, and you can undo it.",
+            "A community relay can now carry full-size images and screen sharing, and hide your IP address if you like. Voice never goes through it.",
             "On Windows Mumcord also comes as a portable zip. Unpack it, start it, no installation needed. Data and settings stay in the folder next to the program.",
             "You can hide the member column to give the chat the full width, with a button in the chat header or Ctrl+Shift+M. In a narrow window it slides in over the chat.",
             "Kicked or banned? Mumcord plays a sound for that, a slap for a kick and a slapstick kick for a ban. You can turn both off.",
@@ -1767,7 +1901,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Whisper and shout. Talk to chosen people or to everyone in a channel without moving there. Each target gets its own hold-to-talk key, and a banner above the chat shows who you’re talking to.",
             "Updates in the app. Mumcord checks for new versions, shows you what changed and installs them in one click. Every download is checked against its signature and checksums.",
             "Noise suppression comes in four levels, Light, Standard, Advanced (AI, beta, with the 2024 RNNoise model) and Off. Each one is explained behind a “?”.",
-            "Global hotkeys in Settings → Hotkeys. Besides push-to-talk there are keys for mute, deafen, Do Not Disturb, joining and leaving voice, switching server or channel, the member column, quick settings and opening Mumcord. Nothing is set by default, and you can move a key that’s already taken in one click.",
+            "Global hotkeys in Settings → Hotkeys now cover mute, deafen, Do Not Disturb, switching channel and more. Nothing is set by default, and a taken key can be moved in one click.",
             "Watch together opens a cinema view. The player sits on top with the channel chat below, the controls are on the picture, and a panel shows who’s in sync, buffering or behind. Leave the view and a mini player stays at the top of the chat.",
             "Screen sharing moved into the main column, with resolution, frame rate and a Stream details popover. Whoever’s sharing gets a control bar at the top of the chat with pause, sound, change window, viewers and stop.",
             "“Revoke chat consent…” in the person menu and in the private messages overview. After that, the person needs a new message request before their messages reach you again.",
@@ -1782,7 +1916,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "“Run setup wizard again” in Settings → About walks you through setup once more. Your identity stays untouched, and only what you change gets saved.",
             "The packet inspector follows new packets, pauses when you scroll up, and only records while it’s open.",
             "The server and channel tree is a quarter wider by default, so longer channel names fit. Widths you’ve set yourself stay.",
-            "Settings and the setup wizard got a redesign. There are ten groups with section cards and a search that also finds descriptions and synonyms. Badges mark Beta, Changed and Recommended, and Reset section puts a section back to its defaults. The wizard offers setup styles that make sensible choices for you in one go, and you pick the language from a searchable list.",
+            "Settings and the setup wizard are redesigned, with ten groups and a search that also finds descriptions. The wizard offers setup styles that make sensible choices for you in one go.",
             "The channel header is tidier. An eye in front of the channel name shows whether you follow the channel and toggles it. The name opens a menu with Copy channel link, Channel password…, Channel info and Clear chat history….",
             "The person menu starts with Send message, Join ‹channel› and Add friend. If the channel is full or locked, Join tells you why.",
             "A new Mumcord logo. It’s an M made of two people, one in a cap and one in a beanie.",
@@ -1811,7 +1945,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Code blocks have Copy and Download buttons in their corner. The language after the three backticks, like sql, rust or php, gets highlighted as exactly that and shown in the corner. New ones include PHP, Ruby, Kotlin, Swift, Lua, PowerShell, cmd, Dockerfile, TOML, nginx and hex dumps.",
+            "Code blocks have Copy and Download buttons, and the language after the three backticks is highlighted as exactly that. New ones include PHP, Ruby, Kotlin, Swift and Lua.",
             "Right-click an image in the chat for copy image, save image, copy image address and open in the image viewer. The image viewer has the same buttons. Saving always keeps the original, so a GIF keeps its animation.",
             "Settings → Privacy shows how much space the caches take up and clears them with one button, or one at a time. Chat history, settings, servers, certificates, friends and notes are never touched.",
           ],
@@ -1819,7 +1953,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Improved",
           items: [
-            "Voice crackles and drops out less under heavy load. Mumcord asks the system for real-time priority for capture and playback, and a short hiccup no longer restarts all audio. Connection info and the diagnostic file show dropouts, late packets and whether real-time audio is on.",
+            "Voice crackles and drops out less under heavy load, and a short hiccup no longer restarts all audio. Connection info now shows dropouts and late packets.",
             "Large GIFs from GIPHY no longer slow the app down, because the chat shows a smaller version that fits.",
           ],
         },
@@ -1844,7 +1978,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "New",
           items: [
-            "Message cards. Bots and people post a compact card with a title, a status colour (info, success, warning, error, always named in text too), an icon, formatted text, an image and a link. You write it as a simple [card] block. Official Mumble clients see the same message as readable text. Images only load with link previews on, and through Mumcord.",
+            "Bots and people can post message cards with a title, status colour, text, image and link, written as a simple [card] block. Official Mumble clients see readable text.",
           ],
         },
         {
@@ -1864,7 +1998,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "For debugging",
           items: [
-            "A hidden packet inspector. Click the version under Settings → About seven times to unlock it. In a window of its own it shows the Mumcord data being sent and received, with filters, counters and export as JSON or Markdown. It’s local only, nothing gets sent anywhere.",
+            "There’s a hidden packet inspector. Click the version under Settings → About seven times to unlock it, and it shows the Mumcord data sent and received, locally only.",
           ],
         },
         {
@@ -1886,7 +2020,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
           title: "Fixed",
           items: [
             "YouTube videos in watch parties play in the Linux AppImage again instead of showing “This video can't be played in your browser”. The AppImage now ships the Opus audio parser YouTube needs.",
-            "No more flood of keychain prompts after updating on macOS. A denied or failed keychain read isn’t repeated for every server list refresh, notification or reconnect any more, and the identity is read only once per session.",
+            "No more flood of keychain prompts after updating on macOS. A denied keychain read isn’t repeated any more, and the identity is read only once per session.",
             "If you join a voice channel while someone is sharing their screen or a watch party is running, you now see it more reliably. The announcement goes out a second time in case the server dropped the first one.",
           ],
         },
@@ -1972,7 +2106,7 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "Connection quality",
           items: [
-            "A person’s profile shows their connection at a glance (good, fair, weak). Expand it for ping, packet loss, bandwidth and UDP or TCP, for yourself too. A person’s menu shows just ping and transport. Admins also see the client and operating system.",
+            "A person’s profile shows their connection at a glance (good, fair, weak), and expands to ping, packet loss and bandwidth. Admins also see the client and operating system.",
             "People with a weak connection get a small signal icon. You can switch it off.",
           ],
         },
@@ -2052,18 +2186,18 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
         {
           title: "In game",
           items: [
-            "Positional audio (beta). Voices of people in the same game come from their direction and get quieter with distance. Positions come from Mumble Link or Mumble’s official game plugins, which you can switch one by one. Settings show where the positions are currently coming from.",
+            "Positional audio (beta): voices of people in the same game come from their direction and get quieter with distance. Positions come from Mumble Link or Mumble’s official game plugins.",
             "A “3D” icon shows who’s sending positional data right now, for official Mumble clients and yourself too. You can also switch positional audio in quick settings.",
-            "In-game overlay on Linux, as a Vulkan layer with OpenGL as a fallback, in Steam and Proton games too. We tested it with Tyr and Supermarket Simulator, among others. You set it per game or globally to “On” or “Off”, it’s offered in the wizard, and it’s off by default. Before you turn it on, you get a note about anti-cheat.",
-            "Some games get no in-game overlay by default, because their anti-cheat blocks or reports overlays. That’s VALORANT and League of Legends (Riot Vanguard), Call of Duty with Modern Warfare II/III, Warzone and Black Ops 6 (Ricochet), Counter-Strike 2 in FACEIT matches (FACEIT Anti-Cheat), PUBG: BATTLEGROUNDS (BattlEye) and Apex Legends (Easy Anti-Cheat). Mumcord shows you the reason, and turning it on needs an explicit confirmation.",
-            "Overlay window on Linux and Windows. It’s transparent, click-through and always on top. You set corner, size and opacity, and switch it from the tray. It only shows people in your channel. On KDE Wayland Mumcord sets up the matching window rule in one click.",
+            "In-game overlay on Linux, as a Vulkan layer with OpenGL as a fallback, also in Steam and Proton games. It’s off by default, and you get an anti-cheat note before turning it on.",
+            "Games whose anti-cheat blocks overlays, like VALORANT, Call of Duty and Apex Legends, get no overlay by default. Mumcord shows the reason, and turning it on needs your explicit confirmation.",
+            "The overlay window on Linux and Windows is transparent, click-through and always on top. You set corner, size and opacity, and on KDE Wayland Mumcord sets up the window rule in one click.",
             "“Now gaming”, if you want it. Others see what you’re playing, with the Steam picture and play time. Steam games that support it get “Join game”.",
           ],
         },
         {
           title: "Mumcord to Mumcord",
           items: [
-            "Shared chat history. Mumcord clients pass on up to 7 days of channel history, so you can read what was said before you joined. Private messages are never included. Messages are marked “from …'s history”, don’t show up twice, and you can switch the whole thing off.",
+            "Mumcord clients now share up to 7 days of channel history, so you can read what was said before you joined. Private messages are never included, and you can switch it off.",
             "When you’re reading further up, a “Jump to newest” button with a count takes you back down.",
             "A Mumcord badge shows who uses Mumcord, yourself included.",
             "Full-size images (beta). Official clients get a preview within the server limit, while Mumcord users load the whole image in the image viewer straight from the sender. Offering and loading can each be switched off.",

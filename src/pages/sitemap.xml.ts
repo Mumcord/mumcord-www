@@ -2,6 +2,7 @@ import type { APIRoute } from "astro";
 import { routes, pageLangs, LANGS, langTag, type PageId } from "../i18n";
 import { roadmapPage } from "../lib/roadmap";
 import { getLatestRelease } from "../lib/release";
+import { changelog } from "../lib/changelog";
 
 // Pages a new release changes; the others carry no lastmod, since a made-up date is worse than none.
 const RELEASE_PAGES: PageId[] = ["home", "features", "changelog", "download", "roadmap"];
@@ -29,6 +30,14 @@ export const GET: APIRoute = async ({ site }) => {
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(path("de"))}"/>`)
       .join("\n");
     for (const l of LANGS) urls.push(`  <url>\n    <loc>${abs(path(l))}</loc>\n${alts}\n${mod(true)}    <priority>0.5</priority>\n  </url>`);
+  }
+  // Every version has its own changelog page, in every language. No lastmod: old notes do not change with a release.
+  for (const e of changelog.en) {
+    const path = (l: (typeof LANGS)[number]) => `${routes.changelog[l]}/${e.version}`;
+    const alts = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${langTag(l)}" href="${abs(path(l))}"/>`)
+      .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${abs(path("de"))}"/>`)
+      .join("\n");
+    for (const l of LANGS) urls.push(`  <url>\n    <loc>${abs(path(l))}</loc>\n${alts}\n    <priority>0.4</priority>\n  </url>`);
   }
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`;
   return new Response(body, { headers: { "Content-Type": "application/xml" } });

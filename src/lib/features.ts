@@ -786,7 +786,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "rauschunterdrueckung",
             title: "Rauschunterdrückung in vier Stufen",
-            body: "Unter Einstellungen → Stimme gibt's vier Stufen. Leicht nimmt gleichmäßiges Rauschen weg und braucht kaum CPU. Standard ist voreingestellt. Erweitert (KI) nutzt das RNNoise-Modell von 2024, ist noch Beta, filtert mehr weg und braucht mehr CPU. Und dann gibt's noch Aus. Das „?“ neben jeder Stufe sagt dir, was sie kostet. Alles läuft auf deinem Rechner.",
+            body: "Unter Einstellungen → Stimme gibt's vier Stufen. Leicht nimmt gleichmäßiges Rauschen weg und braucht kaum CPU. Standard ist voreingestellt. Erweitert (KI) nutzt das RNNoise-Modell von 2024, filtert mehr weg und braucht mehr CPU. Und dann gibt's noch Aus. Das „?“ neben jeder Stufe sagt dir, was sie kostet. Alles läuft auf deinem Rechner.",
             shot: "noise-suppression-dark",
             alt: "Spracheinstellungen mit den vier Stufen der Rauschunterdrückung",
             since: "0.5.0",
@@ -798,7 +798,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Spracheinstellungen mit dem Schalter „Auch Ton anderer Programme entfernen“",
             since: "0.11.0",
-            beta: true,
           },
           {
             id: "other-apps-ducking",
@@ -954,7 +953,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             title: "Bilder in voller Größe",
             body: "Mumcord-Nutzer laden im Bildbetrachter das ganze Bild direkt vom Absender. Offizielle Clients sehen die Vorschau. Anbieten und Laden kannst du getrennt abschalten.",
             since: "0.3.0",
-            beta: true,
           },
           {
             id: "freunde",
@@ -1182,7 +1180,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Mumble-Plugins von Dritten",
-            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Seit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst.",
+            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Seit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst. Seit 0.14.0 kannst du ein Plugin in einer Sandbox laufen lassen. Dann kann es keine Netzwerkverbindungen öffnen, keine anderen Programme starten und deine Dateien nicht ändern.",
             shot: "mumble-plugins-list-dark",
             alt: "Liste der Mumble-Plugins mit Warnhinweis und Schaltern",
             since: "0.11.0",
@@ -1331,8 +1329,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "privatsphaere",
-            title: "Keine Telemetrie",
-            body: "Beim ersten Start zeigt dir ein kurzer Schritt, womit sich Mumcord verbindet und wann. Deine Identität liegt im sicheren Speicher des Systems. In der Diagnosedatei stehen weder Chatinhalte noch Passwörter, und sie verlässt deinen Rechner nur, wenn du sie selbst verschickst.",
+            title: "Telemetrie nur mit deinem Ja",
+            body: "Beim ersten Start zeigt dir ein kurzer Schritt, womit sich Mumcord verbindet und wann. Deine Identität liegt im sicheren Speicher des Systems. In der Diagnosedatei stehen weder Chatinhalte noch Passwörter, und sie verlässt deinen Rechner nur, wenn du sie selbst verschickst. Seit 0.14.0 kannst du mit einer freiwilligen Datenspende helfen. Ihre beiden Schalter sind aus, bis du sie einschaltest, und „Gesendete Daten anzeigen“ zeigt dir jeden Wert.",
             shot: "wizard-connections-dark",
             alt: "Einrichtungsassistent, Schritt Verbindungen und Inhalte",
           },
@@ -2180,7 +2178,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "noise-levels",
             title: "Noise suppression in four levels",
-            body: "Settings → Voice has four levels. Light handles steady noise and barely touches the CPU. Standard is the default. Advanced (AI) uses the 2024 RNNoise model, is still a beta, removes more noise and costs more CPU. And there's Off. The “?” next to each level tells you what it costs. It all runs on your computer.",
+            body: "Settings → Voice has four levels. Light handles steady noise and barely touches the CPU. Standard is the default. Advanced (AI) uses the 2024 RNNoise model, removes more noise and costs more CPU. And there's Off. The “?” next to each level tells you what it costs. It all runs on your computer.",
             shot: "noise-suppression-dark",
             alt: "Voice settings with the four noise suppression levels",
             since: "0.5.0",
@@ -2192,7 +2190,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "settings-voice-echo-reference-active-dark",
             alt: "Voice settings with the “Also remove other apps' sound” switch",
             since: "0.11.0",
-            beta: true,
           },
           {
             id: "other-apps-ducking",
@@ -2348,7 +2345,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             title: "Full-size images",
             body: "Mumcord users get the whole image in the image viewer straight from the sender. Official clients see the preview. You can turn off offering and loading separately.",
             since: "0.3.0",
-            beta: true,
           },
           {
             id: "friends",
@@ -2576,7 +2572,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Third-party Mumble plugins",
-            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. Since 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord.",
+            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. Since 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord. Since 0.14.0 you can run a plugin in a sandbox. It then can't open network connections, start other programs or change your files.",
             shot: "mumble-plugins-list-dark",
             alt: "Mumble plugins list with warning and switches",
             since: "0.11.0",
@@ -2725,8 +2721,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "privacy",
-            title: "No telemetry",
-            body: "On first start a short step shows you what Mumcord connects to and when. Your identity sits in the system's secure storage. The diagnostic file has no chat contents or passwords in it, and it only leaves your computer if you send it yourself.",
+            title: "Telemetry only if you say yes",
+            body: "On first start a short step shows you what Mumcord connects to and when. Your identity sits in the system's secure storage. The diagnostic file has no chat contents or passwords in it, and it only leaves your computer if you send it yourself. Since 0.14.0 you can help with an optional data donation. Both of its switches are off until you turn them on, and “Show what's sent” shows you every value.",
             shot: "wizard-connections-dark",
             alt: "Setup wizard, connections and content step",
           },
