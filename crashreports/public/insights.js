@@ -213,9 +213,9 @@ function healthPanel(health) {
 // ---------- pages, filter and deep links ----------
 
 const INSIGHT_PAGES = [['overview', 'Overview'], ['voice', 'Voice & audio'], ['connections', 'Connections'], ['sharing', 'Sharing'], ['hardware', 'Hardware'], ['compare', 'Compare'], ['raw', 'Raw data']];
-const DIM_LABELS = { cpu_model: 'Processor model', cpu: 'Processor series', gpu_model: 'Graphics card model', gpu: 'Graphics card series', ram: 'Memory', os: 'System', os_version: 'System version', app_version: 'App version', transport: 'Transport', realtime: 'Real-time audio', codec: 'Codec', encoder: 'Encoder', resolution: 'Resolution', fps: 'Frame rate', kind: 'Source', mumpeer: 'mumpeer version', arch: 'Architecture' };
-const VOICE_DIMS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime'];
-const SHARE_DIMS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'kind', 'app_version', 'mumpeer'];
+const DIM_LABELS = { cpu_model: 'Processor model', cpu: 'Processor series', gpu_model: 'Graphics card model', gpu: 'Graphics card series', ram: 'Memory', os: 'System', os_distro: 'Distribution', os_version: 'System version', app_version: 'App version', transport: 'Transport', realtime: 'Real-time audio', codec: 'Codec', encoder: 'Encoder', resolution: 'Resolution', fps: 'Frame rate', kind: 'Source', mumpeer: 'mumpeer version', arch: 'Architecture' };
+const VOICE_DIMS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_distro', 'os_version', 'app_version', 'transport', 'realtime'];
+const SHARE_DIMS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'os_distro', 'kind', 'app_version', 'mumpeer'];
 // [key, heading, unit, digits]; for every column but the count, lower is better
 const VOICE_COLS = [['n', 'Reports', '', 0], ['latency', 'Ping', ' ms', 0], ['totalLatency', 'Total latency', ' ms', 0], ['loss', 'Loss', '%', 1], ['jitter', 'Jitter', ' ms', 0], ['processing', 'Processing', ' ms', 1], ['processingMax', 'Slowest block', ' ms', 1], ['dropoutsPerHour', 'Dropouts/h', '', 2], ['lateFramesPerHour', 'Late frames/h', '', 1], ['notGoodPct', 'Not rated good', '%', 1], ['reconnectsPerHour', 'Reconnects/h', '', 2]];
 const SHARE_COLS = [['n', 'Shares', '', 0], ['dropped', 'Dropped frames', '%', 1], ['droppedP95', 'Dropped, 95th pct.', '%', 1], ['duration', 'Length', 'time', 0], ['hardwarePct', 'On the graphics card', '%', 1]];
@@ -471,7 +471,7 @@ const PAGES = {
           panel('Memory', 'Rounded to common sizes', barList(d.ram, { label: (n) => filterLink('ram', `${n} GB`) }))),
         h('div', { class: 'grid cols' },
           panel('Operating system', null, barList(d.os, { label: (n) => filterLink('os', n) })),
-          panel('Architecture', null, barList(d.arch, { mono: true })),
+          panel('Distribution', 'Linux distribution or system edition', barList(d.distro, linked('os_distro'))),
           panel('Versions in use', null, barList(d.versions, { mono: true, ...linked('app_version') })))),
     ];
   },

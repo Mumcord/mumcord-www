@@ -68,6 +68,8 @@ export interface MetricsReport {
   app_version: string;
   os: string;
   os_version: string | null;
+  /** The distribution or edition, e.g. "Arch Linux", "Ubuntu", "Windows 11 Pro". */
+  os_distro: string | null;
   arch: string;
   cpu: string | null;
   /** The exact processor model, e.g. "AMD Ryzen 7 5800X3D". */
@@ -202,7 +204,7 @@ export function validateMetrics(body: unknown): Parsed<MetricsReport> {
   if (!isObj(body)) return { ok: false, errors: ['body must be a JSON object'] };
   c.known(body, ['v', 'system', 'voice', 'connection', 'shares']);
   schemaVersion(c, body);
-  const sys = c.object(body, 'system', ['app_version', 'os', 'os_version', 'arch', 'cpu', 'cpu_model', 'ram_gb', 'gpu', 'gpu_model']);
+  const sys = c.object(body, 'system', ['app_version', 'os', 'os_version', 'os_distro', 'arch', 'cpu', 'cpu_model', 'ram_gb', 'gpu', 'gpu_model']);
   const voice = c.object(body, 'voice', VOICE_FIELDS, false);
   const conn = c.object(body, 'connection', ['duration_s', 'reconnects', 'error_codes', 'mumpeer_version', 'mumbot_version'], false);
 
@@ -245,6 +247,7 @@ export function validateMetrics(body: unknown): Parsed<MetricsReport> {
     app_version: c.required(sys, 'app_version', VERSION_RE, 'system.app_version'),
     os: c.choice(sys, 'os', TELEMETRY_OS, 'system.os'),
     os_version: c.text(sys, 'os_version', OS_VERSION_RE, 'system.os_version'),
+    os_distro: c.text(sys, 'os_distro', FAMILY_RE, 'system.os_distro'),
     arch: c.choice(sys, 'arch', TELEMETRY_ARCH, 'system.arch'),
     cpu: c.text(sys, 'cpu', FAMILY_RE, 'system.cpu'),
     cpu_model: c.text(sys, 'cpu_model', MODEL_RE, 'system.cpu_model'),
@@ -320,7 +323,8 @@ CREATE TABLE IF NOT EXISTS telemetry_metrics (
   mumpeer_version TEXT,
   mumbot_version TEXT,
   cpu_model TEXT,
-  gpu_model TEXT
+  gpu_model TEXT,
+  os_distro TEXT
 );
 CREATE INDEX IF NOT EXISTS telemetry_metrics_day ON telemetry_metrics(day);
 CREATE TABLE IF NOT EXISTS telemetry_shares (
@@ -339,7 +343,8 @@ CREATE TABLE IF NOT EXISTS telemetry_shares (
   gpu TEXT,
   mumpeer_version TEXT,
   cpu_model TEXT,
-  gpu_model TEXT
+  gpu_model TEXT,
+  os_distro TEXT
 );
 CREATE INDEX IF NOT EXISTS telemetry_shares_day ON telemetry_shares(day);
 `;
@@ -412,8 +417,8 @@ export interface ShareGroup {
   /** Share encoded by the graphics card, in percent. */
   hardwarePct: number | null;
 }
-export const VOICE_DIMENSIONS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_version', 'app_version', 'transport', 'realtime'] as const;
-export const SHARE_DIMENSIONS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'kind', 'app_version', 'mumpeer'] as const;
+export const VOICE_DIMENSIONS = ['cpu_model', 'cpu', 'gpu_model', 'gpu', 'ram', 'os', 'os_distro', 'os_version', 'app_version', 'transport', 'realtime'] as const;
+export const SHARE_DIMENSIONS = ['codec', 'encoder', 'resolution', 'fps', 'gpu_model', 'gpu', 'cpu_model', 'cpu', 'os', 'os_distro', 'kind', 'app_version', 'mumpeer'] as const;
 
 export interface TelemetrySummary {
   filter: SummaryFilter | null;
@@ -432,6 +437,7 @@ export interface TelemetrySummary {
   cpu: Count[];
   gpu: Count[];
   ram: Count[];
+  distro: Count[];
   voice: {
     latency: Quantiles;
     loss: Quantiles;
@@ -491,6 +497,7 @@ const GROUP_KEYS: Record<string, (r: Row) => string | number | null | undefined>
   gpu_model: (r) => r.gpu_model,
   ram: (r) => (r.ram_gb === null || r.ram_gb === undefined ? null : `${r.ram_gb} GB`),
   os: (r) => r.os,
+  os_distro: (r) => r.os_distro,
   os_version: (r) => (r.os_version === null || r.os_version === undefined ? null : `${r.os} ${r.os_version}`),
   app_version: (r) => r.app_version,
   transport: (r) => r.transport,
@@ -531,22 +538,22 @@ export class Telemetry {
         `INSERT INTO telemetry_metrics (day, app_version, os, os_version, arch, cpu, ram_gb, gpu, latency_ms, packet_loss_pct,
            jitter_ms, duration_s, reconnects, error_codes, mumpeer_version, mumbot_version, transport, total_latency_ms,
            jitter_buffer_ms, send_bitrate_kbps, server_limit_kbps, audio_health, audio_issue, dropouts, late_frames,
-           concealed_frames, processing_avg_ms, processing_max_ms, realtime_audio, cpu_model, gpu_model)
-         VALUES (${Array(31).fill('?').join(', ')})`,
+           concealed_frames, processing_avg_ms, processing_max_ms, realtime_audio, cpu_model, gpu_model, os_distro)
+         VALUES (${Array(32).fill('?').join(', ')})`,
       )
       .run(
         day, r.app_version, r.os, r.os_version, r.arch, r.cpu, r.ram_gb, r.gpu, r.latency_ms, r.packet_loss_pct,
         r.jitter_ms, r.duration_s, r.reconnects, JSON.stringify(r.error_codes), r.mumpeer_version, r.mumbot_version, r.transport, r.total_latency_ms,
         r.jitter_buffer_ms, r.send_bitrate_kbps, r.server_limit_kbps, r.audio_health, r.audio_issue, r.dropouts, r.late_frames,
-        r.concealed_frames, r.processing_avg_ms, r.processing_max_ms, r.realtime_audio === null ? null : Number(r.realtime_audio), r.cpu_model, r.gpu_model,
+        r.concealed_frames, r.processing_avg_ms, r.processing_max_ms, r.realtime_audio === null ? null : Number(r.realtime_audio), r.cpu_model, r.gpu_model, r.os_distro,
       );
     // Shares are stored on their own, without a link to the report they came with; they keep the
     // processor and graphics card family and the relay version, so trouble can be told apart by them.
     const add = this.db.prepare(
-      `INSERT INTO telemetry_shares (day, app_version, os, kind, codec, width, height, fps, encoder, dropped_frames_pct, duration_s, cpu, gpu, mumpeer_version, cpu_model, gpu_model)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO telemetry_shares (day, app_version, os, kind, codec, width, height, fps, encoder, dropped_frames_pct, duration_s, cpu, gpu, mumpeer_version, cpu_model, gpu_model, os_distro)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     );
-    for (const s of r.shares) add.run(day, r.app_version, r.os, s.kind, s.codec, s.width, s.height, s.fps, s.encoder, s.dropped_frames_pct, s.duration_s, r.cpu, r.gpu, r.mumpeer_version, r.cpu_model, r.gpu_model);
+    for (const s of r.shares) add.run(day, r.app_version, r.os, s.kind, s.codec, s.width, s.height, s.fps, s.encoder, s.dropped_frames_pct, s.duration_s, r.cpu, r.gpu, r.mumpeer_version, r.cpu_model, r.gpu_model, r.os_distro);
   }
 
   /** Deletes install reports and measurements older than their retention; returns how many rows went. */
@@ -711,6 +718,7 @@ export class Telemetry {
       arch: tally([...installs, ...metrics].map((r) => r.arch)),
       cpu: tally(metrics.map((r) => r.cpu)),
       gpu: tally(metrics.map((r) => r.gpu)),
+      distro: tally(metrics.map((r) => r.os_distro), 10),
       ram: tally(metrics.map((r) => r.ram_gb), 12).sort((a, b) => Number(a.name) - Number(b.name)),
       voice: {
         latency: quantiles(num(metrics, 'latency_ms')),

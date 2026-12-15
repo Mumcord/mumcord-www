@@ -202,7 +202,7 @@ curl -X POST https://crash.mumcord.app/api/v1/telemetry/install -H 'content-type
 # one per ended connection, only after the ongoing metrics were switched on
 curl -X POST https://crash.mumcord.app/api/v1/telemetry/metrics -H 'content-type: application/json' -d '{
   "v": 1,
-  "system": {"app_version":"0.14.0","os":"linux","os_version":"6.17","arch":"x86_64",
+  "system": {"app_version":"0.14.0","os":"linux","os_distro":"Arch Linux","os_version":"6.17","arch":"x86_64",
              "cpu":"AMD Ryzen 7","cpu_model":"AMD Ryzen 7 5800X3D","ram_gb":32,
              "gpu":"NVIDIA GeForce RTX 40","gpu_model":"NVIDIA GeForce RTX 4070 Ti"},
   "voice": {"transport":"udp","latency_ms":11,"total_latency_ms":125,"packet_loss_pct":0,"jitter_ms":5,
@@ -224,6 +224,7 @@ curl -X POST https://crash.mumcord.app/api/v1/telemetry/metrics -H 'content-type
 | `system.cpu`, `system.gpu` | The series: `AMD Ryzen 7`, `NVIDIA GeForce RTX 40` (letters, digits, space and `._()+/-`, at most 48) |
 | `system.cpu_model`, `system.gpu_model` | The exact model: `AMD Ryzen 7 5800X3D`, `NVIDIA GeForce RTX 4070 Ti` (same characters, at most 64), never a serial number |
 | `system.ram_gb` | Any amount; stored as the nearest of 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 256 |
+| `system.os_distro` | The distribution or edition: `Arch Linux`, `Ubuntu`, `Windows 11 Pro` (same characters as the series, at most 48) |
 | `system.os_version` | Short version such as `11` or `6.17` (at most 32 characters) |
 | `voice.*` | The numbers of the app's connection info: ping, estimated total latency, packet loss, jitter, jitter buffer, send bitrate, server limit, dropouts, late and bridged frames, audio processing (average and slowest block), `transport` (`udp`, `tcp`), `audio_health` (`good`, `medium`, `poor`), `audio_issue` (a code such as `high_cpu`) and `realtime_audio` |
 | `connection.error_codes` | At most 8 codes such as `timeout` (a-z, 0-9, `_ . -`, at most 40 characters), never a message text |

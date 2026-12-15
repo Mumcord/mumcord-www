@@ -25,7 +25,7 @@ function setup() {
 const install = (over: Record<string, unknown> = {}) => ({ v: 1, app_version: '0.14.0', os: 'windows', arch: 'x86_64', kind: 'install', ...over });
 const metrics = (over: Record<string, unknown> = {}) => ({
   v: 1,
-  system: { app_version: '0.14.0', os: 'linux', os_version: '6.17', arch: 'x86_64', cpu: 'AMD Ryzen 7', ram_gb: 31.2, gpu: 'NVIDIA GeForce RTX 40' },
+  system: { app_version: '0.14.0', os: 'linux', os_distro: 'Arch Linux', os_version: '6.17', arch: 'x86_64', cpu: 'AMD Ryzen 7', ram_gb: 31.2, gpu: 'NVIDIA GeForce RTX 40' },
   voice: {
     latency_ms: 11.4, packet_loss_pct: 0.26, jitter_ms: 5, transport: 'udp', total_latency_ms: 124.7, jitter_buffer_ms: 0,
     send_bitrate_kbps: 383, server_limit_kbps: 558, audio_health: 'medium', audio_issue: 'high_cpu', dropouts: 0, late_frames: 2,
@@ -100,8 +100,9 @@ test('a metrics report is made coarse and its shares are stored without a link t
   assert.equal(m.audio_issue, 'high_cpu');
   assert.equal(m.realtime_audio, 1);
   assert.equal(m.transport, 'udp');
+  assert.equal(m.os_distro, 'Arch Linux');
   const [s] = rows('telemetry_shares');
-  assert.deepEqual(Object.keys(s).sort(), ['app_version', 'codec', 'cpu', 'cpu_model', 'day', 'dropped_frames_pct', 'duration_s', 'encoder', 'fps', 'gpu', 'gpu_model', 'height', 'kind', 'mumpeer_version', 'os', 'width']);
+  assert.deepEqual(Object.keys(s).sort(), ['app_version', 'codec', 'cpu', 'cpu_model', 'day', 'dropped_frames_pct', 'duration_s', 'encoder', 'fps', 'gpu', 'gpu_model', 'height', 'kind', 'mumpeer_version', 'os', 'os_distro', 'width']);
   assert.equal(s.dropped_frames_pct, 0.8);
   // only the system block is required
   assert.equal((await send('metrics', { v: 1, system: { app_version: '0.14.0', os: 'macos', arch: 'aarch64' } })).status, 204);
@@ -174,6 +175,8 @@ test('the summary needs a session and gives totals, medians and the period befor
   for (let i = 0; i < 5; i++) {
     await send('metrics', { ...metrics(), system: { ...metrics().system, cpu_model: 'AMD Ryzen 7 5800X3D' }, voice: { latency_ms: 8 }, shares: [] }, `x${i}`);
   }
+  assert.deepEqual((await groups('kind=voice&by=os_distro&q=arch')).groups.map((g: any) => [g.name, g.n]), [['Arch Linux', 12]]);
+  assert.deepEqual((await groups('kind=shares&by=os_distro')).groups.map((g: any) => g.name), ['Arch Linux']);
   const os = await groups('kind=voice&by=os');
   assert.deepEqual(os.groups.map((g: any) => [g.name, g.n, g.lateFramesPerHour]), [['linux', 12, 2]]);
   // the search finds a model by a part of its name; the group below five is only counted

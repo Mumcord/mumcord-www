@@ -44,7 +44,7 @@ const METRICS: Endpoint = {
   -H 'content-type: application/json' -d '{
   "v": 1,
   "system": {
-    "app_version": "0.14.0", "os": "linux", "os_version": "6.17", "arch": "x86_64",
+    "app_version": "0.14.0", "os": "linux", "os_distro": "Arch Linux", "os_version": "6.17", "arch": "x86_64",
     "cpu": "AMD Ryzen 7", "cpu_model": "AMD Ryzen 7 5800X3D", "ram_gb": 32,
     "gpu": "NVIDIA GeForce RTX 40", "gpu_model": "NVIDIA GeForce RTX 4070 Ti"
   },
@@ -66,6 +66,7 @@ const METRICS: Endpoint = {
   answer: '204 without a body. Errors as for the install report; the limit is 6 a minute and 100 a day per address.',
   fields: [
     ['system.app_version, .os, .arch', 'As in the install report. Required.'],
+    ['system.os_distro', 'The distribution or edition: "Arch Linux", "Ubuntu", "Windows 11 Pro" (letters, digits, space and ._()+/-, at most 48).'],
     ['system.os_version', 'Short version such as 11 or 6.17 (at most 32 characters).'],
     ['system.cpu, system.gpu', 'The series: "AMD Ryzen 7", "NVIDIA GeForce RTX 40" (letters, digits, space and ._()+/-, at most 48).'],
     ['system.cpu_model, system.gpu_model', 'The exact model: "AMD Ryzen 7 5800X3D", "NVIDIA GeForce RTX 4070 Ti" (same characters, at most 64). No serial numbers.'],
@@ -103,7 +104,7 @@ const ADMIN: Endpoint[] = [
     example: `# days: 7, 30 or 90. by + name narrow everything to one group.
 curl -b cookies.txt '$ORIGIN/api/admin/telemetry?days=30&by=cpu_model&name=AMD%20Ryzen%207%205800X3D'`,
     answer: 'JSON: filter, days, from, to, retention, totals, previous, perDay[], versions[], os[], arch[], cpu[], gpu[], ram[], updatesFrom[], voice{…}, connections{…}, shares{…}.',
-    fields: [['by', 'cpu_model, cpu, gpu_model, gpu, ram, os, os_version, app_version, transport, realtime, codec, encoder, resolution, fps, kind, mumpeer, arch'], ['name', 'The group, exactly as the groups call names it.']],
+    fields: [['by', 'cpu_model, cpu, gpu_model, gpu, ram, os, os_distro, os_version, app_version, transport, realtime, codec, encoder, resolution, fps, kind, mumpeer, arch'], ['name', 'The group, exactly as the groups call names it.']],
   },
   {
     id: 'groups',
@@ -114,7 +115,7 @@ curl -b cookies.txt '$ORIGIN/api/admin/telemetry?days=30&by=cpu_model&name=AMD%2
     example: `curl -b cookies.txt '$ORIGIN/api/admin/telemetry/groups?kind=voice&by=cpu_model&q=x3d&days=30'
 curl -b cookies.txt '$ORIGIN/api/admin/telemetry/groups?kind=shares&by=codec&days=90'`,
     answer: 'JSON: groups[] with name, n and the medians (voice: latency, totalLatency, loss, jitter, processing, processingMax, dropoutsPerHour, lateFramesPerHour, notGoodPct, reconnectsPerHour; shares: dropped, droppedP95, duration, hardwarePct), and hidden: how many matching groups have fewer than 5 reports and so no values.',
-    fields: [['kind', 'voice (connection reports) or shares.'], ['by', 'voice: cpu_model, cpu, gpu_model, gpu, ram, os, os_version, app_version, transport, realtime. shares: codec, encoder, resolution, fps, gpu_model, gpu, cpu_model, cpu, os, kind, app_version, mumpeer.'], ['q', 'Optional text, at most 64 characters, case ignored.'], ['days', '7, 30 or 90.']],
+    fields: [['kind', 'voice (connection reports) or shares.'], ['by', 'voice: cpu_model, cpu, gpu_model, gpu, ram, os, os_distro, os_version, app_version, transport, realtime. shares: codec, encoder, resolution, fps, gpu_model, gpu, cpu_model, cpu, os, os_distro, kind, app_version, mumpeer.'], ['q', 'Optional text, at most 64 characters, case ignored.'], ['days', '7, 30 or 90.']],
   },
   {
     id: 'raw',
