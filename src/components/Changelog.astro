@@ -17,7 +17,19 @@ const dateFmt = new Intl.DateTimeFormat(LANG_INFO[lang].intl, { dateStyle: "long
 const download = routes.download[lang];
 
 // Hand-written entries first; a published GitHub release without one still gets listed.
-const written = changelog[lang].map((e) => ({ ...e, release: releases.find((r) => r.version === e.version) }));
+// Security notes stay off the page until the release is published, so nothing about a fix is told
+// before people can install it. The English entry says which groups those are; translations keep the order.
+const securityGroups = (version: string) =>
+  new Set((changelog.en.find((e) => e.version === version)?.groups ?? []).flatMap((g, i) => (g.title === "Security" ? [i] : [])));
+// "Not published yet" means newer than the newest known release. If the list of releases could not be
+// loaded, only the newest written entry counts, so a failed request never hides notes of old releases.
+const newer = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true }) > 0;
+const unpublished = (version: string) => (releases[0] ? newer(version, releases[0].version) : version === changelog.en[0]?.version);
+const written = changelog[lang].map((e) => {
+  const release = releases.find((r) => r.version === e.version);
+  const hidden = !release && unpublished(e.version) ? securityGroups(e.version) : new Set<number>();
+  return { ...e, groups: e.groups.filter((_, i) => !hidden.has(i)), release };
+});
 const extra = releases
   .filter((r) => !written.some((e) => e.version === r.version))
   .map((r) => ({ version: r.version, summary: t.githubOnly, groups: [], known: undefined, release: r }));
