@@ -442,6 +442,7 @@ export const en: Dict = {
     upcomingNote: "This version isn't out yet. Once the release shows up on GitHub, you'll find the download here.",
     download: "Download",
     onGithub: "Release on GitHub",
+    view: "View changelog",
     known: "Known limitations",
     githubOnly: "This version only has release notes on GitHub.",
     autoNote: "Summarized automatically from the release notes.",

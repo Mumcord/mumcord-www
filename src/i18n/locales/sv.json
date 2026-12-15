@@ -582,6 +582,7 @@
       "upcomingNote": "Den här versionen är inte ute än. När releasen dyker upp på GitHub hittar du nedladdningen här.",
       "download": "Ladda ner",
       "onGithub": "Releasen på GitHub",
+      "view": "Visa ändringslogg",
       "known": "Kända begränsningar",
       "githubOnly": "Den här versionen har bara release notes på GitHub.",
       "autoNote": "Automatiskt sammanfattat från release notes."
@@ -4289,34 +4290,34 @@
         {
           "title": "Nytt",
           "items": [
-            "Mumble-tillägg kan köras i en sandlåda (#981). Slå på ”Kör i en sandlåda” i ett tilläggs detaljer (avstängt från början) så kan tillägget inte längre öppna nätverksanslutningar, starta andra program eller ändra dina filer. På Linux med Landlock och på macOS kan det inte heller läsa dina filer. Tillägg med ”Positionsdata” läser fortfarande spelets minne, så sandlådan lämnar lite mer öppet för dem, och på Windows förblir nätverket öppet. Tillägg med ljudåtkomst fortsätter att ändra ditt ljud inuti sandlådan. Detaljerna listar exakt vad sandlådan blockerar på din dator, märket visar ”Inbyggt · sandlåda”, och ett tillägg som stannar medan sandlådan är på berättar att sandlådan kan vara orsaken.",
-            "”Hjälp till att förbättra Mumcord”: en valfri datadonation med två reglage, båda avstängda från början (#908). ”Installations- och uppdateringsrapporter” skickar en gång per installation eller uppdatering Mumcord-versionen, operativsystemet, processortypen och om det var en ny installation eller en uppdatering från vilken version, utan ID per installation. ”Användningsmätningar” skickar en rapport när en anslutning avslutas: systemet (operativsystem med version och utgåva, processor och grafikkortsmodell, avrundat minne), röstkvalitet som siffror, anslutningens längd, återanslutningar och felkoder, versionerna av mumpeer och mumbot på servern samt kvaliteten på de skärmdelningar och kameror du skickat. Namn, serveradresser, chatt, ljud, bilder eller video, certifikatshashar och allt om tillägg skickas aldrig. Installationen frågar i ett nytt sista steg, den som uppdaterar tillfrågas en gång, och Inställningar → Integritet och anslutningar har båda reglagen och ”Visa vad som skickas” med de riktiga värdena. Skickandet gör aldrig Mumcord långsammare: om tjänsten inte går att nå släpps rapporten. Integritetspolicyn beskriver vad som skickas, vart det går och hur länge det sparas.",
-            "Tilläggssidor kan se ut som Mumcord utan att kopiera dess design (#691). Varje tilläggssida får Mumcords tema som CSS-variabler (färger, hörnradier, fokusring, typsnitt, avstånd, läget mörkt, ljust eller hög kontrast, och textstorleken), och de ändras med när du byter tema, utan att sidan laddas om. Sidor kan också länka Mumcords UI kit, ett formatmall som följer med appen (aldrig från internet) och ger ren HTML Mumcords knappar, alternativknappar, kryssrutor, reglage, listrutor, textfält och dialogrutor. Sidor som inte använder den ser ut som förut."
+            "Mumble-plugin kan köras i en sandlåda (#981). Slå på ”Kör i en sandlåda” i ett plugins detaljer, så kan det inte längre använda nätverket, starta andra program eller ändra dina filer.",
+            "”Hjälp till att förbättra Mumcord” är en valfri datadonation med två reglage, båda avstängda från början (#908). Den skickar aldrig namn, serveradresser, chatt, ljud eller något om plugin.",
+            "Pluginsidor kan se ut som Mumcord utan att kopiera dess design (#691). De får Mumcords tema och kan använda dess UI-kit för knappar, reglage, textfält och dialoger."
           ]
         },
         {
           "title": "Förbättrat",
           "items": [
-            "Bilder i full storlek är inte längre beta (#1068). ”Erbjud mina bilder i full storlek” och ”Ladda bilder i full storlek från andra” har tappat sitt Beta-märke i Inställningar → Integritet och anslutningar, i bildvisaren och i snabbinställningarna, och de har lämnat kortet ”Betafunktioner”. Vad de gör och deras standardvärden är oförändrade.",
-            "Snabbinställningarna har en hopfällbar grupp ”Delning”, precis ovanför ”Beta” (#1068). Den innehåller länkförhandsvisningar, vad du lyssnar på, spelet du spelar och de två reglagen för bilder i full storlek. Precis som Beta-gruppen är den stängd från början och visar antalet reglage bredvid namnet. Beta-gruppen listar nu exakt funktionerna på kortet ”Betafunktioner” i inställningarna: positionsljud (med sin karta), läget för låg latens och spelplugin.",
+            "Bilder i full storlek är inte längre beta (#1068). ”Erbjud mina bilder i full storlek” och ”Ladda bilder i full storlek från andra” har tappat sitt Beta-märke. De fungerar och är inställda som förut.",
+            "Snabbinställningarna har en ny hopfällbar grupp ”Delning” ovanför ”Beta” (#1068). Den innehåller länkförhandsvisningar, vad du lyssnar på, ditt spel och de två reglagen för bilder i full storlek.",
             "Det starkaste brusfiltret, ”Avancerad (AI)”, och ”Ta även bort andra appars ljud” är inte längre beta (#1069). Båda fungerar pålitligt nu. Det är bara märket som är borta, standardvärdena och den rekommenderade nivån är oförändrade.",
-            "Vulkan-lagret, OpenGL-kroken och den lokala kanalen till spel i spelöverlägget för Linux ligger nu i en egen öppen källkods-crate, ingame-overlay (MIT eller Apache-2.0), som andra program också kan använda (#456). Mumcord behåller det överlägget visar och dess inställningar. För dig ändras ingenting. Spel som redan körs under uppdateringen visar överlägget igen nästa gång du startar dem.",
-            "Projektet har nu skriftligt vem som bestämmer vad, en uppförandekod, en översikt över vad Mumcord skyddar och vad det inte kan skydda, och en hotmodell (#1079). Testtäckningen mäts för varje pull request, och kontrollen misslyckas när den sjunker (#1078)."
+            "Linux-överlägget i spel med sitt Vulkan-lager, OpenGL-hook och spelkanal finns nu i en öppen källkods-crate, ingame-overlay, som andra program också kan använda (#456). För dig ändras ingenting.",
+            "Projektet har nu skriven styrning, en uppförandekod, en översikt över vad Mumcord skyddar och en hotmodell (#1079). Testtäckningen mäts på varje pull request (#1078)."
           ]
         },
         {
           "title": "Rättat",
           "items": [
-            "Poster som tillägg lägger till i appmenyn och kommandopaletten kan nu visas på ditt språk (#1064). De förblev alltid engelska, även när resten av tillägget var översatt. De följer språkinställningen, och ett tillägg utan översättning för sin post ser ut som förut. Tilläggsutvecklare: lägg till nyckeln app_menu.<id>.label i era i18n-filer.",
-            "Ett tillägg som Mumcord stängt av för att det kraschade om och om igen startar nu på riktigt när du slår på det igen direkt (#1061). Förut såg det lyckat ut att slå på det i just det ögonblicket, men tillägget förblev av tills du slog på det en gång till.",
-            "Ljudbetyget i anslutningsinformationen visar inte längre Okej eller Dåligt med ”hög processorbelastning” när datorn är i vila (#1070). Mikrofoner på Linux-ljudservrar som levererar ljud i större block räknades som att de hela tiden låg efter, och ett enda segt ögonblick höll betyget på Okej i två minuter. Nu sänker bara upprepade förseningar betyget, texten säger vad som mättes (”Din ljudbehandling ligger ibland efter”) och detaljerna nämner de troliga orsakerna. Den första minuten efter att rösten startat visar betyget ”Mäter…”, och hack medan enheterna öppnas räknas inte längre. Brusfiltret värms också upp innan det används, så att dess första stunder är mindre benägna att ligga efter."
+            "Poster som plugin lägger till i Appar-menyn och kommandopaletten kan nu visas på ditt språk (#1064). Förut förblev de alltid engelska.",
+            "Ett plugin som Mumcord stängde av efter upprepade krascher startar nu på riktigt när du slår på det igen direkt (#1061). Förut förblev det avstängt till andra försöket.",
+            "Ljudbetyget i anslutningsinfon visar inte längre Okej eller Dåligt med ”hög CPU-belastning” på en vilande dator (#1070). Bara upprepade fördröjningar sänker det nu, och första minuten visas ”Mäter…”."
           ]
         },
         {
           "title": "Säkerhet",
           "items": [
-            "Appen använder inte längre paste 1.0.15, som inte underhålls längre (RUSTSEC-2024-0436) (#1075). Det kom in via specta och tauri-specta, som nu är uppdaterade och inte längre behöver det. Inget säkerhetsproblem är känt i paste, och det kördes bara när Mumcord byggdes. Så ingen berördes.",
-            "Spelöverlägget använder inte längre ttf-parser 0.25.1 och owned_ttf_parser 0.25.3, som inte underhålls längre (RUSTSEC-2026-0192) (#1076). Överlägget läser nu sitt typsnitt med skrifa 0.50 i stället för ab_glyph, och texten ser ut precis som förut. Inget säkerhetsproblem är känt i ttf-parser, och det läste bara typsnittet som följer med Mumcord. Så ingen berördes."
+            "Appen använder inte längre paste 1.0.15, som inte längre underhålls (RUSTSEC-2024-0436) (#1075). Inget säkerhetsproblem är känt, och den kördes bara när Mumcord byggdes, så ingen berördes.",
+            "Överlägget i spel använder inte längre ttf-parser och owned_ttf_parser, som inte längre underhålls (RUSTSEC-2026-0192) (#1076). Det läser sitt typsnitt med skrifa 0.50 nu, och texten ser likadan ut."
           ]
         },
         {
@@ -4356,9 +4357,9 @@
         {
           "title": "Säkerhet",
           "items": [
-            "Krypterade anslutningar använder nu också ett nyckelutbyte som ska stå emot framtida kvantdatorer (X25519MLKEM768), så snart den andra sidan stöder det (#1044). Det gäller anslutningen till Mumble-servern, direktanslutningar mellan Mumcord-användare, reläet, länkförhandsvisningar, nedladdningar, tillägg och uppdateraren. Den officiella Mumble 1.6-serverimagen stöder det redan, utan någon inställning. Äldre servrar och äldre Mumcord-versioner fungerar fortfarande, eftersom båda sidor faller tillbaka på de metoder som använts hittills. Under huven har de här anslutningarna flyttats från kryptobiblioteket ring till aws-lc-rs, som rustls numera rekommenderar, och rustls är uppdaterat till 0.23.49.",
-            "Skärmdelningar, kameror och plugin-data som går via serverns relä skyddar nu också sina nycklar mot framtida kvantdatorer (#1060). Tittaren och den som delar kommer överens om nyckeln med X25519 och ML-KEM-768 tillsammans. Den som driver reläet kan alltså inte spela in en delning i dag och dekryptera den om flera år. Båda sidor behöver Mumcord 0.13.0 för det. Har någon sida en äldre version fungerar allt som förut. Alla tittare på en delning använder samma nyckel, så en enda tittare med en äldre version gör att delningen bara blir lika säker som hittills.",
-            "Bovnar 2.2.1 rättar tre problem med konstruerad indata. Bovnar är biblioteket som läser data från delningar, kameror och plugin-meddelanden. Det värsta (GHSA-4j76-9w83-hf89, hög) gör att ett litet dokument med mycket breda tal kan hålla processorn sysselsatt i många sekunder. GHSA-pfrf-mfhm-36pj (medel) är ett liknande problem vid omvandling av enheter, och GHSA-r7c3-97mv-9vgw (medel) kan få en läsning från ett nätverksuttag att vänta för alltid. Mumcord läser sådana data från andra personer, så någon kunde ha försökt bromsa det på det sättet. För pluginutvecklare: biblioteket är en del av varje pluginfil, så bygg om plugin som läser meddelanden från andra personer med den nya SDK:n.",
+            "Krypterade anslutningar använder nu också ett nyckelutbyte som ska stå emot framtida kvantdatorer (X25519MLKEM768) när andra sidan stöder det (#1044). Äldre servrar och versioner fungerar som förut.",
+            "Skärmdelningar, kameror och plugindata via serverns relä skyddar nu också sina nycklar mot framtida kvantdatorer (#1060). Båda sidor behöver Mumcord 0.13.0, annars fungerar allt som förut.",
+            "Bovnar 2.2.1 åtgärdar tre problem med särskilt konstruerad indata (GHSA-4j76-9w83-hf89 och två till). Ett litet dokument kunde hålla processorn sysselsatt i många sekunder. Pluginutvecklare: bygg om med den nya SDK:n.",
             "Överlägget i spelet använder inte längre owned_ttf_parser 0.25.1, som utvecklarna tog bort från paketregistret. Det använder nu 0.25.3 med ab_glyph 0.2.33. Inget säkerhetsproblem är känt i den borttagna versionen.",
             "css-what 8.1.0 rättar tre problem med manipulerade CSS-selektorer (GHSA-2xp8-p559-r942, GHSA-4x64-245j-54h4, GHSA-9j36-46c5-8qff). Bara Mumcords automatiska tester använder det här paketet. Det ingår inte i appen, så ingen drabbades."
           ]
@@ -4366,7 +4367,7 @@
         {
           "title": "Rättat",
           "items": [
-            "Markören hoppar inte längre ut ur textfältet till ”Välj bild” medan du skriver i fönstret Redigera profil (#1051). Fönstret flyttade markören tillbaka till sin första knapp varje gång användarpanelen bakom det uppdaterades, till exempel när du började eller slutade prata. Nu gör det bara det en gång, när det öppnas. Samma sak är rättad i de andra fönster som är byggda på samma sätt, som registrering på en server. Tack till @darthzapp för rapporten."
+            "Markören hoppar inte längre ur textfältet till ”Välj bild” medan du skriver i fönstret Redigera profil (#1051). Tack till @darthzapp för rapporten."
           ]
         }
       ]
@@ -4379,19 +4380,19 @@
         {
           "title": "Nytt",
           "items": [
-            "Länkar till mobilappen (#1037). ”Skicka till din telefon” visar nu var du hämtar Mumcord för Android och iOS: ”Google Play” och ”App Store” finns precis under koderna. Samma länkar hittar du i Inställningar → Om, under ”Nyheter”. De öppnas i webbläsaren. Tills Apple har godkänt utgåvan i App Store öppnar ”App Store” inbjudan till TestFlight."
+            "”Skicka till din telefon” länkar nu till Mumcord för Android och iOS: ”Google Play” och ”App Store” sitter under koderna (#1037). Samma länkar finns i Inställningar → Om."
           ]
         },
         {
           "title": "Säkerhet",
           "items": [
-            "Mumcord använder nu serde_json 1.0.157, som rättar tre problem i läsningen av JSON (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659). Det värsta gjorde att djupt nästlad JSON från en opålitlig källa, som en serverkommentar eller ett plugin, kunde krascha Mumcord genom att fylla stacken. serde är också uppdaterat, eftersom utgåvan som användes tidigare hade dragits tillbaka (yanked)."
+            "Mumcord använder nu serde_json 1.0.157, som åtgärdar tre problem vid läsning av JSON (RUSTSEC-2026-0649 och två till). Djupt nästlad JSON från en opålitlig källa kunde krascha Mumcord."
           ]
         },
         {
           "title": "Rättat",
           "items": [
-            "Samtalsinspelningar klickar och hackar inte längre (#1041). Ljudenheter ger Mumcord flera 10 ms långa ljudbitar på en gång. Inspelningen placerade varje bit efter när den kom, så den tappade en del och lämnade korta tysta luckor mellan andra. Nu följer bitarna från varje röst på varandra utan luckor, och alla håller fortfarande takten under långa samtal."
+            "Samtalsinspelningar knastrar och hackar inte längre (#1041). Bitarna av varje röst följer nu på varandra utan luckor, och alla håller takten även i långa samtal."
           ]
         }
       ]
@@ -4404,32 +4405,32 @@
         {
           "title": "Nytt",
           "items": [
-            "En emojiväljare i meddelandefältet (#991). Sök på ditt eget språk (engelska namn funkar alltid också), bläddra bland kategorier, hitta dina senast använda emoji och välj en hudton som gäller överallt. Skriv : och två bokstäver så föreslår Mumcord emoji (:thu → 👍), och en hel kod som :thumbs_up: eller :+1: blir till sin emoji direkt. I chattmeddelanden, svarsrubriker, rubriker i länkförhandsvisningar och listan över privata chattar ritas emoji med den medföljande Noto-uppsättningen. Då ser de likadana ut på Windows, macOS och Linux, även på Linuxsystem utan ett färgemojitypsnitt. Kopierar du ett meddelande får du fortfarande emojitecknen. Mumble-användare ser emoji som vanliga tecken.",
-            "Reaktioner på chattmeddelanden, i kanaler och privata chattar (#991). ”Lägg till reaktion” (eller + på ett markerat meddelande) öppnar en rad med dina sex mest använda emoji, och ”Fler reaktioner” öppnar hela väljaren. Reaktionerna visas som små brickor under meddelandet. Klicka på en bricka för att lägga till eller ta bort din egen, och håll muspekaren över den eller markera den för att se vem som reagerat. ”Visa reaktioner” i snabbmenyn listar alla. Andra Mumcord-användare ser dem inom en sekund. Är den du chattar privat med offline når dina reaktioner fram när personen är tillbaka, inom 30 dagar. Reaktioner skickar aldrig aviseringar, sitter kvar på redigerade meddelanden och försvinner med raderade. Ingen kan reagera i någon annans namn, och ett meddelande tar högst 20 olika emoji, 10 per person. Mumble-användare och äldre Mumcord-versioner ser inget av det.",
-            "Var du offline får du reaktionerna på kanalmeddelanden via historiksynkroniseringen (#991). De kommer från den reagerandes egen klient, från någon som såg dem eller från historikboten. En reaktion som någon annan fört vidare visar den personens namn i verktygstipset tills den reagerandes egen klient bekräftar den. Den ersätter aldrig det du själv såg, och Mumcord för den aldrig vidare.",
-            "Andra appar blir tystare medan folk pratar (#866), som ”dämpa andra program” i den officiella Mumble-klienten. Musik, spel och webbläsare sänks medan någon i din röstkanal pratar och kommer mjukt tillbaka efteråt. Det nya kortet ”Andra program” under Inställningar → Röst och ljud har reglaget (av som standard), ”Sänkt volym” (30 % som standard, samma skjutreglage som för ”Videoljud”), ”Sänk dem även när jag pratar” (av som standard) och ”Sänk aldrig de här apparna”. Den listan fyller du från apparna som spelar ljud just nu, eller genom att skriva ett namn. Personer du tystat och andra kanaler räknas inte, och inget sänks medan du är dövad. Mumcord ändrar bara volymen per app som systemets volymmixer visar. Det rör aldrig sitt eget ljud, din mikrofon eller huvudvolymen. Ändrar du själv volymen på en sänkt app låter Mumcord den vara. Volymerna kommer tillbaka när du lämnar kanalen eller avslutar, och kraschar Mumcord återställs de vid nästa start, även för en app som stängdes medan den var sänkt. Det funkar på Linux med PipeWire eller PulseAudio och på Windows. macOS låter inte en app ändra en annan apps volym, så där står det ”Inte tillgängligt” på kortet (och på FreeBSD).",
-            "”Ta även bort ljud från andra appar” funkar nu också på Windows och macOS (beta, #978). På Windows 10 och 11 läser Mumcord av det som utenheten spelar, utan någon fråga. På macOS 14.2 och senare används en systemljudtapp. Första gången du slår på det förklarar Mumcord att macOS kommer att be om att få ”spela in systemljud”, och macOS frågar en gång. Har macOS inte tillåtit det står det på raden under reglaget, med knappen ”Öppna Systeminställningar”. Till dess tas bara Mumcords eget ljud bort, som förut. På äldre macOS-versioner står det ”Kräver macOS 14.2 eller senare” vid reglaget. Precis som på Linux följer det utenheten som Mumcord spelar till. Det fångade ljudet används bara för att dra bort det från din mikrofon och skickas, spelas in, sparas eller loggas aldrig. Slutar fångsten fungera går Mumcord tyst tillbaka till att bara ta bort sitt eget ljud.",
-            "Tio nya gränssnittsspråk, i språkväljaren och i menyn i systemfältet: bosniska (Bosanski), isländska (Íslenska), japanska (日本語), koreanska (한국어), norskt bokmål (Norsk bokmål), serbiska (Српски, med kyrilliska bokstäver), traditionell kinesiska för Hongkong (繁體中文（香港）) och för Taiwan (繁體中文（台灣）), turkiska (Türkçe) och ukrainska (Українська). Det blir 37 språk. När språket följer systemet väljer Mumcord vart och ett av dem automatiskt. Allmän norska (no) och nynorska (nn) får norskt bokmål. Kinesiska för Taiwan (zh-TW, zh-Hant-TW) och vanlig traditionell kinesiska (zh-Hant) får Taiwanvarianten, kinesiska för Hongkong och Macao (zh-HK, zh-MO, zh-Hant-HK, zh-Hant-MO) Hongkongvarianten. Tidigare föll system med traditionell kinesiska tillbaka på nästa föredragna språk. Förenklad kinesiska (zh-CN, zh-Hans-HK) förblir förenklad, och en text som saknas på traditionell kinesiska faller tillbaka på engelska, aldrig på förenklad kinesiska. Serbiska skrivs med kyrilliska och väljs även för ett system inställt på serbiska med latinska bokstäver. Ett ryskt systemspråk väljer aldrig ukrainska. Alla tio är maskinöversättningar som fortfarande väntar på granskning av modersmålstalare.",
-            "Mumble-tillägg med reglaget ”Tangentbord” påslaget får nu dina tangenttryckningar, som i den officiella Mumble-klienten (#980). Men bara tangenter du trycker medan Mumcord-fönstret ligger överst, och aldrig medan du skriver i ett textfält i Mumcord som chatten eller ett lösenordsfält. Mumcord bevakar inga tangenter i andra program och ber inte om någon systembehörighet. En tangentbordsbricka i användarpanelen visar vilka tillägg som får tangenter och öppnar deras inställningar.",
-            "Klickar du på en systemavisering om ett nytt meddelande öppnas nu det meddelandet (#1006). Mumcord hamnar överst, även när det är minimerat, ligger i systemfältet eller bakom andra fönster, och visar kanalchatten där meddelandet skrevs eller den privata chatten med personen, rullad till meddelandet och markerad. Har meddelandet raderats under tiden öppnas chatten utan hoppet. Finns kanalen inte kvar hamnar Mumcord bara överst. Det här funkar nu även på Windows och macOS, där ett klick inte gjorde något förut."
+            "En emojiväljare i meddelandefältet (#991). Sök på ditt eget språk, bläddra bland kategorier, hitta senaste emojier och välj hudton. Skriv : och två bokstäver för förslag, eller en kod som :+1:.",
+            "Reaktioner på chattmeddelanden, i kanaler och privata chattar (#991). Använd ”Lägg till reaktion” eller + på ett markerat meddelande, och klicka på en bricka för att lägga till eller ta bort din. Mumble-användare och äldre versioner ser inget av det.",
+            "Om du var offline får du reaktionerna på kanalmeddelanden via historiksynkroniseringen (#991).",
+            "Andra appar blir tystare medan folk pratar (#866), som ”attenuate other applications” i den officiella Mumble-klienten. Slå på det i Inställningar → Röst och ljud. Fungerar på Linux och Windows, inte på macOS.",
+            "”Ta också bort andra appars ljud” fungerar nu även på Windows och macOS (beta, #978). På macOS 14.2 och nyare frågar systemet en gång om att ”spela in systemljud”.",
+            "Tio nya gränssnittsspråk: bosniska, isländska, japanska, koreanska, norskt bokmål, serbiska, traditionell kinesiska (Hongkong, Taiwan), turkiska och ukrainska. Alla tio är maskinöversatta.",
+            "Mumble-plugin med reglaget ”Tangentbord” på får nu dina tangenttryckningar, som i den officiella Mumble-klienten (#980). Bara medan Mumcord-fönstret är i förgrunden, och aldrig medan du skriver i ett textfält.",
+            "Ett klick på en systemavisering om ett nytt meddelande öppnar nu det meddelandet (#1006). Mumcord kommer fram och rullar till det, även på Windows och macOS, där ett klick inte gjorde något förut."
           ]
         },
         {
           "title": "Säkerhet",
           "items": [
-            "Mumcord-tillägg körs nu på wasmtime 51.0.1, som rättar 13 säkerhetsproblem i tilläggens sandlåda (RUSTSEC-2026-0633 till RUSTSEC-2026-0648). Bland annat kunde ett elakt tillägg krascha Mumcord, läsa eller förstöra minne utanför sin sandlåda eller få den att hänga trots tidsgränserna. Bara tillägg du installerat körs i sandlådan, så det här spelar störst roll för tillägg från tredjepartsförråd."
+            "Mumcords plugin körs nu på wasmtime 51.0.1, som åtgärdar 13 säkerhetsproblem i pluginsandlådan (RUSTSEC-2026-0633 och 12 till). Ett skadligt plugin kunde annars krascha Mumcord eller ta sig ur sin sandlåda."
           ]
         },
         {
           "title": "Rättat",
           "items": [
-            "Någons kamera fastnar inte längre i svart när personen stänger av och slår på den snabbt. Kom en anslutning som var tänkt för den förra kameran fram sent och stängdes direkt, kunde kamerarutan ändå gå över till uppspelning och vänta på en bild som aldrig kom, utan att be om den nya kameran. Den som skickade såg inte heller dig bland sina tittare. Nu ber rutan om att få ansluta till den nya kameran igen.",
-            "Meddelanden som historiksynkroniseringen visade två gånger i tidigare versioner städas upp en gång efter uppdateringen. En kopia från någons historik tas bara bort när den matchar en annan kopia av samma meddelande från samma person inom några sekunder, och varje kopia du behåller står för högst en kopia från varje annan persons historik. Ett meddelande som verkligen skickades två gånger behåller alltså båda kopiorna. En kopia som ligger tiotals sekunder fel tas bara bort när den personens klocka gick fel lika mycket på många meddelanden. Meddelanden du själv tagit emot tas aldrig bort. Länkförhandsvisningar du dolt och färdiga nedladdningar flyttas till kopian som blir kvar. Tack till @timothysu för rättningen.",
-            "Rösten blir inte lika lätt hackig längre medan Steam eller en annan app använder hela anslutningen (#1000). Mumcord märker nu sin röst som realtidstrafik, precis som den ursprungliga Mumble-klienten, så att din dator, ditt wifi och din router kan skicka den före stora nedladdningar. Det funkar på Linux, macOS och Windows, där systemets inbyggda tjänst för tjänstekvalitet (QoS) används. Det kan inte göra en internetlina snabbare som redan är full hos din leverantör. Där hjälper det att begränsa nedladdningshastigheten i Steam eller slå på QoS i routern (heter ofta SQM eller ”spelprioritet”).",
-            "En skärmdelning fyller nu visaren i läget ”Anpassa” när den är mindre än visaren, till exempel en delning i 720p i helskärm på en större skärm. Förut låg den i sin egen storlek i mitten med svarta kanter på alla fyra sidor. Nu växer den tills den når två motsatta kanter, så svarta kanter blir bara kvar längs en axel när formaten skiljer sig. ”Fyll” och ”1:1” är oförändrade. Tack till @timothysu för rättningen.",
-            "En bild som skickas för sig själv dyker inte längre upp två gånger via historiksynkroniseringen när en kopia kommer från serverns historikbot. Boten sparar ett meddelande exakt som det kom, medan Mumcord sparar en uppstädad kopia. För ett meddelande med bara text jämförs orden, men en bild utan text har inga ord, så de två kopiorna såg olika ut. Nu jämför Mumcord den uppstädade formen av varje kopia den får. Har du redan fått en sådan extra kopia har du meddelandet en gång som du såg det live och en gång vidarebefordrat från någon annans historik. Den vidarebefordrade kopian utelämnas nu när den ligger inom några sekunder från den du såg live, så att den inte sprids vidare. Tack till @timothysu för rättningen.",
-            "”Sluta titta” i skärmdelningsvisaren går att läsa igen i ljusa teman. Knappen hade mörk text på den mörka listen över bilden och syntes knappt, allra minst i helskärm. Nu har den ljus text i alla teman, som de andra kontrollerna på bilden. Tack till @timothysu för rättningen.",
-            "Att titta på en skärmdelning fyller inte längre minnet och fryser Mumcord när datorn inte hinner med bilden (#995). Bildrutor som kom in snabbare än de kunde visas hopade sig, upp till flera gigabyte, och appen struntade i klick långt efter att delningen tagit slut. Nu hoppar Mumcord över de sena bildrutorna och fortsätter vid nästa hela bild."
+            "Någons kamera förblir inte längre svart efter att hen stängt av och slagit på den igen snabbt. Rutan ber nu på nytt om att få ansluta till den nya kameran.",
+            "Meddelanden som historiksynkroniseringen visade två gånger i tidigare versioner städas en gång efter uppdateringen, men ett meddelande som verkligen skickats två gånger behåller båda kopiorna. Tack till @timothysu för rättningen.",
+            "Rösten blir inte lika lätt hackig medan Steam eller en annan app använder hela anslutningen (#1000). Mumcord märker nu sin röst som realtidstrafik, så den kan gå före stora nedladdningar.",
+            "En skärmdelning som är mindre än tittaren fyller nu den i läget ”Anpassa” i stället för att sitta mitt i med svarta kanter runt om. Tack till @timothysu för rättningen.",
+            "En bild som skickats utan text visas inte längre två gånger via historiksynkroniseringen. Tack till @timothysu för rättningen.",
+            "”Sluta titta” i skärmdelningsvisaren är läsbart igen i ljusa teman. Tack till @timothysu för rättningen.",
+            "Att titta på en skärmdelning fyller inte längre minnet och fryser Mumcord när datorn inte hänger med (#995). Sena bildrutor hoppas nu över."
           ]
         }
       ]
@@ -4442,20 +4443,20 @@
         {
           "title": "Nytt",
           "items": [
-            "Du kan lyssna på en annan kanal utan att gå med i den (#873). Använd ”Lyssna på kanal” i högerklicksmenyn eller knappen ”Lyssna” bredvid kanalnamnet. Din röst går fortfarande bara till din egen kanal, och ett öra i kanallistan visar vem du lyssnar på.",
+            "Du kan lyssna på en annan kanal utan att gå med i den (#873). Använd ”Lyssna på kanal” i högerklicksmenyn eller knappen ”Lyssna” bredvid kanalnamnet.",
             "Varje kanal du lyssnar på får en egen volym, från 0 till 150 %. Vill du kan den bli tystare så fort någon i din egen kanal pratar (#863).",
-            "Spela in samtal, bara på din egen dator (#860). Starta från inspelningsknappen i röstfältet, röstmenyn eller ett kortkommando. Du får en fil (Opus eller WAV) eller en fil per person, praktiskt för en podd.",
-            "Uppläsning (#861). Mumcord läser upp nya meddelanden för dig med en röst från ditt system, utan någon molntjänst, och händelser som att någon går med också om du vill. Ställ in det under Chatt och aviseringar och i snabbinställningarna. Körs en skärmläsare läser Mumcord varje meddelande bara en gång.",
+            "Spela in samtal, bara på din egen dator (#860). Starta från röstfältet, röstmenyn eller med ett kortkommando.",
+            "Uppläsning (#861): Mumcord läser upp nya meddelanden för dig med en röst från ditt system, utan någon molntjänst. Ställ in det under Chatt och aviseringar.",
             "Du kan redigera och radera dina egna meddelanden i upp till 24 timmar (#971), och redigerade märks med ”(redigerat)”. Den som var offline får ändringarna senare via historiken.",
-            "”Läs in tidigare meddelanden” bläddrar nu bakåt så långt du vill, gränsen på 7 dagar är borta (#970). Mellan två Mumcord-användare kommer historiken via den direkta anslutningen eller reläet. 500 meddelanden tar ungefär en sekund, och bilderna följer strax efter.",
+            "”Ladda tidigare meddelanden” bläddrar nu bakåt så långt du vill, gränsen på 7 dagar är borta (#970). Mellan två Mumcord-användare tar 500 meddelanden ungefär en sekund.",
             "Sök i chatten (#970). Förstoringsglaset i chattens sidhuvud söker i kanaler och privata chattar på din enhet, och i en kanal kan det söka i historikbotens historik också. Raderade meddelanden kommer aldrig tillbaka via historiken.",
-            "Mumble-tillägg från tredje part (beta, #869) finns under Inställningar → Tillägg. De installeras bara från en fil du själv väljer, och bara efter att du sagt ja. Varje rättighet, som att agera åt dig eller komma åt ljud, har ett eget reglage och är avslagen från början.",
+            "Mumble-plugin från tredje part (beta, #869) finns under Inställningar → Plugin. De installeras bara från en fil du väljer och bara efter att du har sagt ja, och varje rättighet är avstängd från början.",
             "Visning av positionsljud (beta, #868). En karta visar var personerna du hör står runt dig i spelet. Två nya kortkommandon slår av och på positionsljud och öppnar visningen.",
             "”Ta även bort ljud från andra appar” (beta, #900) håller musik, video och spel från dina högtalare borta från mikrofonen. Reglaget hittar du under Inställningar → Röst, precis under ekoreducering.",
             "Är Mumbot eller mumpeer på din server inaktuell får du nu veta det som admin (#962). Du får ett diskret meddelande med en länk till versionsinformationen, och serverinfon har en ny rad ”Mumbot-version”.",
             "På Mumble 1.6-servrar kan du i bannlysningsdialogen välja vad en bannlysning gäller. Certifikat och IP-adress, bara IP-adress eller bara certifikat (#963).",
             "Menyval från servern (#867). Det som serverskript lägger till i person-, kanal- och servermenyerna dyker nu upp under ”Serveråtgärder”. Meddelanden från själva servern syns i chatten som ”Server”.",
-            "Skript kan fjärrstyra Mumcord (#865) med mumcord rpc mute, starttalking och de andra kommandona från den officiella klienten, plus show, hide och status. På Linux och FreeBSD funkar det även via D-Bus, vilket är smidigt för Push-to-talk på Wayland. Det är bara lokalt, och bara när du tillåter det."
+            "Skript kan fjärrstyra Mumcord (#865) med mumcord rpc mute, starttalking och de andra kommandona från den officiella klienten. Bara lokalt, och bara när du tillåter det."
           ]
         },
         {
@@ -4487,7 +4488,7 @@
         {
           "title": "Nytt",
           "items": [
-            "Klingonska (tlhIngan Hol, i latinsk transkription) finns nu som gränssnittsspråk, i språkväljaren och i menyn i systemfältet (#947). Mumcord använder det bara om du väljer det under Inställningar → Allmänt, aldrig utifrån ditt systemspråk. Det är mest på skoj, och vi tar gärna emot rättelser från riktiga klingontalare."
+            "Klingonska (tlhIngan Hol) är nu ett gränssnittsspråk (#947). Mumcord använder det bara om du väljer det i Inställningar → Allmänt, och rättelser från klingontalare är välkomna."
           ]
         },
         {
@@ -4506,22 +4507,22 @@
         {
           "title": "Nytt",
           "items": [
-            "Paketförråd för Linux och FreeBSD (#620). På Debian, Ubuntu och Mint (APT), Fedora (DNF), openSUSE (zypper), Arch (pacman) och FreeBSD 15.x (pkg) ställer du in det en gång, och sedan kommer varje stabil version med din vanliga systemuppdatering. Paket och metadata signeras med en egen Mumcord-nyckel, så ett manipulerat paket avvisas.",
-            "Installationsskriptet frågar nu hur du vill ha Mumcord. Från paketförrådet (standard, där ditt system stöder det), som nedladdat paket eller som AppImage. --method repo|package|appimage väljer utan att fråga, och --uninstall tar även bort förrådsinställningen.",
+            "Paketförråd för Linux och FreeBSD (#620). Ställ in det en gång på Debian, Ubuntu, Mint, Fedora, openSUSE, Arch eller FreeBSD, så kommer varje stabil version med din vanliga systemuppdatering.",
+            "Installationsskriptet frågar nu hur du vill ha Mumcord: från paketförrådet, som ett nedladdat paket eller som AppImage. --method repo|package|appimage väljer utan att fråga.",
             "Har du Mumcord från paketförrådet visar uppdateringsdialogen rätt kommando för din pakethanterare i stället för att skicka dig till versionssidan.",
             "Tillbaka till förra kanalen (#871), med ett kortkommando eller det nya valet i servermenyn. Det spelar ingen roll om du bytte själv eller om någon flyttade dig. Finns förra kanalen inte kvar eller får du inte gå in får du ett meddelande om det.",
             "”Alltid på” är ett tredje pratläge bredvid röstaktivering och Push-to-talk (#862), som ”Continuous” i Mumble. Tystar eller dövar du dig själv slutar Mumcord fortfarande skicka, och import från Mumble tar nu med det här läget.",
-            "Åtkomsttokens per server (#870). I dialogen för att redigera en server lägger du till de tokens som en serverägare ger dig, till exempel för en moderatorroll eller en privat kanal. De sparas i systemets säkra lagring, skickas vid varje anslutning och visas efter det bara maskerade.",
+            "Åtkomsttokens per server (#870): i dialogrutan för att redigera server lägger du till de tokens en serverägare ger dig, och de sparas i systemets säkra lagring.",
             "Glöm lokala tystningar vid start (#872). Slår du på det rensar Mumcord alla lokala tystningar på alla servrar varje gång det startar. Volymer, blockerade användare och vänner ligger kvar. Det är av som standard.",
             "När någon sparkas ut eller bannlyses står det nu i aktivitetsloggen och meddelandena vem som gjorde det, inte bara ”frånkopplad”.",
-            "Förenklad kinesiska (简体中文) finns nu som gränssnittsspråk, i språkväljaren och i menyn i systemfältet. Mumcord väljer det självt när ditt systemspråk är kinesiska (Kina, Singapore eller förenklad skrift). Tack till zenggetothere för översättningen (#933).",
-            "”Skicka till din telefon…” under Konto och identitet finns där för den kommande Android-appen. Mumcord visar de identiteter du väljer, och din serverlista om du vill, som QR-koder med en 8-siffrig kod som gäller i 2 minuter. Inget går över nätverket, och sparade lösenord och kanaltokens tas aldrig med."
+            "Förenklad kinesiska (简体中文) är nu ett gränssnittsspråk, som väljs automatiskt när ditt systemspråk är kinesiska. Tack till zenggetothere för översättningen (#933).",
+            "”Skicka till din telefon…” under Konto och identitet finns till den kommande Android-appen. Den visar dina valda identiteter som QR-koder med en 8-siffrig kod som gäller i 2 minuter, och inget skickas över nätverket."
           ]
         },
         {
           "title": "Förbättrat",
           "items": [
-            "Skärmdelning håller bildfrekvensen även på långsammare datorer. Bilden konverteras för kodaren i ett svep, utan en kopia i full storlek emellan. Ett skrivbord på 6144×3456 som delas i 1080p tar nu ungefär 8 ms per bildruta i stället för 19 ms, och bilden blir exakt likadan, byte för byte.",
+            "Skärmdelning behåller sin bildfrekvens även på långsammare datorer. Ett 6144×3456-skrivbord som delas i 1080p tar nu ungefär 8 ms per bildruta i stället för 19 ms.",
             "Wayland: att dela en stor skärm drar mycket mindre CPU, eftersom kompositorns bildrutor inte längre kopieras i sin helhet varje gång.",
             "FreeBSD: skärmdelning skickar ungefär 19 % fler bildrutor per sekund, och spelsökningen för tillägg klarar sig med ungefär 77 % färre uppslag.",
             "Kamerans bakgrundseffekter (oskärpa och bakgrundsbilder) kommer nu från öppen källkod-biblioteket bgmatte, som Mumcord-teamet underhåller i ett eget förråd (#454). De ser ut och beter sig precis som förut.",
@@ -4559,8 +4560,8 @@
         {
           "title": "Nytt",
           "items": [
-            "Kamera och skärmdelning i ett nytt medieformat (#492, #814). Bild och ljud från din kamera och skärmdelning går nu i en ny medieström, direkt mellan er eller via reläet. Strömbeskrivningen är krypterad på reläet. Äldre Mumcord-versioner får fortfarande det gamla formatet, och där det inte räcker säger en notis att det behövs en nyare Mumcord.",
-            "Direkt eller relä, per tittare. Du väljer vägen för din kamera per session, och kamerarummet visar för varje tittare om bilden kommer direkt eller via reläet. Kan någon inte se din kamera säger Mumcord varför, även med tangentbord och skärmläsare.",
+            "Kamera och skärmdelning i ett nytt mediaformat (#492, #814). Bild och ljud färdas nu i en ny mediaström, och äldre Mumcord-versioner får fortfarande det gamla formatet.",
+            "Direkt eller via relä, per tittare. Du väljer väg för din kamera per session, och kamerarummet visar hur bilden når varje tittare.",
             "Paketinspektören förstår den nya medieströmmen och visar format, beskrivning, kanaler och bildrutor.",
             "Frysrapporter (Linux). Har fönstret inte svarat på ungefär 8 sekunder sparar Mumcord en rapport av typen ”freeze” med stackarna för alla trådar. Appen fortsätter köra, och rapporten laddas bara upp om du vill.",
             "Rapporter om överskriden realtidsbudget (Linux). När en ljudtråd drar över sin realtidsbudget visar en rapport under Inställningar → Kraschrapporter vad den höll på med. Inget har kraschat, appen fortsätter köra.",
@@ -4595,7 +4596,7 @@
         {
           "title": "Säkerhet",
           "items": [
-            "En viskning når nu bara de personer du valt. Hittills slogs målet upp på namn varje gång, så någon med samma namn kunde ha lyssnat. Nu är en viskning knuten till exakt de personerna. Den som går med senare hör ingenting, vad den än heter.",
+            "En viskning når nu bara de du valt, så någon med samma namn eller som går med senare kan inte lyssna.",
             "Chatt-HTML och SVG-filer från tillägg går genom en uppdaterad version av ammonia (RUSTSEC-2026-0533, #819).",
             "Nya identitetsnycklar skapas med det rättade biblioteket rsa 0.10 (#131). Befintliga identiteter och certifikat förblir som de är."
           ]
@@ -4610,21 +4611,21 @@
         {
           "title": "Nytt",
           "items": [
-            "Adminkommandon i chatten (#378). Skriv ”/” så ser du de adminkommandon servern tillåter dig, ovanför tilläggens kommandon och märkta ”Inbyggt”. Det är /kick, /ban, /mute, /unmute, /deaf, /undeaf, /priority, /register, /move, /moveall och /unban. Mumcord fyller i namn och kanaler medan du skriver. Kick, ban, unban och flytta alla frågar fortfarande innan de körs, och varje kommando avslutas med en kort resultatrad som bara du ser. Själva kommandotexten skickas aldrig.",
-            "Registrerade användare (#256). ”Registrerade användare” i servermenyn öppnar en flik bredvid bannlysningslistan med alla konton servern känner till, med konto-id, senast sedd och senaste kanal. Du kan söka, filtrera på ”Online” eller ”Inaktiv i 90+ dagar”, byta namn, avregistrera och registrera personer som är online just nu. Allt sparas på en gång, och tog servern inte emot en ändring säger Mumcord det tydligt. Du behöver rättigheten Registrera för det här.",
-            "Adminsektion i serverinfon (#258). Har du adminrättigheter förklarar serverinfon dina rättigheter med vanliga ord och visar serverns gränser och välkomsttexten. Du får också servermeddelandet (rotkanalens beskrivning), som du kan redigera direkt där, och en länk till serveradministrationen.",
-            "Dra kanaler (#676). Släpp en kanal på en annan så flyttas den dit med alla underkanaler och personer. Släpp den mellan två kanaler för att ändra ordningen. Får den en ny förälder frågar Mumcord först och visar sökvägen före och efter. Säger servern nej får du veta varför, och trädet förblir som det var.",
-            "Ny textredigerare för din profilkommentar och kanalbeskrivningar (#666). Den klarar fetstil, kursiv, understruken, genomstruken, textfärg, länkar, bilder och listor, och har en källkodsvy. Bilder skalas ner tills allt ryms inom serverns gräns, och en mätare under texten visar hur mycket plats du har kvar. Andra Mumble-klienter ser samma formatering.",
+            "Admin-kommandon i chatten (#378). Skriv ”/” för att se de admin-kommandon servern tillåter dig, som /kick, /ban och /move.",
+            "Registrerade användare (#256): ”Registrerade användare” i servermenyn listar alla konton servern känner till, och med rättigheten Register kan du söka, byta namn på, avregistrera och registrera personer.",
+            "Adminavsnitt i serverinfon (#258). Med adminrättigheter förklarar serverinfon dina rättigheter med enkla ord och visar serverns gränser, välkomsttext och servermeddelande, som du kan redigera där.",
+            "Dra kanaler (#676). Släpp en kanal på en annan för att flytta den med underkanaler och personer, eller mellan två kanaler för att ändra ordning. Mumcord frågar först när föräldern ändras.",
+            "Ny textredigerare för din profilkommentar och kanalbeskrivningar (#666). Den stöder fetstil, färger, länkar, bilder och listor och visar hur mycket plats som finns kvar. Andra Mumble-klienter ser samma formatering.",
             "#kanal-omnämnanden. Skriv ”#” så föreslår Mumcord serverns kanaler. En #Kanal i ett meddelande blir en länk med Gå med i kanal, Visa i kanallistan och Kopiera namn.",
             "Aviseringar per typ (#660). För nya meddelanden och varje typ av aktivitet väljer du Av, I appen, System eller Båda, i Inställningar och i ett nytt steg i installationsguiden.",
-            "Aaron är en axolotl i Mumcords färger. Efter installationen tar den med nya användare på en kort rundtur i huvudfönstret (#637), ett tips i taget, med Tillbaka, Nästa och Hoppa över. I installationsguiden sitter den bredvid fältet i varje steg. Inställningar → Om → Tips startar rundturen igen när du vill.",
-            "Färre skrivningar till disken. Under Diagnostik kan du stänga av loggen på disk, och ett nytt kort ”Minska diskskrivningar” samlar varaktiga sparningar, länkförhandsvisningar och tilläggscachen. Mumcord skriver nu loggen och chatthistoriken i omgångar i stället för vid varenda rad.",
+            "Aaron är en axolotl i Mumcords färger. Efter installationen ger han nya användare en kort rundtur i huvudfönstret (#637), ett tips i taget. Inställningar → Om → Tips startar rundturen igen när du vill.",
+            "Färre skrivningar till disk. Under Diagnostik kan du stänga av loggen på disk, och ett nytt kort ”Minska skrivningar till disk” samlar relaterade alternativ.",
             "Skärmdelning: livefältet visar nu namnet på det delade fönstret, t.ex. ”Fönster · VS Code” (#558), på Windows och macOS 15.2 och senare. Titeln stannar på din enhet.",
             "Spelas nu på macOS (#658). Mumcord läser låten från samma ställe som Kontrollcenter, så Musik, Spotify, webbläsare och andra spelare funkar alla, utan någon behörighetsfråga.",
             "Homebrew (#662). På macOS är det brew install --cask mumcord/tap/mumcord, på Linux brew install mumcord/tap/mumcord.",
             "Releasekandidater (#686). Du kan testa kommande versioner tidigt som förhandsversioner. Uppdateraren, Homebrew och AUR erbjuder fortfarande bara slutliga versioner.",
             "Tillåt alla tilläggsbehörigheter på en gång (#708). När du installerar slår ”Tillåt alla” på alla valfria behörigheter med ett klick. Finns det högriskbehörigheter bland dem frågar Mumcord först och säger vilka.",
-            "Uppdateringskanal (#741). Under Inställningar → Uppdateringar väljer du Stabil (bara slutliga versioner, standard) eller Releasekandidater (tidiga byggen av nästa version). Releasekandidater får en egen etikett, och uppdateraren erbjuder dem bara om du valt den kanalen.",
+            "Uppdateringskanal (#741). Under Inställningar → Uppdateringar väljer du Stabil (standard) eller Utgåvekandidater, som är tidiga byggen av nästa version. Uppdateraren erbjuder dem bara om du valt den kanalen.",
             "Tilläggslänkar i chatten (#755). En mumcord://plugins/…-länk till ett officiellt tillägg blir ett kort med ikon, namn och kort beskrivning, plus knappar för att installera, öppna eller visa detaljerna.",
             "FreeBSD 15 (amd64) är nu en skrivbordsplattform. Det finns en .pkg som du installerar med pkg add och uppdaterar med pkg upgrade. Den har röst, chatt, filer, watch party, tillägg, Push-to-talk, positionsljud och skärmdelning under X11.",
             "Varje version kommer med signerad byggproveniens (mumcord-<version>.intoto.jsonl), så att du kan kontrollera nedladdningarna offline med gh attestation verify."
@@ -4633,7 +4634,7 @@
         {
           "title": "Förbättrat",
           "items": [
-            "macOS kommer nu som två nedladdningar i stället för en universell app (#663), ”macOS (Apple Silicon)” och ”macOS (Intel)”. Var och en byggs nativt, signeras och notariseras. Nedladdning och app är ungefär hälften så stora, och en installerad universell app uppdateras till bygget för sin egen Mac.",
+            "macOS kommer nu som två nedladdningar (#663), ”macOS (Apple Silicon)” och ”macOS (Intel)”. Båda är inbyggda och ungefär hälften så stora, och en installerad universell app uppdateras till rätt version.",
             "Linux: H.264-video (Twitch, .mp4-länkar) och AAC-ljud spelas på alla distributioner utan extra paket (#678). AppImage, .deb och .rpm har med sig egna avkodare, så Fedora behöver inte RPM Fusion längre.",
             "Aktivitetshistorik bara om du vill (#661). Historiken överlever bara en omstart om du slår på ”Behåll aktivitetshistorik efter omstart”. Det är av som standard, och slår du av det raderas det som sparats.",
             "Fildelning (#673). Fildata skickas nu som Bovnar-dokument. Att skicka till och ta emot från Mumcord 0.7.x funkar precis som förut.",
@@ -4646,7 +4647,7 @@
             "”Bottar på den här servern” visar varje bots kanal, även för bottar som aldrig säger ett ord.",
             "Personer du blockerat ger inte längre aviseringar om att de går med, lämnar eller flyttas, och alla andra ger högst en var 30:e sekund.",
             "Hinner din dator inte med Avancerad (AI) brusreducering blir din röst inte längre till brus (#753). Tar det för lång tid byter Mumcord självt till modellen Standard.",
-            "Säkerhet: ”Testa” i serverdialogen skickar inte längre ett lösenord till en server med ett annat certifikat. Ett tillverkat röstpaket eller en kanallista med slingor kan inte längre krascha Mumcord, och bilder större än 8K avvisas. Spara och bifoga funkar bara med filer och mappar du själv valt. Och Mumcord svarar på hälsningsförfrågningar från samma person högst en gång var 30:e sekund."
+            "Säkerhetsrättningar: ”Testa” i serverdialogen skickar inte längre ett lösenord till en server med ett annat certifikat, och konstruerade röstpaket eller kanallistor med loopar kan inte krascha Mumcord."
           ]
         },
         {
@@ -4668,7 +4669,7 @@
             "Adminkommandon som /mute Bob Smith träffar nu exakt personen med det namnet, inte ”Bob”, och ett halvskrivet namn öppnar väljaren.",
             "Behörigheter → ”Vem får göra vad”: du kan avmarkera personen du kontrollerar med ett litet ”×”, och kontrollen avslutas när personen lämnar servern (#710).",
             "Linux: tillägg stoppas också ordentligt vid utloggning, avstängning, kill eller Ctrl+C (#748).",
-            "macOS: tilläggsdialoger, paneler och scensidor stängs inte längre efter fem sekunder. Ikonen i systemfältet och aviseringar tar tillbaka fönstret medan ett tillägg är öppet (#705), och tilläggsinnehållet sitter exakt i sin ram när fönstrets höjd ändras (#706)."
+            "macOS: plugin-dialoger, paneler och scensidor stängs inte längre efter fem sekunder, och tray-ikonen tar tillbaka fönstret (#705). Plugininnehållet stannar i sin ram när fönsterhöjden ändras (#706)."
           ]
         }
       ]
@@ -4681,15 +4682,15 @@
         {
           "title": "Nytt",
           "items": [
-            "Att flytta folk finns under Admin ▸ i person- och kanalmenyerna. ”Flytta till min kanal” hämtar över någon, ”Flytta till” har en kanallista du kan filtrera som visar användargränsen, och ”Flytta alla till” tar en hel kanal. Ctrl-klick (eller Ctrl+Space) och Skift-klick markerar flera personer så att du kan dra dem tillsammans. Efteråt får du veta hur många som kom fram (”Flyttade 28 av 30 personer till Raid. Resten nekades.”).",
-            "Moderering i personmenyn under ”Admin ▸”. Servertysta, serverdöva, prioriterad talare (en stjärna bredvid namnet) och häva undertryckning sker direkt. Återställ kommentar och återställ avatar frågar först. Du ser bara en åtgärd om servern ger dig rätten till den.",
+            "Att flytta personer finns under Admin ▸ i person- och kanalmenyerna. Flytta någon till din kanal eller en annan, eller en hel kanal. Markera flera personer med Ctrl eller Skift och dra dem tillsammans.",
+            "Moderering i personmenyn under ”Admin ▸”. Servertysta, serverdöva, prioriterad talare och ta bort undertryckning fungerar direkt, och att återställa en kommentar eller avatar frågar först. Du ser bara åtgärder du får använda.",
             "Kanallösenord. På fliken Lösenord i kanalfönstret sätter eller tar du bort lösenordet för att gå med i en kanal, på samma sätt som i den officiella Mumble-klienten.",
-            "Kanalbehörigheter. Fliken Behörigheter visar vem som får göra vad i kanalen (✓, ✗ eller ? per grupp och person). Admins redigerar regler och grupper där, och en panel ”Varför?” förklarar varje svar. Mumcord varnar dig innan du skulle låsa ute dig själv, frågar innan hela serverns regler ändras och skriver aldrig över en ändring som någon annan gjort.",
-            "Kanalhantering. I kanalmenyn under ”Admin ▸” skapar du en underkanal eller en tillfällig kanal, och redigerar en kanal (namn, beskrivning, förälder, position, användargräns) och dess länkar. Du kan länka den med din kanal, eller radera den efter en bekräftelse som nämner de underkanaler och personer som berörs. F2 redigerar den markerade kanalen, Delete raderar den.",
+            "Kanalbehörigheter. Fliken Behörigheter visar vem som kan vad i en kanal, och admins redigerar regler och grupper där. En ”Varför?”-panel förklarar varje svar, och Mumcord varnar dig innan du skulle låsa ute dig själv.",
+            "Kanalhantering. I kanalmenyn under ”Admin ▸” skapar, redigerar, länkar och tar du bort kanaler, och borttagning nämner först de underkanaler och personer som berörs. F2 redigerar kanalen, Delete tar bort den.",
             "Menyer kan ha undermenyer nu. Adminåtgärder i serverns ⋯-meny ligger under ”Admin ▸” (”Bannlysningslista” än så länge), och syns bara om du har någon rättighet där. Röda åtgärder kommer sist, efter en avdelare. → öppnar en undermeny, ← eller Escape går tillbaka.",
             "När en servers relä byts säger Mumcord till i aviseringscentret och med en avisering, med valen ”Lita på nytt relä” och ”Detaljer”. Detaljerna visar det gamla och det nya fingeravtrycket sida vid sida.",
             "Aktivitetshistorik. Varje typ av händelse har en ikon, och historiken stannar på den här enheten, även efter omstarter. Under Inställningar → Integritet rensar du den för alla servrar.",
-            "Aktivitetsaviseringar. När någon startar en skärmdelning, ett watch party eller en tilläggsaktivitet aviserar Mumcord dig precis som för ett meddelande. Inställningar → Chatt och aviseringar har ett reglage för varje typ. Att gå med, lämna och flyttas är av som standard.",
+            "Aktivitetsaviseringar. När någon startar en skärmdelning, en tittarfest eller en pluginaktivitet aviserar Mumcord dig som för ett meddelande. Inställningar → Chatt och aviseringar har ett reglage för varje.",
             "Windows: Mumcord registrerar native-krascher (undantagskod, modul och stack) så att de kan analyseras i kraschrapporten."
           ]
         },
@@ -4698,14 +4699,14 @@
           "items": [
             "Menyval slutar inte längre med ”…”, på något språk.",
             "När servern nekar något säger Mumcord rakt ut vad och var (”Du får inte flytta personer i Raid.”). Ändrar en admin dina rättigheter medan du är ansluten gäller de direkt, utan att du behöver återansluta.",
-            "När reläet nekar kameran, skärmdelningen eller filer säger Mumcord varför. Kanske är du inte registrerad, inte med i en tillåten grupp eller inte i samma kanal, eller så behöver du återansluta. Mumcord visar också en väg vidare, som ”Så registrerar du dig” eller ”Återanslut”. På ett relä bara för registrerade användare kan gäster se varför kameran och gemet inte är tillgängliga innan de ens försöker.",
+            "När reläet vägrar kamera, skärmdelning eller filer säger Mumcord nu varför och erbjuder en väg ut som ”Hur du registrerar dig” eller ”Anslut igen”. Gäster ser direkt varför kameran inte är tillgänglig.",
             "Alternativknappar och kryssrutor har Mumcords egen design överallt, med en tydlig fokusring och stöd för hög kontrast. Alternativkort som ”Privata meddelanden från” lyser upp som ett helt kort.",
             "Installationen, ”Hur vill du prata?”. Nu finns två tydliga kort med en kort förklaring var. Känsligheten sitter under röstaktivering, Push-to-talk-tangenten direkt i sitt kort, och Fortsätt väntar tills en tangent är vald.",
             "Peer-to-peer: ”Direkt + relä (alltid relä, döljer min IP)” är nu det rekommenderade läget och standard för nya installationer. Använder du redan ett läge förblir det som det är.",
             "Du kan stänga tipset ”Den här servern har inget relä, så fildelning är inte tillgänglig” per server. Det kommer tillbaka om servern får ett relä och sedan förlorar det igen.",
             "”Bottar på den här servern” börjar ihopfälld, och Mumcord kommer ihåg om du öppnat den.",
             "Tilläggsremsan: tilläggsikoner har ingen ram längre, tilläggets egen bild eller färgruta fyller hela ikonen.",
-            "Nytt meddelandefält. Texten börjar vid vänsterkanten på en rad, växer till ungefär sex rader och rullar sedan. Ikonerna för Appar, fil, bild och GIF matchar äntligen, och skicka-knappen förblir nedtonad tills det finns något att skicka. Formateringsknapparna sitter i en liten pill vid överkanten medan markören är i fältet. I en kanal där du inte får skriva ser du en notis i stället för ett tomt fält."
+            "Nytt meddelandefält. Texten växer från en rad till ungefär sex, ikonerna matchar nu, och formateringsknapparna sitter i ett litet fält medan du skriver. Utan skrivrätt ser du en notering i stället för ett tomt fält."
           ]
         },
         {
@@ -4713,7 +4714,7 @@
           "items": [
             "Kanalsökfältet högst upp i sidofältet står nu i linje med kanalnamnet i chattens sidhuvud.",
             "Aktivitetshistorik: namn funkar som i chatten (ett klick öppnar profilen och menyn, ett dubbelklick ett privat meddelande), och bottar visas inte längre när de går med, lämnar eller flyttas.",
-            "Inbäddade spelare för YouTube och Twitch: helskärm och kopiera länk funkar. Twitch körs bara på en webbplats, och på macOS och Linux är Mumcords fönster ingen sådan. Därför behåller kortet sin bild, förklarar varför, och Spela öppnar strömmen i din webbläsare (#419).",
+            "Inbäddade YouTube- och Twitch-spelare: helskärm och kopiera länk fungerar. Twitch kan inte spelas i Mumcord på macOS och Linux, så kortet förklarar det och Spela öppnar strömmen i din webbläsare (#419).",
             "Inställningar: kort bredvid varandra är lika höga, och ett ”?” stannar bredvid sin långa etikett.",
             "Inställningar → Skärmdelning → Hårdvaruacceleration: en lång status som ”Mjukvara, klarar upp till 1080p30” förblir högerjusterad.",
             "Dialogerna för kamera och skärmdelning: rullgardinsmenyerna ser nu ut som i resten av appen, precis som i Inställningar.",
@@ -4741,7 +4742,7 @@
         {
           "title": "Fixat",
           "items": [
-            "Vissa kameror listar ett läge som de aldrig faktiskt skickar bilder i (en Logitech StreamCam i 720p och 30 fps, till exempel). De startar nu, eftersom Mumcord provar en lägre bildfrekvens eller en mindre bild i stället för att ge upp med ”kameran skickar inga bilder”.",
+            "Vissa kameror anger ett läge som de aldrig skickar bilder i, som en Logitech StreamCam i 720p och 30 fps. De startar nu, eftersom Mumcord provar lägre bildfrekvens eller mindre bild i stället för att ge upp.",
             "Kameror via skrivbordets kameraportal stannar inte längre med ”kameran skickar oläsbara bilder”.",
             "Kameraförhandsvisning: när du väljer Bild syns de inbyggda bakgrundsbilderna direkt, i stället för att rutorna står tomma en stund varje gång förhandsvisningen öppnas."
           ]
@@ -4907,24 +4908,24 @@
         {
           "title": "Nytt",
           "items": [
-            "Tillägg är små programdelar som ger Mumcord nya funktioner. Inställningar → Tillägg har flikarna Installerade, Bläddra, Uppdateringar, Förråd och, i utvecklarläget, Utvecklare. Inget är förinstallerat, tillägg fungerar även när du inte är ansluten, och ”Tillägg” finns i kommandopaletten också.",
-            "Före varje installation berättar Mumcord med enkla ord vad ett tillägg vill göra. Varje behörighet är markerad grön, gul eller röd. Obligatoriska går inte att ändra och valfria får en brytare. Du kan ändra behörigheter senare och det gäller direkt. Ett tillägg får aldrig tillgång till din chatt, dina filer, din mikrofon, dina certifikat eller lösenord.",
+            "Plugin är små tillägg som ger Mumcord nya funktioner. Hitta dem under Inställningar → Plugin eller i kommandopaletten. Inget kommer förinstallerat, och plugin fungerar även när du inte är ansluten.",
+            "Före varje installation berättar Mumcord med enkla ord vad ett plugin vill göra, varje rättighet markerad grön, gul eller röd. Du kan ändra valfria senare. Ett plugin får aldrig din chatt eller dina filer.",
             "Installationer och uppdateringar visar en förloppsindikator med storleken, sedan ”Kontrollerar signatur”, ”Packar upp” och ”Startar”. Om en nedladdning misslyckas kan du försöka igen.",
-            "Tillägg dyker upp överallt där du använder Mumcord. Det finns en tilläggsremsa under kanallistan, kort i chatten, snedstreckskommandon som /roll, en liten märkning bredvid namn, en sektion i profilkort, poster i en persons högerklicksmeny och egna fönster. Meddelanden som skickats av ett tillägg är märkta ”via”.",
-            "Ett tilläggskort ersätter chattmeddelandet det hör till, som en inklistrad fit eller en omröstning. Ersatta meddelanden visar tilläggets ikon och namn, och ”Visa originaltext” tar tillbaka dem. Äldre meddelanden får också sina kort, utan att röster räknas två gånger.",
-            "Ett tillägg kan känna igen vissa chattmeddelanden, som en inklistrad fit från ett spel. Installationsfrågan berättar med tilläggets egna ord vad det känner igen. Sedan får det bara matchande meddelanden i din kanal, aldrig från personer du har blockerat, och ingen annan chattext.",
-            "Tillägg utbyter data med samma tillägg i andras Mumcord i din kanal, till exempel för en gemensam omröstning. Datan går via den vanliga röstservern. Vanliga Mumble-servrar behöver inget för det, andra klienter ignorerar den, och du bestämmer vem som ser den. Tilläggens chattfunktioner fungerar på alla servrar du är ansluten till.",
+            "Plugin dyker upp överallt där du använder Mumcord: under kanallistan, som kort i chatten, som snedstreckskommandon som /roll, bredvid namn, i profilkort och menyer. Deras meddelanden är märkta ”via”.",
+            "Ett plugin-kort ersätter det chattmeddelande det hör till, som en inklistrad fit eller en omröstning. ”Visa originaltext” tar tillbaka meddelandet, och äldre meddelanden får också sina kort.",
+            "Ett plugin kan känna igen vissa chattmeddelanden, som en inklistrad spelfit. Installationsfrågan säger vad det känner igen, och det får bara matchande meddelanden från din kanal, aldrig från blockerade personer.",
+            "Plugin utbyter data med samma plugin hos andra i din kanal, till exempel för en gemensam omröstning. Det går över den vanliga röstservern, och andra Mumble-klienter och servrar ignorerar det helt enkelt.",
             "Tillägg kan skicka aviseringar. De hamnar i aviseringscentret under ”Tillägg”, kan stängas av per tillägg och håller tyst under Stör ej.",
-            "Tilläggsuppdateringar har en egen inställning: automatiskt (standard), bara avisera eller av. En uppdatering som vill ha fler behörigheter eller kommer från någon annan väntar alltid på ditt ok. Om ett tillägg inte startar efter en uppdatering rullas den tillbaka, och du kan låsa vilket tillägg som helst till sin version. Nya valfria behörigheter är avstängda och erbjuds dig under Uppdateringar.",
+            "Pluginuppdateringar har en egen inställning: automatiskt (standard), bara avisera eller av. En uppdatering som vill ha fler rättigheter väntar alltid på ditt OK, och ett plugin som inte startar efter en uppdatering rullas tillbaka.",
             "Servrar kan föreslå tillägg. En servers Mumbot rekommenderar tillägg, och de dyker upp i aviseringscentret med Installera, Detaljer, Inte nu och Fråga inte igen för den här servern. Inget installeras utan ditt ok.",
-            "Du kan lägga till upp till tio egna förråd under Inställningar → Tillägg → Förråd, med namn och nyckelns fingeravtryck. Deras tillägg är märkta ”Inofficiell” överallt, första installationen kommer med en varning, och om signeringsnyckeln ändras pausas förrådet tills du bekräftar.",
-            "Utvecklarläget (Inställningar → Avancerat) lägger till fliken Utvecklare, där du läser in, läser om och tar bort ett tillägg från en mapp, med dess logg. För utvecklare finns tilläggs-SDK:n, en mall och kommandoradsverktyget mumcord-plugin på crates.io (cargo install mumcord-plugin).",
+            "Du kan lägga till upp till tio egna förråd i Inställningar → Plugin → Förråd. Deras plugin märks ”Inofficiell”, installation varnar dig, och en ändrad signeringsnyckel pausar förrådet.",
+            "Utvecklarläge (Inställningar → Avancerat) lägger till en flik Utvecklare för att ladda, ladda om och avlasta ett plugin från en mapp. Utvecklare får plugin-SDK:n, en mall och verktyget mumcord-plugin på crates.io.",
             "Länkar av typen mumcord://plugins/<id> öppnar detaljerna för ett officiellt tillägg. De installerar aldrig något.",
-            "De officiella tilläggen finns alla på 24 språk. Poll har 2 till 10 alternativ, resultat i realtid och en röst per person. Dice roller klarar /roll med d20, 2d6+3, fördel och nackdel, slaget gemensamt och verifierat. Echolings är en varelse med 5 arter, 4 stadier och 3 färger som aldrig dör och aldrig försöker sälja något till dig, med två minispel. Mumbot Music visar vad som spelas och kan hoppa över, ändra volym, visa kön och lägga till låtar (högerklicka på boten → ”Konfigurera bot”). EVE Fit visar ett skeppskort och ett fitting-hjul för inklistrade EVE Online-fits.",
+            "De officiella plugin finns på alla 24 språk: Omröstning, Tärningskastare, Echolings (en varelse som aldrig dör och aldrig säljer något åt dig), Mumbot Music för musikboten och EVE Fit för inklistrade EVE Online-fits.",
             "Mumbot presenterar sig för Mumcord. Då vet Mumcord vilka användare som är bottar och vad de kan, och ”Konfigurera bot” syns bara på bottar som erbjuder musik.",
-            "Säkerhet: tillägg körs i en sluten sandlåda med gränser för minne och tid. Ett tillägg som kraschar om och om igen stängs av, och din röst påverkas aldrig. ”Stäng av alla tillägg” (i Inställningar och kommandopaletten) stoppar alla på en gång, och mumcord --no-plugins startar utan några alls. Officiella tillägg är signerade och kontrolleras vid installation och efter varje uppdatering. Det finns också en nödbrytare för skadliga tillägg som kontrolleras dagligen.",
+            "Plugin körs nu i en förseglad sandlåda med gränser, och ett som fortsätter krascha stängs av utan att röra din röst. ”Stäng av alla plugin” och mumcord --no-plugins stoppar alla.",
             "Integritet: när Mumcord letar efter tillägg skickas inga identifierare och ingen lista över dina tillägg. Tilläggsdata stannar på din dator och ligger kvar i 30 dagar efter att du tagit bort ett tillägg, om du inte raderar den.",
-            "Ett andra ljudtema. ”Fylligt” har nya, fylligare ljud för anslutning, meddelanden, omnämnanden, tystning, personer som kommer och går, utsparkningar och bannlysningar, och det är nu standard. Under Inställningar → Ljud kan du byta till ”Klassiskt”, de välbekanta korta tonerna, med provlyssning (#325).",
+            "Ett andra ljudtema: nya, fylligare ”Rich” är standard, och i Inställningar → Ljud kan du byta tillbaka till ”Classic” med förhandslyssning (#325).",
             "Om du avslutar Mumcord medan du är i en röstkanal spelas ett kort hejdå-ljud, så att du märker att du just gick. Det spelas bara när du verkligen avslutar, aldrig när du minimerar till systemfältet, och har en egen brytare (#325).",
             "Att byta kanal i en röstkanal har nu ett eget kort ljud i stället för anslutningsljudet, med en egen brytare och i båda ljudtemana (#325)."
           ]
@@ -4959,24 +4960,24 @@
         {
           "title": "Nytt",
           "items": [
-            "Bakom klockan i chatthuvudet (Ctrl+Shift+N) finns nu ett aviseringscenter. Det samlar allt som vill ha din uppmärksamhet från alla anslutna servrar: omnämnanden, svar, chatt och meddelandeförfrågningar med Acceptera och Avböj, inbjudningar till watch parties och skärmdelningar, och servrar som inte längre går att nå. Ett klick tar dig till meddelandet.",
-            "Stör ej. En enda brytare i snabbinställningarna, inställningarna och systemfältets meny tystar aviseringsljud och popup-rutor på alla servrar. Rösten fungerar som vanligt och olästa meddelanden räknas fortfarande. Om du vill följer Mumcord systemets Stör ej på KDE Plasma, GNOME och Windows.",
-            "Systemfältets meny visar varje ansluten server med sin kanal, plus Tysta, Döva och Stör ej. Därifrån kan du flytta din röst till en annan server eller kanal och öppna dina senaste privata chattar. Ikonen i systemfältet visar när någon pratar, när du är tystad och när det finns olästa meddelanden.",
-            "Alla privata meddelanden på ett ställe. Knappen Meddelanden överst i serverfältet listar varje konversation från varje ansluten server, med sökning, filter, fästning och tystning. Den ersätter listan Direktmeddelanden under kanalträdet. En persons meny börjar nu med Skicka meddelande, Gå med i kanalen och Lägg till vän.",
-            "Du bestämmer vem som får skriva privat till dig: alla, bara vänner eller ingen, per server om du vill. Personer i din kanal och konversationer du har accepterat kommer alltid fram. Alla andra väntar under Meddelandeförfrågningar, och Mumcord-användare kan skicka en chattförfrågan med en kort hälsning. Filtreringen sker hos dig, så avsändaren får inget veta. Du kan också dra tillbaka en accepterad konversation senare.",
-            "Blockera personer. Deras privata meddelanden och förfrågningar försvinner, deras kanalmeddelanden fälls ihop och deras röst tystas för dig. En blockering följer personens certifikat, så den gäller på alla servrar och ett nytt namn hjälper inte. Varken servern eller personen får veta något. Inställningar → Integritet listar alla dina blockeringar.",
+            "Klockan i chattens sidhuvud (Ctrl+Skift+N) öppnar ett aviseringscenter. Det samlar omnämnanden, svar, förfrågningar och inbjudningar från alla dina servrar, och ett klick tar dig till meddelandet.",
+            "Stör ej tystar aviseringsljud och popup-fönster på alla servrar med ett reglage, medan rösten fortsätter fungera. Mumcord kan också följa systemets Stör ej på KDE Plasma, GNOME och Windows.",
+            "Tray-menyn listar varje ansluten server med sin kanal, plus Tysta, Döva och Stör ej. Du kan också byta server eller kanal därifrån, och tray-ikonen visar vem som pratar.",
+            "Alla privata meddelanden finns nu på ett ställe: knappen Meddelanden i serverfältet listar varje konversation från varje server, med sökning, filter, fästning och tystning.",
+            "Du bestämmer vem som kan skicka privata meddelanden till dig: alla, bara vänner eller ingen. Alla andra väntar under Meddelandeförfrågningar, och avsändaren får inte veta det.",
+            "Du kan blockera personer. Deras privata meddelanden försvinner och deras röst tystas för dig, på varje server, och de får aldrig veta det. Inställningar → Integritet listar alla dina blockeringar.",
             "@channel och @all når alla i en kanal och räknas som ett personligt omnämnande. Andra Mumble-klienter ser bara orden, och du kan tysta dem per server.",
-            "Ljud och musik i chatten. Direktlänkar till ljudfiler som mp3, ogg, wav eller flac får en liten spelare. Länkar till Spotify, SoundCloud och YouTube Music spelas i tjänstens egen spelare när du trycker på Spela. Apple Music, Tidal, Deezer och Bandcamp får ett kort med en länk. Inget spelas av sig självt, och med länkförhandsvisningar avstängda laddas ingenting.",
+            "Ljudlänkar i chatten får nu en spelare. Direkta ljudfiler samt Spotify, SoundCloud och YouTube Music spelas när du trycker på Spela, och inget laddas när länkförhandsvisningar är avstängda.",
             "mumble://-länkar i chatten blir ett kort med server, kanal, ping och hur många som är online, plus Gå med och Lägg till i servrar. Ett lösenord i länken visas aldrig.",
-            "Kanaler är enklare att hantera. Högerklicka på en kanal för en meny med Gå med, Följ, Kopiera kanallänk, Kanalinfo med mera. Kanaler visar sin användargräns, som Raid (1/10), och fulla kanaler är nedtonade. Med rätt behörighet kan du dra personer till en annan kanal. Kanalinfo visar beskrivningen, användarna, dina behörigheter och länkade kanaler.",
+            "Kanaler är lättare att hantera. Högerklicka på en för en meny med Gå med, Följ, Kopiera kanallänk och mer, och kanaler visar nu sin användargräns.",
             "Läge för låg latens så att ni kan spela musik tillsammans (beta). Det blir ungefär 40 i stället för 100 millisekunder från mun till öra, plus nätverket. Det byter utan att ansluta om och fungerar med vanliga servrar. Hörlurar rekommenderas.",
             "Ljud per kanal. ”Ljud för den här kanalen…” ger en kanal egna inställningar, med förinställningarna Röst, Musik och Jam. De slår till när du går med, och dina vanliga inställningar kommer tillbaka när du lämnar.",
-            "Snabbmenyer i röstfältet. Högerklicka på mikrofonen eller hörlurarna för enheter, volym och nivåmätare, eller på anslutningsinfon för röstkvalitet och bithastighet. Lägg på-knappen ger dig Lämna röstchatten (förbli ansluten och fortsätt chatta) eller Koppla från alla servrar.",
+            "Högerklicka på mikrofonen eller hörlurarna i röstfältet för enheter, volym och nivåmätare. Lägg på-knappen låter dig lämna rösten eller koppla från alla servrar.",
             "En serverbläddrare i serverfältet listar offentliga Mumble-servrar, med sökning och filter för land och ping. Anslut sparar och ansluter med ett klick. Listan laddas först när du öppnar bläddraren.",
-            "Serverdialogen är uppdelad i fyra flikar och har Testa anslutning, som kontrollerar ping, serverversion och certifikat utan att spara något. Serverinfo visar version, gränser, dina behörigheter och TLS-certifikatet. Sparade kanallösenord visar vilken kanal de hör till.",
+            "Serverdialogen har nu fyra flikar och en knapp Testa anslutning som kontrollerar ping, version och certifikat utan att spara något.",
             "Flera identiteter. Inställningar → Identitet hanterar flera certifikat, med import, export, namnbyte och en standardidentitet. Varje server kan använda sin egen identitet. Din nuvarande blir ”Standard”, och allt ansluter precis som förut.",
-            "Import från Mumble. Om den officiella Mumble-klienten är installerad tar installationsguiden (eller Inställningar → Servrar) med dina favoritservrar, sparade lösenord, ditt certifikat, dina ljudenheter och din tangent för Push-to-talk. Inget skrivs över, Mumbles filer läses bara, och du kan ångra importen.",
-            "Community-relä. Bilder i full storlek och skärmdelning kan gå via ett relä som en servers community kör bredvid sin Mumble-server. Det skickar bara vidare den krypterade anslutningen och döljer, om du vill, din IP-adress för den andra personen. Skärmdelning fungerar då också utan direktanslutning. Rösten går aldrig via reläet.",
+            "Du kan importera från Mumble. Installationsguiden tar över dina favoritservrar, lösenord, certifikat, ljudenheter och push-to-talk-tangent, och du kan ångra det.",
+            "Ett community-relä kan nu bära bilder i full storlek och skärmdelning, och dölja din IP-adress om du vill. Rösten går aldrig genom det.",
             "På Windows finns Mumcord också som portabel zip. Packa upp, starta, ingen installation behövs. Data och inställningar stannar i mappen bredvid programmet.",
             "Du kan dölja medlemskolumnen så att chatten får hela bredden, med en knapp i chatthuvudet eller Ctrl+Shift+M. I ett smalt fönster glider den in över chatten.",
             "Utsparkad eller bannlyst? Mumcord spelar ett ljud för det, en örfil för en utsparkning och en slapstick-spark för en bannlysning. Du kan stänga av båda.",
@@ -4984,7 +4985,7 @@
             "Viska och ropa. Prata med utvalda personer eller med alla i en kanal utan att flytta dit. Varje mål får en egen tangent som du håller inne för att prata, och en banner ovanför chatten visar vem du pratar med.",
             "Uppdateringar i appen. Mumcord letar efter nya versioner, visar vad som har ändrats och installerar dem med ett klick. Varje nedladdning kontrolleras mot sin signatur och sina kontrollsummor.",
             "Brusreducering finns i fyra nivåer: Lätt, Standard, Avancerad (AI, beta, med RNNoise-modellen från 2024) och Av. Varje nivå förklaras bakom ett ”?”.",
-            "Globala kortkommandon under Inställningar → Kortkommandon. Utöver Push-to-talk finns tangenter för att tysta, döva, Stör ej, gå med i och lämna röstchatten, byta server eller kanal, medlemskolumnen, snabbinställningarna och att öppna Mumcord. Inget är förvalt, och en tangent som redan används kan du flytta med ett klick.",
+            "Globala kortkommandon i Inställningar → Kortkommandon täcker nu tysta, döva, Stör ej, byta kanal och mer. Inget är inställt som standard, och en upptagen tangent kan flyttas med ett klick.",
             "Titta tillsammans öppnar en biovy. Spelaren ligger överst med kanalchatten under, kontrollerna sitter på bilden, och en panel visar vem som är i synk, buffrar eller ligger efter. Lämnar du vyn blir en minispelare kvar överst i chatten.",
             "Skärmdelningen har flyttat in i huvudkolumnen, med upplösning, bildfrekvens och en popup med strömdetaljer. Den som delar får en kontrollrad överst i chatten med paus, ljud, byt fönster, tittare och stopp.",
             "”Återkalla chattsamtycke…” i personmenyn och i översikten över privata meddelanden. Efter det behöver personen skicka en ny meddelandeförfrågan innan hens meddelanden når dig igen."
@@ -4999,7 +5000,7 @@
             "”Kör installationsguiden igen” under Inställningar → Om tar dig genom installationen en gång till. Din identitet lämnas orörd, och bara det du ändrar sparas.",
             "Paketinspektören följer nya paket, pausar när du rullar uppåt och spelar bara in medan den är öppen.",
             "Server- och kanalträdet är en fjärdedel bredare som standard, så att längre kanalnamn får plats. Bredder du själv har ställt in behålls.",
-            "Inställningarna och installationsguiden har fått ny design. Det finns tio grupper med sektionskort och en sökning som också hittar beskrivningar och synonymer. Märken visar Beta, Ändrad och Rekommenderad, och Återställ sektion sätter tillbaka en sektion till standardvärdena. Guiden erbjuder installationsstilar som gör vettiga val åt dig i ett svep, och du väljer språk i en sökbar lista.",
+            "Inställningar och installationsguiden är omgjorda, med tio grupper och en sökning som också hittar beskrivningar. Guiden erbjuder installationsstilar som gör vettiga val åt dig på en gång.",
             "Kanalhuvudet är städat. Ett öga framför kanalnamnet visar om du följer kanalen och slår av och på det. Namnet öppnar en meny med Kopiera kanallänk, Kanallösenord…, Kanalinfo och Rensa chatthistorik….",
             "Personmenyn börjar med Skicka meddelande, Gå med i ‹kanal› och Lägg till vän. Om kanalen är full eller låst berättar Gå med varför.",
             "En ny Mumcord-logotyp. Det är ett M av två personer, en i keps och en i mössa."
@@ -5030,7 +5031,7 @@
         {
           "title": "Nytt",
           "items": [
-            "Kodblock har knapparna Kopiera och Ladda ner i hörnet. Språket efter de tre backticks, som sql, rust eller php, färgas som exakt det och visas i hörnet. Nya är bland annat PHP, Ruby, Kotlin, Swift, Lua, PowerShell, cmd, Dockerfile, TOML, nginx och hexdumpar.",
+            "Kodblock har knapparna Kopiera och Ladda ner, och språket efter de tre backtickarna markeras som just det. Nya är PHP, Ruby, Kotlin, Swift och Lua.",
             "Högerklicka på en bild i chatten för att kopiera bilden, spara bilden, kopiera bildadressen eller öppna den i bildvisaren. Bildvisaren har samma knappar. När du sparar behålls alltid originalet, så en GIF behåller sin animation.",
             "Inställningar → Integritet visar hur mycket plats cacharna tar och rensar dem med en knapp, eller en i taget. Chatthistorik, inställningar, servrar, certifikat, vänner och anteckningar rörs aldrig."
           ]
@@ -5038,7 +5039,7 @@
         {
           "title": "Förbättrat",
           "items": [
-            "Rösten knastrar och hackar mindre under hög belastning. Mumcord ber systemet om realtidsprioritet för inspelning och uppspelning, och ett kort hack startar inte längre om allt ljud. Anslutningsinfon och diagnostikfilen visar avbrott, sena paket och om realtidsljud är på.",
+            "Rösten knastrar och hackar mindre under hög belastning, och ett kort hack startar inte längre om allt ljud. Anslutningsinfon visar nu avbrott och sena paket.",
             "Stora GIF:ar från GIPHY gör inte längre appen långsam, eftersom chatten visar en mindre version som passar."
           ]
         },
@@ -5065,7 +5066,7 @@
         {
           "title": "Nytt",
           "items": [
-            "Meddelandekort. Bottar och personer lägger upp ett kompakt kort med titel, statusfärg (info, lyckades, varning, fel, alltid också utskrivet i text), ikon, formaterad text, bild och länk. Du skriver det som ett enkelt [card]-block. Officiella Mumble-klienter ser samma meddelande som läsbar text. Bilder laddas bara med länkförhandsvisningar påslagna, och via Mumcord."
+            "Bottar och personer kan posta meddelandekort med titel, statusfärg, text, bild och länk, skrivna som ett enkelt [card]-block. Officiella Mumble-klienter ser läsbar text."
           ]
         },
         {
@@ -5085,7 +5086,7 @@
         {
           "title": "För felsökning",
           "items": [
-            "En dold paketinspektör. Klicka sju gånger på versionen under Inställningar → Om för att låsa upp den. I ett eget fönster visar den Mumcord-data som skickas och tas emot, med filter, räknare och export som JSON eller Markdown. Den är helt lokal, inget skickas någonstans."
+            "Det finns en dold paketinspektör. Klicka sju gånger på versionen under Inställningar → Om för att låsa upp den, och den visar de Mumcord-data som skickas och tas emot, bara lokalt."
           ]
         },
         {
@@ -5109,7 +5110,7 @@
           "title": "Fixat",
           "items": [
             "YouTube-videor i watch parties spelas igen i Linux-AppImage i stället för att visa ”This video can't be played in your browser”. AppImage-versionen har nu med sig Opus-ljudtolken som YouTube behöver.",
-            "Ingen flod av nyckelringsfrågor längre efter uppdateringar på macOS. En nekad eller misslyckad läsning från nyckelringen upprepas inte längre för varje uppdatering av serverlistan, avisering eller återanslutning, och identiteten läses bara en gång per session.",
+            "Inga fler översvämningar av nyckelringsfrågor efter uppdatering på macOS. En nekad nyckelringsläsning upprepas inte längre, och identiteten läses bara en gång per session.",
             "Om du går med i en röstkanal medan någon delar sin skärm eller ett watch party pågår ser du det nu mer pålitligt. Meddelandet om det skickas en andra gång ifall servern tappade det första."
           ]
         }
@@ -5200,7 +5201,7 @@
         {
           "title": "Anslutningskvalitet",
           "items": [
-            "En persons profil visar anslutningen med en blick (bra, okej, svag). Fäll ut den för ping, paketförlust, bandbredd och UDP eller TCP, även för dig själv. En persons meny visar bara ping och transport. Administratörer ser också klient och operativsystem.",
+            "En persons profil visar deras anslutning i korthet (bra, okej, svag) och fälls ut till ping, paketförlust och bandbredd. Admins ser också klient och operativsystem.",
             "Personer med svag anslutning får en liten signalikon. Du kan stänga av den."
           ]
         },
@@ -5279,18 +5280,18 @@
         {
           "title": "I spelet",
           "items": [
-            "Positionsljud (beta). Röster från personer i samma spel kommer från deras håll och blir tystare med avståndet. Positionerna kommer från Mumble Link eller Mumbles officiella speltillägg, som du kan slå på och av en i taget. Inställningarna visar var positionerna kommer ifrån just nu.",
+            "Positionsljud (beta): röster från personer i samma spel kommer från deras håll och blir svagare med avståndet. Positionerna kommer från Mumble Link eller Mumbles officiella spelplugin.",
             "En ”3D”-ikon visar vem som skickar positionsdata just nu, även för officiella Mumble-klienter och dig själv. Du kan också slå på och av positionsljud i snabbinställningarna.",
-            "Överlägg i spel på Linux, som ett Vulkan-lager med OpenGL som reserv, även i Steam- och Proton-spel. Vi har testat det med bland annat Tyr och Supermarket Simulator. Du ställer in det per spel eller globalt till ”På” eller ”Av”, det erbjuds i guiden och är avstängt som standard. Innan du slår på det får du en notis om anti-cheat.",
-            "Vissa spel får inget överlägg i spel som standard, eftersom deras anti-cheat blockerar eller rapporterar överlägg. Det gäller VALORANT och League of Legends (Riot Vanguard), Call of Duty med Modern Warfare II/III, Warzone och Black Ops 6 (Ricochet), Counter-Strike 2 i FACEIT-matcher (FACEIT Anti-Cheat), PUBG: BATTLEGROUNDS (BattlEye) och Apex Legends (Easy Anti-Cheat). Mumcord visar dig orsaken, och för att slå på det krävs en uttrycklig bekräftelse.",
-            "Överläggsfönster på Linux och Windows. Det är genomskinligt, går att klicka igenom och ligger alltid överst. Du väljer hörn, storlek och opacitet och slår på och av det från systemfältet. Det visar bara personer i din kanal. På KDE Wayland ställer Mumcord in rätt fönsterregel med ett klick.",
+            "Överlägg i spel på Linux, som ett Vulkan-lager med OpenGL som reserv, även i Steam- och Proton-spel. Det är av som standard, och du får en anti-cheat-notis innan du slår på det.",
+            "Spel vars anti-cheat blockerar överlägg, som VALORANT, Call of Duty och Apex Legends, får inget överlägg som standard. Mumcord visar orsaken, och att slå på det kräver din uttryckliga bekräftelse.",
+            "Överläggsfönstret på Linux och Windows är genomskinligt, klickgenomsläppligt och alltid överst. Du ställer in hörn, storlek och opacitet, och på KDE Wayland ställer Mumcord in fönsterregeln med ett klick.",
             "”Spelar nu”, om du vill. Andra ser vad du spelar, med Steam-bilden och speltiden. Steam-spel som stöder det får ”Gå med i spelet”."
           ]
         },
         {
           "title": "Mumcord till Mumcord",
           "items": [
-            "Delad chatthistorik. Mumcord-klienter skickar vidare upp till 7 dagars kanalhistorik, så att du kan läsa vad som sades innan du gick med. Privata meddelanden ingår aldrig. Meddelanden märks ”från …s historik”, visas inte två gånger, och du kan stänga av alltihop.",
+            "Mumcord-klienter delar nu upp till 7 dagars kanalhistorik, så du kan läsa vad som sagts innan du gick med. Privata meddelanden ingår aldrig, och du kan stänga av det.",
             "När du läser längre upp tar en knapp ”Hoppa till nyaste” med en räknare dig tillbaka ner.",
             "En Mumcord-märkning visar vem som använder Mumcord, du själv inräknad.",
             "Bilder i full storlek (beta). Officiella klienter får en förhandsvisning inom servergränsen, medan Mumcord-användare laddar hela bilden i bildvisaren direkt från avsändaren. Att erbjuda och att ladda kan stängas av var för sig.",

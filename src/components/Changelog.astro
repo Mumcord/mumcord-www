@@ -9,8 +9,10 @@ import { getReleases, RELEASES_URL } from "../lib/release";
 
 interface Props {
   lang: Lang;
+  /** One version: its page with every note. Without it: the overview, which only counts the notes per group. */
+  version?: string;
 }
-const { lang } = Astro.props;
+const { lang, version } = Astro.props;
 const t = dicts[lang].changelog;
 const releases = await getReleases();
 const dateFmt = new Intl.DateTimeFormat(LANG_INFO[lang].intl, { dateStyle: "long" });
@@ -39,6 +41,9 @@ const entries = [...written, ...extra].sort((a, b) =>
 // The newest published release, for the badge on the hero picture; the page marks it with CSS (see
 // changelog.css) so that releases the client script adds on top later take the mark over.
 const latest = entries.find((e) => e.release);
+const overview = routes.changelog[lang];
+const shown = version ? entries.filter((e) => e.version === version) : entries;
+const one = version ? shown[0] : undefined;
 // Reactions to click under the newest release (src/scripts/play.ts). They count nothing: a toy.
 const reactions = ["🎉", "🔥", "💜"];
 const updaterAlt = featuresPage[lang].groups.flatMap((g) => g.features).find((f) => f.shot === "updater-available-dark")?.alt ?? "";
@@ -46,14 +51,14 @@ const latestLabel = JSON.stringify(dicts[lang].download.latest);
 import Arrow from "./Arrow.astro";
 ---
 
-<article class="clx" style={`--cl-latest: ${latestLabel}`} data-cl data-lang={lang} data-released={t.released} data-download={t.download} data-download-href={download} data-github={t.onGithub} data-known={t.known} data-auto-note={t.autoNote} data-intl={LANG_INFO[lang].intl}>
+<article class="clx" style={`--cl-latest: ${latestLabel}`} data-cl={version ? undefined : ""} data-lang={lang} data-released={t.released} data-download={t.download} data-download-href={download} data-github={t.onGithub} data-known={t.known} data-auto-note={t.autoNote} data-intl={LANG_INFO[lang].intl}>
   <header class="clx-hero">
     {[1, 2, 3, 4, 5, 6].map((n) => <span class={`spark clx-spark-${n}`} aria-hidden="true" />)}
     <div class="clx-wrap clx-hero-grid">
       <div class="clx-hero-text">
         <p class="label" data-reveal>{t.label}</p>
-        <h1 class="clx-title" data-reveal>{t.title}</h1>
-        <p class="clx-lead" data-reveal>{t.intro}</p>
+        <h1 class="clx-title" data-reveal>{one ? `Mumcord ${one.version}` : t.title}</h1>
+        <p class="clx-lead" data-reveal>{one ? (one.teaser ?? t.intro) : t.intro}</p>
         <div class="clx-cta" data-reveal>
           {latest && !updaterAlt && (
             <a class="clx-btn clx-btn-ghost" href={`#v${latest.version}`}>v{latest.version}</a>
@@ -73,12 +78,15 @@ import Arrow from "./Arrow.astro";
   </header>
 
   <div class="clx-wrap">
+  {version && (
+    <p class="cl-back"><a class="text-link" href={overview}><span aria-hidden="true">←</span> {t.title}</a></p>
+  )}
   <ol class="cl-list">
     {
-      entries.map((e) => (
+      shown.map((e) => (
         <li class="cl-entry" id={`v${e.version}`} data-version={e.version} data-cl-upcoming={e.release ? undefined : ""} data-reveal>
           <div class="cl-side">
-            <a class="cl-version" href={`#v${e.version}`}>v{e.version}</a>
+            <a class="cl-version" href={version || !e.groups.length ? `#v${e.version}` : `${overview}/${e.version}`}>v{e.version}</a>
             {e.release ? (
               <p class="cl-date">
                 {t.released} <time datetime={e.release.publishedAt}>{dateFmt.format(new Date(e.release.publishedAt))}</time>
@@ -99,8 +107,16 @@ import Arrow from "./Arrow.astro";
             )}
           </div>
           <div class="cl-main" data-cl-auto={e.groups.length ? undefined : e.version}>
-            <p class="cl-summary">{e.summary}</p>
-            {e.groups.map((g) => (
+            <p class="cl-summary">{version ? e.summary : ((e as { teaser?: string }).teaser ?? e.summary)}</p>
+            {!version && e.groups.length > 0 && (
+              <ul class="cl-counts">
+                {e.groups.map((g) => (
+                  <li><b>{g.items.length}</b> {g.title}</li>
+                ))}
+                {e.known && <li><b>{e.known.length}</b> {t.known}</li>}
+              </ul>
+            )}
+            {version && e.groups.map((g) => (
               <section class="cl-group">
                 <h2>{g.title}</h2>
                 <ul>
@@ -110,7 +126,7 @@ import Arrow from "./Arrow.astro";
                 </ul>
               </section>
             ))}
-            {e.known && (
+            {version && e.known && (
               <section class="cl-group cl-known">
                 <h2>{t.known}</h2>
                 <ul>
@@ -124,11 +140,13 @@ import Arrow from "./Arrow.astro";
               {e.release ? (
                 <>
                   <a class="btn btn-small" href={download}>{t.download}</a>
+                  {!version && e.groups.length > 0 && <a class="btn btn-small btn-ghost" data-cl-view href={`${overview}/${e.version}`}>{t.view}</a>}
                   <a class="text-link" href={e.release.url} rel="noopener">{t.onGithub}<Arrow /></a>
                 </>
               ) : (
                 <>
                   <span class="cl-note">{t.upcomingNote}</span>
+                  {!version && e.groups.length > 0 && <a class="btn btn-small btn-ghost" data-cl-view href={`${overview}/${e.version}`}>{t.view}</a>}
                   <a class="text-link" href={RELEASES_URL} rel="noopener">{t.onGithub}<Arrow /></a>
                 </>
               )}

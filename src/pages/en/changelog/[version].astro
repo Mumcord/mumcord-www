@@ -1,0 +1,18 @@
+---
+import { changelog } from "../../../lib/changelog";
+import Base from "../../../layouts/Base.astro";
+import Changelog from "../../../components/Changelog.astro";
+import { dicts } from "../../../i18n";
+import { pageJsonLd } from "../../../lib/jsonld";
+
+export const getStaticPaths = () => changelog.en.map((e) => ({ params: { version: e.version } }));
+
+const { version } = Astro.params;
+const t = dicts.en.changelog;
+const entry = changelog.en.find((e) => e.version === version)!;
+const title = `Mumcord ${version}`;
+---
+
+<Base lang="en" page="changelog" subpath={`/${version}`} title={`${title} — ${t.title}`} description={entry.teaser ?? entry.summary} jsonLd={pageJsonLd("en", Astro.site!, "changelog", title)}>
+  <Changelog lang="en" version={version} />
+</Base>

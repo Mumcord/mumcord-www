@@ -441,6 +441,7 @@ export const de = {
     upcomingNote: "Diese Version ist noch nicht draußen. Sobald das Release auf GitHub auftaucht, gibt's hier den Download.",
     download: "Herunterladen",
     onGithub: "Release auf GitHub",
+    view: "Changelog ansehen",
     known: "Bekannte Einschränkungen",
     githubOnly: "Zu dieser Version gibt's nur die Release-Notes auf GitHub.",
     autoNote: "Automatisch aus den Release-Notes zusammengefasst.",
