@@ -132,7 +132,7 @@
       "Mumble 1.4 og nyere",
       "Krypteret stemme",
       "Lyst og mørkt",
-      "Ingen telemetri",
+      "Telemetri kun hvis du siger ja",
       "Linux X11 og Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Du logger ind med et certifikat, der ligger på din computer. Ingen spørger efter din e-mail eller dit telefonnummer."
         },
         {
-          "title": "Ingen telemetri",
-          "body": "Mumcord sender ingen brugsdata. En nedbrudsrapport forlader først din computer, når du selv har bekræftet det."
+          "title": "Telemetri kun hvis du siger ja",
+          "body": "Mumcord sender kun brugsdata, hvis du slår datadonationen til, og den er slået fra som standard. En nedbrudsrapport forlader først din computer, når du selv har bekræftet det."
         },
         {
           "title": "IP-adresse skjult",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Mumble-plugins fra tredjepart",
-            "body": "Plugins til den officielle Mumble-klient kører også i Mumcord. Men kun fra en fil, du selv vælger, og kun når du har sagt ja. Hver tilladelse har sin egen kontakt, og spilplugins kører i en separat proces. Siden 0.12.0 får plugins med kontakten “Tastatur” slået til også dine tastetryk, men kun mens Mumcord-vinduet er forrest, og du ikke skriver i Mumcord.",
+            "body": "Plugins til den officielle Mumble-klient kører også i Mumcord. Men kun fra en fil, du selv vælger, og kun når du har sagt ja. Hver tilladelse har sin egen kontakt, og spilplugins kører i en separat proces. Siden 0.12.0 får plugins med kontakten “Tastatur” slået til også dine tastetryk, men kun mens Mumcord-vinduet er forrest, og du ikke skriver i Mumcord. Siden 0.14.0 kan du køre et plugin i en sandbox. Så kan det ikke åbne netværksforbindelser, starte andre programmer eller ændre dine filer.",
             "alt": "Liste over Mumble-plugins med advarsel og kontakter"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Ingen telemetri",
-            "body": "Første gang du starter, viser et kort trin, hvad Mumcord forbinder til, og hvornår. Din identitet ligger i systemets sikre lager. Diagnosefilen indeholder ingen chatindhold eller adgangskoder, og den forlader kun din computer, hvis du selv sender den.",
+            "title": "Telemetri kun hvis du siger ja",
+            "body": "Første gang du starter, viser et kort trin, hvad Mumcord forbinder til, og hvornår. Din identitet ligger i systemets sikre lager. Diagnosefilen indeholder ingen chatindhold eller adgangskoder, og den forlader kun din computer, hvis du selv sender den. Siden 0.14.0 kan du hjælpe med en valgfri datadonation. Begge dens kontakter er slået fra, indtil du slår dem til, og »Vis, hvad der sendes« viser dig hver værdi.",
             "alt": "Opsætningsguiden, trinnet om forbindelser og indhold"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Ingen telemetri",
-            "note": "Mumble kan sende anonym brugsstatistik. Det kan du slå fra."
+            "feature": "Telemetri kun hvis du siger ja",
+            "note": "Mumble kan sende anonym brugsstatistik. Det kan du slå fra. Mumcord sender rapporter siden 0.14.0, men kun hvis du slår datadonationen til."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble-plugins",
-            "note": "Native plugins uden sandbox. Mumcord indlæser dem siden 0.11.0 (beta), hvert enkelt først når du har sagt ja, og med en kontakt for hver rettighed. Siden 0.12.0 får de også tastetryk, mens Mumcord-vinduet er forrest."
+            "note": "Native plugins, i Mumble uden sandbox. Mumcord indlæser dem siden 0.11.0 (beta), hvert enkelt først når du har sagt ja, og med en kontakt for hver rettighed. Siden 0.12.0 får de også tastetryk, mens Mumcord-vinduet er forrest. Siden 0.14.0 kan du køre hvert enkelt i en sandbox."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Billeder i fuld størrelse, den stærkeste støjdæmpning og at holde andre apps' lyd ude af mikrofonen forlader beta, og lydvurderingen skylder ikke længere på CPU'en, når den ikke har skylden.",
-      "summary": "0.14.0 rydder op. Tre funktioner er ikke længere beta: billeder i fuld størrelse, den stærkeste støjdæmpning og kontakten, der holder andre apps' lyd ude af din mikrofon. Hurtigindstillingerne får en gruppe »Deling«, lydvurderingen melder ikke længere høj CPU-belastning, mens din computer ikke har noget at lave, og plugins kan oversætte deres punkter i menuen »Apps«.",
+      "teaser": "Mumble-plugins i en sandbox, en valgfri datadonation, Mumcords udseende til pluginsider, og tre funktioner forlader beta.",
+      "summary": "0.14.0 bringer tre nye ting: Mumble-plugins fra tredjeparter kan køre i en sandbox, du kan hjælpe Mumcord med en valgfri datadonation, og pluginsider kan se ud som Mumcord. Billeder i fuld størrelse, den stærkeste støjdæmpning og kontakten, der holder andre apps' lyd ude af din mikrofon, er ikke længere beta. Dertil kommer en gruppe »Deling« i hurtigindstillingerne, en lydvurdering, der holder op med at give CPU'en skylden, når den ikke har skylden, og to udskiftede biblioteker.",
       "groups": [
+        {
+          "title": "Nyt",
+          "items": [
+            "Mumble-plugins kan køre i en sandbox (#981). Slå »Kør i en sandbox« til i et plugins detaljer (slået fra som standard), og pluginet kan ikke længere åbne netværksforbindelser, starte andre programmer eller ændre dine filer. På Linux med Landlock og på macOS kan det heller ikke læse dine filer. Plugins med »Positionsdata« læser stadig spillets hukommelse, så sandboxen lader lidt mere stå åbent for dem, og på Windows er netværket stadig åbent. Plugins med adgang til lyd ændrer stadig din lyd inde i sandboxen. Detaljerne viser præcis, hvad sandboxen blokerer på din computer, mærket lyder »Native · i sandbox«, og et plugin, der stopper, mens dets sandbox er slået til, fortæller dig, at sandboxen kan være årsagen.",
+            "»Hjælp med at forbedre Mumcord«: en valgfri datadonation med to kontakter, begge slået fra som standard (#908). »Rapporter om installation og opdatering« sender én gang pr. installation eller opdatering Mumcord-versionen, operativsystemet, processortypen og om det var en ny installation eller en opdatering fra hvilken version, uden et ID pr. installation. »Brugsmålinger« sender én rapport, når en forbindelse slutter: systemet (operativsystem med version og udgave, processor- og grafikkortmodel, afrundet hukommelse), stemmekvalitet som tal, forbindelsens længde, genforbindelser og fejlkoder, versionerne af mumpeer og mumbot på serveren og kvaliteten af de skærmdelinger og kameraer, du har sendt. Navne, serveradresser, chat, lyd, billeder eller video, certifikat-hashes og alt om plugins bliver aldrig sendt. Opsætningen spørger i et nyt sidste trin, folk, der opdaterer, spørges én gang, og Indstillinger → Privatliv og forbindelser har begge kontakter og »Vis, hvad der sendes« med de rigtige værdier. Afsendelsen gør aldrig Mumcord langsommere: når tjenesten ikke kan nås, bliver rapporten droppet. Privatlivspolitikken beskriver, hvad der sendes, hvortil og hvor længe det opbevares.",
+            "Pluginsider kan se ud som Mumcord uden at kopiere dets design (#691). Hver pluginside får Mumcords tema som CSS-variabler (farver, hjørneradier, fokusramme, skrifttyper, afstande, tilstanden mørk, lys eller høj kontrast og tekststørrelsen), og de skifter med, når du skifter tema, uden at siden indlæses igen. Sider kan også linke til Mumcords UI kit, et typografiark, der følger med appen (aldrig fra internettet), og som giver almindelig HTML Mumcords knapper, radioknapper, afkrydsningsfelter, kontakter, valglister, tekstfelter og dialoger. Sider, der ikke bruger det, ser ud som før."
+          ]
+        },
         {
           "title": "Forbedret",
           "items": [
             "Billeder i fuld størrelse er ikke længere beta (#1068). »Tilbyd mine billeder i fuld størrelse« og »Indlæs billeder i fuld størrelse fra andre« har mistet deres Beta-mærke i Indstillinger → Privatliv og forbindelser, i billedvisningen og i hurtigindstillingerne, og de er forsvundet fra kortet »Betafunktioner«. Hvad de gør, og hvad de er sat til som standard, er uændret.",
             "Hurtigindstillingerne har en sammenklappelig gruppe »Deling« lige over »Beta« (#1068). Den rummer linkforhåndsvisninger, hvad du lytter til, hvilket spil du spiller og de to kontakter til billeder i fuld størrelse. Ligesom Beta-gruppen starter den lukket og viser antallet af sine kontakter ved siden af navnet. Beta-gruppen viser nu præcis funktionerne fra kortet »Betafunktioner« i indstillingerne: positionslyd (med sit kort), tilstanden med lav latenstid og spilplugins.",
-            "Den stærkeste støjdæmpning, »Avanceret (AI)«, og »Fjern også andre apps' lyd« er ikke længere beta (#1069). Begge dele virker nu pålideligt. Kun mærket er væk, standardindstillingerne og det anbefalede niveau er uændrede."
+            "Den stærkeste støjdæmpning, »Avanceret (AI)«, og »Fjern også andre apps' lyd« er ikke længere beta (#1069). Begge dele virker nu pålideligt. Kun mærket er væk, standardindstillingerne og det anbefalede niveau er uændrede.",
+            "Vulkan-laget, OpenGL-hooket og den lokale kanal til spil i overlayet i spillet til Linux bor nu i en open source-crate for sig, ingame-overlay (MIT eller Apache-2.0), som andre programmer også kan bruge (#456). Mumcord beholder det, overlayet viser, og dets indstillinger. For dig ændrer det ingenting. Spil, der allerede kører under opdateringen, viser overlayet igen, næste gang du starter dem.",
+            "Projektet har nu på skrift, hvem der bestemmer hvad, en adfærdskodeks, en oversigt over, hvad Mumcord beskytter, og hvad det ikke kan, og en trusselsmodel (#1079). Testdækningen måles ved hver pull request, og kontrollen fejler, når den falder (#1078)."
           ]
         },
         {
           "title": "Rettet",
           "items": [
             "Punkter, som plugins tilføjer til menuen »Apps« og kommandopaletten, kan nu vises på dit sprog (#1064). De blev altid på engelsk, selv når resten af pluginet var oversat. De skifter med sprogindstillingen, og et plugin uden oversættelse af sit punkt ser ud som før. Til plugin-udviklere: tilføj nøglen app_menu.<id>.label til jeres i18n-filer.",
+            "Et plugin, som Mumcord slog fra, fordi det blev ved med at gå ned, starter nu rigtigt, når du slår det til igen med det samme (#1061). Før så det ud til at lykkes at slå det til i det øjeblik, men pluginet forblev slukket, til du slog det til en anden gang.",
             "Lydvurderingen i forbindelsesinfoen viser ikke længere Middel eller Dårlig med »høj CPU-belastning«, mens din computer ikke har noget at lave (#1070). Mikrofoner på Linux-lydservere, der leverer lyd i større blokke, talte hele tiden som forsinkede, og ét enkelt langsomt øjeblik holdt vurderingen på Middel i to minutter. Nu sænker kun gentagne forsinkelser vurderingen, teksten fortæller, hvad der blev målt (»Din lydbehandling kommer indimellem for sent«), og detaljerne nævner de sandsynlige årsager. I det første minut efter, at stemmen starter, viser vurderingen »Måler…«, og hik, mens enhederne åbnes, tæller ikke længere med. Støjdæmpningen bliver også varmet op, før den bruges, så dens første øjeblikke har mindre risiko for at komme for sent."
+          ]
+        },
+        {
+          "title": "Sikkerhed",
+          "items": [
+            "Appen bruger ikke længere paste 1.0.15, som ikke længere vedligeholdes (RUSTSEC-2024-0436) (#1075). Det kom ind via specta og tauri-specta, som nu er opdateret og ikke længere har brug for det. Der kendes ikke noget sikkerhedsproblem i paste, og det kørte kun, mens Mumcord blev bygget. Så ingen var berørt.",
+            "Overlayet i spillet bruger ikke længere ttf-parser 0.25.1 og owned_ttf_parser 0.25.3, som ikke længere vedligeholdes (RUSTSEC-2026-0192) (#1076). Overlayet læser nu sin skrifttype med skrifa 0.50 i stedet for ab_glyph, og teksten ser præcis ud som før. Der kendes ikke noget sikkerhedsproblem i ttf-parser, og det læste kun den skrifttype, der følger med Mumcord. Så ingen var berørt."
           ]
         },
         {
           "title": "Stadig under arbejde",
           "items": [
-            "»Hjælp med at forbedre Mumcord«, en valgfri datadonation (#908). Hvis du slår den til, sender Mumcord anonyme rapporter: sin version, dit system og din hardware og hvor godt stemme og deling kørte. Intet navn, ingen server, ingen chat, ingen lyd og intet ID. Den er slået fra, indtil du slår den til, og du kan se hver rapport, før den bliver sendt.",
-            "Tredjeparts Mumble-plugins i en sandbox i operativsystemet (#981). I dag kører hvert plugin i sin egen proces, men med alle dine rettigheder. Sandboxen skal begrænse et plugin til det, dets opgave kræver, for eksempel at læse positionen i spillet og intet andet.",
-            "Mumcords temafarver og færdige kontroller til pluginsider (#691). Plugins med egne sider ser så ud som Mumcord og følger dit tema, også når du skifter det, mens siden er åben.",
-            "Et plugin, der blev slået fra automatisk efter tre fejl, starter igen, hvis du slår det til med det samme (#1061). Indtil nu gjorde det første klik ingenting.",
-            "Overlayet i spillet til Linux som en egen open source-crate (#456), så andre apps også kan tegne inde i spil.",
-            "To biblioteker, der ikke længere vedligeholdes, bliver erstattet: paste (via specta, #1075) og ttf-parser i overlayet i spillet (#1076).",
-            "Tests, der med vilje afbryder netværket, får serveren til at gå ned eller fylder disken (#910), og faste grænser for hukommelse, lydforsinkelse og billedhastighed, som hver build bliver tjekket mod (#911)."
+            "Tilstanden med lav latenstid skal også forlade beta (#1099).",
+            "I kanalhovedet skal knappen »Lyt med« holde op med at dække ikonerne til højre for den, når vinduet er smalt (#1098).",
+            "Emoji-vælgeren skal holde op med at glide om bag sidepanelet med medlemmer og aktivitet (#1100).",
+            "Beskederne i chatten skal holde op med at hoppe, når du klikker ind i beskedfeltet (#1101)."
           ]
         }
       ]

@@ -1180,7 +1180,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Mumble-Plugins von Dritten",
-            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Seit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst.",
+            body: "Plugins für den offiziellen Mumble-Client laufen auch in Mumcord. Allerdings nur aus einer Datei, die du selbst auswählst, und erst, wenn du zugestimmt hast. Jedes Recht hat seinen eigenen Schalter, und Spiel-Plugins laufen in einem eigenen Prozess. Seit 0.12.0 bekommen Plugins mit eingeschaltetem „Tastatur“-Schalter auch deine Tastendrücke mit, aber nur, solange das Mumcord-Fenster vorne ist und du nicht gerade in Mumcord tippst. Seit 0.14.0 kannst du ein Plugin in einer Sandbox laufen lassen. Dann kann es keine Netzwerkverbindungen öffnen, keine anderen Programme starten und deine Dateien nicht ändern.",
             shot: "mumble-plugins-list-dark",
             alt: "Liste der Mumble-Plugins mit Warnhinweis und Schaltern",
             since: "0.11.0",
@@ -1329,8 +1329,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "privatsphaere",
-            title: "Keine Telemetrie",
-            body: "Beim ersten Start zeigt dir ein kurzer Schritt, womit sich Mumcord verbindet und wann. Deine Identität liegt im sicheren Speicher des Systems. In der Diagnosedatei stehen weder Chatinhalte noch Passwörter, und sie verlässt deinen Rechner nur, wenn du sie selbst verschickst.",
+            title: "Telemetrie nur mit deinem Ja",
+            body: "Beim ersten Start zeigt dir ein kurzer Schritt, womit sich Mumcord verbindet und wann. Deine Identität liegt im sicheren Speicher des Systems. In der Diagnosedatei stehen weder Chatinhalte noch Passwörter, und sie verlässt deinen Rechner nur, wenn du sie selbst verschickst. Seit 0.14.0 kannst du mit einer freiwilligen Datenspende helfen. Ihre beiden Schalter sind aus, bis du sie einschaltest, und „Gesendete Daten anzeigen“ zeigt dir jeden Wert.",
             shot: "wizard-connections-dark",
             alt: "Einrichtungsassistent, Schritt Verbindungen und Inhalte",
           },
@@ -2572,7 +2572,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "mumble-plugins",
             title: "Third-party Mumble plugins",
-            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. Since 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord.",
+            body: "Plugins for the official Mumble client run in Mumcord too. But only from a file you pick yourself, and only after you've agreed. Every permission has its own switch, and game plugins run in a separate process. Since 0.12.0, plugins with the “Keyboard” switch on also get your key presses, but only while the Mumcord window is in front and you're not typing in Mumcord. Since 0.14.0 you can run a plugin in a sandbox. It then can't open network connections, start other programs or change your files.",
             shot: "mumble-plugins-list-dark",
             alt: "Mumble plugins list with warning and switches",
             since: "0.11.0",
@@ -2721,8 +2721,8 @@ const source: Record<"de" | "en", FeaturesPage> = {
           },
           {
             id: "privacy",
-            title: "No telemetry",
-            body: "On first start a short step shows you what Mumcord connects to and when. Your identity sits in the system's secure storage. The diagnostic file has no chat contents or passwords in it, and it only leaves your computer if you send it yourself.",
+            title: "Telemetry only if you say yes",
+            body: "On first start a short step shows you what Mumcord connects to and when. Your identity sits in the system's secure storage. The diagnostic file has no chat contents or passwords in it, and it only leaves your computer if you send it yourself. Since 0.14.0 you can help with an optional data donation. Both of its switches are off until you turn them on, and “Show what's sent” shows you every value.",
             shot: "wizard-connections-dark",
             alt: "Setup wizard, connections and content step",
           },

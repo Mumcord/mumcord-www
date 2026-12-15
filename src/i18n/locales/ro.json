@@ -132,7 +132,7 @@
       "Mumble 1.4 și mai nou",
       "Voce criptată",
       "Luminos și întunecat",
-      "Fără telemetrie",
+      "Telemetrie doar dacă spui da",
       "Linux X11 și Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Te autentifici cu un certificat care stă pe calculatorul tău. Nimeni nu-ți cere emailul sau numărul de telefon."
         },
         {
-          "title": "Fără telemetrie",
-          "body": "Mumcord nu trimite date de utilizare. Un raport de crash pleacă de pe calculatorul tău abia după ce îl confirmi tu."
+          "title": "Telemetrie doar dacă spui da",
+          "body": "Mumcord trimite date de utilizare doar dacă pornești donația de date, iar aceasta e oprită implicit. Un raport de crash pleacă de pe calculatorul tău abia după ce îl confirmi tu."
         },
         {
           "title": "Adresa IP ascunsă",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Pluginuri Mumble de la terți",
-            "body": "Pluginurile pentru clientul oficial Mumble merg și în Mumcord. Dar doar dintr-un fișier pe care îl alegi tu și doar după ce ai fost de acord. Fiecare permisiune are comutatorul ei, iar pluginurile de jocuri rulează într-un proces separat. De la 0.12.0, pluginurile cu comutatorul „Tastatură” pornit primesc și tastele pe care le apeși, dar doar cât fereastra Mumcord e în față și nu scrii în Mumcord.",
+            "body": "Pluginurile pentru clientul oficial Mumble merg și în Mumcord. Dar doar dintr-un fișier pe care îl alegi tu și doar după ce ai fost de acord. Fiecare permisiune are comutatorul ei, iar pluginurile de jocuri rulează într-un proces separat. De la 0.12.0, pluginurile cu comutatorul „Tastatură” pornit primesc și tastele pe care le apeși, dar doar cât fereastra Mumcord e în față și nu scrii în Mumcord. Din 0.14.0 poți rula un plugin într-un sandbox. Atunci nu poate deschide conexiuni de rețea, nu poate porni alte programe și nu îți poate modifica fișierele.",
             "alt": "Lista de pluginuri Mumble cu avertisment și comutatoare"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Fără telemetrie",
-            "body": "La prima pornire, un pas scurt îți arată la ce se conectează Mumcord și când. Identitatea ta stă în spațiul de stocare securizat al sistemului. Fișierul de diagnostic nu conține mesaje din chat sau parole și pleacă de pe calculatorul tău doar dacă îl trimiți tu.",
+            "title": "Telemetrie doar dacă spui da",
+            "body": "La prima pornire, un pas scurt îți arată la ce se conectează Mumcord și când. Identitatea ta stă în spațiul de stocare securizat al sistemului. Fișierul de diagnostic nu conține mesaje din chat sau parole și pleacă de pe calculatorul tău doar dacă îl trimiți tu. Din 0.14.0 poți ajuta cu o donație de date opțională. Ambele ei comutatoare sunt oprite până le pornești, iar „Arată ce se trimite” îți arată fiecare valoare.",
             "alt": "Asistentul de configurare, pasul conexiuni și conținut"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Fără telemetrie",
-            "note": "Mumble poate trimite statistici de utilizare anonime. Poți opri asta."
+            "feature": "Telemetrie doar dacă spui da",
+            "note": "Mumble poate trimite statistici de utilizare anonime. Poți opri asta. Mumcord trimite rapoarte din 0.14.0, dar doar dacă pornești donația de date."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Pluginuri Mumble",
-            "note": "Pluginuri native, fără sandbox. Mumcord le încarcă din 0.11.0 (beta), pe fiecare doar după ce ești de acord, cu un comutator pentru fiecare drept. Din 0.12.0 primesc și apăsările de taste cât fereastra Mumcord e în față."
+            "note": "Pluginuri native, fără sandbox în Mumble. Mumcord le încarcă din 0.11.0 (beta), pe fiecare doar după ce ești de acord, cu un comutator pentru fiecare drept. Din 0.12.0 primesc și apăsările de taste cât fereastra Mumcord e în față. Din 0.14.0 poți rula fiecare plugin într-un sandbox."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Imaginile la dimensiune completă, cea mai puternică reducere a zgomotului și ținerea sunetului altor aplicații departe de microfon nu mai sunt beta, iar evaluarea audio nu mai dă vina pe procesor când nu el e de vină.",
-      "summary": "0.14.0 pune lucrurile în ordine. Trei funcții nu mai sunt beta: imaginile la dimensiune completă, cea mai puternică reducere a zgomotului și comutatorul care ține sunetul altor aplicații departe de microfonul tău. Setările rapide primesc un grup „Partajare”, evaluarea audio nu mai raportează încărcare mare a procesorului cât timp calculatorul tău stă degeaba, iar pluginurile își pot traduce intrările din meniul „Aplicații”.",
+      "teaser": "Pluginuri Mumble într-un sandbox, o donație de date opțională, aspectul Mumcord pentru paginile pluginurilor, iar trei funcții nu mai sunt beta.",
+      "summary": "0.14.0 aduce trei lucruri noi: pluginurile Mumble de la terți pot rula într-un sandbox, poți ajuta Mumcord cu o donație de date opțională, iar paginile pluginurilor pot arăta ca Mumcord. Imaginile la dimensiune completă, cea mai puternică reducere a zgomotului și comutatorul care ține sunetul altor aplicații departe de microfonul tău nu mai sunt beta. La asta se adaugă un grup „Partajare” în setările rapide, o evaluare audio care nu mai dă vina pe procesor când nu el e de vină și două biblioteci înlocuite.",
       "groups": [
+        {
+          "title": "Nou",
+          "items": [
+            "Pluginurile Mumble pot rula într-un sandbox (#981). Pornește „Rulează într-un sandbox” în detaliile unui plugin (oprit implicit) și pluginul nu mai poate deschide conexiuni de rețea, nu mai poate porni alte programe și nu îți mai poate modifica fișierele. Pe Linux cu Landlock și pe macOS nu îți poate citi nici fișierele. Pluginurile cu „Date de poziție” citesc în continuare memoria jocului, așa că sandbox-ul le lasă ceva mai mult deschis, iar pe Windows rețeaua rămâne deschisă. Pluginurile cu acces la audio continuă să îți modifice audio și în sandbox. Detaliile arată exact ce blochează sandbox-ul pe calculatorul tău, eticheta scrie „Nativ · în sandbox”, iar un plugin care se oprește cât timp sandbox-ul e pornit îți spune că sandbox-ul poate fi cauza.",
+            "„Ajută la îmbunătățirea Mumcord”: o donație de date opțională cu două comutatoare, ambele oprite implicit (#908). „Rapoarte de instalare și actualizare” trimite o dată la fiecare instalare sau actualizare versiunea Mumcord, sistemul de operare, tipul procesorului și dacă a fost o instalare nouă sau o actualizare de la ce versiune, fără ID pe instalare. „Măsurători de utilizare” trimite un raport când se încheie o conexiune: sistemul (sistemul de operare cu versiunea și ediția, modelul procesorului și al plăcii video, memoria rotunjită), calitatea vocii în cifre, durata conexiunii, reconectările și codurile de eroare, versiunile mumpeer și mumbot de pe server și calitatea partajărilor de ecran și a camerelor pe care le-ai trimis. Nume, adrese de server, chat, audio, imagini sau video, hash-uri de certificate și orice despre pluginuri nu se trimit niciodată. Configurarea întreabă într-un nou ultim pas, cine actualizează e întrebat o singură dată, iar Setări → Confidențialitate și conexiuni are ambele comutatoare și „Arată ce se trimite” cu valorile reale. Trimiterea nu încetinește niciodată Mumcord: când serviciul nu poate fi atins, raportul se aruncă. Politica de confidențialitate descrie ce se trimite, unde și cât timp se păstrează.",
+            "Paginile pluginurilor pot arăta ca Mumcord fără să îi copieze designul (#691). Fiecare pagină de plugin primește tema Mumcord ca variabile CSS (culori, rotunjirea colțurilor, inelul de focus, fonturi, spațiere, modul întunecat, luminos sau contrast ridicat și dimensiunea textului), iar ele se schimbă odată cu tema, fără ca pagina să se reîncarce. Paginile pot lega și UI kit-ul Mumcord, o foaie de stil care vine cu aplicația (niciodată de pe internet) și dă HTML-ului simplu butoanele, butoanele radio, casetele de bifat, comutatoarele, listele de selectare, câmpurile de text și dialogurile Mumcord. Paginile care nu îl folosesc arată ca înainte."
+          ]
+        },
         {
           "title": "Îmbunătățit",
           "items": [
             "Imaginile la dimensiune completă nu mai sunt beta (#1068). „Oferă imaginile mele la dimensiune completă” și „Încarcă imagini la dimensiune completă de la alții” au pierdut insigna Beta în Setări → Confidențialitate și conexiuni, în vizualizatorul de imagini și în setările rapide, și au ieșit din cardul „Funcții beta”. Ce fac și valorile implicite rămân la fel.",
             "Setările rapide au un grup „Partajare” pliabil, chiar deasupra grupului „Beta” (#1068). Conține previzualizările de link-uri, ce asculți, jocul în care joci și cele două comutatoare pentru imaginile la dimensiune completă. Ca grupul Beta, pornește închis și arată lângă nume numărul comutatoarelor sale. Grupul Beta listează acum exact funcțiile din cardul „Funcții beta” din setări: audio pozițional (cu harta lui), modul cu latență mică și pluginurile pentru jocuri.",
-            "Cea mai puternică reducere a zgomotului, „Avansat (AI)”, și „Elimină și sunetul altor aplicații” nu mai sunt beta (#1069). Ambele funcționează acum fiabil. Dispare doar insigna, valorile implicite și nivelul recomandat rămân la fel."
+            "Cea mai puternică reducere a zgomotului, „Avansat (AI)”, și „Elimină și sunetul altor aplicații” nu mai sunt beta (#1069). Ambele funcționează acum fiabil. Dispare doar insigna, valorile implicite și nivelul recomandat rămân la fel.",
+            "Stratul Vulkan, hook-ul OpenGL și canalul local spre jocuri ale suprapunerii din joc pentru Linux stau acum într-un crate open source separat, ingame-overlay (MIT sau Apache-2.0), pe care îl pot folosi și alte programe (#456). Mumcord păstrează ce arată suprapunerea și setările ei. Pentru tine nu se schimbă nimic. Jocurile care rulează deja în timpul actualizării arată din nou suprapunerea la următoarea pornire.",
+            "Proiectul are acum în scris cine decide ce, un cod de conduită, o prezentare a ceea ce protejează Mumcord și a ceea ce nu poate proteja, și un model de amenințări (#1079). Acoperirea testelor se măsoară la fiecare pull request, iar verificarea eșuează când scade (#1078)."
           ]
         },
         {
           "title": "Reparat",
           "items": [
             "Intrările pe care pluginurile le adaugă în meniul „Aplicații” și în paleta de comenzi pot apărea acum în limba ta (#1064). Rămâneau mereu în engleză, chiar dacă restul pluginului era tradus. Se schimbă odată cu setarea de limbă, iar un plugin fără traducere pentru intrarea lui arată ca înainte. Autori de pluginuri: adăugați cheia app_menu.<id>.label în fișierele voastre i18n.",
+            "Un plugin pe care Mumcord l-a oprit pentru că se tot bloca pornește acum cu adevărat când îl repornești imediat (#1061). Înainte, pornirea lui chiar în acel moment părea reușită, dar pluginul rămânea oprit până îl porneai a doua oară.",
             "Evaluarea audio din informațiile despre conexiune nu mai arată Acceptabil sau Slab cu „încărcare mare a procesorului” cât timp calculatorul tău stă degeaba (#1070). Microfoanele de pe serverele de sunet Linux care livrează audio în blocuri mai mari erau socotite mereu în întârziere, iar un singur moment lent ținea evaluarea la Acceptabil două minute. Acum doar întârzierile repetate scad evaluarea, textul spune ce s-a măsurat („Procesarea audio întârzie uneori”), iar detaliile numesc cauzele probabile. În primul minut după pornirea vocii evaluarea arată „Se măsoară…”, iar sughițurile cât timp se deschid dispozitivele nu mai contează. Reducerea zgomotului este și încălzită înainte de folosire, așa că primele ei momente întârzie mai rar."
+          ]
+        },
+        {
+          "title": "Securitate",
+          "items": [
+            "Aplicația nu mai folosește paste 1.0.15, care nu mai este întreținut (RUSTSEC-2024-0436) (#1075). Intra prin specta și tauri-specta, care sunt acum actualizate și nu mai au nevoie de el. Nu se cunoaște nicio problemă de securitate în paste, iar rula doar la construirea Mumcord. Deci nimeni nu a fost afectat.",
+            "Suprapunerea din joc nu mai folosește ttf-parser 0.25.1 și owned_ttf_parser 0.25.3, care nu mai sunt întreținute (RUSTSEC-2026-0192) (#1076). Suprapunerea își citește acum fontul cu skrifa 0.50 în loc de ab_glyph, iar textul arată exact ca înainte. Nu se cunoaște nicio problemă de securitate în ttf-parser, iar el citea doar fontul care vine cu Mumcord. Deci nimeni nu a fost afectat."
           ]
         },
         {
           "title": "Încă în lucru",
           "items": [
-            "„Ajută la îmbunătățirea Mumcord”, o donație de date opțională (#908). Dacă o pornești, Mumcord trimite rapoarte anonime: versiunea sa, sistemul și hardware-ul tău și cât de bine au mers vocea și partajarea. Fără nume, fără server, fără chat, fără audio și fără ID. Rămâne oprită până o pornești tu și poți vedea fiecare raport înainte să fie trimis.",
-            "Plugin-uri Mumble de la terți într-un sandbox al sistemului de operare (#981). Acum fiecare rulează în propriul proces, dar cu toate drepturile tale. Sandbox-ul trebuie să limiteze un plugin la ce are nevoie pentru treaba lui, de exemplu să citească poziția din joc și nimic altceva.",
-            "Culorile temei Mumcord și controale gata făcute pentru paginile plugin-urilor (#691). Plugin-urile cu pagini proprii vor arăta ca Mumcord și vor urma tema ta, chiar și când o schimbi cu pagina deschisă.",
-            "Un plugin oprit automat după trei erori pornește din nou dacă îl repornești imediat (#1061). Până acum primul clic nu făcea nimic.",
-            "Overlay-ul din joc pentru Linux ca un crate open-source separat (#456), ca și alte aplicații să poată desena în jocuri.",
-            "Două biblioteci care nu mai sunt întreținute sunt înlocuite: paste (prin specta, #1075) și ttf-parser în overlay-ul din joc (#1076).",
-            "Teste care taie rețeaua, prăbușesc serverul sau umplu discul intenționat (#910) și limite fixe pentru memorie, întârzierea audio și rata de cadre, față de care este verificată fiecare versiune (#911)."
+            "Modul cu latență redusă ar trebui să nu mai fie nici el beta (#1099).",
+            "În antetul canalului, butonul „Ascultă” ar trebui să nu mai acopere pictogramele din dreapta lui când fereastra e îngustă (#1098).",
+            "Selectorul de emoji ar trebui să nu mai alunece în spatele panoului lateral cu membri și activitate (#1100).",
+            "Mesajele din chat ar trebui să nu mai sară când dai clic în câmpul de mesaj (#1101)."
           ]
         }
       ]

@@ -132,7 +132,7 @@
       "Mumble 1.4 e successivi",
       "Voce cifrata",
       "Chiaro e scuro",
-      "Nessuna telemetria",
+      "Telemetria solo se dici di sì",
       "Linux X11 e Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Accedi con un certificato che sta sul tuo computer. Nessuno ti chiede email o numero di telefono."
         },
         {
-          "title": "Nessuna telemetria",
-          "body": "Mumcord non manda dati d'uso. Un rapporto di crash lascia il tuo computer solo dopo che l'hai confermato tu."
+          "title": "Telemetria solo se dici di sì",
+          "body": "Mumcord manda dati d'uso solo se attivi la donazione di dati, e all'inizio è disattivata. Un rapporto di crash lascia il tuo computer solo dopo che l'hai confermato tu."
         },
         {
           "title": "IP nascosto",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Plugin Mumble di terze parti",
-            "body": "I plugin per il client Mumble ufficiale girano anche in Mumcord. Ma solo da un file che scegli tu e solo dopo il tuo consenso. Ogni permesso ha il suo interruttore, e i plugin di gioco girano in un processo separato. Dalla 0.12.0 i plugin con l'interruttore “Tastiera” attivo ricevono anche i tasti che premi, ma solo mentre la finestra di Mumcord è in primo piano e non stai scrivendo in Mumcord.",
+            "body": "I plugin per il client Mumble ufficiale girano anche in Mumcord. Ma solo da un file che scegli tu e solo dopo il tuo consenso. Ogni permesso ha il suo interruttore, e i plugin di gioco girano in un processo separato. Dalla 0.12.0 i plugin con l'interruttore “Tastiera” attivo ricevono anche i tasti che premi, ma solo mentre la finestra di Mumcord è in primo piano e non stai scrivendo in Mumcord. Dalla 0.14.0 puoi far girare un plugin in una sandbox. Così non può aprire connessioni di rete, avviare altri programmi né modificare i tuoi file.",
             "alt": "Lista dei plugin Mumble con avviso e interruttori"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Nessuna telemetria",
-            "body": "Al primo avvio un breve passaggio ti mostra a cosa si connette Mumcord e quando. La tua identità sta nell'archivio sicuro del sistema. Il file di diagnostica non contiene contenuti della chat né password e lascia il tuo computer solo se lo invii tu.",
+            "title": "Telemetria solo se dici di sì",
+            "body": "Al primo avvio un breve passaggio ti mostra a cosa si connette Mumcord e quando. La tua identità sta nell'archivio sicuro del sistema. Il file di diagnostica non contiene contenuti della chat né password e lascia il tuo computer solo se lo invii tu. Dalla 0.14.0 puoi aiutare con una donazione di dati facoltativa. Entrambi i suoi interruttori restano disattivati finché non li attivi, e “Mostra cosa viene inviato” ti mostra ogni valore.",
             "alt": "Configurazione guidata, passaggio su connessioni e contenuti"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Nessuna telemetria",
-            "note": "Mumble può inviare statistiche d'uso anonime. Puoi disattivarlo."
+            "feature": "Telemetria solo se dici di sì",
+            "note": "Mumble può inviare statistiche d'uso anonime. Puoi disattivarlo. Mumcord invia rapporti dalla 0.14.0, ma solo se attivi la donazione di dati."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Plugin di Mumble",
-            "note": "Plugin nativi senza sandbox. Mumcord li carica dalla 0.11.0 (beta), ognuno solo dopo il tuo consenso, con un interruttore per ogni permesso. Dalla 0.12.0 ricevono anche i tasti premuti mentre la finestra di Mumcord è in primo piano."
+            "note": "Plugin nativi, senza sandbox in Mumble. Mumcord li carica dalla 0.11.0 (beta), ognuno solo dopo il tuo consenso, con un interruttore per ogni permesso. Dalla 0.12.0 ricevono anche i tasti premuti mentre la finestra di Mumcord è in primo piano. Dalla 0.14.0 puoi far girare ciascuno in una sandbox."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Le immagini a dimensione intera, la soppressione del rumore più forte e il tenere fuori dal microfono l'audio delle altre app escono dalla beta, e la valutazione audio smette di dare la colpa alla CPU quando non c'entra.",
-      "summary": "La 0.14.0 fa un po' d'ordine. Tre funzioni non sono più in beta: le immagini a dimensione intera, la soppressione del rumore più forte e l'interruttore che tiene fuori dal microfono l'audio delle altre app. Le impostazioni rapide ricevono un gruppo “Condivisione”, la valutazione audio non segnala più un carico elevato della CPU mentre il computer è inattivo, e i plugin possono tradurre le loro voci nel menu App.",
+      "teaser": "Plugin Mumble in una sandbox, una donazione di dati facoltativa, l'aspetto di Mumcord per le pagine dei plugin, e tre funzioni escono dalla beta.",
+      "summary": "La 0.14.0 porta tre novità: i plugin Mumble di terze parti possono girare in una sandbox, puoi aiutare Mumcord con una donazione di dati facoltativa e le pagine dei plugin possono avere l'aspetto di Mumcord. Le immagini a dimensione intera, la soppressione del rumore più forte e l'interruttore che tiene fuori dal microfono l'audio delle altre app non sono più in beta. In più, un gruppo “Condivisione” nelle impostazioni rapide, una valutazione audio che smette di dare la colpa alla CPU quando non c'entra e due librerie sostituite.",
       "groups": [
+        {
+          "title": "Novità",
+          "items": [
+            "I plugin Mumble possono girare in una sandbox (#981). Attiva “Esegui in una sandbox” nei dettagli di un plugin (all'inizio è disattivato) e il plugin non può più aprire connessioni di rete, avviare altri programmi né modificare i tuoi file. Su Linux con Landlock e su macOS non può nemmeno leggere i tuoi file. I plugin con “Dati posizionali” leggono comunque la memoria del gioco, quindi per loro la sandbox lascia aperto qualcosa in più, e su Windows la rete resta aperta. I plugin con accesso all'audio continuano a modificare il tuo audio dentro la sandbox. I dettagli elencano esattamente cosa blocca la sandbox sul tuo computer, il badge riporta “Nativo · in sandbox” e un plugin che si ferma mentre la sua sandbox è attiva ti avvisa che la causa potrebbe essere la sandbox.",
+            "“Aiuta a migliorare Mumcord”: una donazione di dati facoltativa con due interruttori, entrambi disattivati all'inizio (#908). “Rapporti di installazione e aggiornamento” invia una volta per ogni installazione o aggiornamento la versione di Mumcord, il sistema operativo, il tipo di processore e se era una nuova installazione o un aggiornamento da quale versione, senza un ID per installazione. “Misurazioni d'uso” invia un rapporto quando una connessione termina: il sistema (sistema operativo con versione ed edizione, modello di processore e scheda grafica, memoria arrotondata), la qualità della voce come numeri, la durata della connessione, le riconnessioni e i codici di errore, le versioni di mumpeer e mumbot sul server e la qualità delle condivisioni dello schermo e delle videocamere che hai inviato. Nomi, indirizzi dei server, chat, audio, immagini o video, hash dei certificati e qualsiasi cosa sui plugin non vengono mai inviati. L'impostazione iniziale lo chiede in un nuovo ultimo passaggio, a chi aggiorna viene chiesto una sola volta, e in Impostazioni → Privacy e connessioni ci sono entrambi gli interruttori e “Mostra cosa viene inviato” con i valori reali. L'invio non rallenta mai Mumcord: se il servizio non è raggiungibile, il rapporto viene scartato. L'informativa sulla privacy descrive cosa viene inviato, dove e per quanto tempo viene conservato.",
+            "Le pagine dei plugin possono avere l'aspetto di Mumcord senza copiarne il design (#691). Ogni pagina di plugin riceve il tema di Mumcord come variabili CSS (colori, raggi degli angoli, anello di focus, caratteri, spaziature, la modalità scura, chiara o ad alto contrasto, e la dimensione del testo), e cambiano insieme a te quando cambi tema, senza ricaricare la pagina. Le pagine possono anche collegare l'UI kit di Mumcord, un foglio di stile che arriva con l'app (mai da internet) e dà all'HTML semplice i pulsanti, i pulsanti di opzione, le caselle, gli interruttori, i menu a tendina, i campi di testo e le finestre di dialogo di Mumcord. Le pagine che non lo usano restano come prima."
+          ]
+        },
         {
           "title": "Migliorato",
           "items": [
             "Le immagini a dimensione intera non sono più in beta (#1068). “Offri le mie immagini a dimensione intera” e “Carica le immagini a dimensione intera degli altri” hanno perso il badge Beta in Impostazioni → Privacy e connessioni, nel visualizzatore di immagini e nelle impostazioni rapide, e sono uscite dalla scheda “Funzioni beta”. Quello che fanno e i loro valori predefiniti restano uguali.",
             "Le impostazioni rapide hanno un gruppo comprimibile “Condivisione”, subito sopra “Beta” (#1068). Contiene le anteprime dei link, che cosa stai ascoltando, il gioco a cui stai giocando e i due interruttori per le immagini a dimensione intera. Come il gruppo Beta, parte chiuso e mostra accanto al nome il numero dei suoi interruttori. Il gruppo Beta ora elenca esattamente le funzioni della scheda “Funzioni beta” nelle impostazioni: audio posizionale (con la sua mappa), modalità a bassa latenza e plugin per i giochi.",
-            "La soppressione del rumore più forte, “Avanzato (IA)”, e “Rimuovi anche l'audio delle altre app” non sono più in beta (#1069). Entrambe ora funzionano in modo affidabile. È sparito solo il badge, i valori predefiniti e il livello consigliato restano uguali."
+            "La soppressione del rumore più forte, “Avanzato (IA)”, e “Rimuovi anche l'audio delle altre app” non sono più in beta (#1069). Entrambe ora funzionano in modo affidabile. È sparito solo il badge, i valori predefiniti e il livello consigliato restano uguali.",
+            "Il livello Vulkan, l'hook OpenGL e il canale locale verso i giochi dell'overlay in gioco per Linux ora stanno in una crate open source tutta loro, ingame-overlay (MIT o Apache-2.0), che possono usare anche altri programmi (#456). Mumcord tiene ciò che l'overlay mostra e le sue impostazioni. Per te non cambia nulla. I giochi già in esecuzione durante l'aggiornamento mostrano di nuovo l'overlay al prossimo avvio.",
+            "Il progetto ora ha per iscritto chi decide cosa, un codice di condotta, una panoramica di ciò che Mumcord protegge e di ciò che non può proteggere, e un modello delle minacce (#1079). La copertura dei test viene misurata a ogni pull request, e il controllo fallisce se cala (#1078)."
           ]
         },
         {
           "title": "Corretto",
           "items": [
             "Le voci che i plugin aggiungono al menu App e alla palette dei comandi ora possono comparire nella tua lingua (#1064). Prima restavano sempre in inglese, anche quando il resto del plugin era tradotto. Cambiano con l'impostazione della lingua, e un plugin senza traduzione per la sua voce appare come prima. Autori di plugin: aggiungete la chiave app_menu.<id>.label ai vostri file i18n.",
+            "Un plugin che Mumcord aveva disattivato perché andava continuamente in crash ora parte davvero se lo riattivi subito (#1061). Prima, attivarlo in quel preciso momento sembrava riuscito, ma il plugin restava spento finché non lo attivavi una seconda volta.",
             "La valutazione audio nelle informazioni sulla connessione non mostra più Discreta o Scarsa con “carico elevato della CPU” mentre il computer è inattivo (#1070). I microfoni sui server audio Linux che consegnano l'audio in blocchi più grandi venivano contati sempre come in ritardo, e un solo momento lento teneva la valutazione su Discreta per due minuti. Ora solo i ritardi ripetuti abbassano la valutazione, il testo dice che cosa è stato misurato (“L'elaborazione audio a volte è in ritardo”), e i dettagli indicano le cause probabili. Per il primo minuto dopo l'avvio della voce la valutazione mostra “Misurazione…”, e i singhiozzi mentre si aprono i dispositivi non contano più. Anche la soppressione del rumore viene scaldata prima dell'uso, così i suoi primi momenti hanno meno probabilità di andare in ritardo."
+          ]
+        },
+        {
+          "title": "Sicurezza",
+          "items": [
+            "L'app non usa più paste 1.0.15, che non è più mantenuto (RUSTSEC-2024-0436) (#1075). Arrivava tramite specta e tauri-specta, che ora sono aggiornati e non ne hanno più bisogno. In paste non è noto alcun problema di sicurezza, e girava solo durante la compilazione di Mumcord. Quindi nessuno è stato colpito.",
+            "L'overlay in gioco non usa più ttf-parser 0.25.1 e owned_ttf_parser 0.25.3, che non sono più mantenuti (RUSTSEC-2026-0192) (#1076). Ora l'overlay legge il suo carattere con skrifa 0.50 al posto di ab_glyph, e il testo ha esattamente lo stesso aspetto di prima. In ttf-parser non è noto alcun problema di sicurezza, e leggeva solo il carattere incluso in Mumcord. Quindi nessuno è stato colpito."
           ]
         },
         {
           "title": "Ancora in lavorazione",
           "items": [
-            "«Aiuta a migliorare Mumcord», una donazione di dati facoltativa (#908). Se la attivi, Mumcord invia segnalazioni anonime: la sua versione, il tuo sistema e hardware, e come hanno funzionato voce e condivisione. Nessun nome, nessun server, nessuna chat, nessun audio e nessun ID. Resta disattivata finché non la attivi, e puoi vedere ogni segnalazione prima che venga inviata.",
-            "Plugin Mumble di terze parti in una sandbox del sistema operativo (#981). Oggi ognuno gira in un proprio processo, ma con tutti i tuoi permessi. La sandbox serve a limitare un plugin a ciò che serve al suo compito, per esempio leggere la posizione nel gioco e nient'altro.",
-            "I colori del tema di Mumcord e controlli già pronti per le pagine dei plugin (#691). I plugin con pagine proprie avranno così l'aspetto di Mumcord e seguiranno il tuo tema, anche quando lo cambi mentre la pagina è aperta.",
-            "Un plugin disattivato automaticamente dopo tre errori riparte se lo riattivi subito (#1061). Finora il primo clic non faceva nulla.",
-            "L'overlay in-game per Linux come crate open source a sé stante (#456), così anche altre app possono disegnare dentro i giochi.",
-            "Due librerie non più mantenute vengono sostituite: paste (tramite specta, #1075) e ttf-parser nell'overlay in-game (#1076).",
-            "Test che tagliano la rete, mandano in crash il server o riempiono il disco di proposito (#910), e limiti fissi per memoria, ritardo audio e frame rate rispetto ai quali viene controllata ogni build (#911)."
+            "Anche la modalità a bassa latenza dovrebbe uscire dalla beta (#1099).",
+            "Nell'intestazione del canale, il pulsante “Ascolta” dovrebbe smettere di coprire le icone alla sua destra quando la finestra è stretta (#1098).",
+            "Il selettore delle emoji dovrebbe smettere di finire dietro il pannello laterale con membri e attività (#1100).",
+            "I messaggi nella chat dovrebbero smettere di saltare quando clicchi nel campo del messaggio (#1101)."
           ]
         }
       ]

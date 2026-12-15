@@ -132,7 +132,7 @@
       "Mumble 1.4 ja uudemmat",
       "Salattu ääni",
       "Vaalea ja tumma",
-      "Ei telemetriaa",
+      "Telemetriaa vain, jos sanot kyllä",
       "Linux X11 ja Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Kirjaudut varmenteella, joka on koneellasi. Kukaan ei kysy sähköpostiasi tai puhelinnumeroasi."
         },
         {
-          "title": "Ei telemetriaa",
-          "body": "Mumcord ei lähetä käyttötietoja. Kaatumisraportti poistuu koneeltasi vasta, kun olet itse vahvistanut sen."
+          "title": "Telemetriaa vain, jos sanot kyllä",
+          "body": "Mumcord lähettää käyttötietoja vain, jos kytket tietolahjoituksen päälle, ja se on aluksi pois päältä. Kaatumisraportti poistuu koneeltasi vasta, kun olet itse vahvistanut sen."
         },
         {
           "title": "IP-osoite piilossa",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Kolmannen osapuolen Mumble-lisäosat",
-            "body": "Viralliselle Mumble-asiakkaalle tehdyt lisäosat toimivat myös Mumcordissa. Mutta vain itse valitsemastasi tiedostosta ja vasta, kun olet antanut luvan. Jokaisella oikeudella on oma kytkimensä, ja pelilisäosat pyörivät erillisessä prosessissa. Versiosta 0.12.0 alkaen lisäosat, joilla ”Näppäimistö”-kytkin on päällä, saavat myös näppäinpainalluksesi, mutta vain kun Mumcordin ikkuna on edessä etkä ole kirjoittamassa Mumcordiin.",
+            "body": "Viralliselle Mumble-asiakkaalle tehdyt lisäosat toimivat myös Mumcordissa. Mutta vain itse valitsemastasi tiedostosta ja vasta, kun olet antanut luvan. Jokaisella oikeudella on oma kytkimensä, ja pelilisäosat pyörivät erillisessä prosessissa. Versiosta 0.12.0 alkaen lisäosat, joilla ”Näppäimistö”-kytkin on päällä, saavat myös näppäinpainalluksesi, mutta vain kun Mumcordin ikkuna on edessä etkä ole kirjoittamassa Mumcordiin. Versiosta 0.14.0 alkaen voit ajaa lisäosan hiekkalaatikossa. Silloin se ei voi avata verkkoyhteyksiä, käynnistää muita ohjelmia eikä muuttaa tiedostojasi.",
             "alt": "Mumble-lisäosien luettelo varoituksella ja kytkimillä"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Ei telemetriaa",
-            "body": "Ensimmäisellä käynnistyksellä lyhyt vaihe näyttää, mihin Mumcord yhdistää ja milloin. Identiteettisi on järjestelmän suojatussa säilössä. Diagnostiikkatiedostossa ei ole chat-sisältöjä eikä salasanoja, ja se poistuu koneeltasi vain, jos lähetät sen itse.",
+            "title": "Telemetriaa vain, jos sanot kyllä",
+            "body": "Ensimmäisellä käynnistyksellä lyhyt vaihe näyttää, mihin Mumcord yhdistää ja milloin. Identiteettisi on järjestelmän suojatussa säilössä. Diagnostiikkatiedostossa ei ole chat-sisältöjä eikä salasanoja, ja se poistuu koneeltasi vain, jos lähetät sen itse. Versiosta 0.14.0 alkaen voit auttaa vapaaehtoisella tietolahjoituksella. Molemmat sen kytkimet ovat pois päältä, kunnes kytket ne päälle, ja ”Näytä, mitä lähetetään” näyttää jokaisen arvon.",
             "alt": "Ohjattu asennus, yhteydet ja sisältö -vaihe"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Ei telemetriaa",
-            "note": "Mumble voi lähettää nimettömiä käyttötilastoja. Sen voi kytkeä pois."
+            "feature": "Telemetriaa vain, jos sanot kyllä",
+            "note": "Mumble voi lähettää nimettömiä käyttötilastoja. Sen voi kytkeä pois. Mumcord lähettää raportteja versiosta 0.14.0 alkaen, mutta vain jos kytket tietolahjoituksen päälle."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumblen lisäosat",
-            "note": "Natiiveja lisäosia ilman hiekkalaatikkoa. Mumcord lataa niitä 0.11.0:sta lähtien (beta), jokaisen vasta luvallasi ja jokaiselle oikeudelle oma kytkin. 0.12.0:sta lähtien ne saavat myös näppäinpainallukset, kun Mumcordin ikkuna on edessä."
+            "note": "Natiiveja lisäosia, joilla ei ole hiekkalaatikkoa Mumblessa. Mumcord lataa niitä 0.11.0:sta lähtien (beta), jokaisen vasta luvallasi ja jokaiselle oikeudelle oma kytkin. 0.12.0:sta lähtien ne saavat myös näppäinpainallukset, kun Mumcordin ikkuna on edessä. 0.14.0:sta lähtien voit ajaa jokaista hiekkalaatikossa."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Täysikokoiset kuvat, tehokkain kohinanvaimennus ja muiden sovellusten äänen pitäminen poissa mikrofonista jättävät betan, eikä äänen arvio enää syytä suoritinta, kun se ei ole syypää.",
-      "summary": "0.14.0 siivoaa. Kolme ominaisuutta ei ole enää beta: täysikokoiset kuvat, tehokkain kohinanvaimennus ja kytkin, joka pitää muiden sovellusten äänen poissa mikrofonistasi. Pika-asetuksiin tulee Jakaminen-ryhmä, äänen arvio ei enää ilmoita suurta suorittimen kuormaa, kun tietokoneesi on joutilaana, ja lisäosat voivat kääntää omat kohteensa Sovellukset-valikossa.",
+      "teaser": "Mumble-lisäosat hiekkalaatikossa, vapaaehtoinen tietolahjoitus, Mumcordin ulkoasu lisäosasivuille ja kolme ominaisuutta jättää betan.",
+      "summary": "0.14.0 tuo kolme uutta asiaa: kolmansien osapuolten Mumble-lisäosat voivat toimia hiekkalaatikossa, voit auttaa Mumcordia vapaaehtoisella tietolahjoituksella ja lisäosasivut voivat näyttää Mumcordilta. Täysikokoiset kuvat, tehokkain kohinanvaimennus ja kytkin, joka pitää muiden sovellusten äänen poissa mikrofonistasi, eivät ole enää beta. Lisäksi tulevat Jakaminen-ryhmä pika-asetuksiin, äänen arvio, joka ei enää syytä suoritinta, kun se ei ole syypää, ja kaksi vaihdettua kirjastoa.",
       "groups": [
+        {
+          "title": "Uutta",
+          "items": [
+            "Mumble-lisäosat voivat toimia hiekkalaatikossa (#981). Kytke lisäosan tiedoissa päälle ”Suorita hiekkalaatikossa” (aluksi pois päältä), niin lisäosa ei enää voi avata verkkoyhteyksiä, käynnistää muita ohjelmia eikä muuttaa tiedostojasi. Linuxissa Landlockin kanssa ja macOS:ssä se ei voi myöskään lukea tiedostojasi. ”Sijaintitiedot”-lisäosat lukevat edelleen pelin muistia, joten hiekkalaatikko jättää niille hieman enemmän auki, ja Windowsissa verkko pysyy auki. Lisäosat, joilla on äänen käyttöoikeus, muuttavat ääntäsi edelleen hiekkalaatikon sisällä. Tiedot listaavat tarkasti, mitä hiekkalaatikko estää sinun koneellasi, merkki näyttää ”Natiivi · hiekkalaatikossa”, ja lisäosa, joka pysähtyy hiekkalaatikon ollessa päällä, kertoo, että syy voi olla hiekkalaatikko.",
+            "”Auta parantamaan Mumcordia”: vapaaehtoinen tietolahjoitus, jossa on kaksi kytkintä, molemmat aluksi pois päältä (#908). ”Asennus- ja päivitysraportit” lähettää kerran jokaisesta asennuksesta tai päivityksestä Mumcordin version, käyttöjärjestelmän, suoritintyypin ja sen, oliko kyse uudesta asennuksesta vai päivityksestä ja mistä versiosta, ilman asennuskohtaista tunnusta. ”Käyttömittaukset” lähettää yhden raportin, kun yhteys päättyy: järjestelmän (käyttöjärjestelmä versioineen ja painoksineen, suorittimen ja näytönohjaimen malli, pyöristetty muisti), äänen laadun lukuina, yhteyden keston, uudelleenyhdistämiset ja virhekoodit, palvelimen mumpeer- ja mumbot-versiot sekä lähettämiesi ruudunjakojen ja kameroiden laadun. Nimiä, palvelinosoitteita, chattia, ääntä, kuvia tai videota, varmenteiden tiivisteitä eikä mitään lisäosista koskaan lähetetä. Käyttöönotto kysyy asiaa uudessa viimeisessä vaiheessa, päivittäjiltä kysytään kerran, ja kohdassa Asetukset → Yksityisyys ja yhteydet on molemmat kytkimet sekä ”Näytä, mitä lähetetään” oikeine arvoineen. Lähettäminen ei koskaan hidasta Mumcordia: jos palveluun ei saada yhteyttä, raportti hylätään. Tietosuojaseloste kertoo, mitä lähetetään, minne ja kuinka kauan se säilytetään.",
+            "Lisäosasivut voivat näyttää Mumcordilta kopioimatta sen ulkoasua (#691). Jokainen lisäosasivu saa Mumcordin teeman CSS-muuttujina (värit, kulmien pyöristykset, kohdistusrengas, fontit, välit, tila eli tumma, vaalea tai korkea kontrasti, sekä tekstin koko), ja ne muuttuvat mukana, kun vaihdat teemaa, ilman että sivu latautuu uudelleen. Sivut voivat myös linkittää Mumcordin UI kitin, sovelluksen mukana tulevan tyylitiedoston (ei koskaan internetistä), joka antaa tavalliselle HTML:lle Mumcordin painikkeet, valintapainikkeet, valintaruudut, kytkimet, valinnat, tekstikentät ja dialogit. Sivut, jotka eivät käytä sitä, näyttävät ennallaan."
+          ]
+        },
         {
           "title": "Parannettu",
           "items": [
             "Täysikokoiset kuvat eivät ole enää beta (#1068). ”Tarjoa täysikokoiset kuvani” ja ”Lataa täysikokoiset kuvat muilta” menettivät Beta-merkkinsä kohdassa Asetukset → Yksityisyys ja yhteydet, kuvankatselimessa ja pika-asetuksissa, ja ne poistuivat Beta-ominaisuudet-kortista. Se, mitä ne tekevät, ja niiden oletukset pysyvät samoina.",
             "Pika-asetuksissa on supistettava Jakaminen-ryhmä heti Beta-ryhmän yläpuolella (#1068). Siinä ovat linkkien esikatselut, mitä kuuntelet, mitä peliä pelaat ja täysikokoisten kuvien kaksi kytkintä. Beta-ryhmän tavoin se on aluksi suljettuna ja näyttää nimensä vieressä kytkimiensä määrän. Beta-ryhmässä on nyt täsmälleen ne ominaisuudet, jotka ovat asetusten Beta-ominaisuudet-kortissa: paikkaääni (karttoineen), pienen viiveen tila ja pelilisäosat.",
-            "Tehokkain kohinanvaimennus, ”Edistynyt (tekoäly)”, ja ”Poista myös muiden sovellusten ääni” eivät ole enää beta (#1069). Molemmat toimivat nyt luotettavasti. Vain merkki katosi, oletukset ja suositeltu taso pysyvät samoina."
+            "Tehokkain kohinanvaimennus, ”Edistynyt (tekoäly)”, ja ”Poista myös muiden sovellusten ääni” eivät ole enää beta (#1069). Molemmat toimivat nyt luotettavasti. Vain merkki katosi, oletukset ja suositeltu taso pysyvät samoina.",
+            "Linuxin pelinsisäisen peittokuvan Vulkan-kerros, OpenGL-koukku ja paikallinen kanava peleihin ovat nyt omassa avoimen lähdekoodin crate-paketissaan, ingame-overlay (MIT tai Apache-2.0), jota myös muut ohjelmat voivat käyttää (#456). Mumcord pitää itsellään sen, mitä peittokuva näyttää, ja sen asetukset. Sinulle mikään ei muutu. Pelit, jotka ovat käynnissä päivityksen aikana, näyttävät peittokuvan taas, kun käynnistät ne seuraavan kerran.",
+            "Projektilla on nyt kirjallisesti, kuka päättää mistä, käytösäännöt, yleiskatsaus siitä, mitä Mumcord suojaa ja mitä ei, sekä uhkamalli (#1079). Testikattavuus mitataan jokaisessa pull requestissa, ja tarkistus epäonnistuu, jos se laskee (#1078)."
           ]
         },
         {
           "title": "Korjattu",
           "items": [
             "Kohteet, joita lisäosat lisäävät Sovellukset-valikkoon ja komentopaletiin, voivat nyt näkyä omalla kielelläsi (#1064). Ne pysyivät aina englanniksi, vaikka muu lisäosa olisi ollut käännetty. Ne vaihtuvat kieliasetuksen mukana, ja lisäosa, jolla ei ole kohteelleen käännöstä, näyttää samalta kuin ennen. Lisäosien tekijöille: lisää avain app_menu.<id>.label i18n-tiedostoihisi.",
+            "Lisäosa, jonka Mumcord kytki pois, koska se kaatui jatkuvasti, käynnistyy nyt oikeasti, kun kytket sen heti takaisin päälle (#1061). Aiemmin päälle kytkeminen juuri sillä hetkellä näytti onnistuvan, mutta lisäosa pysyi pois päältä, kunnes kytkit sen päälle toisen kerran.",
             "Äänen arvio yhteystiedoissa ei enää näytä Tyydyttävä- tai Huono-arviota ja tekstiä ”suuri suorittimen kuorma”, kun tietokoneesi on joutilaana (#1070). Linuxin äänipalvelimien mikrofonit, jotka antavat äänen isompina lohkoina, laskettiin koko ajan myöhästyviksi, ja yksi hidas hetki piti arvion Tyydyttävänä kaksi minuuttia. Nyt arviota laskevat vain toistuvat viiveet, teksti kertoo, mitä mitattiin (”Äänenkäsittelysi myöhästyy välillä”), ja tiedoissa mainitaan todennäköiset syyt. Ensimmäisen minuutin äänen alkamisen jälkeen arvio näyttää ”Mitataan…”, eikä laitteiden avaamisen aikaiset nykäykset enää lasketa. Kohinanvaimennus myös lämmitetään ennen käyttöä, joten sen ensimmäiset hetket myöhästyvät epätodennäköisemmin."
+          ]
+        },
+        {
+          "title": "Tietoturva",
+          "items": [
+            "Sovellus ei enää käytä paste 1.0.15 -pakettia, jota ei enää ylläpidetä (RUSTSEC-2024-0436) (#1075). Se tuli mukaan specta- ja tauri-specta-kirjastojen kautta, jotka on nyt päivitetty eivätkä enää tarvitse sitä. Pastessa ei tunneta tietoturvaongelmaa, ja se toimi vain Mumcordia rakennettaessa. Kukaan ei siis ollut vaarassa.",
+            "Pelinsisäinen peittokuva ei enää käytä ttf-parser 0.25.1 -pakettia eikä owned_ttf_parser 0.25.3 -pakettia, joita ei enää ylläpidetä (RUSTSEC-2026-0192) (#1076). Peittokuva lukee nyt fonttinsa skrifa 0.50:llä ab_glyphin sijaan, ja teksti näyttää täsmälleen samalta kuin ennen. Ttf-parserissa ei tunneta tietoturvaongelmaa, ja se luki vain Mumcordin mukana tulevaa fonttia. Kukaan ei siis ollut vaarassa."
           ]
         },
         {
           "title": "Vielä työn alla",
           "items": [
-            "”Auta parantamaan Mumcordia”, vapaaehtoinen tietolahjoitus (#908). Jos kytket sen päälle, Mumcord lähettää nimettömiä raportteja: oman versionsa, järjestelmäsi ja laitteistosi sekä sen, miten hyvin ääni ja jakaminen toimivat. Ei nimeä, ei palvelinta, ei chattia, ei ääntä eikä tunnusta. Se pysyy pois päältä, kunnes kytket sen päälle, ja voit katsoa jokaisen raportin ennen lähetystä.",
-            "Kolmansien osapuolten Mumble-lisäosat käyttöjärjestelmän hiekkalaatikossa (#981). Nykyään jokainen toimii omassa prosessissaan, mutta kaikilla sinun oikeuksillasi. Hiekkalaatikon on tarkoitus rajata lisäosa siihen, mitä sen tehtävä vaatii, esimerkiksi pelin sijainnin lukemiseen eikä mihinkään muuhun.",
-            "Mumcordin teemavärit ja valmiit ohjauselementit lisäosien sivuille (#691). Omilla sivuillaan olevat lisäosat näyttävät silloin Mumcordilta ja seuraavat teemaasi, myös kun vaihdat sitä sivun ollessa auki.",
-            "Lisäosa, joka sammutettiin automaattisesti kolmen virheen jälkeen, käynnistyy uudelleen, kun kytket sen heti takaisin päälle (#1061). Tähän asti ensimmäinen napsautus ei tehnyt mitään.",
-            "Pelinsisäinen peittokuva Linuxille omana avoimen lähdekoodin crate-pakettinaan (#456), jotta muutkin sovellukset voivat piirtää pelien sisään.",
-            "Kaksi kirjastoa, joita ei enää ylläpidetä, korvataan: paste (specta-kirjaston kautta, #1075) ja ttf-parser pelinsisäisessä peittokuvassa (#1076).",
-            "Testit, jotka katkaisevat verkon, kaatavat palvelimen tai täyttävät levyn tahallaan (#910), sekä kiinteät rajat muistille, äänen viiveelle ja kuvataajuudelle, joita vasten jokainen versio tarkistetaan (#911)."
+            "Pienen viiveen tilan on tarkoitus jättää beta myös (#1099).",
+            "Kanavan otsikossa ”Kuuntele”-painikkeen on tarkoitus lakata peittämästä oikealla olevia kuvakkeita, kun ikkuna on kapea (#1098).",
+            "Emojivalitsimen on tarkoitus lakata livahtamasta jäsenten ja toiminnan sivupaneelin taakse (#1100).",
+            "Chatin viestien pitäisi lakata hyppimästä, kun napsautat viestikenttään (#1101)."
           ]
         }
       ]

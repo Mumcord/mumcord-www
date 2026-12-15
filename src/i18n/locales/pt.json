@@ -132,7 +132,7 @@
       "Mumble 1.4 e mais recentes",
       "Voz cifrada",
       "Claro e escuro",
-      "Sem telemetria",
+      "Telemetria só se disseres que sim",
       "Linux X11 e Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Entras com um certificado que vive no teu computador. Ninguém te pede o email nem o número de telemóvel."
         },
         {
-          "title": "Sem telemetria",
-          "body": "O Mumcord não envia dados de utilização. Um relatório de falha só sai do teu computador depois de o confirmares tu."
+          "title": "Telemetria só se disseres que sim",
+          "body": "O Mumcord só envia dados de utilização se ligares a doação de dados, que vem desligada por defeito. Um relatório de falha só sai do teu computador depois de o confirmares tu."
         },
         {
           "title": "Endereço IP escondido",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Plugins Mumble de terceiros",
-            "body": "Os plugins do cliente oficial do Mumble também correm no Mumcord. Mas só a partir de um ficheiro que escolhas tu e só depois de concordares. Cada permissão tem o seu interruptor, e os plugins de jogo correm num processo à parte. Desde a 0.12.0, os plugins com o interruptor “Teclado” ligado também recebem as teclas que carregas, mas só enquanto a janela do Mumcord está à frente e não estás a escrever no Mumcord.",
+            "body": "Os plugins do cliente oficial do Mumble também correm no Mumcord. Mas só a partir de um ficheiro que escolhas tu e só depois de concordares. Cada permissão tem o seu interruptor, e os plugins de jogo correm num processo à parte. Desde a 0.12.0, os plugins com o interruptor “Teclado” ligado também recebem as teclas que carregas, mas só enquanto a janela do Mumcord está à frente e não estás a escrever no Mumcord. Desde a 0.14.0 podes executar um plugin numa sandbox. Assim, ele não consegue abrir ligações de rede, iniciar outros programas nem alterar os teus ficheiros.",
             "alt": "Lista de plugins Mumble com aviso e interruptores"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Sem telemetria",
-            "body": "No primeiro arranque, um passo curto mostra a que se liga o Mumcord e quando. A tua identidade fica no armazenamento seguro do sistema. O ficheiro de diagnóstico não tem conteúdo de chat nem palavras-passe, e só sai do teu computador se o enviares tu.",
+            "title": "Telemetria só se disseres que sim",
+            "body": "No primeiro arranque, um passo curto mostra a que se liga o Mumcord e quando. A tua identidade fica no armazenamento seguro do sistema. O ficheiro de diagnóstico não tem conteúdo de chat nem palavras-passe, e só sai do teu computador se o enviares tu. Desde a 0.14.0 podes ajudar com uma doação de dados opcional. Os dois interruptores ficam desligados até os ligares, e “Mostrar o que é enviado” mostra-te todos os valores.",
             "alt": "Assistente de configuração, passo de ligações e conteúdo"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Sem telemetria",
-            "note": "O Mumble pode enviar estatísticas de uso anónimas. Dá para desligar."
+            "feature": "Telemetria só se disseres que sim",
+            "note": "O Mumble pode enviar estatísticas de uso anónimas. Dá para desligar. O Mumcord envia relatórios desde a 0.14.0, mas só se ligares a doação de dados."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Plugins do Mumble",
-            "note": "Plugins nativos sem sandbox. O Mumcord carrega-os desde a 0.11.0 (beta), cada um só depois de concordares, com um interruptor para cada permissão. Desde a 0.12.0 também recebem as teclas premidas enquanto a janela do Mumcord está à frente."
+            "note": "Plugins nativos, sem sandbox no Mumble. O Mumcord carrega-os desde a 0.11.0 (beta), cada um só depois de concordares, com um interruptor para cada permissão. Desde a 0.12.0 também recebem as teclas premidas enquanto a janela do Mumcord está à frente. Desde a 0.14.0 podes executar cada um deles numa sandbox."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "As imagens em tamanho original, a supressão de ruído mais forte e o manter o som de outras apps fora do microfone deixam de ser beta, e a avaliação do áudio deixa de culpar o CPU quando ele não tem culpa.",
-      "summary": "A 0.14.0 põe as coisas em ordem. Três funcionalidades deixam de ser beta: as imagens em tamanho original, a supressão de ruído mais forte e o interruptor que mantém o som de outras apps fora do teu microfone. As definições rápidas ganham um grupo “Partilha”, a avaliação do áudio deixa de indicar carga elevada do CPU enquanto o teu computador está parado, e os plugins podem traduzir as suas entradas no menu “Apps”.",
+      "teaser": "Plugins do Mumble numa sandbox, uma doação de dados opcional, o visual do Mumcord para as páginas de plugins, e três funcionalidades deixam de ser beta.",
+      "summary": "A 0.14.0 traz três novidades: os plugins do Mumble de terceiros podem correr numa sandbox, podes ajudar o Mumcord com uma doação de dados opcional, e as páginas de plugins podem ter o visual do Mumcord. As imagens em tamanho original, a supressão de ruído mais forte e o interruptor que mantém o som de outras apps fora do teu microfone deixam de ser beta. Somam-se um grupo “Partilha” nas definições rápidas, uma avaliação do áudio que deixa de culpar o CPU quando ele não tem culpa, e duas bibliotecas substituídas.",
       "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Os plugins do Mumble podem correr numa sandbox (#981). Liga “Executar numa sandbox” nos detalhes de um plugin (desligado por defeito) e o plugin deixa de poder abrir ligações de rede, iniciar outros programas ou alterar os teus ficheiros. No Linux com Landlock e no macOS também não consegue ler os teus ficheiros. Os plugins com “Dados de posição” continuam a ler a memória do jogo, por isso a sandbox deixa-lhes um pouco mais aberto, e no Windows a rede fica aberta. Os plugins com acesso ao áudio continuam a alterar o teu áudio dentro da sandbox. Os detalhes listam exatamente o que a sandbox bloqueia no teu computador, a etiqueta diz “Nativo · em sandbox”, e um plugin que pare enquanto a sandbox está ligada avisa-te de que a sandbox pode ser a causa.",
+            "“Ajuda a melhorar o Mumcord”: uma doação de dados opcional com dois interruptores, ambos desligados por defeito (#908). “Relatórios de instalação e atualização” envia, uma vez por instalação ou atualização, a versão do Mumcord, o sistema operativo, o tipo de processador e se foi uma instalação nova ou uma atualização a partir de que versão, sem ID por instalação. “Medições de utilização” envia um relatório quando uma ligação termina: o sistema (sistema operativo com a versão e a edição, modelo do processador e da placa gráfica, memória arredondada), a qualidade da voz em números, a duração da ligação, as religações e os códigos de erro, as versões do mumpeer e do mumbot no servidor, e a qualidade das partilhas de ecrã e das câmaras que enviaste. Nomes, endereços de servidores, chat, áudio, imagens ou vídeo, hashes de certificados e qualquer coisa sobre plugins nunca são enviados. A configuração pergunta num novo último passo, quem atualiza é perguntado uma vez, e Definições → Privacidade e ligações tem os dois interruptores e “Mostrar o que é enviado” com os valores reais. Enviar nunca deixa o Mumcord mais lento: quando o serviço não está acessível, o relatório é descartado. A política de privacidade descreve o que é enviado, para onde e durante quanto tempo é guardado.",
+            "As páginas de plugins podem ter o visual do Mumcord sem copiar o seu design (#691). Cada página de plugin recebe o tema do Mumcord como variáveis CSS (cores, raios dos cantos, anel de foco, tipos de letra, espaçamento, o modo escuro, claro ou de alto contraste, e o tamanho do texto), e mudam ao mesmo tempo quando trocas de tema, sem recarregar a página. As páginas também podem ligar o UI kit do Mumcord, uma folha de estilos que vem com a app (nunca da internet) e dá ao HTML simples os botões, botões de opção, caixas de seleção, interruptores, listas, campos de texto e diálogos do Mumcord. As páginas que não o usam ficam como dantes."
+          ]
+        },
         {
           "title": "Melhorado",
           "items": [
             "As imagens em tamanho original deixam de ser beta (#1068). “Oferecer as minhas imagens em tamanho original” e “Carregar imagens em tamanho original de outros” perderam o selo Beta em Definições → Privacidade e ligações, no visualizador de imagens e nas definições rápidas, e saíram do cartão “Funcionalidades beta”. O que fazem e as predefinições mantêm-se.",
             "As definições rápidas têm um grupo “Partilha” que se recolhe, mesmo acima de “Beta” (#1068). Contém as pré-visualizações de ligações, o que estás a ouvir, o jogo que estás a jogar e os dois interruptores das imagens em tamanho original. Tal como o grupo Beta, começa fechado e mostra o número dos seus interruptores junto ao nome. O grupo Beta passa a listar exatamente as funcionalidades do cartão “Funcionalidades beta” das definições: áudio posicional (com o seu mapa), modo de baixa latência e plugins de jogos.",
-            "A supressão de ruído mais forte, “Avançado (IA)”, e “Remover também o som de outras apps” deixam de ser beta (#1069). Ambas funcionam de forma fiável agora. Só o selo desaparece, as predefinições e o nível recomendado mantêm-se."
+            "A supressão de ruído mais forte, “Avançado (IA)”, e “Remover também o som de outras apps” deixam de ser beta (#1069). Ambas funcionam de forma fiável agora. Só o selo desaparece, as predefinições e o nível recomendado mantêm-se.",
+            "A camada Vulkan, o hook OpenGL e o canal local para jogos da sobreposição no jogo para Linux passam a viver num crate de código aberto próprio, o ingame-overlay (MIT ou Apache-2.0), que outros programas também podem usar (#456). O Mumcord fica com o que a sobreposição mostra e com as suas definições. Para ti nada muda. Os jogos que já estão a correr durante a atualização voltam a mostrar a sobreposição na próxima vez que os iniciares.",
+            "O projeto passa a ter por escrito quem decide o quê, um código de conduta, uma visão geral do que o Mumcord protege e do que não consegue proteger, e um modelo de ameaças (#1079). A cobertura de testes é medida em cada pull request, e a verificação falha quando desce (#1078)."
           ]
         },
         {
           "title": "Corrigido",
           "items": [
             "As entradas que os plugins acrescentam ao menu “Apps” e à paleta de comandos podem agora aparecer no teu idioma (#1064). Ficavam sempre em inglês, mesmo quando o resto do plugin estava traduzido. Mudam com a definição de idioma, e um plugin sem tradução para a sua entrada fica como antes. Autores de plugins: acrescentem a chave app_menu.<id>.label aos vossos ficheiros i18n.",
+            "Um plugin que o Mumcord desligou por falhar sempre agora arranca mesmo quando o voltas a ligar logo a seguir (#1061). Antes, ligá-lo nesse momento parecia correr bem, mas o plugin continuava desligado até o ligares uma segunda vez.",
             "A avaliação do áudio na informação da ligação deixa de mostrar Razoável ou Fraca com “carga elevada do CPU” enquanto o teu computador está parado (#1070). Os microfones em servidores de som do Linux que entregam o áudio em blocos maiores contavam como sempre atrasados, e um único momento lento mantinha a avaliação em Razoável durante dois minutos. Agora só os atrasos repetidos baixam a avaliação, o texto diz o que foi medido (“O processamento do teu áudio por vezes atrasa-se”), e os detalhes indicam as causas prováveis. No primeiro minuto depois de a voz começar, a avaliação mostra “A medir…”, e os soluços enquanto os dispositivos abrem deixam de contar. A supressão de ruído também é aquecida antes de ser usada, por isso os primeiros momentos têm menos probabilidade de se atrasar."
+          ]
+        },
+        {
+          "title": "Segurança",
+          "items": [
+            "A app deixa de usar o paste 1.0.15, que já não tem manutenção (RUSTSEC-2024-0436) (#1075). Entrava através do specta e do tauri-specta, que agora estão atualizados e já não precisam dele. Não se conhece nenhum problema de segurança no paste, e só corria durante a compilação do Mumcord. Por isso, ninguém foi afetado.",
+            "A sobreposição no jogo deixa de usar o ttf-parser 0.25.1 e o owned_ttf_parser 0.25.3, que já não têm manutenção (RUSTSEC-2026-0192) (#1076). A sobreposição passa a ler o seu tipo de letra com o skrifa 0.50 em vez do ab_glyph, e o texto fica exatamente como antes. Não se conhece nenhum problema de segurança no ttf-parser, e só lia o tipo de letra que vem com o Mumcord. Por isso, ninguém foi afetado."
           ]
         },
         {
           "title": "Ainda em desenvolvimento",
           "items": [
-            "“Ajuda a melhorar o Mumcord”, uma doação de dados opcional (#908). Se a ativares, o Mumcord envia relatórios anónimos: a sua versão, o teu sistema e hardware, e como correram a voz e a partilha. Sem nome, sem servidor, sem conversa, sem áudio e sem ID. Fica desativada até a ativares, e podes ver cada relatório antes de ser enviado.",
-            "Plugins Mumble de terceiros numa sandbox do sistema operativo (#981). Hoje cada um corre no seu próprio processo, mas com todos os teus direitos. A sandbox serve para limitar um plugin ao que a sua tarefa precisa, por exemplo ler a posição no jogo e mais nada.",
-            "As cores do tema do Mumcord e controlos prontos a usar para as páginas dos plugins (#691). Os plugins com páginas próprias passam a ter o aspeto do Mumcord e a seguir o teu tema, mesmo que o mudes com a página aberta.",
-            "Um plugin que foi desativado automaticamente após três falhas volta a arrancar se o ativares de novo logo a seguir (#1061). Até agora o primeiro clique não fazia nada.",
-            "A sobreposição no jogo para Linux como um crate de código aberto à parte (#456), para que outras apps também possam desenhar dentro dos jogos.",
-            "Duas bibliotecas que já não têm manutenção vão ser substituídas: paste (através do specta, #1075) e ttf-parser na sobreposição no jogo (#1076).",
-            "Testes que cortam a rede, fazem o servidor falhar ou enchem o disco de propósito (#910), e limites fixos de memória, atraso de áudio e taxa de fotogramas contra os quais cada build é verificada (#911)."
+            "O modo de baixa latência também deve deixar de ser beta (#1099).",
+            "No cabeçalho do canal, o botão “Ouvir” deve deixar de tapar os ícones à sua direita quando a janela é estreita (#1098).",
+            "O seletor de emojis deve deixar de escorregar para trás do painel lateral com os membros e a atividade (#1100).",
+            "As mensagens do chat deverão deixar de saltar quando clicas no campo da mensagem (#1101)."
           ]
         }
       ]

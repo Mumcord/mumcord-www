@@ -132,7 +132,7 @@
       "Mumble 1.4 i noviji",
       "Šifrovan glas",
       "Svijetla i tamna",
-      "Bez telemetrije",
+      "Telemetrija samo ako kažeš da",
       "Linux X11 i Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Prijavljuješ se certifikatom koji živi na tvom računaru. Niko te ne pita za e-mail ili broj telefona."
         },
         {
-          "title": "Bez telemetrije",
-          "body": "Mumcord ne šalje podatke o korištenju. Izvještaj o padu napušta tvoj računar tek kad ga sam potvrdiš."
+          "title": "Telemetrija samo ako kažeš da",
+          "body": "Mumcord šalje podatke o korištenju samo ako uključiš doniranje podataka, a ono je na početku isključeno. Izvještaj o padu napušta tvoj računar tek kad ga sam potvrdiš."
         },
         {
           "title": "IP adresa sakrivena",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Mumble dodaci trećih strana",
-            "body": "Dodaci za službeni Mumble klijent rade i u Mumcordu. Ali samo iz datoteke koju sam izabereš, i tek kad pristaneš. Svaka dozvola ima svoj prekidač, a dodaci za igre rade u odvojenom procesu. Od 0.12.0 dodaci s uključenim prekidačem „Tastatura“ dobijaju i tvoje pritiske tipki, ali samo dok je prozor Mumcorda u prvom planu i dok ne kucaš u Mumcordu.",
+            "body": "Dodaci za službeni Mumble klijent rade i u Mumcordu. Ali samo iz datoteke koju sam izabereš, i tek kad pristaneš. Svaka dozvola ima svoj prekidač, a dodaci za igre rade u odvojenom procesu. Od 0.12.0 dodaci s uključenim prekidačem „Tastatura“ dobijaju i tvoje pritiske tipki, ali samo dok je prozor Mumcorda u prvom planu i dok ne kucaš u Mumcordu. Od 0.14.0 plugin možeš pokrenuti u sandboxu. Tada ne može otvarati mrežne veze, pokretati druge programe ni mijenjati tvoje datoteke.",
             "alt": "Lista Mumble dodataka s upozorenjem i prekidačima"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Bez telemetrije",
-            "body": "Pri prvom pokretanju kratak korak ti pokaže s čim se Mumcord povezuje i kada. Tvoj identitet stoji u sigurnoj pohrani sistema. Dijagnostička datoteka nema sadržaj chata ni lozinke, a s tvog računara ode samo ako je sam pošalješ.",
+            "title": "Telemetrija samo ako kažeš da",
+            "body": "Pri prvom pokretanju kratak korak ti pokaže s čim se Mumcord povezuje i kada. Tvoj identitet stoji u sigurnoj pohrani sistema. Dijagnostička datoteka nema sadržaj chata ni lozinke, a s tvog računara ode samo ako je sam pošalješ. Od 0.14.0 možeš pomoći opcionalnim doniranjem podataka. Oba njegova prekidača su isključena dok ih ne uključiš, a „Pokaži šta se šalje“ ti prikazuje svaku vrijednost.",
             "alt": "Čarobnjak za podešavanje, korak s vezama i sadržajem"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Bez telemetrije",
-            "note": "Mumble može slati anonimnu statistiku korištenja. To možeš isključiti."
+            "feature": "Telemetrija samo ako kažeš da",
+            "note": "Mumble može slati anonimnu statistiku korištenja. To možeš isključiti. Mumcord šalje izvještaje od 0.14.0, ali samo ako uključiš doniranje podataka."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble dodaci",
-            "note": "Nativni dodaci bez sandboxa. Mumcord ih učitava od 0.11.0 (beta), svaki tek kad pristaneš, s prekidačem za svako pravo. Od 0.12.0 dobijaju i pritiske tipki dok je prozor Mumcorda u prvom planu."
+            "note": "Nativni dodaci, u Mumbleu bez sandboxa. Mumcord ih učitava od 0.11.0 (beta), svaki tek kad pristaneš, s prekidačem za svako pravo. Od 0.12.0 dobijaju i pritiske tipki dok je prozor Mumcorda u prvom planu. Od 0.14.0 svaki možeš pokrenuti u sandboxu."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Slike u punoj veličini, najjače potiskivanje šuma i zadržavanje zvuka drugih aplikacija van mikrofona izlaze iz bete, a ocjena zvuka više ne krivi procesor kad on nije kriv.",
-      "summary": "0.14.0 sve sređuje. Tri funkcije više nisu beta: slike u punoj veličini, najjače potiskivanje šuma i prekidač koji zvuk drugih aplikacija drži van tvog mikrofona. Brze postavke dobijaju grupu „Dijeljenje“, ocjena zvuka više ne prijavljuje veliko opterećenje procesora dok je tvoj računar neaktivan, a plugini mogu prevoditi svoje stavke u meniju „Aplikacije“.",
+      "teaser": "Mumble plugini u sandboxu, opcionalno doniranje podataka, Mumcordov izgled za stranice plugina, a tri funkcije izlaze iz bete.",
+      "summary": "0.14.0 donosi tri nove stvari: Mumble plugini trećih strana mogu raditi u sandboxu, možeš pomoći Mumcordu opcionalnim doniranjem podataka, a stranice plugina mogu izgledati kao Mumcord. Slike u punoj veličini, najjače potiskivanje šuma i prekidač koji zvuk drugih aplikacija drži van tvog mikrofona više nisu beta. Tu su još grupa „Dijeljenje“ u brzim postavkama, ocjena zvuka koja prestaje kriviti procesor kad on nije kriv i dvije zamijenjene biblioteke.",
       "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Mumble plugini mogu raditi u sandboxu (#981). Uključi „Pokreni u sandboxu“ u detaljima plugina (na početku je isključeno) i plugin više ne može otvarati mrežne veze, pokretati druge programe ni mijenjati tvoje datoteke. Na Linuxu s Landlockom i na macOS-u ne može čitati ni tvoje datoteke. Plugini s „Pozicionim podacima“ i dalje čitaju memoriju igre, pa sandbox za njih ostavlja malo više otvoreno, a na Windowsu mreža ostaje otvorena. Plugini s pristupom zvuku i dalje mijenjaju tvoj zvuk unutar sandboxa. Detalji tačno navode šta sandbox blokira na tvom računaru, oznaka glasi „Nativni · u sandboxu“, a plugin koji stane dok mu je sandbox uključen kaže ti da uzrok može biti sandbox.",
+            "„Pomozi da poboljšamo Mumcord“: opcionalno doniranje podataka s dva prekidača, oba isključena na početku (#908). „Izvještaji o instalaciji i ažuriranju“ šalju jednom po instalaciji ili ažuriranju verziju Mumcorda, operativni sistem, vrstu procesora i je li riječ o novoj instalaciji ili ažuriranju s koje verzije, bez ID-a po instalaciji. „Mjerenja korištenja“ šalju jedan izvještaj kad se veza završi: sistem (operativni sistem s verzijom i izdanjem, model procesora i grafičke kartice, zaokružena memorija), kvalitet glasa kao brojeve, trajanje veze, ponovna povezivanja i kodove grešaka, verzije mumpeera i mumbota na serveru te kvalitet ekrana i kamera koje si dijelio. Imena, adrese servera, čat, zvuk, slike ili video, hashevi certifikata i bilo šta o pluginima nikad se ne šalju. Postavljanje pita u novom posljednjem koraku, oni koji ažuriraju pitaju se jednom, a Postavke → Privatnost i veze imaju oba prekidača i „Pokaži šta se šalje“ sa stvarnim vrijednostima. Slanje nikad ne usporava Mumcord: kad se servis ne može dosegnuti, izvještaj se odbacuje. Politika privatnosti opisuje šta se šalje, kamo i koliko dugo se čuva.",
+            "Stranice plugina mogu izgledati kao Mumcord bez kopiranja njegovog dizajna (#691). Svaka stranica plugina dobija Mumcordovu temu kao CSS varijable (boje, zaobljenost uglova, okvir fokusa, fontove, razmake, način tamni, svijetli ili visoki kontrast i veličinu teksta), a one se mijenjaju zajedno s tobom kad promijeniš temu, bez ponovnog učitavanja stranice. Stranice mogu povezati i Mumcordov UI kit, stylesheet koji dolazi s aplikacijom (nikad s interneta) i običnom HTML-u daje Mumcordova dugmad, radio dugmad, kućice, prekidače, padajuće liste, tekstualna polja i dijaloge. Stranice koje ga ne koriste izgledaju kao prije."
+          ]
+        },
         {
           "title": "Poboljšano",
           "items": [
             "Slike u punoj veličini više nisu beta (#1068). „Nudi moje slike u punoj veličini“ i „Učitaj slike u punoj veličini od drugih“ izgubile su oznaku „Beta“ u Postavke → Privatnost i veze, u pregledniku slika i u brzim postavkama, a otišle su i iz kartice „Beta funkcije“. Šta rade i njihove zadane vrijednosti ostaju isti.",
             "Brze postavke imaju grupu „Dijeljenje“ koja se može sklopiti, odmah iznad „Beta“ (#1068). U njoj su pregledi linkova, šta slušaš, igra koju igraš i dva prekidača za slike u punoj veličini. Kao i grupa Beta, počinje zatvorena i pored imena prikazuje broj svojih prekidača. Grupa Beta sada nabraja tačno funkcije iz kartice „Beta funkcije“ u postavkama: pozicioni zvuk (s njegovom mapom), način niske latencije i plugine za igre.",
-            "Najjače potiskivanje šuma, „Napredno (AI)“, i „Ukloni i zvuk drugih aplikacija“ više nisu beta (#1069). Oboje sada radi pouzdano. Nestala je samo oznaka, zadane vrijednosti i preporučeni nivo ostaju isti."
+            "Najjače potiskivanje šuma, „Napredno (AI)“, i „Ukloni i zvuk drugih aplikacija“ više nisu beta (#1069). Oboje sada radi pouzdano. Nestala je samo oznaka, zadane vrijednosti i preporučeni nivo ostaju isti.",
+            "Vulkan sloj, OpenGL hook i lokalni kanal prema igrama overlaya u igri za Linux sada žive u vlastitom open-source crateu, ingame-overlay (MIT ili Apache-2.0), koji mogu koristiti i drugi programi (#456). Mumcord zadržava ono što overlay prikazuje i njegove postavke. Za tebe se ništa ne mijenja. Igre koje su već pokrenute tokom ažuriranja ponovo prikazuju overlay pri sljedećem pokretanju.",
+            "Projekat sada ima na papiru ko o čemu odlučuje, kodeks ponašanja, pregled onoga što Mumcord štiti i što ne može te model prijetnji (#1079). Pokrivenost testovima mjeri se pri svakom pull requestu, a provjera pada kad se smanji (#1078)."
           ]
         },
         {
           "title": "Ispravljeno",
           "items": [
             "Stavke koje plugini dodaju u meni „Aplikacije“ i paletu komandi sada se mogu prikazati na tvom jeziku (#1064). Prije su uvijek ostajale na engleskom, čak i kad je ostatak plugina bio preveden. Mijenjaju se s postavkom jezika, a plugin bez prijevoda za svoju stavku izgleda kao i prije. Autorima plugina: dodajte ključ app_menu.<id>.label u svoje i18n datoteke.",
+            "Plugin koji je Mumcord isključio jer se stalno rušio sada se zaista pokreće kad ga odmah ponovo uključiš (#1061). Ranije je uključivanje u tom trenutku izgledalo uspješno, ali plugin je ostajao isključen dok ga ne uključiš drugi put.",
             "Ocjena zvuka u informacijama o vezi više ne prikazuje Prihvatljivo ili Loše s „velikim opterećenjem procesora“ dok je tvoj računar neaktivan (#1070). Mikrofoni na Linux zvučnim serverima koji isporučuju zvuk u većim blokovima stalno su se računali kao zakašnjeli, a jedan spor trenutak držao je ocjenu na Prihvatljivo dvije minute. Sada ocjenu spuštaju samo ponovljena kašnjenja, tekst kaže šta je izmjereno („Obrada tvog zvuka ponekad kasni“), a detalji navode vjerovatne uzroke. Prvu minutu nakon početka glasa ocjena prikazuje „Mjerenje…“, a zastoji pri otvaranju uređaja se više ne računaju. Potiskivanje šuma se i zagrijava prije upotrebe, pa su njegovi prvi trenuci manje skloni kašnjenju."
+          ]
+        },
+        {
+          "title": "Sigurnost",
+          "items": [
+            "Aplikacija više ne koristi paste 1.0.15, koji se više ne održava (RUSTSEC-2024-0436) (#1075). Dolazio je preko specta i tauri-specta, koji su sada ažurirani i više ga ne trebaju. Nije poznat nikakav sigurnosni problem u pasteu, a radio je samo pri izgradnji Mumcorda. Dakle, niko nije bio pogođen.",
+            "Overlay u igri više ne koristi ttf-parser 0.25.1 i owned_ttf_parser 0.25.3, koji se više ne održavaju (RUSTSEC-2026-0192) (#1076). Overlay sada čita svoj font preko skrifa 0.50 umjesto ab_glyph, a tekst izgleda potpuno isto kao prije. Nije poznat nikakav sigurnosni problem u ttf-parseru, a čitao je samo font koji dolazi s Mumcordom. Dakle, niko nije bio pogođen."
           ]
         },
         {
           "title": "Još u izradi",
           "items": [
-            "„Pomozi da poboljšamo Mumcord“, opcionalno doniranje podataka (#908). Ako ga uključiš, Mumcord šalje anonimne izvještaje: svoju verziju, tvoj sistem i hardver te koliko su dobro radili glas i dijeljenje. Bez imena, bez servera, bez čata, bez zvuka i bez ID-a. Ostaje isključeno dok ga ne uključiš, a svaki izvještaj možeš pogledati prije slanja.",
-            "Plugini za Mumble trećih strana u sandboxu operativnog sistema (#981). Danas svaki radi u vlastitom procesu, ali sa svim tvojim pravima. Sandbox treba ograničiti plugin na ono što mu treba za posao, na primjer čitanje pozicije u igri i ništa više.",
-            "Boje teme Mumcorda i gotove kontrole za stranice plugina (#691). Plugini s vlastitim stranicama tada izgledaju kao Mumcord i prate tvoju temu, čak i kad je promijeniš dok je stranica otvorena.",
-            "Plugin koji je automatski isključen nakon tri greške ponovo se pokreće ako ga odmah ponovo uključiš (#1061). Do sada prvi klik nije radio ništa.",
-            "Overlay u igri za Linux kao zaseban crate otvorenog koda (#456), da i druge aplikacije mogu crtati unutar igara.",
-            "Dvije biblioteke koje se više ne održavaju bit će zamijenjene: paste (preko specta, #1075) i ttf-parser u overlayu u igri (#1076).",
-            "Testovi koji namjerno prekidaju mrežu, ruše server ili pune disk (#910), te čvrste granice za memoriju, kašnjenje zvuka i broj sličica u sekundi prema kojima se provjerava svaki build (#911)."
+            "Način niske latencije također treba izaći iz bete (#1099).",
+            "U zaglavlju kanala dugme „Slušaj“ treba prestati prekrivati ikone desno od sebe kad je prozor uzak (#1098).",
+            "Birač emojija treba prestati da se uvlači iza bočne ploče s članovima i aktivnošću (#1100).",
+            "Poruke u chatu više ne bi trebale skakati kad klikneš u polje za poruke (#1101)."
           ]
         }
       ]

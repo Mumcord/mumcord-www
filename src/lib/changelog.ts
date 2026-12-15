@@ -13,7 +13,7 @@ const people = () => (thanked ??= new Set(handlesIn(JSON.stringify(source.en))))
 /** A changelog line as HTML: escaped, with every "#123" linked to its GitHub issue and every thanked "@name" to that person. */
 export const issueLinks = (text: string) =>
   linkHandles(
-    esc(text).replace(/(^|[\s(])#(\d{1,5})\b/g, (_, pre: string, n: string) => `${pre}<a href="${REPO_URL}/issues/${n}" rel="noopener">#${n}</a>`),
+    esc(text).replace(/(^|[\s(（、，])#(\d{1,5})\b/g, (_, pre: string, n: string) => `${pre}<a href="${REPO_URL}/issues/${n}" rel="noopener">#${n}</a>`),
     people(),
   );
 
@@ -35,34 +35,49 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
       version: "0.14.0",
-      teaser: "Bilder in voller Größe, die stärkste Rauschunterdrückung und der Filter für den Ton anderer Programme sind keine Beta mehr, und die Audio-Bewertung gibt nicht mehr fälschlich der CPU die Schuld.",
-      summary: "0.14.0 räumt auf. Drei Funktionen sind keine Beta mehr: Bilder in voller Größe, die stärkste Rauschunterdrückung und der Schalter, der den Ton anderer Programme aus dem Mikrofon hält. Die Schnelleinstellungen bekommen eine Gruppe „Teilen“, die Audio-Bewertung meldet keine hohe CPU-Last mehr, während dein Rechner nichts zu tun hat, und Plugins können ihre Einträge im Apps-Menü übersetzen.",
+      teaser: "Mumble-Plugins in einer Sandbox, eine freiwillige Datenspende, Mumcords Aussehen für Plugin-Seiten, und drei Funktionen sind keine Beta mehr.",
+      summary: "0.14.0 bringt drei neue Dinge: Mumble-Plugins von Dritten können in einer Sandbox laufen, du kannst Mumcord mit einer freiwilligen Datenspende helfen, und Plugin-Seiten können aussehen wie Mumcord. Bilder in voller Größe, die stärkste Rauschunterdrückung und der Schalter, der den Ton anderer Programme aus dem Mikrofon hält, sind keine Beta mehr. Dazu kommen eine Gruppe „Teilen“ in den Schnelleinstellungen, eine Audio-Bewertung, die nicht mehr fälschlich der CPU die Schuld gibt, und zwei ersetzte Bibliotheken.",
       groups: [
+        {
+          title: "Neu",
+          items: [
+            "Mumble-Plugins können in einer Sandbox laufen (#981). Schalte in den Details eines Plugins „In einer Sandbox ausführen“ ein (anfangs aus), und das Plugin kann keine Netzwerkverbindungen mehr öffnen, keine anderen Programme starten und deine Dateien nicht mehr ändern. Unter Linux mit Landlock und unter macOS kann es deine Dateien auch nicht lesen. Plugins mit „Positionsdaten“ lesen weiterhin den Speicher des Spiels, für sie lässt die Sandbox deshalb etwas mehr offen, und unter Windows bleibt das Netzwerk offen. Plugins mit Audio-Zugriff verändern deinen Ton auch in der Sandbox. Die Details zeigen genau, was die Sandbox auf deinem Rechner sperrt, das Etikett lautet „Nativ · Sandbox“, und ein Plugin, das mit eingeschalteter Sandbox stehen bleibt, sagt dir, dass die Sandbox der Grund sein kann.",
+            "„Hilf mit, Mumcord zu verbessern“: eine freiwillige Datenspende mit zwei Schaltern, beide anfangs aus (#908). „Installations- und Update-Berichte“ schickt einmal pro Installation oder Update die Mumcord-Version, das Betriebssystem, den Prozessortyp und ob es eine neue Installation war oder ein Update von welcher Version, ohne Kennung pro Installation. „Nutzungsmessungen“ schickt einen Bericht, wenn eine Verbindung endet: das System (Betriebssystem mit Version und Edition, Modell von Prozessor und Grafikkarte, Arbeitsspeicher gerundet), die Sprachqualität als Zahlen, Dauer der Verbindung, Neuverbindungen und Fehlercodes, die Versionen von mumpeer und mumbot auf dem Server und die Qualität der Bildschirmfreigaben und Kameras, die du gesendet hast. Namen, Serveradressen, Chat, Ton, Bilder oder Video, Zertifikats-Hashes und alles über Plugins werden nie gesendet. Die Einrichtung fragt in einem neuen letzten Schritt, wer aktualisiert, wird einmal gefragt, und unter Einstellungen → Privatsphäre & Verbindungen findest du beide Schalter und „Gesendete Daten anzeigen“ mit den echten Werten. Das Senden bremst Mumcord nie: Ist der Dienst nicht erreichbar, wird der Bericht verworfen. Die Datenschutzerklärung beschreibt, was gesendet wird, wohin und wie lange es gespeichert bleibt.",
+            "Plugin-Seiten können aussehen wie Mumcord, ohne dessen Design nachzubauen (#691). Jede Plugin-Seite bekommt Mumcords Theme als CSS-Variablen (Farben, Eckenradien, Fokusrahmen, Schriften, Abstände, den Modus Dunkel, Hell oder Hoher Kontrast und die Textgröße), und sie ändern sich mit, wenn du das Theme wechselst, ohne dass die Seite neu lädt. Seiten können außerdem Mumcords UI-Kit einbinden, ein Stylesheet, das mit der App kommt (nie aus dem Internet) und einfachem HTML Mumcords Knöpfe, Auswahlfelder, Schalter, Textfelder und Dialoge gibt. Seiten, die es nicht nutzen, sehen aus wie bisher.",
+          ],
+        },
         {
           title: "Verbessert",
           items: [
             "Bilder in voller Größe sind keine Beta mehr (#1068). „Meine Bilder in Originalgröße anbieten“ und „Bilder anderer in Originalgröße laden“ haben ihre Beta-Markierung unter Einstellungen → Privatsphäre & Verbindungen, im Bildbetrachter und in den Schnelleinstellungen verloren und stehen nicht mehr in der Karte „Beta-Funktionen“. Was sie tun und wie sie voreingestellt sind, bleibt gleich.",
             "Die Schnelleinstellungen haben eine aufklappbare Gruppe „Teilen“, direkt über „Beta“ (#1068). Darin stecken Link-Vorschauen, was du gerade hörst, das Spiel, das du spielst, und die beiden Schalter für Bilder in voller Größe. Wie die Beta-Gruppe ist sie anfangs zugeklappt und zeigt neben dem Namen, wie viele Schalter sie hat. Die Beta-Gruppe listet jetzt genau die Funktionen der Karte „Beta-Funktionen“ in den Einstellungen: Positional Audio (mit seiner Karte), den Modus für niedrige Latenz und Spiel-Plugins.",
             "Die stärkste Rauschunterdrückung, „Erweitert (KI)“, und „Auch den Ton anderer Apps entfernen“ sind keine Beta mehr (#1069). Beide laufen inzwischen zuverlässig. Weg ist nur die Markierung, die Voreinstellungen und die empfohlene Stufe bleiben gleich.",
+            "Der Vulkan-Layer, der OpenGL-Hook und der lokale Kanal zu den Spielen des In-Game-Overlays für Linux liegen jetzt in einem eigenen Open-Source-Crate, ingame-overlay (MIT oder Apache-2.0), das auch andere Programme nutzen können (#456). Was das Overlay zeigt und seine Einstellungen bleiben bei Mumcord. Für dich ändert sich nichts. Spiele, die beim Update schon laufen, zeigen das Overlay wieder, sobald du sie das nächste Mal startest.",
+            "Das Projekt hat jetzt aufgeschrieben, wer was entscheidet, einen Verhaltenskodex, eine Übersicht, was Mumcord schützt und was nicht, und ein Bedrohungsmodell (#1079). Die Testabdeckung wird bei jedem Pull Request gemessen, und die Prüfung schlägt fehl, wenn sie sinkt (#1078).",
           ],
         },
         {
           title: "Behoben",
           items: [
             "Einträge, die Plugins ins Apps-Menü und in die Befehlspalette setzen, können jetzt in deiner Sprache erscheinen (#1064). Bisher blieben sie immer englisch, auch wenn der Rest des Plugins übersetzt war. Sie wechseln mit der Spracheinstellung, und ein Plugin ohne Übersetzung für seinen Eintrag sieht aus wie bisher. Für Plugin-Autoren: Tragt den Schlüssel app_menu.<id>.label in eure i18n-Dateien ein.",
+            "Ein Plugin, das Mumcord abgeschaltet hat, weil es immer wieder abgestürzt ist, startet jetzt wirklich, wenn du es sofort wieder einschaltest (#1061). Bisher sah das Einschalten in genau diesem Moment erfolgreich aus, das Plugin blieb aber aus, bis du es ein zweites Mal eingeschaltet hast.",
             "Die Audio-Bewertung in der Verbindungsinfo zeigt nicht mehr „Mittel“ oder „Schlecht“ mit „hohe CPU-Last“, während dein Rechner nichts zu tun hat (#1070). Mikrofone an Linux-Soundservern, die Ton in größeren Blöcken liefern, galten dauernd als zu spät, und ein einziger langsamer Moment hielt die Bewertung zwei Minuten lang auf „Mittel“. Jetzt senken nur wiederholte Verzögerungen die Bewertung, der Text sagt, was gemessen wurde („Deine Audioverarbeitung ist manchmal zu spät dran“), und die Details nennen die wahrscheinlichen Ursachen. In der ersten Minute nach dem Start der Sprachverbindung steht dort „Wird gemessen…“, und Aussetzer beim Öffnen der Geräte zählen nicht mehr. Außerdem wird die Rauschunterdrückung vorgewärmt, bevor sie gebraucht wird, damit ihre ersten Momente seltener zu spät dran sind.",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "Die App nutzt paste 1.0.15 nicht mehr, das nicht mehr gepflegt wird (RUSTSEC-2024-0436) (#1075). Es kam über specta und tauri-specta herein, die jetzt aktualisiert sind und es nicht mehr brauchen. Ein Sicherheitsproblem in paste ist nicht bekannt, und es lief nur beim Bauen von Mumcord. Betroffen war also niemand.",
+            "Das In-Game-Overlay nutzt ttf-parser 0.25.1 und owned_ttf_parser 0.25.3 nicht mehr, die nicht mehr gepflegt werden (RUSTSEC-2026-0192) (#1076). Das Overlay liest seine Schrift jetzt mit skrifa 0.50 statt mit ab_glyph, der Text sieht genauso aus wie vorher. Ein Sicherheitsproblem in ttf-parser ist nicht bekannt, und es hat nur die Schrift gelesen, die mit Mumcord kommt. Betroffen war also niemand.",
           ],
         },
         {
           title: "Noch in Arbeit",
           items: [
-            "„Hilf, Mumcord zu verbessern“, eine freiwillige Datenspende (#908). Wenn du sie einschaltest, schickt Mumcord anonyme Berichte: seine Version, dein System und deine Hardware und wie gut Sprache und Übertragungen liefen. Kein Name, kein Server, kein Chat, kein Ton und keine Kennung. Sie ist aus, bis du sie einschaltest, und du kannst dir jeden Bericht vorher ansehen.",
-            "Mumble-Plugins von Dritten in einer Sandbox des Betriebssystems (#981). Bisher läuft jedes in einem eigenen Prozess, aber mit all deinen Rechten. Die Sandbox soll ein Plugin auf das beschränken, was es für seine Aufgabe braucht, zum Beispiel die Position im Spiel lesen und sonst nichts.",
-            "Mumcords Theme-Farben und fertige Bedienelemente für Plugin-Seiten (#691). Plugins mit eigenen Seiten sehen dann aus wie Mumcord und folgen deinem Theme, auch wenn du es wechselst, während die Seite offen ist.",
-            "Ein Plugin, das nach drei Fehlern automatisch abgeschaltet wurde, startet wieder, wenn du es sofort wieder einschaltest (#1061). Bisher passierte beim ersten Klick nichts.",
-            "Das In-Game-Overlay für Linux als eigenes Open-Source-Crate (#456), damit auch andere Programme in Spielen zeichnen können.",
-            "Zwei Bibliotheken, die nicht mehr gepflegt werden, fliegen raus: paste (über specta, #1075) und ttf-parser im In-Game-Overlay (#1076).",
-            "Tests, die absichtlich das Netz kappen, den Server abstürzen lassen oder die Platte füllen (#910), und feste Grenzen für Speicher, Audio-Verzögerung und Bildrate, gegen die jeder Build geprüft wird (#911).",
+            "Der Modus für niedrige Latenz soll keine Beta mehr sein (#1099).",
+            "In der Kanalkopfzeile soll der Knopf „Mithören“ bei schmalem Fenster nicht mehr die Symbole rechts daneben überdecken (#1098).",
+            "Die Emoji-Auswahl soll nicht mehr hinter der Seitenleiste mit Mitgliedern und Aktivität verschwinden (#1100).",
+            "Die Nachrichten im Chat sollen nicht mehr springen, wenn du ins Nachrichtenfeld klickst (#1101).",
           ],
         },
       ],
@@ -1167,34 +1182,49 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
   en: [
     {
       version: "0.14.0",
-      teaser: "Full-size images, the strongest noise suppression and keeping other apps' sound out of the mic leave beta, and the audio rating stops blaming the CPU when it isn't at fault.",
-      summary: "0.14.0 tidies up. Three features are no longer beta: full-size images, the strongest noise suppression and the switch that keeps other apps' sound out of your microphone. The quick settings get a Sharing group, the audio rating no longer reports high CPU load while your computer is idle, and plugins can translate their entries in the Apps menu.",
+      teaser: "Mumble plugins in a sandbox, an optional data donation, Mumcord's look for plugin pages, and three features leave beta.",
+      summary: "0.14.0 brings three new things: third-party Mumble plugins can run in a sandbox, you can help Mumcord with an optional data donation, and plugin pages can look like Mumcord. Full-size images, the strongest noise suppression and the switch that keeps other apps' sound out of your microphone are no longer beta. On top come a Sharing group in the quick settings, an audio rating that stops blaming the CPU when it isn't at fault, and two replaced libraries.",
       groups: [
+        {
+          title: "New",
+          items: [
+            "Mumble plugins can run in a sandbox (#981). Switch on “Run in a sandbox” in a plugin's details (off to start with) and the plugin can no longer open network connections, start other programs or change your files. On Linux with Landlock and on macOS it can't read your files either. Plugins with “Positional data” still read the game's memory, so the sandbox leaves a bit more open for them, and on Windows the network stays open. Plugins with audio access keep changing your audio inside the sandbox. The details list exactly what the sandbox blocks on your computer, the chip reads “Native · sandboxed”, and a plugin that stops while its sandbox is on tells you the sandbox may be the cause.",
+            "“Help improve Mumcord”: an optional data donation with two switches, both off to start with (#908). “Install and update reports” sends once per install or update the Mumcord version, the operating system, the processor type and whether it was a new install or an update from which version, with no ID per install. “Usage measurements” sends one report when a connection ends: the system (operating system with its version and edition, processor and graphics card model, memory rounded), voice quality as numbers, connection length, reconnects and error codes, the versions of mumpeer and mumbot on the server, and the quality of the screen shares and cameras you sent. Names, server addresses, chat, audio, pictures or video, certificate hashes and anything about plugins are never sent. Setup asks in a new last step, people who update are asked once, and Settings → Privacy & Connections has both switches and “Show what's sent” with the real values. Sending never slows Mumcord down: when the service can't be reached, the report is dropped. The privacy policy describes what is sent, where to and how long it is kept.",
+            "Plugin pages can look like Mumcord without copying its design (#691). Every plugin page gets Mumcord's theme as CSS variables (colours, corner radii, focus ring, fonts, spacing, the mode dark, light or high contrast, and the text size), and they change along when you switch the theme, without the page reloading. Pages can also link Mumcord's UI kit, a stylesheet that comes with the app (never from the internet) and gives plain HTML Mumcord's buttons, radio buttons, checkboxes, switches, selects, text fields and dialogs. Pages that don't use it look as before.",
+          ],
+        },
         {
           title: "Improved",
           items: [
             "Full-size images are no longer beta (#1068). “Offer my full-size images” and “Load full-size images from others” lost their Beta badge in Settings → Privacy & Connections, the image viewer and the quick settings, and they left the “Beta features” card. What they do and their defaults stay the same.",
             "The quick settings have a collapsible “Sharing” group, right above “Beta” (#1068). It holds link previews, what you're listening to, the game you're playing and the two switches for full-size images. Like the Beta group it starts closed and shows the number of its switches next to the name. The Beta group now lists exactly the features of the “Beta features” card in the settings: positional audio (with its map), low-latency mode and game plugins.",
             "The strongest noise suppression, “Advanced (AI)”, and “Also remove other apps' sound” are no longer beta (#1069). Both work reliably now. Only the badge is gone, the defaults and the recommended level stay the same.",
+            "The Vulkan layer, the OpenGL hook and the local channel to games of the in-game overlay for Linux now live in an open-source crate of their own, ingame-overlay (MIT or Apache-2.0), which other programs can use too (#456). Mumcord keeps what the overlay shows and its settings. Nothing changes for you. Games that are already running during the update show the overlay again the next time you start them.",
+            "The project now has it in writing who decides what, a code of conduct, an overview of what Mumcord protects and what it can't, and a threat model (#1079). Test coverage is measured on every pull request, and the check fails when it drops (#1078).",
           ],
         },
         {
           title: "Fixed",
           items: [
             "Entries that plugins add to the Apps menu and the command palette can now show up in your language (#1064). They always stayed English, even when the rest of the plugin was translated. They change with the language setting, and a plugin without a translation for its entry looks as before. Plugin authors: add the key app_menu.<id>.label to your i18n files.",
+            "A plugin that Mumcord turned off because it kept crashing now really starts when you switch it back on right away (#1061). Before, switching it on at that very moment looked successful, but the plugin stayed off until you switched it on a second time.",
             "The audio rating in the connection info no longer shows Fair or Poor with “high CPU load” while your computer is idle (#1070). Microphones on Linux sound servers that deliver audio in larger blocks counted as running late all the time, and a single slow moment kept the rating at Fair for two minutes. Now only repeated delays lower the rating, the text says what was measured (“Your audio processing sometimes runs late”), and the details name the likely causes. For the first minute after voice starts the rating shows “Measuring…”, and hiccups while the devices open no longer count. Noise suppression is also warmed up before it's used, so its first moments are less likely to run late.",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "The app no longer uses paste 1.0.15, which is no longer maintained (RUSTSEC-2024-0436) (#1075). It came in through specta and tauri-specta, which are updated now and no longer need it. No security problem is known in paste, and it only ran while building Mumcord. So nobody was affected.",
+            "The in-game overlay no longer uses ttf-parser 0.25.1 and owned_ttf_parser 0.25.3, which are no longer maintained (RUSTSEC-2026-0192) (#1076). The overlay now reads its font with skrifa 0.50 instead of ab_glyph, and the text looks exactly as before. No security problem is known in ttf-parser, and it only read the font that comes with Mumcord. So nobody was affected.",
           ],
         },
         {
           title: "Still in the works",
           items: [
-            "“Help improve Mumcord”, an optional data donation (#908). If you switch it on, Mumcord sends anonymous reports: its version, your system and hardware, and how well voice and sharing ran. No name, no server, no chat, no audio and no ID. It stays off until you turn it on, and you can look at every report before it's sent.",
-            "Third-party Mumble plugins in a sandbox of the operating system (#981). Today each one runs in its own process, but with all of your rights. The sandbox is meant to limit a plugin to what its job needs, for example reading the position in the game and nothing else.",
-            "Mumcord's theme colours and ready-made controls for plugin pages (#691). Plugins with their own pages then look like Mumcord and follow your theme, also when you change it while the page is open.",
-            "A plugin that was turned off automatically after three failures starts again when you switch it back on right away (#1061). Until now the first click did nothing.",
-            "The in-game overlay for Linux as an open-source crate of its own (#456), so other apps can draw inside games too.",
-            "Two libraries that are no longer maintained get replaced: paste (through specta, #1075) and ttf-parser in the in-game overlay (#1076).",
-            "Tests that cut the network, crash the server or fill the disk on purpose (#910), and fixed limits for memory, audio delay and frame rate that every build is checked against (#911).",
+            "Low-latency mode is meant to leave beta too (#1099).",
+            "In the channel header, the “Listen in” button is meant to stop covering the icons to its right when the window is narrow (#1098).",
+            "The emoji picker is meant to stop slipping behind the side panel with members and activity (#1100).",
+            "The messages in the chat are meant to stop jumping when you click into the message field (#1101).",
           ],
         },
       ],

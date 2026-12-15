@@ -112,7 +112,7 @@ const source: Record<"de" | "en", HomeText> = {
       lead: "Eine eigene Cloud hat Mumcord nicht. Es redet mit dem Mumble-Server deiner Leute. Womit sonst noch, zeigt dir der erste Start, und alles davon kannst du abschalten.",
       facts: [
         { title: "Kein Konto", body: "Du meldest dich mit einem Zertifikat an, das auf deinem Rechner liegt. E-Mail oder Telefonnummer will niemand von dir." },
-        { title: "Keine Telemetrie", body: "Nutzungsdaten schickt Mumcord keine. Ein Absturzbericht verlässt deinen Rechner nur, wenn du ihn selbst bestätigst." },
+        { title: "Telemetrie nur mit deinem Ja", body: "Nutzungsdaten schickt Mumcord nur, wenn du die Datenspende einschaltest, und die ist anfangs aus. Ein Absturzbericht verlässt deinen Rechner nur, wenn du ihn selbst bestätigst." },
         { title: "IP-Adresse verborgen", body: "Direkte Verbindungen gibt's nur, wenn du zustimmst. Mit „immer Relay“ sieht niemand im Kanal deine IP-Adresse." },
         { title: "Ende-zu-Ende verschlüsselt", body: "Gilt für Kameras, Bildschirm und Dateien zwischen Mumcord-Nutzern. Das Relay reicht nur weiter und kann nichts davon lesen." },
         { title: "Private Nachrichten lokal", body: "Die liegen nur auf deinem Rechner und landen nie im geteilten Verlauf. Abschalten kannst du das Speichern je Server." },
@@ -220,7 +220,7 @@ const source: Record<"de" | "en", HomeText> = {
       lead: "There's no Mumcord cloud. The app talks to your people's Mumble server. Anything else it connects to is shown to you on first start, and you can switch all of it off.",
       facts: [
         { title: "No account", body: "You log in with a certificate that lives on your computer. Nobody asks for your email or phone number." },
-        { title: "No telemetry", body: "Mumcord doesn't send usage data. A crash report only leaves your computer once you've confirmed it yourself." },
+        { title: "Telemetry only if you say yes", body: "Mumcord only sends usage data if you turn on the data donation, and that's off to start with. A crash report only leaves your computer once you've confirmed it yourself." },
         { title: "IP address hidden", body: "Direct connections only happen with your consent. With “always relay”, nobody in the channel sees your IP address." },
         { title: "End-to-end encrypted", body: "Covers cameras, screens and files between Mumcord users. The relay just passes them on and can't read any of it." },
         { title: "Private messages stay local", body: "They're stored only on your computer and never end up in the shared history. You can turn storing them off per server." },

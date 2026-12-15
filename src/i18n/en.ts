@@ -84,7 +84,7 @@ export const en: Dict = {
     "Mumble 1.4 and newer",
     "Encrypted voice",
     "Light & dark",
-    "No telemetry",
+    "Telemetry only if you say yes",
     "Linux X11 & Wayland",
     "Windows 10/11",
     "macOS",

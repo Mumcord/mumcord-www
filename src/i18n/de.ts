@@ -82,7 +82,7 @@ export const de = {
     "Mumble 1.4 und neuer",
     "Verschlüsselte Sprache",
     "Hell & dunkel",
-    "Keine Telemetrie",
+    "Telemetrie nur mit deinem Ja",
     "Linux X11 & Wayland",
     "Windows 10/11",
     "macOS",

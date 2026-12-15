@@ -132,7 +132,7 @@
       "Mumble 1.4 i nowsze",
       "Szyfrowany głos",
       "Jasny i ciemny motyw",
-      "Bez telemetrii",
+      "Telemetria tylko, jeśli się zgodzisz",
       "Linux X11 i Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Logujesz się certyfikatem, który leży na twoim komputerze. Nikt nie pyta o e-mail ani numer telefonu."
         },
         {
-          "title": "Bez telemetrii",
-          "body": "Mumcord nie wysyła danych o użyciu. Raport o awarii opuszcza twój komputer dopiero po twoim potwierdzeniu."
+          "title": "Telemetria tylko, jeśli się zgodzisz",
+          "body": "Mumcord wysyła dane o użyciu tylko wtedy, gdy włączysz przekazywanie danych, a domyślnie jest ono wyłączone. Raport o awarii opuszcza twój komputer dopiero po twoim potwierdzeniu."
         },
         {
           "title": "Ukryty adres IP",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Wtyczki Mumble od innych autorów",
-            "body": "Wtyczki do oficjalnego klienta Mumble działają też w Mumcordzie. Ale tylko z pliku, który sam wybierzesz, i dopiero po twojej zgodzie. Każde uprawnienie ma własny przełącznik, a wtyczki do gier działają w osobnym procesie. Od 0.12.0 wtyczki z włączonym przełącznikiem „Klawiatura” dostają też naciśnięcia klawiszy, ale tylko wtedy, gdy okno Mumcorda jest na wierzchu i nie piszesz w Mumcordzie.",
+            "body": "Wtyczki do oficjalnego klienta Mumble działają też w Mumcordzie. Ale tylko z pliku, który sam wybierzesz, i dopiero po twojej zgodzie. Każde uprawnienie ma własny przełącznik, a wtyczki do gier działają w osobnym procesie. Od 0.12.0 wtyczki z włączonym przełącznikiem „Klawiatura” dostają też naciśnięcia klawiszy, ale tylko wtedy, gdy okno Mumcorda jest na wierzchu i nie piszesz w Mumcordzie. Od 0.14.0 możesz uruchomić wtyczkę w piaskownicy. Wtedy nie może otwierać połączeń sieciowych, uruchamiać innych programów ani zmieniać twoich plików.",
             "alt": "Lista wtyczek Mumble z ostrzeżeniem i przełącznikami"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Bez telemetrii",
-            "body": "Przy pierwszym uruchomieniu krótki krok pokazuje, z czym i kiedy Mumcord się łączy. Twoja tożsamość siedzi w bezpiecznym magazynie systemu. Plik diagnostyczny nie zawiera treści czatu ani haseł i opuszcza twój komputer tylko wtedy, gdy sam go wyślesz.",
+            "title": "Telemetria tylko, jeśli się zgodzisz",
+            "body": "Przy pierwszym uruchomieniu krótki krok pokazuje, z czym i kiedy Mumcord się łączy. Twoja tożsamość siedzi w bezpiecznym magazynie systemu. Plik diagnostyczny nie zawiera treści czatu ani haseł i opuszcza twój komputer tylko wtedy, gdy sam go wyślesz. Od 0.14.0 możesz pomóc opcjonalnym przekazywaniem danych. Oba jego przełączniki są wyłączone, dopóki ich nie włączysz, a „Pokaż, co jest wysyłane” pokazuje każdą wartość.",
             "alt": "Kreator konfiguracji, krok połączeń i treści"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Brak telemetrii",
-            "note": "Mumble może wysyłać anonimowe statystyki użycia. Możesz to wyłączyć."
+            "feature": "Telemetria tylko, jeśli się zgodzisz",
+            "note": "Mumble może wysyłać anonimowe statystyki użycia. Możesz to wyłączyć. Mumcord wysyła raporty od 0.14.0, ale tylko wtedy, gdy włączysz przekazywanie danych."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Wtyczki Mumble",
-            "note": "Natywne wtyczki bez piaskownicy. Mumcord ładuje je od 0.11.0 (beta), każdą dopiero po twojej zgodzie, z przełącznikiem dla każdego uprawnienia. Od 0.12.0 dostają też naciśnięcia klawiszy, gdy okno Mumcorda jest na wierzchu."
+            "note": "Natywne wtyczki, w Mumble bez piaskownicy. Mumcord ładuje je od 0.11.0 (beta), każdą dopiero po twojej zgodzie, z przełącznikiem dla każdego uprawnienia. Od 0.12.0 dostają też naciśnięcia klawiszy, gdy okno Mumcorda jest na wierzchu. Od 0.14.0 możesz uruchomić każdą z nich w piaskownicy."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Obrazy w pełnym rozmiarze, najmocniejsze usuwanie szumu i trzymanie dźwięku innych aplikacji poza mikrofonem przestają być betą, a ocena dźwięku nie wini już procesora, gdy nie ma on z tym nic wspólnego.",
-      "summary": "0.14.0 porządkuje rzeczy. Trzy funkcje nie są już betą: obrazy w pełnym rozmiarze, najmocniejsze usuwanie szumu i przełącznik, który trzyma dźwięk innych aplikacji poza twoim mikrofonem. Szybkie ustawienia dostają grupę „Udostępnianie”, ocena dźwięku nie zgłasza już dużego obciążenia procesora, gdy komputer nic nie robi, a wtyczki mogą tłumaczyć swoje wpisy w menu „Aplikacje”.",
+      "teaser": "Wtyczki Mumble w piaskownicy, opcjonalne przekazywanie danych, wygląd Mumcorda dla stron wtyczek i trzy funkcje przestają być betą.",
+      "summary": "0.14.0 przynosi trzy nowe rzeczy: wtyczki Mumble od innych autorów mogą działać w piaskownicy, możesz pomóc Mumcordowi opcjonalnym przekazywaniem danych, a strony wtyczek mogą wyglądać jak Mumcord. Obrazy w pełnym rozmiarze, najmocniejsze usuwanie szumu i przełącznik, który trzyma dźwięk innych aplikacji poza twoim mikrofonem, nie są już betą. Do tego dochodzą grupa „Udostępnianie” w szybkich ustawieniach, ocena dźwięku, która nie wini już procesora, gdy nie ma on z tym nic wspólnego, i dwie wymienione biblioteki.",
       "groups": [
+        {
+          "title": "Nowe",
+          "items": [
+            "Wtyczki Mumble mogą działać w piaskownicy (#981). Włącz „Uruchamiaj w piaskownicy” w szczegółach wtyczki (domyślnie wyłączone), a wtyczka nie otworzy już połączeń sieciowych, nie uruchomi innych programów ani nie zmieni twoich plików. W Linuksie z Landlock i w macOS nie może też czytać twoich plików. Wtyczki z „Danymi pozycyjnymi” nadal czytają pamięć gry, więc piaskownica zostawia im trochę więcej otwartego, a w Windows sieć pozostaje otwarta. Wtyczki z dostępem do dźwięku nadal zmieniają twój dźwięk także w piaskownicy. Szczegóły pokazują dokładnie, co piaskownica blokuje na twoim komputerze, plakietka brzmi „Natywna · w piaskownicy”, a wtyczka, która zatrzyma się przy włączonej piaskownicy, mówi ci, że przyczyną może być piaskownica.",
+            "„Pomóż ulepszać Mumcord”: opcjonalne przekazywanie danych z dwoma przełącznikami, oba domyślnie wyłączone (#908). „Raporty o instalacji i aktualizacji” wysyła raz przy każdej instalacji lub aktualizacji wersję Mumcorda, system operacyjny, typ procesora oraz informację, czy była to nowa instalacja, czy aktualizacja z której wersji, bez identyfikatora instalacji. „Pomiary użycia” wysyła jeden raport po zakończeniu połączenia: system (system operacyjny z wersją i edycją, model procesora i karty graficznej, zaokrąglona pamięć), jakość głosu w liczbach, czas połączenia, ponowne połączenia i kody błędów, wersje mumpeer i mumbot na serwerze oraz jakość udostępnianych przez ciebie ekranów i kamer. Nazwy, adresy serwerów, czat, dźwięk, obraz ani wideo, skróty certyfikatów i cokolwiek o wtyczkach nie są nigdy wysyłane. Konfiguracja pyta o to w nowym, ostatnim kroku, osoby aktualizujące są pytane raz, a w Ustawienia → Prywatność i połączenia są oba przełączniki oraz „Pokaż, co jest wysyłane” z prawdziwymi wartościami. Wysyłanie nigdy nie spowalnia Mumcorda: gdy usługa jest nieosiągalna, raport jest porzucany. Polityka prywatności opisuje, co jest wysyłane, dokąd i jak długo jest przechowywane.",
+            "Strony wtyczek mogą wyglądać jak Mumcord bez kopiowania jego wyglądu (#691). Każda strona wtyczki dostaje motyw Mumcorda jako zmienne CSS (kolory, zaokrąglenia rogów, obrys fokusa, czcionki, odstępy, tryb: ciemny, jasny lub wysoki kontrast, oraz rozmiar tekstu) i zmieniają się razem z motywem, bez przeładowania strony. Strony mogą też podpiąć UI kit Mumcorda, arkusz stylów dostarczany z aplikacją (nigdy z internetu), który daje zwykłemu HTML przyciski, przyciski opcji, pola wyboru, przełączniki, listy rozwijane, pola tekstowe i okna dialogowe Mumcorda. Strony, które go nie używają, wyglądają jak dotąd."
+          ]
+        },
         {
           "title": "Ulepszone",
           "items": [
             "Obrazy w pełnym rozmiarze nie są już betą (#1068). „Udostępniaj moje obrazy w pełnym rozmiarze” i „Wczytuj obrazy w pełnym rozmiarze od innych” straciły plakietkę Beta w Ustawienia → Prywatność i połączenia, w przeglądarce obrazów i w szybkich ustawieniach, a z karty „Funkcje beta” zniknęły. To, co robią, i ich wartości domyślne zostają bez zmian.",
             "Szybkie ustawienia mają zwijaną grupę „Udostępnianie”, tuż nad „Beta” (#1068). Mieszczą się w niej podglądy linków, to, czego słuchasz, gra, w którą grasz, i dwa przełączniki obrazów w pełnym rozmiarze. Tak jak grupa Beta, zaczyna jako zwinięta i pokazuje obok nazwy liczbę swoich przełączników. Grupa Beta wymienia teraz dokładnie funkcje z karty „Funkcje beta” w ustawieniach: dźwięk pozycyjny (z jego mapą), tryb niskich opóźnień i wtyczki do gier.",
-            "Najmocniejsze usuwanie szumu, „Zaawansowane (AI)”, i „Usuwaj też dźwięk innych aplikacji” nie są już betą (#1069). Oba działają teraz niezawodnie. Znika tylko plakietka, wartości domyślne i zalecany poziom zostają takie same."
+            "Najmocniejsze usuwanie szumu, „Zaawansowane (AI)”, i „Usuwaj też dźwięk innych aplikacji” nie są już betą (#1069). Oba działają teraz niezawodnie. Znika tylko plakietka, wartości domyślne i zalecany poziom zostają takie same.",
+            "Warstwa Vulkan, hook OpenGL i lokalny kanał do gier nakładki w grze dla Linuksa mieszkają teraz we własnym otwartoźródłowym crate, ingame-overlay (MIT lub Apache-2.0), z którego mogą korzystać też inne programy (#456). Mumcord zachowuje to, co nakładka pokazuje, i jej ustawienia. Dla ciebie nic się nie zmienia. Gry uruchomione w trakcie aktualizacji pokażą nakładkę znowu przy następnym uruchomieniu.",
+            "Projekt ma teraz na piśmie, kto o czym decyduje, kodeks postępowania, przegląd tego, co Mumcord chroni, a czego nie potrafi, oraz model zagrożeń (#1079). Pokrycie testami jest mierzone przy każdym pull requeście, a sprawdzenie nie przechodzi, gdy spada (#1078)."
           ]
         },
         {
           "title": "Naprawione",
           "items": [
             "Wpisy, które wtyczki dodają do menu „Aplikacje” i palety poleceń, mogą się teraz pokazywać w twoim języku (#1064). Zawsze zostawały po angielsku, nawet gdy reszta wtyczki była przetłumaczona. Zmieniają się razem z ustawieniem języka, a wtyczka bez tłumaczenia swojego wpisu wygląda jak dawniej. Autorzy wtyczek: dodajcie klucz app_menu.<id>.label do swoich plików i18n.",
+            "Wtyczka, którą Mumcord wyłączył, bo ciągle się zawieszała, teraz naprawdę startuje, gdy od razu ją włączysz (#1061). Wcześniej włączenie w tamtej chwili wyglądało na udane, ale wtyczka pozostawała wyłączona, dopóki nie włączysz jej drugi raz.",
             "Ocena dźwięku w informacjach o połączeniu nie pokazuje już Średnio ani Słabo z „dużym obciążeniem procesora”, gdy komputer nic nie robi (#1070). Mikrofony na linuksowych serwerach dźwięku, które dostarczają dźwięk większymi blokami, były liczone jako stale spóźnione, a jedna wolna chwila trzymała ocenę na Średnio przez dwie minuty. Teraz ocenę obniżają tylko powtarzające się opóźnienia, tekst mówi, co zmierzono („Twoje przetwarzanie dźwięku czasem się spóźnia”), a szczegóły wskazują prawdopodobne przyczyny. Przez pierwszą minutę po starcie głosu ocena pokazuje „Mierzenie…”, a zacięcia podczas otwierania urządzeń już się nie liczą. Usuwanie szumu jest też rozgrzewane przed użyciem, więc jego pierwsze chwile rzadziej się spóźniają."
+          ]
+        },
+        {
+          "title": "Bezpieczeństwo",
+          "items": [
+            "Aplikacja nie używa już paste 1.0.15, które nie jest już utrzymywane (RUSTSEC-2024-0436) (#1075). Trafiło do niej przez specta i tauri-specta, które są teraz zaktualizowane i już go nie potrzebują. Nie jest znany żaden problem z bezpieczeństwem w paste, a działało ono tylko podczas budowania Mumcorda. Nikogo to więc nie dotyczyło.",
+            "Nakładka w grze nie używa już ttf-parser 0.25.1 i owned_ttf_parser 0.25.3, które nie są już utrzymywane (RUSTSEC-2026-0192) (#1076). Nakładka czyta teraz swoją czcionkę przez skrifa 0.50 zamiast ab_glyph, a tekst wygląda dokładnie jak wcześniej. Nie jest znany żaden problem z bezpieczeństwem w ttf-parser, a czytał on tylko czcionkę dostarczaną z Mumcordem. Nikogo to więc nie dotyczyło."
           ]
         },
         {
           "title": "Jeszcze w pracy",
           "items": [
-            "„Pomóż ulepszać Mumcord”, opcjonalne przekazywanie danych (#908). Jeśli to włączysz, Mumcord wysyła anonimowe raporty: swoją wersję, twój system i sprzęt oraz to, jak dobrze działały głos i udostępnianie. Bez imienia, serwera, czatu, dźwięku i identyfikatora. Dopóki tego nie włączysz, jest wyłączone, a każdy raport możesz obejrzeć, zanim zostanie wysłany.",
-            "Wtyczki Mumble od osób trzecich w piaskownicy systemu operacyjnego (#981). Dziś każda działa we własnym procesie, ale ze wszystkimi twoimi uprawnieniami. Piaskownica ma ograniczać wtyczkę do tego, czego wymaga jej zadanie, na przykład do odczytu pozycji w grze i niczego więcej.",
-            "Kolory motywu Mumcorda i gotowe elementy sterujące dla stron wtyczek (#691). Wtyczki z własnymi stronami będą wtedy wyglądać jak Mumcord i podążać za twoim motywem, także gdy zmienisz go przy otwartej stronie.",
-            "Wtyczka, która po trzech błędach została wyłączona automatycznie, uruchamia się znowu, gdy od razu ją włączysz (#1061). Do tej pory pierwsze kliknięcie nic nie robiło.",
-            "Nakładka w grach dla Linuksa jako osobny crate o otwartym kodzie (#456), żeby inne aplikacje też mogły rysować w grach.",
-            "Dwie biblioteki, które nie są już utrzymywane, zostaną zastąpione: paste (przez specta, #1075) i ttf-parser w nakładce w grach (#1076).",
-            "Testy, które celowo odcinają sieć, wywalają serwer lub zapełniają dysk (#910), oraz stałe limity pamięci, opóźnienia dźwięku i liczby klatek na sekundę, względem których sprawdzana jest każda wersja (#911)."
+            "Tryb niskich opóźnień też ma przestać być betą (#1099).",
+            "W nagłówku kanału przycisk „Podsłuchuj” ma przestać zasłaniać ikony po swojej prawej stronie, gdy okno jest wąskie (#1098).",
+            "Wybierak emoji ma przestać chować się za panelem bocznym z członkami i aktywnością (#1100).",
+            "Wiadomości na czacie mają przestać skakać, gdy klikniesz w pole wiadomości (#1101)."
           ]
         }
       ]

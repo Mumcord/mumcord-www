@@ -132,7 +132,7 @@
       "Mumble 1.4 och nyare",
       "Krypterad röst",
       "Ljust och mörkt",
-      "Ingen telemetri",
+      "Telemetri bara om du säger ja",
       "Linux X11 och Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Du loggar in med ett certifikat som ligger på din dator. Ingen frågar efter din e-post eller ditt telefonnummer."
         },
         {
-          "title": "Ingen telemetri",
-          "body": "Mumcord skickar ingen användningsdata. En kraschrapport lämnar bara din dator när du själv har bekräftat den."
+          "title": "Telemetri bara om du säger ja",
+          "body": "Mumcord skickar bara användningsdata om du slår på datadonationen, och den är avstängd från början. En kraschrapport lämnar bara din dator när du själv har bekräftat den."
         },
         {
           "title": "IP-adressen dold",
@@ -1857,7 +1857,7 @@
           {
             "id": "mumble-plugins",
             "title": "Mumble-plugin från tredje part",
-            "body": "Plugin för den officiella Mumble-klienten körs också i Mumcord. Men bara från en fil du väljer själv, och bara efter att du har godkänt det. Varje behörighet har sitt eget reglage, och spelplugin körs i en separat process. Sedan 0.12.0 får plugin med reglaget ”Tangentbord” på också dina tangenttryckningar, men bara medan Mumcord-fönstret är i förgrunden och du inte skriver i Mumcord.",
+            "body": "Plugin för den officiella Mumble-klienten körs också i Mumcord. Men bara från en fil du väljer själv, och bara efter att du har godkänt det. Varje behörighet har sitt eget reglage, och spelplugin körs i en separat process. Sedan 0.12.0 får plugin med reglaget ”Tangentbord” på också dina tangenttryckningar, men bara medan Mumcord-fönstret är i förgrunden och du inte skriver i Mumcord. Sedan 0.14.0 kan du köra ett plugin i en sandlåda. Då kan det inte öppna nätverksanslutningar, starta andra program eller ändra dina filer.",
             "alt": "Lista över Mumble-plugin med varning och reglage"
           },
           {
@@ -1975,8 +1975,8 @@
           },
           {
             "id": "privacy",
-            "title": "Ingen telemetri",
-            "body": "Vid första starten visar ett kort steg vad Mumcord ansluter till och när. Din identitet ligger i systemets säkra lagring. Diagnosfilen innehåller inget chattinnehåll eller lösenord, och den lämnar bara din dator om du skickar den själv.",
+            "title": "Telemetri bara om du säger ja",
+            "body": "Vid första starten visar ett kort steg vad Mumcord ansluter till och när. Din identitet ligger i systemets säkra lagring. Diagnosfilen innehåller inget chattinnehåll eller lösenord, och den lämnar bara din dator om du skickar den själv. Sedan 0.14.0 kan du hjälpa till med en valfri datadonation. Båda reglagen är avstängda tills du slår på dem, och ”Visa vad som skickas” visar dig varje värde.",
             "alt": "Installationsguiden, steget anslutningar och innehåll"
           },
           {
@@ -3978,8 +3978,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Ingen telemetri",
-            "note": "Mumble kan skicka anonym användningsstatistik. Det kan du stänga av."
+            "feature": "Telemetri bara om du säger ja",
+            "note": "Mumble kan skicka anonym användningsstatistik. Det kan du stänga av. Mumcord skickar rapporter sedan 0.14.0, men bara om du slår på datadonationen."
           }
         ]
       },
@@ -4000,7 +4000,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble-plugins",
-            "note": "Inbyggda plugins utan sandlåda. Mumcord laddar dem sedan 0.11.0 (beta), vart och ett först när du har sagt ja, med ett reglage för varje rättighet. Sedan 0.12.0 får de också tangenttryck medan Mumcord-fönstret ligger överst."
+            "note": "Inbyggda plugins, i Mumble utan sandlåda. Mumcord laddar dem sedan 0.11.0 (beta), vart och ett först när du har sagt ja, med ett reglage för varje rättighet. Sedan 0.12.0 får de också tangenttryck medan Mumcord-fönstret ligger överst. Sedan 0.14.0 kan du köra varje plugin i en sandlåda."
           },
           {
             "id": "mumcord-plugins",
@@ -4283,34 +4283,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Bilder i full storlek, det starkaste brusfiltret och att andra appars ljud hålls borta från mikrofonen lämnar beta, och ljudbetyget skyller inte längre på processorn när den inte är orsaken.",
-      "summary": "0.14.0 städar upp. Tre funktioner är inte längre beta: bilder i full storlek, det starkaste brusfiltret och reglaget som håller andra appars ljud borta från mikrofonen. Snabbinställningarna får en grupp Delning, ljudbetyget rapporterar inte längre hög processorbelastning när datorn är i vila, och tillägg kan översätta sina poster i appmenyn.",
+      "teaser": "Mumble-tillägg i en sandlåda, en valfri datadonation, Mumcords utseende för tilläggssidor och tre funktioner lämnar beta.",
+      "summary": "0.14.0 ger tre nyheter: Mumble-tillägg från tredje part kan köras i en sandlåda, du kan hjälpa Mumcord med en valfri datadonation, och tilläggssidor kan se ut som Mumcord. Bilder i full storlek, det starkaste brusfiltret och reglaget som håller andra appars ljud borta från mikrofonen är inte längre beta. Dessutom får snabbinställningarna en grupp Delning, ljudbetyget slutar skylla på processorn när den inte är orsaken, och två bibliotek har bytts ut.",
       "groups": [
+        {
+          "title": "Nytt",
+          "items": [
+            "Mumble-tillägg kan köras i en sandlåda (#981). Slå på ”Kör i en sandlåda” i ett tilläggs detaljer (avstängt från början) så kan tillägget inte längre öppna nätverksanslutningar, starta andra program eller ändra dina filer. På Linux med Landlock och på macOS kan det inte heller läsa dina filer. Tillägg med ”Positionsdata” läser fortfarande spelets minne, så sandlådan lämnar lite mer öppet för dem, och på Windows förblir nätverket öppet. Tillägg med ljudåtkomst fortsätter att ändra ditt ljud inuti sandlådan. Detaljerna listar exakt vad sandlådan blockerar på din dator, märket visar ”Inbyggt · sandlåda”, och ett tillägg som stannar medan sandlådan är på berättar att sandlådan kan vara orsaken.",
+            "”Hjälp till att förbättra Mumcord”: en valfri datadonation med två reglage, båda avstängda från början (#908). ”Installations- och uppdateringsrapporter” skickar en gång per installation eller uppdatering Mumcord-versionen, operativsystemet, processortypen och om det var en ny installation eller en uppdatering från vilken version, utan ID per installation. ”Användningsmätningar” skickar en rapport när en anslutning avslutas: systemet (operativsystem med version och utgåva, processor och grafikkortsmodell, avrundat minne), röstkvalitet som siffror, anslutningens längd, återanslutningar och felkoder, versionerna av mumpeer och mumbot på servern samt kvaliteten på de skärmdelningar och kameror du skickat. Namn, serveradresser, chatt, ljud, bilder eller video, certifikatshashar och allt om tillägg skickas aldrig. Installationen frågar i ett nytt sista steg, den som uppdaterar tillfrågas en gång, och Inställningar → Integritet och anslutningar har båda reglagen och ”Visa vad som skickas” med de riktiga värdena. Skickandet gör aldrig Mumcord långsammare: om tjänsten inte går att nå släpps rapporten. Integritetspolicyn beskriver vad som skickas, vart det går och hur länge det sparas.",
+            "Tilläggssidor kan se ut som Mumcord utan att kopiera dess design (#691). Varje tilläggssida får Mumcords tema som CSS-variabler (färger, hörnradier, fokusring, typsnitt, avstånd, läget mörkt, ljust eller hög kontrast, och textstorleken), och de ändras med när du byter tema, utan att sidan laddas om. Sidor kan också länka Mumcords UI kit, ett formatmall som följer med appen (aldrig från internet) och ger ren HTML Mumcords knappar, alternativknappar, kryssrutor, reglage, listrutor, textfält och dialogrutor. Sidor som inte använder den ser ut som förut."
+          ]
+        },
         {
           "title": "Förbättrat",
           "items": [
             "Bilder i full storlek är inte längre beta (#1068). ”Erbjud mina bilder i full storlek” och ”Ladda bilder i full storlek från andra” har tappat sitt Beta-märke i Inställningar → Integritet och anslutningar, i bildvisaren och i snabbinställningarna, och de har lämnat kortet ”Betafunktioner”. Vad de gör och deras standardvärden är oförändrade.",
             "Snabbinställningarna har en hopfällbar grupp ”Delning”, precis ovanför ”Beta” (#1068). Den innehåller länkförhandsvisningar, vad du lyssnar på, spelet du spelar och de två reglagen för bilder i full storlek. Precis som Beta-gruppen är den stängd från början och visar antalet reglage bredvid namnet. Beta-gruppen listar nu exakt funktionerna på kortet ”Betafunktioner” i inställningarna: positionsljud (med sin karta), läget för låg latens och spelplugin.",
-            "Det starkaste brusfiltret, ”Avancerad (AI)”, och ”Ta även bort andra appars ljud” är inte längre beta (#1069). Båda fungerar pålitligt nu. Det är bara märket som är borta, standardvärdena och den rekommenderade nivån är oförändrade."
+            "Det starkaste brusfiltret, ”Avancerad (AI)”, och ”Ta även bort andra appars ljud” är inte längre beta (#1069). Båda fungerar pålitligt nu. Det är bara märket som är borta, standardvärdena och den rekommenderade nivån är oförändrade.",
+            "Vulkan-lagret, OpenGL-kroken och den lokala kanalen till spel i spelöverlägget för Linux ligger nu i en egen öppen källkods-crate, ingame-overlay (MIT eller Apache-2.0), som andra program också kan använda (#456). Mumcord behåller det överlägget visar och dess inställningar. För dig ändras ingenting. Spel som redan körs under uppdateringen visar överlägget igen nästa gång du startar dem.",
+            "Projektet har nu skriftligt vem som bestämmer vad, en uppförandekod, en översikt över vad Mumcord skyddar och vad det inte kan skydda, och en hotmodell (#1079). Testtäckningen mäts för varje pull request, och kontrollen misslyckas när den sjunker (#1078)."
           ]
         },
         {
           "title": "Rättat",
           "items": [
             "Poster som tillägg lägger till i appmenyn och kommandopaletten kan nu visas på ditt språk (#1064). De förblev alltid engelska, även när resten av tillägget var översatt. De följer språkinställningen, och ett tillägg utan översättning för sin post ser ut som förut. Tilläggsutvecklare: lägg till nyckeln app_menu.<id>.label i era i18n-filer.",
+            "Ett tillägg som Mumcord stängt av för att det kraschade om och om igen startar nu på riktigt när du slår på det igen direkt (#1061). Förut såg det lyckat ut att slå på det i just det ögonblicket, men tillägget förblev av tills du slog på det en gång till.",
             "Ljudbetyget i anslutningsinformationen visar inte längre Okej eller Dåligt med ”hög processorbelastning” när datorn är i vila (#1070). Mikrofoner på Linux-ljudservrar som levererar ljud i större block räknades som att de hela tiden låg efter, och ett enda segt ögonblick höll betyget på Okej i två minuter. Nu sänker bara upprepade förseningar betyget, texten säger vad som mättes (”Din ljudbehandling ligger ibland efter”) och detaljerna nämner de troliga orsakerna. Den första minuten efter att rösten startat visar betyget ”Mäter…”, och hack medan enheterna öppnas räknas inte längre. Brusfiltret värms också upp innan det används, så att dess första stunder är mindre benägna att ligga efter."
+          ]
+        },
+        {
+          "title": "Säkerhet",
+          "items": [
+            "Appen använder inte längre paste 1.0.15, som inte underhålls längre (RUSTSEC-2024-0436) (#1075). Det kom in via specta och tauri-specta, som nu är uppdaterade och inte längre behöver det. Inget säkerhetsproblem är känt i paste, och det kördes bara när Mumcord byggdes. Så ingen berördes.",
+            "Spelöverlägget använder inte längre ttf-parser 0.25.1 och owned_ttf_parser 0.25.3, som inte underhålls längre (RUSTSEC-2026-0192) (#1076). Överlägget läser nu sitt typsnitt med skrifa 0.50 i stället för ab_glyph, och texten ser ut precis som förut. Inget säkerhetsproblem är känt i ttf-parser, och det läste bara typsnittet som följer med Mumcord. Så ingen berördes."
           ]
         },
         {
           "title": "Pågår fortfarande",
           "items": [
-            "”Hjälp till att förbättra Mumcord”, en valfri datadonation (#908). Om du slår på den skickar Mumcord anonyma rapporter: sin version, ditt system och din hårdvara och hur bra röst och delning fungerade. Inget namn, ingen server, ingen chatt, inget ljud och inget ID. Den är avstängd tills du slår på den, och du kan titta på varje rapport innan den skickas.",
-            "Mumble-tillägg från tredje part i en sandlåda i operativsystemet (#981). Idag körs varje tillägg i sin egen process, men med alla dina rättigheter. Sandlådan ska begränsa ett tillägg till det som jobbet kräver, till exempel att läsa positionen i spelet och inget annat.",
-            "Mumcords temafärger och färdiga reglage för tilläggens sidor (#691). Tillägg med egna sidor ser då ut som Mumcord och följer ditt tema, även när du byter det medan sidan är öppen.",
-            "Ett tillägg som stängdes av automatiskt efter tre fel startar igen om du slår på det direkt igen (#1061). Hittills gjorde det första klicket ingenting.",
-            "Överlägget i spelet för Linux som ett eget open source-crate (#456), så att andra appar också kan rita i spel.",
-            "Två bibliotek som inte längre underhålls byts ut: paste (via specta, #1075) och ttf-parser i överlägget i spelet (#1076).",
-            "Tester som med flit kapar nätverket, kraschar servern eller fyller disken (#910), och fasta gränser för minne, ljudfördröjning och bildfrekvens som varje bygge kontrolleras mot (#911)."
+            "Läget för låg latens ska också lämna beta (#1099).",
+            "I kanalhuvudet ska knappen ”Lyssna på” sluta täcka ikonerna till höger om den när fönstret är smalt (#1098).",
+            "Emojiväljaren ska sluta hamna bakom sidopanelen med medlemmar och aktivitet (#1100).",
+            "Meddelandena i chatten ska sluta hoppa när du klickar i meddelandefältet (#1101)."
           ]
         }
       ]

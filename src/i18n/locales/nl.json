@@ -132,7 +132,7 @@
       "Mumble 1.4 en nieuwer",
       "Versleutelde stem",
       "Licht en donker",
-      "Geen telemetrie",
+      "Telemetrie alleen als je ja zegt",
       "Linux X11 en Wayland",
       "Windows 10/11",
       "macOS",
@@ -901,8 +901,8 @@
           "body": "Je logt in met een certificaat dat op je computer staat. Niemand vraagt om je e-mailadres of telefoonnummer."
         },
         {
-          "title": "Geen telemetrie",
-          "body": "Mumcord stuurt geen gebruiksgegevens. Een crashrapport verlaat je computer pas als je het zelf hebt bevestigd."
+          "title": "Telemetrie alleen als je ja zegt",
+          "body": "Mumcord stuurt alleen gebruiksgegevens als je de gegevensdonatie aanzet, en die staat standaard uit. Een crashrapport verlaat je computer pas als je het zelf hebt bevestigd."
         },
         {
           "title": "IP-adres verborgen",
@@ -1856,7 +1856,7 @@
           {
             "id": "mumble-plugins",
             "title": "Mumble-plug-ins van derden",
-            "body": "Plug-ins voor de officiële Mumble-client draaien ook in Mumcord. Maar alleen uit een bestand dat je zelf kiest, en pas nadat je akkoord bent gegaan. Elk recht heeft een eigen schakelaar, en gameplug-ins draaien in een apart proces. Sinds 0.12.0 krijgen plug-ins met de schakelaar ‘Toetsenbord’ aan ook je toetsaanslagen, maar alleen zolang het Mumcord-venster vooraan staat en je niet in Mumcord aan het typen bent.",
+            "body": "Plug-ins voor de officiële Mumble-client draaien ook in Mumcord. Maar alleen uit een bestand dat je zelf kiest, en pas nadat je akkoord bent gegaan. Elk recht heeft een eigen schakelaar, en gameplug-ins draaien in een apart proces. Sinds 0.12.0 krijgen plug-ins met de schakelaar ‘Toetsenbord’ aan ook je toetsaanslagen, maar alleen zolang het Mumcord-venster vooraan staat en je niet in Mumcord aan het typen bent. Sinds 0.14.0 kun je een plug-in in een sandbox laten draaien. Dan kan hij geen netwerkverbindingen openen, geen andere programma's starten en je bestanden niet wijzigen.",
             "alt": "Lijst met Mumble-plug-ins met waarschuwing en schakelaars"
           },
           {
@@ -1973,8 +1973,8 @@
           },
           {
             "id": "privacy",
-            "title": "Geen telemetrie",
-            "body": "Bij de eerste start laat een korte stap zien waarmee Mumcord verbinding maakt en wanneer. Je identiteit staat in de beveiligde opslag van het systeem. In het diagnosebestand staan geen chatinhoud of wachtwoorden, en het verlaat je computer alleen als je het zelf opstuurt.",
+            "title": "Telemetrie alleen als je ja zegt",
+            "body": "Bij de eerste start laat een korte stap zien waarmee Mumcord verbinding maakt en wanneer. Je identiteit staat in de beveiligde opslag van het systeem. In het diagnosebestand staan geen chatinhoud of wachtwoorden, en het verlaat je computer alleen als je het zelf opstuurt. Sinds 0.14.0 kun je helpen met een optionele gegevensdonatie. Beide schakelaars staan uit tot je ze aanzet, en “Toon wat er wordt verstuurd” laat je elke waarde zien.",
             "alt": "Installatiewizard, stap verbindingen en inhoud"
           },
           {
@@ -3976,8 +3976,8 @@
           },
           {
             "id": "no-telemetry",
-            "feature": "Geen telemetrie",
-            "note": "Mumble kan anonieme gebruiksstatistieken versturen. Dat kun je uitzetten."
+            "feature": "Telemetrie alleen als je ja zegt",
+            "note": "Mumble kan anonieme gebruiksstatistieken versturen. Dat kun je uitzetten. Mumcord verstuurt sinds 0.14.0 rapporten, maar alleen als je de gegevensdonatie aanzet."
           }
         ]
       },
@@ -3998,7 +3998,7 @@
           {
             "id": "mumble-plugins",
             "feature": "Mumble-plug-ins",
-            "note": "Native plug-ins zonder sandbox. Mumcord laadt ze sinds 0.11.0 (bèta), elk pas als jij akkoord gaat, met een schakelaar voor elk recht. Sinds 0.12.0 krijgen ze ook toetsaanslagen als het Mumcord-venster vooraan staat."
+            "note": "Native plug-ins, in Mumble zonder sandbox. Mumcord laadt ze sinds 0.11.0 (bèta), elk pas als jij akkoord gaat, met een schakelaar voor elk recht. Sinds 0.12.0 krijgen ze ook toetsaanslagen als het Mumcord-venster vooraan staat. Sinds 0.14.0 kun je elk ervan in een sandbox laten draaien."
           },
           {
             "id": "mumcord-plugins",
@@ -4281,34 +4281,49 @@
   "changelog": [
     {
       "version": "0.14.0",
-      "teaser": "Afbeeldingen op volledige grootte, de sterkste ruisonderdrukking en het weghouden van geluid van andere apps uit je microfoon zijn niet langer bèta, en de audiobeoordeling geeft de processor niet meer de schuld als die niets fout doet.",
-      "summary": "0.14.0 ruimt op. Drie functies zijn niet langer bèta: afbeeldingen op volledige grootte, de sterkste ruisonderdrukking en de schakelaar die het geluid van andere apps uit je microfoon houdt. De snelle instellingen krijgen een groep Delen, de audiobeoordeling meldt geen hoge processorbelasting meer terwijl je computer niets doet, en plug-ins kunnen hun items in het Apps-menu vertalen.",
+      "teaser": "Mumble-plug-ins in een sandbox, een optionele gegevensdonatie, de Mumcord-look voor pluginpagina's, en drie functies zijn niet langer bèta.",
+      "summary": "0.14.0 brengt drie nieuwe dingen: Mumble-plug-ins van derden kunnen in een sandbox draaien, je kunt Mumcord helpen met een optionele gegevensdonatie, en pluginpagina's kunnen eruitzien als Mumcord. Afbeeldingen op volledige grootte, de sterkste ruisonderdrukking en de schakelaar die het geluid van andere apps uit je microfoon houdt zijn niet langer bèta. Daarbovenop komen een groep Delen in de snelle instellingen, een audiobeoordeling die de processor niet meer de schuld geeft als die niets fout doet, en twee vervangen bibliotheken.",
       "groups": [
+        {
+          "title": "Nieuw",
+          "items": [
+            "Mumble-plug-ins kunnen in een sandbox draaien (#981). Zet “In een sandbox draaien” aan in de details van een plug-in (standaard uit) en de plug-in kan geen netwerkverbindingen meer openen, geen andere programma's starten en je bestanden niet meer wijzigen. Op Linux met Landlock en op macOS kan hij je bestanden ook niet lezen. Plug-ins met “Positiegegevens” lezen nog steeds het geheugen van de game, dus de sandbox laat voor hen iets meer open, en op Windows blijft het netwerk open. Plug-ins met toegang tot audio blijven je audio ook binnen de sandbox aanpassen. De details tonen precies wat de sandbox op jouw computer blokkeert, de chip toont “Native · sandbox”, en als een plug-in stopt terwijl de sandbox aanstaat, krijg je te horen dat de sandbox de oorzaak kan zijn.",
+            "“Help Mumcord verbeteren”: een optionele gegevensdonatie met twee schakelaars, allebei standaard uit (#908). “Installatie- en updaterapporten” stuurt eenmaal per installatie of update de Mumcord-versie, het besturingssysteem, het processortype en of het een nieuwe installatie of een update vanaf welke versie was, zonder ID per installatie. “Gebruiksmetingen” stuurt één rapport als een verbinding eindigt: het systeem (besturingssysteem met versie en editie, model van processor en grafische kaart, afgeronde hoeveelheid geheugen), spraakkwaliteit als cijfers, duur van de verbinding, heraansluitingen en foutcodes, de versies van mumpeer en mumbot op de server, en de kwaliteit van de schermdelingen en camera's die je verstuurde. Namen, serveradressen, chat, audio, beeld of video, certificaathashes en alles over plug-ins worden nooit verstuurd. De installatie vraagt erom in een nieuwe laatste stap, wie een update doet krijgt de vraag eenmalig, en Instellingen → Privacy en verbindingen heeft beide schakelaars en “Toon wat er wordt verstuurd” met de echte waarden. Versturen maakt Mumcord nooit trager: als de dienst niet bereikbaar is, wordt het rapport weggegooid. Het privacybeleid beschrijft wat er wordt verstuurd, waarheen en hoe lang het wordt bewaard.",
+            "Pluginpagina's kunnen eruitzien als Mumcord zonder het ontwerp te kopiëren (#691). Elke pluginpagina krijgt het thema van Mumcord als CSS-variabelen (kleuren, hoekafronding, focusring, lettertypen, ruimtes, de modus donker, licht of hoog contrast, en de tekstgrootte), en ze veranderen mee als je van thema wisselt, zonder dat de pagina opnieuw laadt. Pagina's kunnen ook de UI-kit van Mumcord koppelen, een stijlblad dat met de app meekomt (nooit van internet) en gewone HTML de knoppen, keuzerondjes, selectievakjes, schakelaars, keuzelijsten, tekstvelden en dialogen van Mumcord geeft. Pagina's die het niet gebruiken zien er hetzelfde uit als voorheen."
+          ]
+        },
         {
           "title": "Verbeterd",
           "items": [
             "Afbeeldingen op volledige grootte zijn niet langer bèta (#1068). “Mijn afbeeldingen op volledige grootte aanbieden” en “Afbeeldingen op volledige grootte van anderen laden” kregen geen Bèta-label meer in Instellingen → Privacy en verbindingen, de afbeeldingsviewer en de snelle instellingen, en ze verdwenen uit de kaart “Bètafuncties”. Wat ze doen en hun standaardwaarden blijven hetzelfde.",
             "De snelle instellingen hebben een inklapbare groep “Delen”, direct boven “Bèta” (#1068). Daarin zitten linkvoorbeelden, waar je naar luistert, de game die je speelt en de twee schakelaars voor afbeeldingen op volledige grootte. Net als de Bèta-groep begint hij dicht en toont hij naast de naam het aantal schakelaars. De Bèta-groep toont nu precies de functies van de kaart “Bètafuncties” in de instellingen: positioneel geluid (met de kaart), de modus met lage latentie en gameplug-ins.",
-            "De sterkste ruisonderdrukking, “Geavanceerd (AI)”, en “Haal ook het geluid van andere apps weg” zijn niet langer bèta (#1069). Beide werken nu betrouwbaar. Alleen het label is weg, de standaardwaarden en het aanbevolen niveau blijven hetzelfde."
+            "De sterkste ruisonderdrukking, “Geavanceerd (AI)”, en “Haal ook het geluid van andere apps weg” zijn niet langer bèta (#1069). Beide werken nu betrouwbaar. Alleen het label is weg, de standaardwaarden en het aanbevolen niveau blijven hetzelfde.",
+            "De Vulkan-laag, de OpenGL-hook en het lokale kanaal naar games van de ingame-overlay voor Linux zitten nu in een eigen opensourcecrate, ingame-overlay (MIT of Apache-2.0), die ook andere programma's kunnen gebruiken (#456). Mumcord houdt wat de overlay toont en de instellingen ervan. Voor jou verandert er niets. Games die tijdens de update al draaien tonen de overlay weer bij de volgende start.",
+            "Het project heeft nu op papier wie waarover beslist, een gedragscode, een overzicht van wat Mumcord beschermt en wat niet, en een dreigingsmodel (#1079). De testdekking wordt bij elke pull request gemeten en de controle faalt als die daalt (#1078)."
           ]
         },
         {
           "title": "Opgelost",
           "items": [
             "Items die plug-ins aan het Apps-menu en het opdrachtenpalet toevoegen, kunnen nu in jouw taal verschijnen (#1064). Ze bleven altijd Engels, ook als de rest van de plug-in vertaald was. Ze volgen de taalinstelling, en een plug-in zonder vertaling voor zijn item ziet er uit als eerst. Plug-inmakers: voeg de sleutel app_menu.<id>.label toe aan je i18n-bestanden.",
+            "Een plug-in die Mumcord had uitgezet omdat hij steeds crashte, start nu echt als je hem meteen weer aanzet (#1061). Voorheen leek het aanzetten op dat moment te lukken, maar bleef de plug-in uit tot je hem een tweede keer aanzette.",
             "De audiobeoordeling in de verbindingsinfo toont niet langer Matig of Slecht met “hoge processorbelasting” terwijl je computer niets doet (#1070). Microfoons op Linux-geluidsservers die audio in grotere blokken leveren, telden de hele tijd als te laat, en één enkel traag moment hield de beoordeling twee minuten op Matig. Nu verlagen alleen herhaalde vertragingen de beoordeling, de tekst zegt wat er gemeten is (“Je audioverwerking loopt soms achter”), en de details noemen de waarschijnlijke oorzaken. De eerste minuut nadat de stem start toont de beoordeling “Meten…”, en haperingen terwijl de apparaten openen tellen niet meer mee. Ruisonderdrukking wordt ook opgewarmd voordat ze wordt gebruikt, zodat de eerste momenten minder vaak achterlopen."
+          ]
+        },
+        {
+          "title": "Beveiliging",
+          "items": [
+            "De app gebruikt paste 1.0.15 niet meer, dat niet meer wordt onderhouden (RUSTSEC-2024-0436) (#1075). Het kwam binnen via specta en tauri-specta, die nu zijn bijgewerkt en het niet meer nodig hebben. Er is geen beveiligingsprobleem in paste bekend, en het draaide alleen tijdens het bouwen van Mumcord. Niemand was dus getroffen.",
+            "De ingame-overlay gebruikt ttf-parser 0.25.1 en owned_ttf_parser 0.25.3 niet meer, die niet meer worden onderhouden (RUSTSEC-2026-0192) (#1076). De overlay leest zijn lettertype nu met skrifa 0.50 in plaats van ab_glyph, en de tekst ziet er precies hetzelfde uit. Er is geen beveiligingsprobleem in ttf-parser bekend, en het las alleen het lettertype dat met Mumcord meekomt. Niemand was dus getroffen."
           ]
         },
         {
           "title": "Nog in de maak",
           "items": [
-            "“Help Mumcord verbeteren”, een optionele gegevensdonatie (#908). Als je die aanzet, stuurt Mumcord anonieme rapporten: de versie, je systeem en hardware, en hoe goed spraak en delen liepen. Geen naam, geen server, geen chat, geen audio en geen ID. Het staat uit tot je het aanzet, en je kunt elk rapport bekijken voordat het wordt verstuurd.",
-            "Mumble-plug-ins van derden in een sandbox van het besturingssysteem (#981). Nu draait elke plug-in in een eigen proces, maar met al jouw rechten. De sandbox moet een plug-in beperken tot wat zijn taak nodig heeft, bijvoorbeeld de positie in het spel lezen en niets anders.",
-            "De themakleuren van Mumcord en kant-en-klare bedieningselementen voor plug-inpagina's (#691). Plug-ins met eigen pagina's zien er dan uit als Mumcord en volgen je thema, ook als je het verandert terwijl de pagina openstaat.",
-            "Een plug-in die na drie fouten automatisch is uitgezet, start weer op als je hem meteen weer aanzet (#1061). Tot nu toe deed de eerste klik niets.",
-            "De overlay in games voor Linux als een eigen open-source-crate (#456), zodat ook andere apps in games kunnen tekenen.",
-            "Twee bibliotheken die niet meer worden onderhouden, worden vervangen: paste (via specta, #1075) en ttf-parser in de overlay in games (#1076).",
-            "Tests die met opzet het netwerk afsnijden, de server laten crashen of de schijf vullen (#910), en vaste grenzen voor geheugen, audiovertraging en framerate waartegen elke build wordt gecontroleerd (#911)."
+            "De modus met lage latentie moet ook niet langer bèta zijn (#1099).",
+            "In de kanaalkop moet de knop “Meeluisteren” de pictogrammen rechts ervan niet meer bedekken als het venster smal is (#1098).",
+            "De emojikiezer moet niet meer achter het zijpaneel met leden en activiteit wegschuiven (#1100).",
+            "De berichten in de chat moeten niet meer verspringen als je in het berichtveld klikt (#1101)."
           ]
         }
       ]
