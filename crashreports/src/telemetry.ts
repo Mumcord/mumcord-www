@@ -24,7 +24,7 @@ export const METRICS_PER_DAY = 100;
 const MAX_LIMIT_KEYS = 50_000;
 const DAY_MS = 86_400_000;
 
-export const TELEMETRY_OS = ['windows', 'macos', 'linux'] as const;
+export const TELEMETRY_OS = ['windows', 'macos', 'linux', 'freebsd'] as const;
 export const TELEMETRY_ARCH = ['x86_64', 'aarch64'] as const;
 export const RAM_SIZES = [2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 256] as const;
 export const SHARE_KINDS = ['screen', 'camera'] as const;

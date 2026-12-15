@@ -227,6 +227,9 @@ test('helpers: RAM sizes, quantiles and version order', () => {
   assert.deepEqual(quantiles([5, 1, 3, 2, 4]), { n: 5, median: 3, p95: 5 });
   assert.deepEqual(['0.9.0', '0.14.0', '0.13.1', '0.13.0'].sort(compareVersions), ['0.9.0', '0.13.0', '0.13.1', '0.14.0']);
   assert.equal(validateInstall(install()).ok, true);
+  assert.equal(validateInstall(install({ os: 'freebsd' })).ok, true);
+  assert.equal(validateMetrics(metrics({ system: { ...metrics().system, os: 'freebsd', os_distro: 'FreeBSD 14.3' } })).ok, true);
+  assert.equal(validateInstall(install({ os: 'openbsd' })).ok, false);
   assert.equal(validateMetrics(metrics()).ok, true);
 });
 
