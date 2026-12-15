@@ -24,6 +24,7 @@ import {
   requireSession,
   setupTokenOk,
   type WebAuthnVerifier,
+  hasSession,
 } from './auth.ts';
 import { deleteCookie } from 'hono/cookie';
 import { buildIssue, createIssue } from './github.ts';
@@ -34,6 +35,8 @@ import { GITHUB_WEBHOOK_MAX_BODY, decide, verifySignature, type GhPayload } from
 import { handleMcpRequest } from './mcp.ts';
 import { clientSetups, helpPage, mcpUrl } from './mcphelp.ts';
 import { AbuseReports, abuseAdminRoutes, abuseCard, abuseIntakeRoutes } from './abuse.ts';
+import { apiHelpPage } from './apihelp.ts';
+import { Telemetry, telemetryAdminRoutes, telemetryIntakeRoutes } from './telemetry.ts';
 
 /** Expiry choices for API tokens in days; null means the token never expires. */
 export const API_TOKEN_DAYS = [30, 90, 365, null] as const;
@@ -67,11 +70,16 @@ export interface AppDeps {
   reactions?: Reactions;
   /** Abuse report table; built on the store's database when not given. */
   abuseReports?: AbuseReports;
+  /** Data donation tables; built on the store's database when not given. */
+  telemetry?: Telemetry;
   /** Returns the client IP for rate limiting (never stored). */
   getClientIp?: (c: { req: { header(name: string): string | undefined } }, raw: unknown) => string;
 }
 
 const MAX_BODY = 256 * 1024;
+
+/** The site's typefaces (Archivo, JetBrains Mono; both under the SIL Open Font License), served from here. */
+const FONTS = ['archivo-latin-wght-normal.woff2', 'archivo-latin-ext-wght-normal.woff2', 'jetbrains-mono-latin-wght-normal.woff2'];
 
 function staticFile(rel: string): string {
   return readFileSync(new URL(rel, import.meta.url), 'utf8');
@@ -115,7 +123,9 @@ export function createApp(deps: AppDeps) {
     css: staticFile('../public/style.css'),
     webauthn: staticFile('../node_modules/@simplewebauthn/browser/dist/bundle/index.umd.min.js'),
     help: staticFile('../public/help.js'),
+    insights: staticFile('../public/insights.js'),
     mcpHelp: helpPage(config.origin),
+    apiHelp: apiHelpPage(config.origin),
   };
   const version = (JSON.parse(staticFile('../package.json')) as { version: string }).version;
   const now = deps.now ?? Date.now;
@@ -215,7 +225,14 @@ export function createApp(deps: AppDeps) {
     }),
   );
 
+  // Nothing here is meant for search engines or other crawlers: the file forbids every path, and
+  // every answer carries the same wish as a header for crawlers that never read the file.
+  app.use('*', async (c, next) => {
+    await next();
+    c.header('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  });
   app.get('/healthz', (c) => c.json({ ok: true }));
+  app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n', 200, { 'cache-control': 'public, max-age=86400' }));
   app.route(
     '/api/site/reactions',
     reactionRoutes(deps.reactions ?? new Reactions(store.db, deps.now), {
@@ -281,6 +298,14 @@ export function createApp(deps: AppDeps) {
         void task.finally(() => notifications.delete(task));
       },
     }),
+  );
+
+  // ---- optional data donation from the app (Mumcord issue 908) ----
+  const telemetry = deps.telemetry ?? new Telemetry(store.db);
+  const telemetryRetention = { installDays: config.telemetryInstallRetentionDays, metricsDays: config.telemetryMetricsRetentionDays };
+  app.route(
+    '/api/v1/telemetry',
+    telemetryIntakeRoutes(telemetry, { clientIp: (c) => (deps.getClientIp ? deps.getClientIp(c, c.env) : 'unknown'), now }),
   );
 
   // ---- GitHub organisation webhook ----
@@ -388,6 +413,7 @@ export function createApp(deps: AppDeps) {
     return user ? user.display_name || user.username : 'unknown';
   };
   admin.route('/abuse-reports', abuseAdminRoutes(abuseReports, changedBy, now));
+  admin.route('/telemetry', telemetryAdminRoutes(telemetry, telemetryRetention, now));
 
   admin.get('/groups', (c) =>
     c.json(store.listGroups({ q: c.req.query('q')?.slice(0, 200), status: c.req.query('status') })),
@@ -625,9 +651,19 @@ export function createApp(deps: AppDeps) {
     new Response(body, { headers: { 'content-type': type, 'cache-control': 'no-cache' } });
   app.get('/static/app.js', asset(files.js, 'text/javascript; charset=utf-8'));
   app.get('/static/style.css', asset(files.css, 'text/css; charset=utf-8'));
+  app.get('/static/insights.js', asset(files.insights, 'text/javascript; charset=utf-8'));
+  for (const name of FONTS) {
+    const font = readFileSync(new URL(`../public/fonts/${name}`, import.meta.url));
+    app.get(`/static/fonts/${name}`, (c) =>
+      c.body(new Uint8Array(font), 200, { 'content-type': 'font/woff2', 'cache-control': 'public, max-age=31536000, immutable' }),
+    );
+  }
   app.get('/static/help.js', asset(files.help, 'text/javascript; charset=utf-8'));
+  // The help pages are for the signed-in team; without a session they lead to the sign-in page.
+  app.use('/help/*', async (c, next) => (hasSession(c, store) ? next() : c.redirect('/')));
   app.get('/help', (c) => c.redirect('/help/mcp'));
   app.get('/help/mcp', (c) => c.html(files.mcpHelp));
+  app.get('/help/api', (c) => c.html(files.apiHelp));
   app.get('/static/webauthn.js', asset(files.webauthn, 'text/javascript; charset=utf-8'));
 
   return { app, analyze, notificationsSettled };

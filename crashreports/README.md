@@ -30,9 +30,11 @@ src/mcp.ts          read-only MCP server (POST /mcp)
 src/mcphelp.ts      client setup snippets and the /help/mcp page
 src/abuse.ts        abuse reports: intake, storage, channel card, admin API
 src/reactions.ts    reaction counter of the mumcord.app pages (/api/site/reactions)
+src/telemetry.ts    optional data donation of the app: intake, storage, totals, groups and raw rows for the Insights tab
+src/apihelp.ts      the /help/api page
 src/ratelimit.ts    in-memory rate limiters, one of them keyed by a hash instead of the address
 src/db.ts           SQLite schema and queries
-public/             admin UI (plain HTML/CSS/JS)
+public/             admin UI (plain HTML/CSS/JS; insights.js draws the Insights tab, fonts/ holds the site's typefaces)
 test/               node:test tests, test/fixtures/ holds real crash files
 ```
 
@@ -53,6 +55,8 @@ test/               node:test tests, test/fixtures/ holds real crash files
 | `SITE_ORIGINS` | `https://mumcord.app` | Origins whose pages may use the reaction counter, comma-separated. Leave the default in production; a local service takes the Astro dev server with `https://mumcord.app,http://localhost:4321`. See "Reaction counter" |
 | `REPORT_RETENTION_DAYS` | `90` | Reports are deleted this many days after they arrive |
 | `ABUSE_REPORT_RETENTION_DAYS` | `90` | Abuse reports (email included) are deleted this many days after they arrive |
+| `TELEMETRY_INSTALL_RETENTION_DAYS` | `365` | Install and update reports of the data donation are deleted after this many days |
+| `TELEMETRY_METRICS_RETENTION_DAYS` | `90` | Measurements of the data donation are deleted after this many days |
 | `GITHUB_REPO` | `Mumcord/mumcord` | Repo for issues and source snippets |
 | `GITHUB_TOKEN` | (none) | Needed for "Create GitHub issue" (Issues: write). Also used for source fetches and code search |
 | `ANTHROPIC_API_KEY` | (none) | Enables the AI analysis |
@@ -95,6 +99,9 @@ In production (Docker, see `Dockerfile`):
    (see [Inviting people](#inviting-people)). Sessions last 7 days
    (HttpOnly, Secure, SameSite=Strict cookie; the token is stored only as a hash).
 4. Optionally remove `SETUP_TOKEN` from the environment.
+
+Crawlers are kept out: `/robots.txt` forbids every path, and every answer carries
+`X-Robots-Tag: noindex, nofollow, noarchive`.
 
 The service never reads `X-Forwarded-Proto`: `ORIGIN` is fixed, and WebAuthn and the cookie
 flags derive from it. `X-Forwarded-For` is only used with `TRUST_PROXY=1`, only for the
@@ -181,6 +188,94 @@ curl -sS https://crash.mumcord.app/api/v1/abuse-reports -H 'Content-Type: applic
   (`{"status": …, "note": …}`).
 - Reports are deleted `ABUSE_REPORT_RETENTION_DAYS` (default 90) after they arrive. They are not
   sent to Anthropic, GitHub or the MCP server.
+
+## Data donation ("Help improve Mumcord")
+
+The receiving side of Mumcord issue 908: people who switch on "Help improve Mumcord" in the app send
+anonymous measurements. It is off by default in the app, and the app works the same without it.
+
+Two public endpoints, both `POST` with `content-type: application/json`, at most 8 KiB, answer
+`204` without a body:
+
+```sh
+# once per install or update (from_version only for an update)
+curl -X POST https://crash.mumcord.app/api/v1/telemetry/install -H 'content-type: application/json' \
+  -d '{"v":1,"app_version":"0.14.0","os":"windows","arch":"x86_64","kind":"update","from_version":"0.13.0"}'
+
+# one per ended connection, only after the ongoing metrics were switched on
+curl -X POST https://crash.mumcord.app/api/v1/telemetry/metrics -H 'content-type: application/json' -d '{
+  "v": 1,
+  "system": {"app_version":"0.14.0","os":"linux","os_distro":"Arch Linux","os_version":"6.17","arch":"x86_64",
+             "cpu":"AMD Ryzen 7","cpu_model":"AMD Ryzen 7 5800X3D","ram_gb":32,
+             "gpu":"NVIDIA GeForce RTX 40","gpu_model":"NVIDIA GeForce RTX 4070 Ti"},
+  "voice": {"transport":"udp","latency_ms":11,"total_latency_ms":125,"packet_loss_pct":0,"jitter_ms":5,
+            "jitter_buffer_ms":0,"send_bitrate_kbps":383,"server_limit_kbps":558,
+            "audio_health":"medium","audio_issue":"high_cpu","dropouts":0,"late_frames":0,
+            "concealed_frames":0,"processing_avg_ms":0.1,"processing_max_ms":10.3,"realtime_audio":true},
+  "connection": {"duration_s":5400,"reconnects":1,"error_codes":["timeout"],
+                 "mumpeer_version":"0.5.1","mumbot_version":"0.9.0"},
+  "shares": [{"kind":"screen","codec":"av1","width":1920,"height":1080,"fps":60,
+              "encoder":"hardware","dropped_frames_pct":0.8,"duration_s":1200}]
+}'
+```
+
+| Field | Values |
+|---|---|
+| `v` | `1`, the version of this format |
+| `os`, `arch` | `windows`, `macos`, `linux`; `x86_64`, `aarch64` |
+| `kind` (install) | `install` or `update`; an update needs `from_version` |
+| `system.cpu`, `system.gpu` | The series: `AMD Ryzen 7`, `NVIDIA GeForce RTX 40` (letters, digits, space and `._()+/-`, at most 48) |
+| `system.cpu_model`, `system.gpu_model` | The exact model: `AMD Ryzen 7 5800X3D`, `NVIDIA GeForce RTX 4070 Ti` (same characters, at most 64), never a serial number |
+| `system.ram_gb` | Any amount; stored as the nearest of 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 256 |
+| `system.os_distro` | The distribution or edition: `Arch Linux`, `Ubuntu`, `Windows 11 Pro` (same characters as the series, at most 48) |
+| `system.os_version` | Short version such as `11` or `6.17` (at most 32 characters) |
+| `voice.*` | The numbers of the app's connection info: ping, estimated total latency, packet loss, jitter, jitter buffer, send bitrate, server limit, dropouts, late and bridged frames, audio processing (average and slowest block), `transport` (`udp`, `tcp`), `audio_health` (`good`, `medium`, `poor`), `audio_issue` (a code such as `high_cpu`) and `realtime_audio` |
+| `connection.error_codes` | At most 8 codes such as `timeout` (a-z, 0-9, `_ . -`, at most 40 characters), never a message text |
+| `connection.mumpeer_version`, `.mumbot_version` | The versions the server uses, not which server |
+| `shares[]` | At most 8 per report: `kind` (`screen`, `camera`), `codec`, `width`, `height`, `fps`, `encoder` (`hardware`, `software`), `dropped_frames_pct`, `duration_s` |
+
+Only `system` is required in a metrics report; a field the app does not know is left out.
+**Unknown fields are refused with 400**, at every level, so a name, a server address, a certificate
+hash or anything about plugins cannot be sent by accident: the list in `src/telemetry.ts` has to
+change first.
+
+What the service keeps and does not keep:
+
+- No address, no ID per install or report, and only the **day** of arrival (UTC), not the time.
+  Reports cannot be linked to each other. Shares are stored apart from the report they came with;
+  they keep the processor and graphics card family and the relay version.
+- Numbers are rounded on arrival and RAM is set to a common size, whatever the app sent.
+- Limits per client address (a keyed hash held in memory, never stored): 5 install reports a day,
+  6 metrics reports a minute and 100 a day. Over the limit: `429` with `Retry-After`.
+- Install and update reports are deleted after `TELEMETRY_INSTALL_RETENTION_DAYS` (default 365),
+  measurements after `TELEMETRY_METRICS_RETENTION_DAYS` (default 90), checked at start and every
+  6 hours.
+
+The app must send fire-and-forget (short timeout, no retries, no queue), as the issue says; nothing
+here needs an answer to be read.
+
+The **Insights** tab of the admin page has one page per topic (`#/insights/overview`, `voice`,
+`connections`, `sharing`, `hardware`, `systems`, `compare`, `raw`) for the last 7, 30 or 90 days. All calls
+need the session:
+
+- `GET /api/admin/telemetry?days=30` gives the totals: installs and updates per day, versions and
+  systems, medians and 95th percentiles of the voice numbers, the audio rating, connections and
+  shares. With `by=cpu_model&name=AMD%20Ryzen%207%205800X3D` (any grouping below) it gives the same
+  for the reports of that one group; the page does this when a name is clicked.
+- `GET /api/admin/telemetry/groups?kind=voice&by=cpu_model&q=x3d` compares groups and is the model
+  search: the measurements per processor or graphics card model or series, memory, system, app
+  version, transport (`kind=voice`), or per codec, encoder, resolution, frame rate, hardware and
+  relay version (`kind=shares`). A group with fewer than 5 reports gets no values, it is only
+  counted in `hidden`.
+- `GET /api/admin/telemetry/raw?table=metrics&q=…&offset=0` lists the stored rows as they are
+  (`metrics`, `shares`, `installs`), 100 per call.
+
+`/help/api` shows all of this with examples to copy. Like `/help/mcp` it needs a session; without
+one it leads to the sign-in page.
+
+**Differs from the issue:** the issue asks for hardware by series only, so that a combination of
+values does not single out a computer. The exact model was added on the maintainer's request, to
+find problems of one model. The app's "Show what's sent" and PRIVACY.md have to say so.
 
 ## Admin page
 
@@ -634,6 +729,8 @@ SITE_ORIGINS=https://mumcord.app,http://localhost:4321 PORT=8787 DATA_DIR=./data
 - Abuse reports: kept 90 days, then deleted with the email. No reporter name, certificate or
   address is sent or stored; only the Mumcord team sees them on the admin page. Logs carry the
   report id at most, never contents, names, emails or certificate hashes.
+- Data donation: no address, no ID and no time of day are stored, only the day; see
+  "Data donation" for the list of fields and the retention.
 - Reaction counter: a total per page and reaction, nothing about who clicked. For its limit of 3
   changes per page in 24 hours the client address is turned into a keyed hash that exists only in
   memory (see "Reaction counter").

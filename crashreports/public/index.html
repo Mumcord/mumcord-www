@@ -7,6 +7,7 @@
   <title>Mumcord Crash Reports</title>
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/webauthn.js" defer></script>
+  <script src="/static/insights.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -14,6 +15,7 @@
     <h1>Mumcord <span>crash reports</span></h1>
     <nav id="nav" hidden>
       <button id="people-btn" class="ghost" aria-expanded="false" aria-controls="people">People &amp; sign-in</button>
+      <a class="button ghost" href="/help/api">API</a>
       <a id="help-link" class="button ghost" href="/help/mcp">Help</a>
       <button id="logout" class="ghost">Sign out</button>
     </nav>
@@ -148,6 +150,7 @@
       <nav class="views" aria-label="Views">
         <a id="view-crash" href="#/">Crash reports</a>
         <a id="view-abuse" href="#/abuse">Abuse reports <span id="abuse-open" class="badge new" hidden></span></a>
+        <a id="view-insights" href="#/insights/overview">Insights</a>
       </nav>
       <div id="crash-view">
         <div class="toolbar">
@@ -194,8 +197,30 @@
           <div id="abuse-detail" class="detail card"><p class="muted">Select a report.</p></div>
         </div>
       </div>
+      <div id="insights-view" hidden>
+        <div class="ins-head">
+          <div>
+            <h2>How Mumcord runs <em>out there</em></h2>
+            <p>Anonymous measurements from people who switched on "Help improve Mumcord": no names, no servers, no IDs.</p>
+          </div>
+          <div class="toolbar">
+            <div id="ins-range" class="seg" role="group" aria-label="Period">
+              <button type="button" data-days="7" aria-pressed="false">7 days</button>
+              <button type="button" data-days="30" aria-pressed="true">30 days</button>
+              <button type="button" data-days="90" aria-pressed="false">90 days</button>
+            </div>
+            <button id="ins-refresh" class="ghost" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="ins-bar">
+          <nav id="ins-nav" class="subnav" aria-label="Insights pages"></nav>
+          <div id="ins-filter" class="chip" hidden></div>
+        </div>
+        <div id="insights"></div>
+      </div>
     </section>
   </main>
+  <div id="tip" role="presentation"></div>
   <div id="toast" role="status"></div>
 </body>
 </html>
