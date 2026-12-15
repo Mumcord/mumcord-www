@@ -100,6 +100,9 @@ In production (Docker, see `Dockerfile`):
    (HttpOnly, Secure, SameSite=Strict cookie; the token is stored only as a hash).
 4. Optionally remove `SETUP_TOKEN` from the environment.
 
+Crawlers are kept out: `/robots.txt` forbids every path, and every answer carries
+`X-Robots-Tag: noindex, nofollow, noarchive`.
+
 The service never reads `X-Forwarded-Proto`: `ORIGIN` is fixed, and WebAuthn and the cookie
 flags derive from it. `X-Forwarded-For` is only used with `TRUST_PROXY=1`, only for the
 in-memory rate limit, and never stored.

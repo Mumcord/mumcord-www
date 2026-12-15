@@ -242,3 +242,14 @@ test('the page has the Insights tab and the service serves its script and the fo
   assert.equal(font.status, 200);
   assert.equal(font.headers.get('content-type'), 'font/woff2');
 });
+
+test('robots.txt forbids every path and every answer asks not to be indexed', async () => {
+  const { app } = setup();
+  const robots = await app.request('/robots.txt');
+  assert.equal(robots.status, 200);
+  assert.match(robots.headers.get('content-type') ?? '', /text\/plain/);
+  assert.equal(await robots.text(), 'User-agent: *\nDisallow: /\n');
+  for (const path of ['/', '/robots.txt', '/help/api', '/healthz', '/static/style.css']) {
+    assert.equal((await app.request(path)).headers.get('x-robots-tag'), 'noindex, nofollow, noarchive', path);
+  }
+});

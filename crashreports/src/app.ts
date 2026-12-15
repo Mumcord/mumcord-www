@@ -225,7 +225,14 @@ export function createApp(deps: AppDeps) {
     }),
   );
 
+  // Nothing here is meant for search engines or other crawlers: the file forbids every path, and
+  // every answer carries the same wish as a header for crawlers that never read the file.
+  app.use('*', async (c, next) => {
+    await next();
+    c.header('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  });
   app.get('/healthz', (c) => c.json({ ok: true }));
+  app.get('/robots.txt', (c) => c.text('User-agent: *\nDisallow: /\n', 200, { 'cache-control': 'public, max-age=86400' }));
   app.route(
     '/api/site/reactions',
     reactionRoutes(deps.reactions ?? new Reactions(store.db, deps.now), {
