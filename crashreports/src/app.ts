@@ -24,6 +24,7 @@ import {
   requireSession,
   setupTokenOk,
   type WebAuthnVerifier,
+  hasSession,
 } from './auth.ts';
 import { deleteCookie } from 'hono/cookie';
 import { buildIssue, createIssue } from './github.ts';
@@ -651,6 +652,8 @@ export function createApp(deps: AppDeps) {
     );
   }
   app.get('/static/help.js', asset(files.help, 'text/javascript; charset=utf-8'));
+  // The help pages are for the signed-in team; without a session they lead to the sign-in page.
+  app.use('/help/*', async (c, next) => (hasSession(c, store) ? next() : c.redirect('/')));
   app.get('/help', (c) => c.redirect('/help/mcp'));
   app.get('/help/mcp', (c) => c.html(files.mcpHelp));
   app.get('/help/api', (c) => c.html(files.apiHelp));

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import { hashToken } from '../src/auth.ts';
-import { fixture, makeApp, postText, post, sampleReport } from './helpers.ts';
+import { adminCookie, fixture, makeApp, postText, post, sampleReport } from './helpers.ts';
 import type { AppDeps } from '../src/app.ts';
 
 const H = { 'x-crashreports-csrf': '1', 'content-type': 'application/json' };
@@ -254,9 +254,15 @@ test('MCP round-trip with the SDK client: tools/list and every tool', async () =
   }
 });
 
-test('/help/mcp is public, shows the placeholders and the ORIGIN, and the nav links to it', async () => {
+test('/help/mcp needs a session, shows the placeholders and the ORIGIN, and the nav links to it', async () => {
   const t = setup();
-  const r = await t.app.request('/help/mcp');
+  for (const path of ['/help/mcp', '/help/api']) {
+    const anon = await t.app.request(path);
+    assert.equal(anon.status, 302);
+    assert.equal(anon.headers.get('location'), '/');
+    assert.equal(await anon.text(), '');
+  }
+  const r = await t.app.request('/help/mcp', { headers: { cookie: adminCookie(t.store) } });
   assert.equal(r.status, 200);
   const html = await r.text();
   assert.ok(html.includes('claude mcp add --transport http mumcord-crashes http://localhost:8787/mcp --header &quot;Authorization: Bearer &lt;token&gt;&quot;'));

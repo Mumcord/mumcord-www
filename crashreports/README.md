@@ -267,7 +267,8 @@ need the session:
 - `GET /api/admin/telemetry/raw?table=metrics&q=…&offset=0` lists the stored rows as they are
   (`metrics`, `shares`, `installs`), 100 per call.
 
-`/help/api` shows all of this with examples to copy.
+`/help/api` shows all of this with examples to copy. Like `/help/mcp` it needs a session; without
+one it leads to the sign-in page.
 
 **Differs from the issue:** the issue asks for hardware by series only, so that a combination of
 values does not single out a computer. The exact model was added on the maintainer's request, to

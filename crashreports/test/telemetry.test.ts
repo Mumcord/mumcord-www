@@ -231,9 +231,9 @@ test('helpers: RAM sizes, quantiles and version order', () => {
 });
 
 test('the page has the Insights tab and the service serves its script and the fonts', async () => {
-  const { app } = setup();
+  const { app, store } = setup();
   assert.match(await (await app.request('/')).text(), /id="view-insights" href="#\/insights\/overview"/);
-  const api = await (await app.request('/help/api')).text();
+  const api = await (await app.request('/help/api', { headers: { cookie: adminCookie(store) } })).text();
   for (const path of ['/api/v1/telemetry/install', '/api/v1/telemetry/metrics', '/api/admin/telemetry/groups', '/api/admin/telemetry/raw']) assert.ok(api.includes(path), path);
   const js = await app.request('/static/insights.js');
   assert.equal(js.status, 200);
