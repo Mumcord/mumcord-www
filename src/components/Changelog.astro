@@ -44,6 +44,8 @@ const latest = entries.find((e) => e.release);
 const overview = routes.changelog[lang];
 const shown = version ? entries.filter((e) => e.version === version) : entries;
 const one = version ? shown[0] : undefined;
+// Entries made from a GitHub release alone have no short line.
+const teaserOf = (e: object) => (e as { teaser?: string }).teaser;
 // Reactions to click under the newest release (src/scripts/play.ts). They count nothing: a toy.
 const reactions = ["🎉", "🔥", "💜"];
 const updaterAlt = featuresPage[lang].groups.flatMap((g) => g.features).find((f) => f.shot === "updater-available-dark")?.alt ?? "";
@@ -58,7 +60,7 @@ import Arrow from "./Arrow.astro";
       <div class="clx-hero-text">
         <p class="label" data-reveal>{t.label}</p>
         <h1 class="clx-title" data-reveal>{one ? `Mumcord ${one.version}` : t.title}</h1>
-        <p class="clx-lead" data-reveal>{one ? (one.teaser ?? t.intro) : t.intro}</p>
+        <p class="clx-lead" data-reveal>{one ? (teaserOf(one) ?? t.intro) : t.intro}</p>
         <div class="clx-cta" data-reveal>
           {latest && !updaterAlt && (
             <a class="clx-btn clx-btn-ghost" href={`#v${latest.version}`}>v{latest.version}</a>
@@ -107,7 +109,7 @@ import Arrow from "./Arrow.astro";
             )}
           </div>
           <div class="cl-main" data-cl-auto={e.groups.length ? undefined : e.version}>
-            <p class="cl-summary">{version ? e.summary : ((e as { teaser?: string }).teaser ?? e.summary)}</p>
+            <p class="cl-summary">{version ? e.summary : (teaserOf(e) ?? e.summary)}</p>
             {!version && e.groups.length > 0 && (
               <ul class="cl-counts">
                 {e.groups.map((g) => (
