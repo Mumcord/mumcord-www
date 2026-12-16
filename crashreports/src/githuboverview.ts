@@ -37,7 +37,7 @@ export interface OverviewRepo extends OverviewCounts {
 export interface Overview {
   org: string;
   fetched_at: string;
-  /** True when the organisation has more open items than one search returns (1000). */
+  /** True when the organisation has more open issues or pull requests than one search returns (1000 each). */
   truncated: boolean;
   totals: OverviewCounts;
   repos: OverviewRepo[];
@@ -127,20 +127,29 @@ async function fetchMembers(api: GithubApi, org: string): Promise<string[]> {
 }
 
 export async function fetchOverview(api: GithubApi, org: string, coreTeam: string[], now: Date): Promise<Overview> {
-  const q = encodeURIComponent(`org:${org} is:open archived:false`);
+  // Two searches: with some tokens GitHub refuses a query that names neither `is:issue` nor `is:pull-request`.
   const items: SearchItem[] = [];
-  let total = 0;
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const r = await getJson<{ total_count?: number; items?: SearchItem[] }>(
-      api,
-      `/search/issues?q=${q}&sort=updated&order=desc&per_page=${PAGE_SIZE}&page=${page}`,
-    );
-    total = r.total_count ?? 0;
-    items.push(...(r.items ?? []));
-    if (!r.items || r.items.length < PAGE_SIZE || items.length >= total) break;
+  let truncated = false;
+  for (const kind of ['is:issue', 'is:pull-request']) {
+    const q = encodeURIComponent(`org:${org} ${kind} is:open archived:false`);
+    let total = 0;
+    let got = 0;
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const r = await getJson<{ total_count?: number; items?: SearchItem[] }>(
+        api,
+        `/search/issues?q=${q}&sort=created&order=desc&per_page=${PAGE_SIZE}&page=${page}`,
+      );
+      total = r.total_count ?? 0;
+      const list = r.items ?? [];
+      // The kind comes from the search that found the item, whatever the item itself carries.
+      items.push(...list.map((it) => ({ ...it, pull_request: kind === 'is:pull-request' ? (it.pull_request ?? {}) : undefined })));
+      got += list.length;
+      if (list.length < PAGE_SIZE || got >= total) break;
+    }
+    if (total > got) truncated = true;
   }
   const team = new Set([...coreTeam.map((l) => l.toLowerCase()), ...(await fetchMembers(api, org))]);
-  return buildOverview(org, items, team, now, total > items.length);
+  return buildOverview(org, items, team, now, truncated);
 }
 
 export interface GithubOverviewOptions {
