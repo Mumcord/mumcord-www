@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/webauthn.js" defer></script>
   <script src="/static/insights.js" defer></script>
+  <script src="/static/github.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -151,6 +152,7 @@
         <a id="view-crash" href="#/">Crash reports</a>
         <a id="view-abuse" href="#/abuse">Abuse reports <span id="abuse-open" class="badge new" hidden></span></a>
         <a id="view-insights" href="#/insights/overview">Insights</a>
+        <a id="view-github" href="#/github">GitHub <span id="github-external" class="badge new" hidden></span></a>
       </nav>
       <div id="crash-view">
         <div class="toolbar">
@@ -217,6 +219,24 @@
           <div id="ins-filter" class="chip" hidden></div>
         </div>
         <div id="insights"></div>
+      </div>
+      <div id="github-view" hidden>
+        <div class="ins-head">
+          <div>
+            <h2>What is open <em>on GitHub</em></h2>
+            <p>Open issues and pull requests of every repository. Anything from outside the core team is marked, the newest on top.</p>
+          </div>
+          <div class="toolbar">
+            <div id="gh-filter" class="seg" role="group" aria-label="Show">
+              <button type="button" data-origin="all" aria-pressed="true">Everything</button>
+              <button type="button" data-origin="external" aria-pressed="false">From outside</button>
+              <button type="button" data-origin="team" aria-pressed="false">Core team</button>
+              <button type="button" data-origin="bot" aria-pressed="false">Bots</button>
+            </div>
+            <button id="gh-refresh" class="ghost" type="button">Refresh</button>
+          </div>
+        </div>
+        <div id="github"></div>
       </div>
     </section>
   </main>

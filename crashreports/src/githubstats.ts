@@ -104,7 +104,7 @@ export interface GithubApi {
   timeoutMs?: number;
 }
 
-async function getJson<T>(api: GithubApi, path: string): Promise<T> {
+export async function getJson<T>(api: GithubApi, path: string): Promise<T> {
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',

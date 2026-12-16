@@ -34,7 +34,8 @@ src/telemetry.ts    optional data donation of the app: intake, storage, totals, 
 src/apihelp.ts      the /help/api page
 src/ratelimit.ts    in-memory rate limiters, one of them keyed by a hash instead of the address
 src/db.ts           SQLite schema and queries
-public/             admin UI (plain HTML/CSS/JS; insights.js draws the Insights tab, fonts/ holds the site's typefaces)
+src/githuboverview.ts open issues and pull requests of the organisation for the GitHub tab
+public/             admin UI (plain HTML/CSS/JS; insights.js draws the Insights tab, github.js the GitHub tab, fonts/ holds the site's typefaces)
 test/               node:test tests, test/fixtures/ holds real crash files
 ```
 
@@ -68,7 +69,8 @@ test/               node:test tests, test/fixtures/ holds real crash files
 | `MUMBOT_CHANNEL` | (none) | Channel id (e.g. `42`), or its name, looked up once through Mumbot's `GET /channels` |
 | `MUMBOT_GITHUB_CHANNEL` | `MUMBOT_CHANNEL` | Channel for the GitHub cards (webhook and daily statistics) |
 | `GITHUB_WEBHOOK_SECRET` | (none) | Secret of the GitHub organisation webhook; without it `POST /api/github/webhook` answers 404. See "GitHub webhook" |
-| `GITHUB_ORG` | `Mumcord` | Organisation for the daily statistics; empty turns them off |
+| `GITHUB_ORG` | `Mumcord` | Organisation for the daily statistics and the GitHub tab; empty turns both off |
+| `GITHUB_CORE_TEAM` | empty | Extra logins, comma separated, that count as core team in the GitHub tab |
 | `GITHUB_STATS` | `1` | `0` turns the daily statistics off |
 | `GITHUB_STATS_TIME` | `22:00` | Local time of the daily statistics card (`HH:MM`) |
 | `GITHUB_STATS_TZ` | `Europe/Berlin` | IANA time zone of `GITHUB_STATS_TIME`; daylight saving time is followed |
@@ -253,6 +255,15 @@ What the service keeps and does not keep:
 
 The app must send fire-and-forget (short timeout, no retries, no queue), as the issue says; nothing
 here needs an answer to be read.
+
+The **GitHub** tab (`#/github`) lists the open issues and pull requests of every repository of
+`GITHUB_ORG`, read with one search (`org:<org> is:open archived:false`) through
+`GET /api/admin/github/overview` and kept for five minutes (`?refresh=1` reads again, at most every
+30 seconds). Each item is marked as coming from the core team, a bot or from outside. Core team means:
+GitHub names the author as owner, member or collaborator of the repository, the login is a member of
+the organisation that `GITHUB_TOKEN` can see, or it is listed in `GITHUB_CORE_TEAM`. Items from outside
+get a list of their own at the top and are counted next to the tab; every list has the newest item on top. Private repositories appear only
+when the token can read them.
 
 The **Insights** tab of the admin page has one page per topic (`#/insights/overview`, `voice`,
 `connections`, `sharing`, `hardware`, `systems`, `compare`, `raw`) for the last 7, 30 or 90 days. All calls

@@ -36,6 +36,11 @@ function route() {
     openInsights().catch((e) => toast(e.message, true));
     return;
   }
+  if (location.hash.startsWith('#/github')) {
+    showView('github');
+    openGithub().catch((e) => toast(e.message, true));
+    return;
+  }
   const abuse = ABUSE_HASH.exec(location.hash);
   showView(abuse ? 'abuse' : 'crash');
   if (abuse) {
@@ -439,6 +444,7 @@ async function showApp() {
   cfg = await api('GET', '/api/admin/config');
   await loadGroups();
   loadAbuse().catch((e) => toast(e.message, true));
+  loadGithubBadge();
   route();
   if (!routing) window.addEventListener('hashchange', route);
   routing = true;
@@ -649,9 +655,13 @@ function showView(view) {
   $('crash-view').hidden = view !== 'crash';
   $('abuse-view').hidden = view !== 'abuse';
   $('insights-view').hidden = view !== 'insights';
-  for (const [id, v] of [['view-crash', 'crash'], ['view-abuse', 'abuse'], ['view-insights', 'insights']]) {
-    if (v === view) $(id).setAttribute('aria-current', 'page');
-    else $(id).removeAttribute('aria-current');
+  $('github-view').hidden = view !== 'github';
+  for (const [id, v] of [['view-crash', 'crash'], ['view-abuse', 'abuse'], ['view-insights', 'insights'], ['view-github', 'github']]) {
+    if (v === view) {
+      $(id).setAttribute('aria-current', 'page');
+      // On a narrow screen the tab bar scrolls sideways: bring the open tab into view.
+      $(id).scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    } else $(id).removeAttribute('aria-current');
   }
 }
 
@@ -1088,6 +1098,13 @@ $('status-filter').addEventListener('change', loadGroups);
 $('refresh').addEventListener('click', () => { loadGroups(); if (selectedId) selectGroup(selectedId); });
 $('abuse-filter').addEventListener('change', () => loadAbuse().catch((e) => toast(e.message, true)));
 $('abuse-refresh').addEventListener('click', () => { loadAbuse().catch((e) => toast(e.message, true)); if (abuseSelected) selectAbuse(abuseSelected, false); });
+$('gh-refresh').addEventListener('click', () => loadGithub(true).catch((e) => toast(e.message, true)));
+$('gh-filter').addEventListener('click', (ev) => {
+  const btn = ev.target.closest('button[data-origin]');
+  if (!btn) return;
+  githubOrigin = btn.dataset.origin;
+  renderGithub();
+});
 $('ins-refresh').addEventListener('click', () => loadInsights().catch((e) => toast(e.message, true)));
 $('ins-range').addEventListener('click', (ev) => {
   const btn = ev.target.closest('button[data-days]');
