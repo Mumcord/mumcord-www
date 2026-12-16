@@ -31,7 +31,13 @@ function githubFetch(calls: string[], members: unknown = [{ login: 'Bob' }]): ty
   return (async (input: RequestInfo | URL) => {
     const url = String(input);
     calls.push(url);
-    if (url.includes('/search/issues')) return Response.json({ total_count: ITEMS.length, items: ITEMS });
+    if (url.includes('/search/issues')) {
+      // Like GitHub with some tokens: a query without the kind is refused.
+      const prs = url.includes('is%3Apull-request');
+      if (!prs && !url.includes('is%3Aissue')) return new Response('Query must include is:issue or is:pull-request', { status: 422 });
+      const items = ITEMS.filter((i) => !!(i as { pull_request?: unknown }).pull_request === prs);
+      return Response.json({ total_count: items.length, items });
+    }
     if (url.includes('/members')) return members === null ? new Response('no', { status: 403 }) : Response.json(members);
     return new Response('not found', { status: 404 });
   }) as typeof fetch;
@@ -67,7 +73,8 @@ test('overview: a listed member or a configured login counts as core team', asyn
   const o = await reader.get();
   assert.equal(o.totals.external, 0);
   assert.equal(o.totals.team, 4);
-  assert.match(calls[0], /q=org%3AMumcord%20is%3Aopen%20archived%3Afalse/);
+  assert.match(calls[0], /q=org%3AMumcord%20is%3Aissue%20is%3Aopen%20archived%3Afalse/);
+  assert.match(calls[1], /q=org%3AMumcord%20is%3Apull-request%20is%3Aopen%20archived%3Afalse/);
 });
 
 test('overview: cached for five minutes, a forced refresh waits 30 seconds, a failing member list is ignored', async () => {
@@ -78,18 +85,18 @@ test('overview: cached for five minutes, a forced refresh waits 30 seconds, a fa
   assert.equal(a, b);
   assert.equal(a.totals.external, 2);
   const searches = () => calls.filter((c) => c.includes('/search/')).length;
-  assert.equal(searches(), 1);
+  assert.equal(searches(), 2);
   now += 10_000;
   await reader.get(true);
-  assert.equal(searches(), 1);
+  assert.equal(searches(), 2);
   now += 25_000;
   await reader.get();
-  assert.equal(searches(), 1);
-  await reader.get(true);
   assert.equal(searches(), 2);
+  await reader.get(true);
+  assert.equal(searches(), 4);
   now += 5 * 60_000;
   await reader.get();
-  assert.equal(searches(), 3);
+  assert.equal(searches(), 6);
 });
 
 test('overview route: needs a session, answers the overview, reports a GitHub failure as 502', async () => {
