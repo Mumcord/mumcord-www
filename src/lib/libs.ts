@@ -1,8 +1,9 @@
 // The open-source Rust libraries that came out of Mumcord: hwcodec (video encoding),
 // mumble-client-protocol (the Mumble protocol), bgmatte (camera background effects) and ingame-overlay (overlay inside Linux games). Each gets a documentation page that follows its
-// README; the API reference itself stays on docs.rs. German and English only: the other languages
-// link to the English pages, like the legal pages. Texts may contain `code` in backticks.
+// README; the API reference itself stays on docs.rs. The other languages translate the words in
+// their locale file; code blocks, names and versions come from English. Texts may contain `code` in backticks.
 import type { PageId } from "../i18n";
+import { bundles } from "../i18n/locales";
 
 export type LibId = "hwcodec" | "protocol" | "bgmatte" | "overlay";
 export const LIB_IDS: LibId[] = ["hwcodec", "protocol", "bgmatte", "overlay"];
@@ -883,4 +884,31 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
 };
 
 /** Other languages use the English page, which their routes point to. */
-export const libText = (lang: string): LibsPage => (lang === "de" ? libsPage.de : libsPage.en);
+// A translation replaces texts by key and position. A list of another length than the English one is
+// ignored (the page would lose or invent a line), and code blocks always keep their English id.
+const mergeText = <T,>(base: T, tr: unknown, key = ""): T => {
+  if (tr === undefined || tr === null || key === "code" || key === "id") return base;
+  if (Array.isArray(base)) {
+    if (!Array.isArray(tr) || tr.length !== base.length) return base;
+    return base.map((b, i) => mergeText(b, tr[i])) as T;
+  }
+  if (typeof base !== "object" || base === null) return (typeof tr === typeof base && tr !== "" ? tr : base) as T;
+  if (typeof tr !== "object" || Array.isArray(tr)) return base;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const k of Object.keys(out)) out[k] = mergeText(out[k], (tr as Record<string, unknown>)[k], k);
+  return out as T;
+};
+
+const merged = new Map<string, LibsPage>();
+export const libText = (lang: string): LibsPage => {
+  if (lang === "de" || lang === "en") return libsPage[lang];
+  const tr = (bundles as Record<string, { libs?: unknown } | undefined>)[lang]?.libs;
+  if (!tr) return libsPage.en;
+  if (!merged.has(lang)) {
+    const page = mergeText(libsPage.en, tr);
+    // The crate names are the titles: they stay as they are.
+    for (const id of LIB_IDS) page.pages[id] = { ...page.pages[id], title: libsPage.en.pages[id].title };
+    merged.set(lang, page);
+  }
+  return merged.get(lang)!;
+};

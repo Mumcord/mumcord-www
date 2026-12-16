@@ -58,9 +58,9 @@ const base: Record<PageId, { de: string; en: string }> = {
   privacy: { de: "/datenschutz", en: "/en/privacy" },
 };
 
-/** Pages only in German and English; the other languages link to the English ones. Legal pages stay
- * binding in those two, and the library docs are for developers, who read English. */
-const legal = new Set<PageId>(["imprint", "privacy", "hwcodec", "protocol", "bgmatte", "overlay", "languages"]);
+/** Pages only in German and English; the other languages link to the English ones. The legal pages
+ * stay binding in those two. */
+const legal = new Set<PageId>(["imprint", "privacy"]);
 
 export const routes = Object.fromEntries(
   (Object.keys(base) as PageId[]).map((page) => [
@@ -69,5 +69,5 @@ export const routes = Object.fromEntries(
   ]),
 ) as Record<PageId, Record<Lang, string>>;
 
-/** The languages a page really exists in (legal pages and library docs only in German and English). */
+/** The languages a page really exists in (the legal pages only in German and English). */
 export const pageLangs = (page: PageId): readonly Lang[] => (legal.has(page) ? (["de", "en"] as const) : LANGS);

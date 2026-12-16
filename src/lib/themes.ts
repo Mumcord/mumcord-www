@@ -78,6 +78,46 @@ export const themes: Theme[] = [
 ];
 
 /** Every theme on the page: the presets, then the gallery. */
+// The gallery comes from the app's English docs; these are its German words, by group and theme id.
+const galleryDe: { groups: Record<string, { title: string; intro: string }>; descriptions: Record<string, string> } = {
+  groups: {
+    "nice": { title: "Schöne", intro: "Unsere eigenen Fassungen von Paletten, die viele schon aus ihrem Editor oder Terminal kennen. Die Namen sind von uns; jede Beschreibung sagt, welche Palette Pate stand." },
+    "high-contrast": { title: "Hoher Kontrast", intro: "Für den stärksten Kontrast, der geht." },
+    "solarized": { title: "Solarized", intro: "Die klassische Palette, die nicht blendet." },
+    "crazy": { title: "Verrückte", intro: "Laute Themes für alle, deren Sprachchat auffallen soll." },
+    "pride": { title: "Pride", intro: "Themes in den Farben der Pride-Flaggen." },
+    "extras": { title: "Extras", intro: "Noch ein paar Ideen." },
+  },
+  descriptions: {
+    "polar-night": "Kühles Arktisblau und frostiges Grau, inspiriert von Nord.",
+    "vampire-night": "Lila, Pink und Neongrün auf dunklem Schiefer, inspiriert von Dracula.",
+    "retro-groove": "Warme, erdige Retrotöne mit einem Akzent in gebranntem Orange, inspiriert von Gruvbox.",
+    "mocha-pastel": "Sanfte Pastelltöne auf gemütlichem Dunkel, inspiriert von Catppuccin Mocha (helle Fassung nach Latte).",
+    "neon-metro": "Tiefes Nachtblau mit hellen Großstadtlichtern als Akzent, inspiriert von Tokyo Night.",
+    "dusky-rose": "Gedämpftes Rosé, Gold und Kiefer auf sanftem Violett, inspiriert von Rosé Pine (helle Fassung nach Dawn).",
+    "atom-night": "Ausgewogene Grautöne mit ruhigem blauem Akzent, inspiriert von One Dark.",
+    "monolith": "Knalliges Pink und Limette auf warmem Anthrazit, inspiriert von Monokai.",
+    "evergreen": "Sanftes Waldgrün und Pergament, inspiriert von Everforest.",
+    "code-review": "Klar, neutral und Entwicklern vertraut, inspiriert von den Themes von GitHub.",
+    "high-contrast": "Schwarz, Weiß und Gelb für den stärksten Kontrast (Text in AAA).",
+    "solarized": "Die klassische Palette, die nicht blendet, mit passender dunkler und heller Fassung.",
+    "synthwave": "Knalliges Pink und Cyan auf tiefem Lila, direkt aus einer Spielhalle der 80er.",
+    "toxic": "Giftgrün auf fast Schwarz. Nur mit Handschuhen anfassen.",
+    "candy": "Kaugummirosa und Minze in Pastell, süß in Hell und Dunkel.",
+    "lava": "Glühendes Orange und Rot auf Anthrazit, wie ein abkühlender Lavastrom.",
+    "spectrum": "Ein Regenbogen aus Akzenten: Blau, Grün, Gelb und Rot auf sanftem Violett.",
+    "trans-pride": "Pastellblau, Rosa und Weiß von der Trans-Flagge.",
+    "terminal": "Phosphorgrün auf Schwarz, wie ein Terminal von früher.",
+    "coffee": "Espressobraun und Crema, warm und angenehm für die Augen.",
+  },
+};
+const galleryGroupsDe: GalleryGroup[] = galleryGroups.map((g) => ({
+  ...g,
+  title: galleryDe.groups[g.id]?.title ?? g.title,
+  intro: galleryDe.groups[g.id]?.intro ?? g.intro,
+  themes: g.themes.map((t) => ({ ...t, description: galleryDe.descriptions[t.id] ?? t.description })),
+}));
+
 export const allThemes: Theme[] = [...themes, ...galleryGroups.flatMap((g) => g.themes)];
 
 /** The theme tour on the home page: screenshots stacked and flipped through while scrolling. */
@@ -159,7 +199,7 @@ const source: Record<"de" | "en", ThemesPage> = {
     share: "Theme einreichen",
     presetsTitle: "Eingebaut",
     presetsIntro: "Diese vier sind schon in Mumcord drin.",
-    groups: galleryGroups,
+    groups: galleryGroupsDe,
   },
   en: {
     title: "Themes",

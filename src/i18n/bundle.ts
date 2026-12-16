@@ -16,6 +16,8 @@ import type { MumbotText } from "../lib/mumbot";
 import type { ToolPage, ToolsPage } from "../lib/tools";
 import type { MobilePage } from "../lib/mobile";
 import type { SharePage } from "../lib/share";
+import type { LibsPage } from "../lib/libs";
+import type { LanguagesText } from "../lib/languages";
 
 export interface FeaturesText extends Omit<FeaturesPage, "groups"> {
   groups: {
@@ -82,6 +84,12 @@ export interface LocaleBundle {
   mobile?: MobileText;
   /** The "share Mumcord" page (src/lib/share.ts); missing until it is translated, English fills in. */
   share?: ShareText;
+  /** The library pages (src/lib/libs.ts) in the English shape; code blocks keep their id. English fills in. */
+  libs?: Partial<LibsPage>;
+  /** Example name and welcome text the server configurator starts with; English fills in. */
+  serverDefaults?: { name?: string; welcome?: string };
+  /** The languages page (src/lib/languages.ts); English fills in. */
+  languages?: Partial<LanguagesText>;
 }
 
 /** Lists (facts, plan, later, idSteps) in the English order and length. */

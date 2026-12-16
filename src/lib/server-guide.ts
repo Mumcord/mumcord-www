@@ -543,3 +543,10 @@ const mergeGuide = (lang: string, en: Guide, tr: GuideText | undefined): Guide =
 };
 
 export const guides = localized(source, (l) => mergeGuide(l, source.en, bundles[l]?.server));
+
+/** The example server name and welcome text of the configurator, in the page's language. */
+export function serverDefaults(lang: string): { name: string; welcome: string } {
+  const base = DEFAULTS[lang === "de" ? "de" : "en"];
+  const tr = (bundles as Record<string, { serverDefaults?: { name?: string; welcome?: string } } | undefined>)[lang]?.serverDefaults;
+  return { name: tr?.name || base.name, welcome: tr?.welcome || base.welcome };
+}

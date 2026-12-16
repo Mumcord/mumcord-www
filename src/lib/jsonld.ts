@@ -1,7 +1,7 @@
 import { dicts, routes, LANGS, type Lang, type PageId } from "../i18n";
 import { OWNER } from "./site";
 import { REPO_URL, RELEASES_URL, type Release } from "./release";
-import { libsPage, libLinks, LIB_META, LIB_PAGE, type LibId } from "./libs";
+import { libText, libLinks, LIB_META, LIB_PAGE, type LibId } from "./libs";
 import { homeText } from "./home";
 import { MOBILE_REPO_URL, type MobileRelease } from "./mobile";
 
@@ -125,8 +125,8 @@ export function epicJsonLd(lang: Lang, site: URL, epicId: string, epicTitle: str
 }
 
 /** A library's documentation page: the WebPage plus the crate as SoftwareSourceCode. */
-export function libJsonLd(lang: "de" | "en", site: URL, lib: LibId) {
-  const p = libsPage[lang].pages[lib];
+export function libJsonLd(lang: Lang, site: URL, lib: LibId) {
+  const p = libText(lang).pages[lib];
   const meta = LIB_META[lib];
   const links = libLinks(lib);
   return [

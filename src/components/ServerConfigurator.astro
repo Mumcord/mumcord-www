@@ -4,7 +4,7 @@
 import { getImageVersions } from "../lib/images";
 import CopyButton from "./CopyButton.astro";
 import { type Lang } from "../i18n";
-import { guides } from "../lib/server-guide";
+import { guides, serverDefaults } from "../lib/server-guide";
 import { buildCompose, buildEnv, buildBotToml, buildMumpeerToml, botModules, buildCurlSetup, buildCurlSteps, buildSetup, STEP_IDS, DEFAULTS, BANDWIDTH, MUMBOT_MODULES_FROM, MUMBOT_RELAY_ACCESS_FROM, atLeast, type ServerOptions, type Quality } from "../lib/compose";
 import { getMumbotVersion, getBotImageVersion } from "../lib/mumbot";
 import { highlight, langOf } from "../lib/highlight";
@@ -20,7 +20,7 @@ const fileLang = lang === "de" ? "de" : "en";
 const released = await getMumbotVersion();
 const mumbotVersion = await getBotImageVersion();
 const mumpeerVersion = (await getImageVersions()).mumpeer;
-const d = { ...DEFAULTS[fileLang], mumbotVersion, mumpeerVersion };
+const d = { ...DEFAULTS[fileLang], ...serverDefaults(lang), mumbotVersion, mumpeerVersion };
 const site = Astro.site!.origin;
 // All bots run as one Mumbot with modules, which comes with 0.2.0; until it is out, say so.
 const modulesOut = atLeast(released, MUMBOT_MODULES_FROM);
