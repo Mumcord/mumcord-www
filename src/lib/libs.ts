@@ -1,12 +1,12 @@
 // The open-source Rust libraries that came out of Mumcord: hwcodec (video encoding),
-// mumble-client-protocol (the Mumble protocol) and bgmatte (camera background effects). Each gets a documentation page that follows its
+// mumble-client-protocol (the Mumble protocol), bgmatte (camera background effects) and ingame-overlay (overlay inside Linux games). Each gets a documentation page that follows its
 // README; the API reference itself stays on docs.rs. German and English only: the other languages
 // link to the English pages, like the legal pages. Texts may contain `code` in backticks.
 import type { PageId } from "../i18n";
 
-export type LibId = "hwcodec" | "protocol" | "bgmatte";
-export const LIB_IDS: LibId[] = ["hwcodec", "protocol", "bgmatte"];
-export const LIB_PAGE: Record<LibId, PageId> = { hwcodec: "hwcodec", protocol: "protocol", bgmatte: "bgmatte" };
+export type LibId = "hwcodec" | "protocol" | "bgmatte" | "overlay";
+export const LIB_IDS: LibId[] = ["hwcodec", "protocol", "bgmatte", "overlay"];
+export const LIB_PAGE: Record<LibId, PageId> = { hwcodec: "hwcodec", protocol: "protocol", bgmatte: "bgmatte", overlay: "overlay" };
 
 export interface LibMeta {
   crate: string;
@@ -19,6 +19,7 @@ export const LIB_META: Record<LibId, LibMeta> = {
   hwcodec: { crate: "hwcodec", repo: "Mumcord/hwcodec", license: "MIT OR Apache-2.0", msrv: "1.90" },
   protocol: { crate: "mumble-client-protocol", repo: "Mumcord/mumble-client-protocol", license: "MIT OR Apache-2.0", msrv: "1.90" },
   bgmatte: { crate: "bgmatte", repo: "Mumcord/bgmatte", license: "MIT OR Apache-2.0", msrv: "1.92" },
+  overlay: { crate: "ingame-overlay", repo: "Mumcord/ingame-overlay", license: "MIT OR Apache-2.0", msrv: "1.88" },
 };
 
 export const libLinks = (id: LibId) => {
@@ -104,7 +105,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
   },
   protocolBot: { file: "Terminal", code: `cargo run --example text_bot -- localhost 64738 text-bot` },
   protocolTests: { file: "Terminal", code: `MUMBLE_LIVE=1 cargo test --tests -- --ignored --test-threads=1` },
-  bgmatteInstall: { file: "Cargo.toml", code: `[dependencies]\nbgmatte = "0.3"` },
+  bgmatteInstall: { file: "Cargo.toml", code: `[dependencies]\nbgmatte = "0.4"` },
   bgmatteBlur: {
     file: "src/main.rs",
     code: `use std::time::Duration;
@@ -137,6 +138,72 @@ fn use_beach(effects: &mut Effects) -> Result<(), bgmatte::Error> {
   bgmatteRun: {
     file: "Terminal",
     code: `cargo run --release --example replace_background -- photo.jpg out.png blur=80\ncargo run --release --example bench`,
+  },
+  overlayInstall: { file: "Cargo.toml", code: `[dependencies]\ningame-overlay = "0.1"` },
+  overlayApp: {
+    file: "src/overlay.rs",
+    code: `pub const OVERLAY: ingame_overlay::App = ingame_overlay::App {
+    id: "myapp-overlay",                 // endpoint @myapp-overlay-<uid>, log prefix
+    socket_env: "MYAPP_OVERLAY_SOCKET",  // replaces the endpoint name (tests)
+    debug_env: "MYAPP_OVERLAY_DEBUG",    // 1 = diagnostics on the game's stderr
+    disable_env: "MYAPP_OVERLAY_DISABLE" // 1 = no overlay in this game
+};`,
+  },
+  overlayServer: {
+    file: "src/main.rs",
+    code: `use std::sync::Arc;
+use ingame_overlay::{Hello, server};
+
+struct Show;
+
+impl server::Provider for Show {
+    type Game = String;
+    fn connected(&self, hello: &Hello) -> Option<String> {
+        Some(hello.exe.clone()) // None = this game gets no overlay
+    }
+    fn content(&self, game: &mut String) -> Vec<u8> {
+        format!("hello {game}").into_bytes() // empty = draw nothing
+    }
+}
+
+let _server = server::start(OVERLAY, Arc::new(Show))?;`,
+  },
+  overlayLayer: {
+    file: "layer/src/lib.rs",
+    code: `use ingame_overlay::layer::LayerConfig;
+use ingame_overlay::{Corner, Frame, Image};
+
+static CONFIG: LayerConfig = LayerConfig { app: OVERLAY, render };
+ingame_overlay::export_layer!(CONFIG);
+
+fn render(content: &[u8], display_scale: f32) -> Option<Frame> {
+    let image: Image = draw_somehow(content, display_scale)?; // premultiplied RGBA
+    Some(Frame { image, corner: Corner::TopRight, margin: 16 })
+}`,
+  },
+  overlayDemo: {
+    file: "Terminal",
+    code: `cargo build --features layer --example demo_layer\ncargo run --example demo_app\nLD_PRELOAD=$PWD/target/debug/examples/libdemo_layer.so glxgears   # in another terminal`,
+  },
+  overlayManifest: {
+    file: "myapp_overlay.json",
+    code: `{
+  "file_format_version": "1.2.0",
+  "layer": {
+    "name": "VK_LAYER_MYAPP_overlay",
+    "type": "GLOBAL",
+    "library_path": "/usr/lib/myapp/libmyapp_overlay_layer.so",
+    "api_version": "1.3.0",
+    "implementation_version": "1",
+    "description": "MyApp in-game overlay",
+    "functions": {
+      "vkNegotiateLoaderLayerInterfaceVersion": "ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion"
+    },
+    "disable_environment": {
+      "MYAPP_OVERLAY_DISABLE": "1"
+    }
+  }
+}`,
   },
 } as const;
 export type LibCodeId = keyof typeof LIB_CODE;
@@ -317,7 +384,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Kamera-Hintergründe in Echtzeit",
         description: "bgmatte ist eine Rust-Bibliothek für Hintergrund-Unschärfe und Hintergrundbilder bei Kamerabildern: Personen-Segmentierung mit ONNX Runtime, saubere Kanten, ohne Flackern.",
         lead: "Hintergrund-Unschärfe und Hintergrundbilder für Kamerabilder in Echtzeit, in Rust. Die Person erkennt ein mitgeliefertes Segmentierungsmodell über ONNX Runtime auf der CPU, Kanten und Übergänge bleiben sauber. Mumcord nutzt bgmatte für die Kamera-Hintergründe.",
-        status: "Version 0.3, best effort. Bisher auf wenigen Rechnern gemessen, Berichte sind also willkommen.",
+        status: "Version 0.4, best effort. Bisher auf wenigen Rechnern gemessen, Berichte sind also willkommen.",
         highlights: [
           { title: "Personen-Segmentierung", body: "Der MediaPipe Selfie Segmenter läuft über ONNX Runtime auf der CPU. Beide Modelle sind dabei, nichts wird beim Bauen oder zur Laufzeit heruntergeladen." },
           { title: "Saubere Kanten", body: "Ein Guided Filter legt die Maske in voller Auflösung an Haare und Schultern, und eine zeitliche Glättung nimmt das Flackern, ohne Geisterbilder." },
@@ -346,7 +413,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
           ] },
           { id: "bilder", title: "Bildformate", blocks: [
             { table: { head: ["Format", "Aufbau", "Verarbeitung"], rows: [["NV12", "Y-Ebene, dann U/V verschränkt in halber Auflösung; BT.601 limited range, mit `Pipeline::with_encoding` auch BT.709 oder full range", "An Ort und Stelle"], ["RGB", "3 Byte pro Pixel", "Nach NV12 umgerechnet, verarbeitet, geänderte Pixel zurück"], ["RGBA", "4 Byte pro Pixel", "Wie RGB; Alpha bleibt unberührt"]] } },
-            { p: "Seit 0.3.0 verarbeitet `Pipeline::with_encoding` mit `YuvEncoding` NV12-Bilder in BT.601 oder BT.709, jeweils limited oder full range, ohne sie umzurechnen. `Pipeline::new` bleibt bei BT.601 limited range." },
+            { p: "Seit 0.3.0 verarbeitet `Pipeline::with_encoding` mit `YuvEncoding` NV12-Bilder in BT.601 oder BT.709, jeweils limited oder full range, ohne sie umzurechnen. `Pipeline::new` bleibt bei BT.601 limited range. Seit 0.4.0 geht das auch mit `Effects`: `Effects::set_encoding` setzt die Kodierung, sobald das Kameraformat bekannt ist, und `Effects::reset_history` leert die Glättung nach einem Sprung wie einem Kamerawechsel." },
             { p: "Zeilen müssen lückenlos liegen, beide Seiten mindestens 64 Pixel und durch 8 teilbar. Pixel der Person behalten in jedem Format exakt ihre Werte. Übergib die Bilder einer Kamera der Reihe nach mit ihrem Aufnahmezeitpunkt, denn die Glättung merkt sich den Verlauf." },
           ] },
           { id: "qualitaet", title: "Qualitätsstufen", blocks: [
@@ -361,8 +428,61 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             { p: "Die vollständige Referenz steht in der API-Dokumentation (`cargo doc --open`)." },
           ] },
           { id: "grenzen", title: "Grenzen und Modelle", blocks: [
-            { list: ["Nur CPU: GPU-Execution-Provider von ONNX Runtime nutzt 0.3 nicht.", "Gemacht für Videocalls: ein oder zwei Leute nah an der Kamera. Viele Leute weit weg oder gar niemand geben schwache Masken.", "Bildseiten durch 8 teilbar, Zeilen ohne Auffüllung.", "RGB- und RGBA-Bilder brauchen etwa doppelt so lange wie NV12."] },
+            { list: ["Nur CPU: GPU-Execution-Provider von ONNX Runtime nutzt 0.4 nicht.", "Gemacht für Videocalls: ein oder zwei Leute nah an der Kamera. Viele Leute weit weg oder gar niemand geben schwache Masken.", "Bildseiten durch 8 teilbar, Zeilen ohne Auffüllung.", "RGB- und RGBA-Bilder brauchen etwa doppelt so lange wie NV12."] },
             { p: "Die beiden Modelle sind der MediaPipe Selfie Segmenter von Google (256×256 und 256×144) in den ONNX-Fassungen der ONNX Community, unter Apache-2.0. Wer bgmatte ausliefert, sollte die NOTICE-Datei mitliefern." },
+          ] },
+        ],
+      },
+      overlay: {
+        title: "ingame-overlay",
+        menu: "Dein Overlay in Linux-Spielen",
+        description: "ingame-overlay ist eine Rust-Bibliothek für ein Overlay in Linux-Spielen: ein Vulkan-Layer, ein OpenGL-Hook und der lokale Kanal, der beide versorgt.",
+        lead: "Ein In-Game-Overlay für Linux-Spiele, in Rust. Ein Vulkan-Layer und ein OpenGL-Hook per `LD_PRELOAD` zeichnen das Overlay deiner Anwendung im Spiel, ein lokaler Kanal versorgt sie. Mumcord zeigt damit beim Spielen, wer gerade spricht.",
+        status: "Version 0.1. Aus Mumcord herausgelöst, wo es seit mehreren Versionen im Spiel zeigt, wer spricht.",
+        highlights: [
+          {"title": "Vulkan", "body": "Ein impliziter Layer, den jedes Vulkan-Spiel lädt, auch DXVK- und VKD3D-Spiele unter Wine oder Proton. Er erreicht Spiele im Container der Steam Linux Runtime."},
+          {"title": "OpenGL", "body": "Dieselbe Bibliothek, per `LD_PRELOAD` geladen, zeichnet in `glXSwapBuffers` und `eglSwapBuffers`."},
+          {"title": "Dein Inhalt, dein Renderer", "body": "Der Kanal transportiert beliebige Bytes. Deine Anwendung legt fest, was sie bedeuten, und deine Layer-Bibliothek macht daraus ein Bild, sobald sie sich ändern, nie pro Frame."},
+          {"title": "Nie im Weg", "body": "Das Overlay zeichnet nur. Es nimmt nie Eingaben an, und bei jedem Fehler zeichnet es einfach nichts, das Spiel läuft weiter."},
+          {"title": "Bremst das Spiel nie", "body": "Kanal und Rendering laufen in einem Hintergrund-Thread. Der Render-Thread holt sich nur das fertige Bild."},
+          {"title": "Nur derselbe Benutzer", "body": "Der Endpunkt ist ein abstrakter Unix-Socket. Beide Seiten prüfen den Benutzer der Gegenseite und weisen alle anderen ab."},
+        ],
+        sections: [
+          { id: "installation", title: "Installation", blocks: [
+            {"code": "overlayInstall"},
+            {"p": "Die Anwendungsseite braucht sonst nichts. Die Spielseite ist ein eigenes Crate mit `crate-type = [\"cdylib\"]`, das `ingame-overlay` mit dem Feature `layer` einbindet."},
+          ] },
+          { id: "how-it-works", title: "So greift es ineinander", blocks: [
+            {"list": ["Das Spiel lädt deine Layer-Bibliothek, über das Vulkan-Manifest oder `LD_PRELOAD`. Beim ersten Frame startet der Layer einen Hintergrund-Thread, der sich mit deiner Anwendung verbindet und sagt, welches Spiel es ist (`Hello`: Grafik-API, PID, Steam-App-ID, Name der ausführbaren Datei).", "Der `server::Provider` deiner Anwendung entscheidet pro Spiel, was gezeigt wird, und gibt es als Bytes zurück. Der Server schickt Änderungen, alle 100 ms geprüft, und jede Sekunde einen Heartbeat.", "Auf der Spielseite macht deine `render`-Funktion aus den Bytes ein `Image` in RGBA mit vormultipliziertem Alpha, dazu eine Ecke und einen Abstand. Der Render-Thread lädt es einmal hoch und zeichnet es über jeden angezeigten Frame."]},
+          ] },
+          { id: "quick-start", title: "Schnellstart", blocks: [
+            {"p": "Lege deine Namen einmal fest. Beide Seiten müssen dieselben Werte nutzen:"},
+            {"code": "overlayApp"},
+            {"p": "Die Anwendungsseite, unter Linux:"},
+            {"code": "overlayServer"},
+            {"p": "Die Spielseite, im eigenen `cdylib`-Crate:"},
+            {"code": "overlayLayer"},
+            {"p": "Rufe `export_layer!` nie in deiner Anwendung selbst auf: Es exportiert `glXSwapBuffers` und Verwandte, die dann deine eigenen GL-Funktionen ersetzen würden."},
+            {"p": "Im Repository liegt ein vollständiges Paar zum Ausprobieren, `demo_app` und `demo_layer`: eine Pegelanzeige, die oben rechts steigt und fällt."},
+            {"code": "overlayDemo"},
+          ] },
+          { id: "vulkan-layer", title: "Den Vulkan-Layer installieren", blocks: [
+            {"p": "Der Vulkan-Loader findet implizite Layer über JSON-Manifeste. Für einen Benutzer schreibst du das Manifest nach `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (standardmäßig `~/.local/share/vulkan/implicit_layer.d/`); ein Systempaket kann `/usr/share/vulkan/implicit_layer.d/` nutzen. Jedes danach gestartete Vulkan-Programm lädt den Layer."},
+            {"code": "overlayManifest"},
+            {"list": ["`name` wählst du selbst. Er muss mit `VK_LAYER_` beginnen und auf dem System eindeutig sein.", "`library_path` muss absolut sein. Zeig auf eine Kopie der Bibliothek, die an ihrem Ort bleibt, denn laufende Spiele halten sie geladen: Ein Update oder das Entfernen deiner Anwendung darf ihnen die Datei nie wegziehen.", "`functions.vkNegotiateLoaderLayerInterfaceVersion` muss genau `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion` lauten.", "Mit `disable_environment` schaltet jemand das Overlay für ein einzelnes Spiel ab, etwa als Steam-Startoption: `MYAPP_OVERLAY_DISABLE=1 %command%`.", "Entferne das Manifest, wenn das Overlay ganz abgeschaltet wird. Dann lädt kein Spiel den Layer.", "Ob ein Spiel den Layer geladen hat, zeigt `VK_LOADER_DEBUG=layer`; `MYAPP_OVERLAY_DEBUG=1` schreibt die Diagnose des Layers auf stderr des Spiels. Sie enthält Größen und Zähler, nie deinen Inhalt."]},
+          ] },
+          { id: "opengl", title: "OpenGL-Spiele", blocks: [
+            {"p": "OpenGL-Spiele laden keine Vulkan-Layer. Starte sie mit vorgeladener Bibliothek, etwa als Steam-Startoption: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."},
+            {"p": "Programme, die die Swap-Funktion per `dlsym` über ihr eigenes Bibliotheks-Handle suchen, werden nicht erreicht. In einem Prozess kann nur eine Bibliothek auf Basis dieses Crates OpenGL abfangen, die zuerst vorgeladene gewinnt. Vulkan-Layer mehrerer Anwendungen laufen nebeneinander."},
+          ] },
+          { id: "behaviour", title: "Worauf du dich verlassen kannst", blocks: [
+            {"terms": [["Eingaben gehen durch", "Der Layer zeichnet nur. Er liest, greift, filtert oder verzögert nie Tastatur, Maus oder Controller und ändert weder Fenster noch Mauszeiger des Spiels."], ["Fällt sicher aus", "Läuft deine Anwendung nicht, wird sie beendet, stürzt ab oder hängt, zeichnet die Spielseite nichts: Eine geschlossene Verbindung beendet die Sitzung sofort, ein fehlender Heartbeat nach 3 Sekunden. Alle 2 Sekunden gibt es einen neuen Versuch."], ["Panics bleiben drin", "Jeder Einstiegspunkt fängt Panics ab, dein Renderer läuft in `catch_unwind`, und der Present- oder Swap-Aufruf des Spiels geht immer durch, auch wenn das Zeichnen scheitert."], ["Bremst das Spiel nie", "Der Render-Thread holt das fertige Bild mit `try_lock` und behält das vorherige, wenn es gerade belegt ist."], ["Nur derselbe Benutzer", "Der Endpunkt ist ein abstrakter Unix-Socket (`@<id>-<uid>`), erreichbar aus der Steam Linux Runtime und aus Flatpak. Beide Seiten prüfen die UID der Gegenseite mit `SO_PEERCRED` und weisen andere Benutzer ab."], ["Begrenzte Eingabe", "Jede Nachricht ist höchstens 64 KiB groß. Jede Länge wird geprüft, und alles Fehlerhafte schließt die Verbindung."]]},
+          ] },
+          { id: "anti-cheat", title: "Anti-Cheat", blocks: [
+            {"p": "Lies vor dem Ausliefern `ANTI-CHEAT.md` im Repository. Der Layer ist Code im Prozess des Spiels, dieselbe Technik wie das Steam-Overlay oder MangoHud, und manche Anti-Cheat-Systeme lehnen das ab oder bestrafen es. Lass das Overlay für Spiele, die dafür bekannt sind, standardmäßig aus, und sag es den Leuten klar."},
+          ] },
+          { id: "platforms", title: "Plattformen", blocks: [
+            {"table": {"head": ["Plattform", "Was geht"], "rows": [["Linux", "Alles: Server, Client und Layer"], ["Windows", "Protokoll, Client und der Named-Pipe-Endpunkt lassen sich bauen, für einen späteren Grafik-Hook. Kein Server, kein Layer."], ["macOS und andere", "Das Protokoll lässt sich bauen; der Client meldet `Unsupported`."]]}},
           ] },
         ],
       },
@@ -578,7 +698,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Camera backgrounds in real time",
         description: "bgmatte is a Rust library for background blur and background images in camera pictures: person segmentation with ONNX Runtime, clean edges, no flicker.",
         lead: "Realtime background blur and background replacement for camera pictures, in Rust. A bundled segmentation model finds the person through ONNX Runtime on the CPU, and edges and transitions stay clean. Mumcord uses bgmatte for its camera backgrounds.",
-        status: "Version 0.3, best effort. Measured on only a few machines so far, so reports are welcome.",
+        status: "Version 0.4, best effort. Measured on only a few machines so far, so reports are welcome.",
         highlights: [
           { title: "Person segmentation", body: "The MediaPipe Selfie Segmenter runs through ONNX Runtime on the CPU. Both models are bundled; nothing is downloaded at build or run time." },
           { title: "Clean edges", body: "A guided filter snaps the mask to hair and shoulders at full resolution, and temporal smoothing removes flicker without ghosting." },
@@ -607,7 +727,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
           ] },
           { id: "frames", title: "Frames", blocks: [
             { table: { head: ["Format", "Layout", "How it is processed"], rows: [["NV12", "Y plane, then interleaved U/V at half resolution; BT.601 limited range, or BT.709 and full range with `Pipeline::with_encoding`", "In place"], ["RGB", "3 bytes per pixel", "Converted to NV12, processed, changed pixels converted back"], ["RGBA", "4 bytes per pixel", "Like RGB; alpha is left untouched"]] } },
-            { p: "Since 0.3.0, `Pipeline::with_encoding` with `YuvEncoding` handles NV12 frames in BT.601 or BT.709, each in limited or full range, without converting them. `Pipeline::new` stays BT.601 limited range." },
+            { p: "Since 0.3.0, `Pipeline::with_encoding` with `YuvEncoding` handles NV12 frames in BT.601 or BT.709, each in limited or full range, without converting them. `Pipeline::new` stays BT.601 limited range. Since 0.4.0 the same works with `Effects`: `Effects::set_encoding` sets the encoding once the camera format is known, and `Effects::reset_history` clears the smoothing after a jump such as a camera switch." },
             { p: "Rows must be tightly packed, both sides at least 64 pixels and divisible by 8. The person's pixels keep their exact values in every format. Feed one camera's frames in order, with their capture timestamps, because the smoothing keeps history." },
           ] },
           { id: "quality", title: "Quality levels", blocks: [
@@ -622,8 +742,61 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             { p: "The full reference is in the API documentation (`cargo doc --open`)." },
           ] },
           { id: "limits", title: "Limits and models", blocks: [
-            { list: ["CPU only: 0.3 does not use ONNX Runtime's GPU execution providers.", "Made for video calls: one or two people near the camera. Several people far away, or nobody, give weak masks.", "Frame sides divisible by 8, rows without padding.", "RGB and RGBA frames take about twice the time of NV12."] },
+            { list: ["CPU only: 0.4 does not use ONNX Runtime's GPU execution providers.", "Made for video calls: one or two people near the camera. Several people far away, or nobody, give weak masks.", "Frame sides divisible by 8, rows without padding.", "RGB and RGBA frames take about twice the time of NV12."] },
             { p: "The two models are Google's MediaPipe Selfie Segmenter (256×256 and 256×144) in the ONNX Community's conversions, under Apache-2.0. Applications that ship bgmatte should ship the NOTICE file too." },
+          ] },
+        ],
+      },
+      overlay: {
+        title: "ingame-overlay",
+        menu: "Your overlay inside Linux games",
+        description: "ingame-overlay is a Rust library for an overlay inside Linux games: a Vulkan layer, an OpenGL hook and the local channel that feeds them.",
+        lead: "An in-game overlay for Linux games, in Rust. A Vulkan layer and an OpenGL `LD_PRELOAD` hook draw your application's overlay inside games, and a local channel feeds them. Mumcord uses it to show who is talking while you play.",
+        status: "Version 0.1. Extracted from Mumcord, where it has shown who is talking inside games for several releases.",
+        highlights: [
+          {"title": "Vulkan", "body": "An implicit layer, so every Vulkan game loads it, including DXVK and VKD3D games under Wine or Proton. It reaches games inside the Steam Linux Runtime container."},
+          {"title": "OpenGL", "body": "The same library, loaded with `LD_PRELOAD`, draws in `glXSwapBuffers` and `eglSwapBuffers`."},
+          {"title": "Your content, your renderer", "body": "The channel carries opaque bytes. Your application decides what they mean, and your layer library turns them into an image whenever they change, never per frame."},
+          {"title": "Never in the way", "body": "The overlay only draws. It never takes input, and any failure means it draws nothing while the game keeps running."},
+          {"title": "Never blocks the game", "body": "The channel and the rendering run on a background thread. The render thread only picks up the finished image."},
+          {"title": "Same user only", "body": "The endpoint is an abstract Unix socket. Both sides check the other side's user and refuse anyone else."},
+        ],
+        sections: [
+          { id: "installation", title: "Installation", blocks: [
+            {"code": "overlayInstall"},
+            {"p": "The application side needs nothing else. The game side is a crate of its own with `crate-type = [\"cdylib\"]` that depends on `ingame-overlay` with the feature `layer`."},
+          ] },
+          { id: "how-it-works", title: "How it fits together", blocks: [
+            {"list": ["The game loads your layer library, through the Vulkan manifest or `LD_PRELOAD`. On its first frame the layer starts a background thread that connects to your application and says which game it is (`Hello`: graphics API, pid, Steam app id, executable name).", "Your application's `server::Provider` decides per game what to show and returns it as bytes. The server sends changes, polled every 100 ms, and a heartbeat every second.", "On the game side your `render` function turns those bytes into a premultiplied RGBA `Image` plus a corner and a margin. The render thread uploads it once and draws it on top of every presented frame."]},
+          ] },
+          { id: "quick-start", title: "Quick start", blocks: [
+            {"p": "Pick your names once. Both sides must use the same values:"},
+            {"code": "overlayApp"},
+            {"p": "The application side, on Linux:"},
+            {"code": "overlayServer"},
+            {"p": "The game side, in the separate `cdylib` crate:"},
+            {"code": "overlayLayer"},
+            {"p": "Never call `export_layer!` in your application binary: it exports `glXSwapBuffers` and friends, which would replace your own GL functions."},
+            {"p": "The repository has a complete pair to run, `demo_app` and `demo_layer`: a level meter that rises and falls in the top-right corner."},
+            {"code": "overlayDemo"},
+          ] },
+          { id: "vulkan-layer", title: "Installing the Vulkan layer", blocks: [
+            {"p": "The Vulkan loader finds implicit layers through JSON manifests. For one user, write the manifest to `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (by default `~/.local/share/vulkan/implicit_layer.d/`); a system package can use `/usr/share/vulkan/implicit_layer.d/`. Every Vulkan program started afterwards loads the layer."},
+            {"code": "overlayManifest"},
+            {"list": ["`name` is yours. It must start with `VK_LAYER_` and be unique on the system.", "`library_path` must be absolute. Point it at a copy of the library that stays put, because running games keep the library mapped: updating or removing your application must never pull the file away from them.", "`functions.vkNegotiateLoaderLayerInterfaceVersion` must be exactly `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.", "`disable_environment` lets a user switch the overlay off for one game, for example as a Steam launch option: `MYAPP_OVERLAY_DISABLE=1 %command%`.", "Remove the manifest when the user turns the overlay off altogether. Then no game loads the layer at all.", "To check that a game picked it up, `VK_LOADER_DEBUG=layer` lists the loaded layers and `MYAPP_OVERLAY_DEBUG=1` prints the layer's own diagnostics to the game's stderr. They contain sizes and counts, never your content."]},
+          ] },
+          { id: "opengl", title: "OpenGL games", blocks: [
+            {"p": "OpenGL games don't load Vulkan layers. Start them with the library preloaded, for example as a Steam launch option: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."},
+            {"p": "Programs that look up the swap function with `dlsym` on their own library handle are not reached. Only one library built on this crate can hook OpenGL in a process, the first one preloaded wins. Vulkan layers of several applications work side by side."},
+          ] },
+          { id: "behaviour", title: "Behaviour you can rely on", blocks: [
+            {"terms": [["Input passthrough", "The layer only draws. It never reads, grabs, filters or delays keyboard, mouse or controller input and never changes the game's window or cursor."], ["Crash-safe fallback", "If your application isn't running, quits, crashes or hangs, the game side draws nothing: a closed connection ends the session at once, a missing heartbeat after 3 seconds. It retries every 2 seconds."], ["Panics stay inside", "Every entry point catches panics, your renderer runs inside `catch_unwind`, and the game's own present or swap call always goes through, also when drawing fails."], ["Never blocks the game", "The render thread takes the finished image with `try_lock` and keeps the previous one if it is busy."], ["Same user only", "The endpoint is an abstract Unix socket (`@<id>-<uid>`), reachable from the Steam Linux Runtime and Flatpak. Both sides check the peer's uid with `SO_PEERCRED` and refuse other users."], ["Bounded input", "Every frame is at most 64 KiB. Every length is checked, and anything malformed closes the connection."]]},
+          ] },
+          { id: "anti-cheat", title: "Anti-cheat", blocks: [
+            {"p": "Read `ANTI-CHEAT.md` in the repository before you ship. The layer is code inside the game process, the same technique as the Steam overlay or MangoHud, and some anti-cheat systems refuse or punish that. Keep the overlay off by default for games known to object, and tell users plainly."},
+          ] },
+          { id: "platforms", title: "Platforms", blocks: [
+            {"table": {"head": ["Platform", "What works"], "rows": [["Linux", "Everything: server, client and layer"], ["Windows", "The protocol, the client and the named-pipe endpoint build, for a future graphics hook. No server, no layer."], ["macOS and others", "The protocol builds; the client reports `Unsupported`."]]}},
           ] },
         ],
       },

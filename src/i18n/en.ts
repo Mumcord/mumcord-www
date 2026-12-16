@@ -56,6 +56,7 @@ export const en: Dict = {
     libCodec: { title: "hwcodec", desc: "AV1 and VP9 encoding, no FFmpeg" },
     libProtocol: { title: "mumble-client-protocol", desc: "The Mumble protocol for Rust" },
     libBgmatte: { title: "bgmatte", desc: "Camera backgrounds in real time" },
+    libOverlay: { title: "ingame-overlay", desc: "Your overlay inside Linux games" },
     botIssues: { title: "Issues", desc: "Ideas and bugs for Mumbot" },
   },
   testServer: {
