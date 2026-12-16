@@ -26,11 +26,11 @@ const md = (s: string) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
 // The install snippet (first code block of the first section) also sits in the page head.
 const installBlock = p.sections[0]?.blocks.find((b) => "code" in b);
 const install = installBlock && "code" in installBlock ? LIB_CODE[installBlock.code] : undefined;
-const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3" } as const)[lib];
+const tint = ({ hwcodec: "lp-t2", protocol: "lp-t1", bgmatte: "lp-t3", overlay: "lp-t4" } as const)[lib];
 // Play: the version sits in a badge on the snippet's corner when it is a plain number ("0.4.1", not a tag name).
 const badge = release && /^\d+(\.\d+){1,3}$/.test(release.version) ? release : null;
 const factTint = ["", "sticker-mint", "sticker-lilac"];
-const alsoTint = { hwcodec: "lp-also-peach", protocol: "lp-also-lilac", bgmatte: "lp-also-mint" } as const;
+const alsoTint = { hwcodec: "lp-also-peach", protocol: "lp-also-lilac", bgmatte: "lp-also-mint", overlay: "lp-also-sky" } as const;
 const reactions = ["🦀", "⭐", "💜"];
 ---
 
@@ -324,6 +324,10 @@ const reactions = ["🦀", "⭐", "💜"];
     background: linear-gradient(140deg, #4ad6b0, #2f6bff);
     --edge: #1c43b3;
   }
+  .lp-t4 {
+    background: linear-gradient(140deg, #5cc8ff, #6a4cff);
+    --edge: #3a2bb0;
+  }
   .lp-install {
     margin: 0;
     box-shadow: 0 30px 60px -24px rgb(0 0 0 / 0.65);
@@ -603,6 +607,10 @@ const reactions = ["🦀", "⭐", "💜"];
   .lp-also-mint {
     --c: #7ff2c9;
     --edge: #3fbf95;
+  }
+  .lp-also-sky {
+    --c: #8fd3ff;
+    --edge: #4a9ad6;
   }
   .lp-also b {
     font-size: 19px;

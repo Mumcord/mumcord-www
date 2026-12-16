@@ -18,7 +18,8 @@
       "skip": "跳至內容",
       "langSwitch": "English",
       "language": "語言",
-      "menu": "選單"
+      "menu": "選單",
+      "mobile": "手機版"
     },
     "menu": {
       "product": "產品",
@@ -114,6 +115,27 @@
       "share": {
         "title": "分享 Mumcord",
         "desc": "給朋友的連結、文字和圖片"
+      },
+      "libs": "程式庫",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "不用 FFmpeg 的 AV1 和 VP9 編碼"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "給 Rust 用的 Mumble 協定"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "即時的鏡頭背景"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Linux 遊戲裏的你的懸浮視窗"
+      },
+      "languages": {
+        "title": "語言",
+        "desc": "Mumcord 在哪些地方說你的語言"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 和 Wayland · AppImage",
           "warn": "先執行 chmod +x Mumcord_*.AppImage。你需要 WebKitGTK 4.1 和 Secret Service 密碼匙圈。"
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · 套件 (.pkg)",
+          "warn": "更新透過 pkg upgrade 取得。鏡頭、遊戲內懸浮視窗和分享螢幕聲音在 FreeBSD 上用不到，抱歉。"
         }
       },
       "unsigned": "目前的版本暫時還未簽署。Windows 和 macOS 的簽署已經準備好，證書一設定好就會開始。",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debian/Ubuntu 套件",
           "rpm": "Fedora/openSUSE 套件",
-          "other": "檔案"
+          "other": "檔案",
+          "pkg": "FreeBSD 套件"
         },
         "arch": {
           "x86_64": "x86_64（Intel/AMD）",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "用 Homebrew",
-        "soon": "即將推出"
+        "soon": "即將推出",
+        "pkgAdd": "在終端機安裝"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "支援 SSE4.2 的 x86_64 或 ARM64，X11 和 Wayland",
           "WebKitGTK 4.1 和 Secret Service 密碼匙圈（GNOME Keyring、KWallet）"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x，amd64，支援 SSE4.2，X11",
+          "Intel 顯示卡需要 drm-66-kmod，即時音訊需要加入 realtime 群組"
         ]
       },
       "verifyTitle": "檢查你下載的東西",
@@ -2801,7 +2834,11 @@
     "statReleases": "版本",
     "statNext": "下一個目標",
     "mockupsTitle": "來自 issue 的草圖",
-    "mockupsNote": "設計草圖，不是最終版本。名稱和內容都是虛構的。"
+    "mockupsNote": "設計草圖，不是最終版本。名稱和內容都是虛構的。",
+    "epicProgress": "已完成 {done}/{total}",
+    "epicBack": "返回路線圖",
+    "epicPrev": "上一個階段",
+    "epicNext": "下一個階段"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "認得聊天裏貼上的 EFT 裝配，顯示附艦船和模組的卡片",
           "直接在 Mumcord 裏離線打開完整的裝配畫面",
           "有「複製裝配」按鈕，而且免費"
+        ]
+      },
+      "whiteboard": {
+        "name": "白板",
+        "tagline": "語音頻道裡面所有人共用的一塊無限大白板。",
+        "points": [
+          "畫筆、螢光筆、形狀、箭嘴、便利貼和文字，每個人的游標和筆跡都即時看到",
+          "用雷射筆簡報，其他人會跟著你的視角",
+          "匯出成 PNG、SVG、PDF 或白板檔案，也可以將圖片貼到聊天",
+          "經伺服器的中繼傳輸，誰可以畫由主持人決定"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "選單項目、按鈕和連結不再以「…」結尾（#1120），所有語言都一樣。只有在仍有事情進行時才保留，例如「載入中…」，以及搜尋欄裏。",
             "螢幕分享在設定裏不再帶「New」標記（#1121）。它已經是 Mumcord 的一部分好幾個版本了。",
             "低延遲模式不再是 Beta（#1099）。它的開關去掉了 Beta 標記，並在快速設定裏從 Beta 群組移到了 Voice 群組。你的設定保持不變。",
-            "語音列用螢幕分享按鈕取代了錄製按鈕（#1108）。錄製移到了你語音頻道聊天裏的「Apps」選單。"
+            "語音列用螢幕分享按鈕取代了錄製按鈕（#1108）。錄製移到了你語音頻道聊天裏的「Apps」選單。",
+            "「Voice & Audio」設定頁面現在拆成兩頁：「Microphone」和「Audio」(#1117)。很少用到的卡片收在每頁最後摺疊起來的「Advanced」列裏。",
+            "「Chat & Notifications」現在也拆成兩頁 (#1115)。在「Notifications」裏，你可以為每個事件選擇關閉、通知、聲音或兩者都要，通知也有自己的音量。",
+            "新的「Sharing」設定頁面集中列出 Mumcord 與別人分享的內容，以及從其他網站載入的內容 (#1118)。快速設定裏的 Sharing 群組列出同樣的開關。",
+            "鏡頭背景特效現在使用 bgmatte 0.3.0 (#1138)。模糊效果和之前完全一樣。感謝 @chriexpe 對 bgmatte 的貢獻。"
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "仍在開發中",
           "items": [
             "你自己的音效包：整組你自己的通知音效，或者替換單個音效 (#1113)。",
-            "設定裏應該有一個獨立的「Notifications」頁面，你可以在那裏為每個事件選擇關閉、通知、聲音或兩者都要 (#1115)。",
             "每則通知都應該有自己的聲音 (#1116)。目前 21 個事件共用 14 個聲音。",
-            "「Voice & Audio」設定頁面應該拆分為「Microphone」和「Audio」，並整理一下 (#1117)。",
-            "設定裏應該有一個「Sharing」頁面，與快速設定裏的 Sharing 群組對應 (#1118)。",
             "快速設定裏的群組應該以子選單的形式向旁邊展開，這樣選單不再變長，也不會有東西跳動 (#1119)。",
             "伺服器把你踢出去時，攝影機預定會關閉（#1124）。現在它還會繼續運作。",
             "在下載期間進行更新檢查時，更新程式預定不再卡住（#1126）。",
-            "外掛程式的聲音部分停止時，把外掛程式聲音混進你聲音裏的過程預定會乾淨地結束（#1128）。"
+            "外掛程式的聲音部分停止時，把外掛程式聲音混進你聲音裏的過程預定會乾淨地結束（#1128）。",
+            "鏡頭特效應該使用鏡頭本身的色彩編碼 (BT.709)，讓顏色保持準確 (#1141)。",
+            "通知應該為你自己的操作，以及有人加入或離開，採用更安靜的預設值 (#1144)。"
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "圖示",
     "iconBody": "用在你的帖文、你的 wiki 或者伺服器的連結列表：Mumcord 圖示的 PNG，512 × 512 像素，背景透明。",
     "iconAlt": "Mumcord 圖示"
+  },
+  "serverDefaults": {
+    "name": "我們的伺服器",
+    "welcome": "歡迎！來聊天室打個招呼吧。"
+  },
+  "libs": {
+    "label": "程式庫",
+    "contents": "本頁內容",
+    "release": "最新版本",
+    "noRelease": "還沒有發布",
+    "license": "授權",
+    "copy": "複製",
+    "copied": "已複製",
+    "source": "原始碼",
+    "docsRs": "docs.rs 上的 API 參考",
+    "crates": "crates.io",
+    "issues": "想法和 bug",
+    "changelog": "更新日誌",
+    "alsoTitle": "Mumcord 的其他項目",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "不用 FFmpeg 的 AV1 和 VP9 編碼",
+        "description": "hwcodec 是一個 Rust 程式庫，用於即時 AV1 和 VP9 影片：硬件上用 NVENC、Quick Sync、AMF 和 VA-API，軟件上用 SVT-AV1、libvpx 和 dav1d。",
+        "lead": "給 Rust 用的即時 AV1 和 VP9 影片，不需要 FFmpeg。硬件編碼器（NVENC、Quick Sync、AMF、VA-API）和軟件編解碼器（SVT-AV1、libvpx、dav1d）都在同一個介面後面。Mumcord 的螢幕分享和鏡頭用的就是 hwcodec。",
+        "status": "版本 0.1，盡力而為。我們自己只測試了一部分硬件。",
+        "highlights": [
+          {
+            "title": "一個介面",
+            "body": "不管跑在 GPU 還是 CPU 上，編碼器都是一個 `VideoEncoder`。`open_best_encoder` 會挑出在這台機器上真的能用的最好的那個。"
+          },
+          {
+            "title": "沒有 FFmpeg",
+            "body": "hwcodec 只在執行時載入 GPU 驅動程式程式庫。所以在沒有對應 GPU 的機器上，你的程式照樣能啟動，直接退回到軟件編碼。"
+          },
+          {
+            "title": "為即時影片而生",
+            "body": "低延遲，最高 120 fps，解像度和位元率可以隨時調整。AV1 和 VP9 帶三個時間層，所以傳送端可以為個別觀看者丟掉某些層，不用重新編碼。"
+          },
+          {
+            "title": "告訴你甚麼能用，甚麼不能用，為甚麼",
+            "body": "`detect_encoders` 會檢查每個編碼器，並說出裝置、驅動程式版本，或者它在這裏跑不起來的原因。"
+          },
+          {
+            "title": "只要你需要的",
+            "body": "每個編解碼器都是一個 Cargo feature。不開任何 feature 的話，建置不需要 C 編譯器、libclang 和 pkg-config。"
+          },
+          {
+            "title": "安靜",
+            "body": "這個程式庫不存任何東西，也不往主控台印出任何東西。診斷訊息走 `log` crate。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安裝",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "預設所有編解碼器都是開著的。只需要其中幾個？關掉預設 feature，自己挑："
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "第一次建置要幾分鐘，因為要編譯內建的編解碼器原始碼。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "這台機器上哪些 AV1 編碼器能用？"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "開啟最好的編碼器，硬件優先，軟件作為備援。你可以用 `Some(&[EncoderKind::Software])` 傳入自己的順序，`default_order(codec)` 會給你預設的順序。"
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "儲存庫裏的範例可以直接執行。`encode_decode` 用軟件編碼再解碼，不需要 GPU："
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "編碼器和平台",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "編碼器",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "編解碼器"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "軟件 (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.1 裏解碼用軟件完成，AV1 用 dav1d，VP9 用 libvpx。macOS 目前只有軟件編碼，VideoToolbox 在計畫中。FreeBSD 是盡力支援，沒有測試過，Android 和 iOS 只做了編譯檢查。"
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "啟用的內容"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC（Windows、Linux）"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF（Windows）"
+                    ],
+                    [
+                      "`qsv`",
+                      "透過 oneVPL 使用 Intel Quick Sync（Windows）"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API（Linux）"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "軟件 AV1 編碼器（SVT-AV1）"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 編碼器和解碼器"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 解碼器"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "硬件 feature 在其他平台上會編譯成空的。某個編解碼器關掉時，它的型別就不存在，`open_best_encoder` 或 `open_software_decoder` 會回傳 `Error::NotBuilt`。"
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "建置",
+            "blocks": [
+              {
+                "list": [
+                  "C 和 C++ 編譯器、make、perl、cmake、meson、ninja 和 libclang",
+                  "x86 上需要 nasm",
+                  "Windows x86_64 (MSVC)：預先編譯好的靜態程式庫，只需要 libclang。`HWCODEC_NO_DOWNLOAD=1` 禁止下載。",
+                  "用你自己的程式庫：`LIBVPX_STATIC_DIR`、`SVTAV1_STATIC_DIR`、`DAV1D_STATIC_DIR`、`HWENC_SDK_DIR` 或 `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主要型別",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` 或 `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "寬、高、fps 和位元率，另外還有時間層、thread和最大尺寸"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "編碼 frame，並且可以隨時調整解像度和位元率"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "把 AV1 或 VP9 解碼成 `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "依給定的順序開啟第一個能用的編碼器"
+                  ],
+                  [
+                    "detect_encoders",
+                    "檢查所有硬件編碼器，並為每個回傳一個 `EncoderReport`"
+                  ],
+                  [
+                    "convert",
+                    "色彩轉換，例如給螢幕擷取用的 `bgra_to_i420`"
+                  ],
+                  [
+                    "selftest",
+                    "測量軟件 AV1 在這顆 CPU 上能不能即時執行"
+                  ]
+                ]
+              },
+              {
+                "p": "包含所有型別的完整參考在 docs.rs 上。"
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "測試過的硬件",
+            "blocks": [
+              {
+                "p": "到目前為止，我們在 Linux（Mesa 26.2.5）下的 AMD Radeon RX 9070 XT 上測試過 VA-API 的 AV1。NVENC、AMF、Quick Sync，以及搭配 Intel 的 VA-API 或 VP9，還沒有測試過。如果你有這類硬件，請執行 `cargo run --example detect`，把輸出貼到 issue 裏。"
+              },
+              {
+                "p": "0.2 的計畫：硬件解碼和一個品質預設。"
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "即時的鏡頭背景",
+        "description": "bgmatte 是一個 Rust 程式庫，用於替鏡頭畫面做背景模糊和背景圖片：用 ONNX Runtime 做人像分割，邊緣乾淨，不閃爍。",
+        "lead": "替鏡頭畫面做即時的背景模糊和背景替換，用 Rust 寫成。內建的分割模型透過 ONNX Runtime 在 CPU 上找出人，邊緣和轉場都保持乾淨。Mumcord 的鏡頭背景用的就是 bgmatte。",
+        "status": "版本 0.4，盡力而為。目前只在少數幾台機器上測過，歡迎回報。",
+        "highlights": [
+          {
+            "title": "人像分割",
+            "body": "MediaPipe Selfie Segmenter 透過 ONNX Runtime 在 CPU 上執行。兩個模型都已內建，建置時和執行時都不會下載任何東西。"
+          },
+          {
+            "title": "乾淨的邊緣",
+            "body": "引導濾波以完整解像度把遮罩貼合到頭髮和肩膀上，時間平滑去掉閃爍，而且不會有殘影。"
+          },
+          {
+            "title": "模糊或圖片",
+            "body": "可以用可調的強度模糊背景，也可以換成一張圖片，並帶有光線包覆，讓背景的顏色落到人的邊緣上。"
+          },
+          {
+            "title": "自己適應",
+            "body": "品質有 Auto、Best 或 Light。Auto 會測量機器的能力，跟不上或者使用電池時就自動降一檔。"
+          },
+          {
+            "title": "frame 進，frame 出",
+            "body": "NV12 原地處理，也支援 RGB 或 RGBA。暖機之後，處理一個 frame 不會配置任何記憶體。"
+          },
+          {
+            "title": "快",
+            "body": "在單一 CPU 核心上，完整等級下每個 720p frame 大約 8 ms，輕量等級下不到 5 ms。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安裝",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte 還不在 crates.io 上。在那之前，原始碼放在 GitHub 上。"
+              },
+              {
+                "p": "bgmatte 不內附 ONNX Runtime，也從不下載它。程式庫由你的應用程式提供（1.23 或更新的版本，用 1.23.2 測試過），bgmatte 在執行時載入。如果找不到，你的程式照樣能啟動。這時效果會回傳 `Error::Unavailable` 和原因，frame 原樣通過。"
+              },
+              {
+                "p": "從 0.3.0 開始，Cargo feature `onnx` 預設是開著的。用 `default-features = false` 的話，ONNX 綁定和內建模型就不會進入建置：`Pipeline`、`Effects::with_segmenters`、你自己的 `Segmenter`、背景圖片和品質控制照常可用，而 `OnnxSegmenter`、`Effects::new`、`init_runtime` 和 `availability` 需要這個 feature。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "替每個鏡頭 frame 模糊背景："
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "改成用圖片替換背景："
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`、`set_quality` 和 `set_on_battery` 可以在 frame 不斷進來的同時改變效果。儲存庫裏的範例展示了完整的程式："
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "找到 ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)`，傳入程式庫的路徑，例如放在可執行檔旁邊。請在第一個 frame 之前呼叫。",
+                  "環境變數 `ORT_DYLIB_PATH`。",
+                  "系統程式庫搜尋路徑上的平台程式庫名稱（`onnxruntime.dll`、`libonnxruntime.so`、`libonnxruntime.dylib`）。"
+                ]
+              },
+              {
+                "p": "官方的 CPU 版本在微軟的 ONNX Runtime 發布頁裏。`bgmatte::availability()` 會告訴你載入有沒有成功，沒成功的話是為甚麼。"
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "格式",
+                    "版面配置",
+                    "處理方式"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y 平面，然後是半解像度的交錯 U/V；BT.601 有限範圍，或者用 `Pipeline::with_encoding` 選 BT.709 和完整範圍",
+                      "原地"
+                    ],
+                    [
+                      "RGB",
+                      "每像素 3 位元組",
+                      "轉換成 NV12，處理後，把改變的像素轉換回去"
+                    ],
+                    [
+                      "RGBA",
+                      "每像素 4 位元組",
+                      "和 RGB 一樣；alpha 保持不變"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "從 0.3.0 開始，`Pipeline::with_encoding` 搭配 `YuvEncoding` 可以直接處理 BT.601 或 BT.709 的 NV12 frame，有限範圍和完整範圍都行，不用轉換。`Pipeline::new` 仍然是 BT.601 有限範圍。從 0.4.0 開始，`Effects` 也一樣：知道鏡頭格式之後，用 `Effects::set_encoding` 設定一次編碼，切換鏡頭之類的跳變之後，用 `Effects::reset_history` 清掉平滑歷史。"
+              },
+              {
+                "p": "列必須緊密排列，兩邊都至少 64 像素，並且能被 8 整除。人的像素在每種格式裏都保持精確的值。請依序送入同一個鏡頭的 frame，並帶上它們的擷取時間戳記，因為平滑會保留歷史。"
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "品質等級",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "設定",
+                    "行為"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "一律是完整等級：每個 frame 都用方形模型，引導濾波邊緣，圖片用光線包覆，模糊更細膩。"
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "一律是輕量等級：橫向模型，15 fps，邊緣更簡單，模糊更粗。工作量大約減半。"
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "在最初幾個 frame 上測量完整等級，如果它能控制在 frame 間隔的 60 % 以內就維持。超出預算 3 秒或使用電池時降一檔，接上電源且低於預算 30 秒後升回去。"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "效能",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "情況",
+                    "中位數",
+                    "模型占比"
+                  ],
+                  "rows": [
+                    [
+                      "完整等級，模糊",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "完整等級，圖片",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "輕量等級，模糊",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "輕量等級，圖片",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "完整等級，模糊，RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "每個 1280×720 frame 的中位數，來自在 AMD Ryzen 7 5800X3D（模型用一個核心）上執行的 `cargo run --release --example bench`，在 Linux 上用 ONNX Runtime 1.23.2。"
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主要型別",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "一個鏡頭的效果：背景、品質、電池模式和統計"
+                  ],
+                  [
+                    "Config",
+                    "起始的幀率和背景"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` 或 `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "一張 NV12、RGB 或 RGBA 的圖片"
+                  ],
+                  [
+                    "Pipeline",
+                    "對一個 frame 的處理，每種 frame 尺寸一個"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "產生遮罩；你自己的實作也可以，例如在測試裏"
+                  ],
+                  [
+                    "LevelController",
+                    "把測得的 frame 時間轉換成一個等級"
+                  ]
+                ]
+              },
+              {
+                "p": "完整參考在 API 文件裏（`cargo doc --open`）。"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "限制和模型",
+            "blocks": [
+              {
+                "list": [
+                  "只支援 CPU：0.4 不使用 ONNX Runtime 的 GPU 執行提供者。",
+                  "為視訊通話設計：鏡頭前有一兩個人。遠處有好幾個人，或者沒有人，得到的遮罩會很弱。",
+                  "Frame 的邊長能被 8 整除，列沒有填充。",
+                  "RGB 和 RGBA frame 花的時間大約是 NV12 的兩倍。"
+                ]
+              },
+              {
+                "p": "這兩個模型是 Google 的 MediaPipe Selfie Segmenter（256×256 和 256×144），用的是 ONNX Community 的轉換版本，授權是 Apache-2.0。散布 bgmatte 的應用程式也應該一併附上 NOTICE 檔案。"
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Linux 遊戲裏的你的懸浮視窗",
+        "description": "ingame-overlay 是一個 Rust 程式庫，用於 Linux 遊戲裏的懸浮視窗：一個 Vulkan layer、一個 OpenGL hook，以及給它們供應資料的本機通道。",
+        "lead": "給 Linux 遊戲用的遊戲內懸浮視窗，用 Rust 寫成。一個 Vulkan layer 和一個 OpenGL 的 LD_PRELOAD hook 把你應用程式的懸浮視窗畫到遊戲裏，一個本機通道給它們供應資料。Mumcord 用它在你玩遊戲時顯示誰在說話。",
+        "status": "版本 0.1。從 Mumcord 中抽出來，它在 Mumcord 裏已經好幾個版本都在遊戲中顯示誰在說話。",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "一個隱式 layer，所以每個 Vulkan 遊戲都會載入它，包括 Wine 或 Proton 下的 DXVK 和 VKD3D 遊戲。它也能進入 Steam Linux Runtime 容器裏的遊戲。"
+          },
+          {
+            "title": "OpenGL",
+            "body": "同一個程式庫，透過 `LD_PRELOAD` 載入，在 `glXSwapBuffers` 和 `eglSwapBuffers` 裏繪製。"
+          },
+          {
+            "title": "你的內容，你的轉譯器",
+            "body": "通道傳輸的是不透明的位元組。這些位元組是甚麼意思由你的應用程式決定，而你的 layer 程式庫會在它們變化的時候把它們變成影像，從不按 frame 來做。"
+          },
+          {
+            "title": "從不礙事",
+            "body": "懸浮視窗只負責繪製。它從不接收輸入，任何故障都代表它甚麼也不畫，而遊戲繼續執行。"
+          },
+          {
+            "title": "從不阻塞遊戲",
+            "body": "通道和轉譯都在背景 thread 裏執行。轉譯 thread 只取走畫好的影像。"
+          },
+          {
+            "title": "只限同一個用戶",
+            "body": "端點是一個抽象的 Unix socket。雙方都會檢查對方的用戶，並拒絕其他任何人。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安裝",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "應用程式這一側不需要別的東西。遊戲這一側是一個獨立的 crate，帶有 `crate-type = [\"cdylib\"]`，依賴 `ingame-overlay` 並啟用 feature `layer`。"
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "它們是怎麼配合的",
+            "blocks": [
+              {
+                "list": [
+                  "遊戲透過 Vulkan manifest 或 `LD_PRELOAD` 載入你的 layer 程式庫。在第一個 frame 上，layer 會啟動一個背景 thread，連到你的應用程式，並說明這是哪個遊戲（`Hello`：圖形 API、pid、Steam app id、執行檔名稱）。",
+                  "你應用程式的 `server::Provider` 依遊戲決定要顯示甚麼，並以位元組的形式回傳。伺服器端傳送變化（每 100 ms 輪詢一次），並且每秒送一次 heartbeat。",
+                  "在遊戲這一側，你的 `render` 函數把這些位元組變成預乘的 RGBA `Image`，外加一個角落和一個邊距。轉譯 thread 只上傳一次，然後把它畫在每個呈現的 frame 之上。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "名稱只選一次。雙方必須使用相同的值："
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "應用程式這一側，在 Linux 上："
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "遊戲這一側，在獨立的 `cdylib` crate 裏："
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "千萬不要在你的應用程式執行檔裏呼叫 `export_layer!`：它會匯出 `glXSwapBuffers` 等函數，這會取代掉你自己的 GL 函數。"
+              },
+              {
+                "p": "儲存庫裏有一組完整的可以執行的程式，`demo_app` 和 `demo_layer`：一個在右上角起伏的音量表。"
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "安裝 Vulkan layer",
+            "blocks": [
+              {
+                "p": "Vulkan loader 透過 JSON manifest 找到隱式 layer。對單一用戶，把 manifest 寫到 `$XDG_DATA_HOME/vulkan/implicit_layer.d/`（預設是 `~/.local/share/vulkan/implicit_layer.d/`）；系統套件可以用 `/usr/share/vulkan/implicit_layer.d/`。之後啟動的每個 Vulkan 程式都會載入這個 layer。"
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` 由你決定。它必須以 `VK_LAYER_` 開頭，並且在系統上是唯一的。",
+                  "`library_path` 必須是絕對路徑。讓它指向一份不會移動的程式庫副本，因為正在執行的遊戲會一直對映著這個程式庫：更新或刪除你的應用程式，絕不能把檔案從它們腳下抽走。",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` 必須剛好是 `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`。",
+                  "`disable_environment` 讓用戶可以為單一遊戲關掉懸浮視窗，例如當作 Steam 啟動選項：`MYAPP_OVERLAY_DISABLE=1 %command%`。",
+                  "用戶徹底關掉懸浮視窗時，刪掉 manifest。這樣就沒有遊戲會載入這個 layer 了。",
+                  "要檢查遊戲有沒有用上它，`VK_LOADER_DEBUG=layer` 會列出載入的 layer，`MYAPP_OVERLAY_DEBUG=1` 會把 layer 自己的診斷訊息印到遊戲的 stderr。裏面只有大小和數量，從不包含你的內容。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL 遊戲",
+            "blocks": [
+              {
+                "p": "OpenGL 遊戲不會載入 Vulkan layer。啟動它們時預先載入這個程式庫，例如當作 Steam 啟動選項：`LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`。"
+              },
+              {
+                "p": "用 `dlsym` 在自己的程式庫 handle 上查找 swap 函數的程式，不會被涵蓋到。一個行程裏只有一個以這個 crate 建置的程式庫能 hook OpenGL，先預先載入的那個獲勝。多個應用程式的 Vulkan layer 可以並排運作。"
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "你可以放心依賴的行為",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "輸入直通",
+                    "layer 只負責繪製。它從不讀取、攔截、過濾或延遲鍵盤、滑鼠或搖桿的輸入，也從不更動遊戲的視窗或游標。"
+                  ],
+                  [
+                    "死機安全的備援",
+                    "如果你的應用程式沒有執行、結束、死機或卡住，遊戲這一側甚麼也不畫：連線關閉會立刻結束工作階段，heartbeat 缺失則在 3 秒後結束。它每 2 秒重試一次。"
+                  ],
+                  [
+                    "panic 不會外洩",
+                    "每個進入點都會攔截 panic，你的轉譯器執行在 `catch_unwind` 裏，遊戲自己的 present 或 swap 呼叫一定會通過，繪製失敗時也一樣。"
+                  ],
+                  [
+                    "從不阻塞遊戲",
+                    "轉譯 thread 用 `try_lock` 取走畫好的影像，如果它正忙，就保留上一張。"
+                  ],
+                  [
+                    "只限同一個用戶",
+                    "端點是一個抽象的 Unix socket（`@<id>-<uid>`），Steam Linux Runtime 和 Flatpak 裏都能存取。雙方都用 `SO_PEERCRED` 檢查對端的 uid，並拒絕其他用戶。"
+                  ],
+                  [
+                    "有界的輸入",
+                    "每個 frame 最多 64 KiB。每個長度都會檢查，任何格式不對的內容都會關閉連線。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "防作弊",
+            "blocks": [
+              {
+                "p": "發布之前，請先讀儲存庫裏的 `ANTI-CHEAT.md`。這個 layer 是遊戲行程裏的程式碼，和 Steam 懸浮視窗或 MangoHud 是同一種技術，有些防作弊系統會拒絕或懲罰這種做法。對已知會反對的遊戲，請預設關閉懸浮視窗，並且明確告訴用戶。"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "平台",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "平台",
+                    "能用甚麼"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "全部：server、client 和 layer"
+                    ],
+                    [
+                      "Windows",
+                      "協定、client 和具名管道端點都能建置，為將來的圖形 hook 準備。沒有 server，沒有 layer。"
+                    ],
+                    [
+                      "macOS 和其他",
+                      "協定能建置；client 會回報 `Unsupported`。"
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "給 Rust 用的 Mumble 協定",
+        "description": "mumble-client-protocol 是給 Rust 用的 Mumble 協定的客戶端部分：TLS 控制通道、伺服器狀態、加密的 UDP 語音和伺服器查詢。",
+        "lead": "給 Rust 用的 Mumble 協定的客戶端部分。它涵蓋 TLS 控制通道、每一種 protobuf 訊息、伺服器狀態，以及基於 UDP 的加密語音傳輸。Mumcord 和伺服器之間的全部連線都跑在它上面，你也可以用它建置自己的客戶端和機械人。",
+        "status": "版本 0.3。在 1.0 之前介面可能還會變，變化會列在更新日誌裏。",
+        "highlights": [
+          {
+            "title": "控制通道",
+            "body": "TLS，可選的客戶端憑證，登入，以及每一種 protobuf 訊息。指令透過 `Handle` 送出，伺服器傳來的一切都以 `Event` 的形式到達。是否信任某個憑證由你決定。從 0.5.0 開始，如果伺服器支援（OpenSSL 3.5 或更新），連線會使用後量子金鑰交換 X25519MLKEM768。"
+          },
+          {
+            "title": "伺服器狀態",
+            "body": "頻道樹、用戶和伺服器設定會自己保持最新。"
+          },
+          {
+            "title": "指令",
+            "body": "文字訊息、加入和管理頻道、悄悄話和大喊、頻道監聽、ACL、踢除和封鎖、封鎖清單、已註冊用戶、權限和插件資料。"
+          },
+          {
+            "title": "基於 UDP 的語音",
+            "body": "用 OCB2-AES128 加密，支援舊版和 protobuf 兩種封包格式。UDP 被擋住時，語音走 TCP 通道，UDP 一恢復就立刻切回來。"
+          },
+          {
+            "title": "伺服器查詢",
+            "body": "透過 UDP ping 取得版本、用戶數和上限，不用連線。它自己不做任何網絡操作，資料包由你自己傳送。"
+          },
+          {
+            "title": "內建的速率限制",
+            "body": "伺服器限速的訊息先成批送出，然後從佇列裏送。`Handle::disconnect` 會先把所有訊息送完。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安裝",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "這個程式庫需要 tokio。TLS 跑在帶 aws-lc-rs 的 rustls 上，不用 OpenSSL。從 0.5.0 開始，建置需要 C 編譯器，某些目標上還需要 CMake。protobuf 檔案不需要安裝 protoc 就能建置。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "連線並讀取文字訊息："
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "`text_bot` 範例會回應 `!ping`："
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "來自伺服器的文字、名稱和備註都不可信。在把它們當作 HTML 顯示之前，請先做清理。"
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "相容性",
+            "blocks": [
+              {
+                "p": "這個程式庫和標準的、未經修改的 Mumble 伺服器通訊，並且在線上針對 Mumble 1.5、1.4 和 1.3 做過測試。需要更新伺服器的功能，例如頻道監聽或插件資料，在舊伺服器上會被拒絕並回傳錯誤。從 0.2 開始，它也能處理 Mumble 1.6 協定新增的內容：不接受新連線的伺服器傳來的拒絕、憑證和位址分開的封鎖欄位，以及滾動的封包統計。從 0.3 開始，它能接收伺服器定義的選單項目（context actions）並觸發它們。從 0.4 開始，它像原版 Mumble 客戶端一樣把語音標記為即時流量（DSCP EF），這樣路由器和 Wi-Fi 會讓它排在大型下載前面。"
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "不包含",
+            "blocks": [
+              {
+                "list": [
+                  "音訊擷取和播放、Opus 編解碼器、jitter buffer 和混音：傳輸層承載的是已編碼的 Opus frame。",
+                  "用戶介面",
+                  "伺服器程式碼"
+                ]
+              },
+              {
+                "p": "這些 Mumcord 自己在程式庫之上完成。"
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主要型別",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "連線並登入；回傳帶有 `events` 和一個 `Handle` 的 `Connection`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "主機、連接埠、名稱、密碼、存取權杖、身分、憑證檢查和登入逾時"
+                  ],
+                  [
+                    "Handle",
+                    "傳給伺服器的指令，外加 `flush`、`disconnect` 和 `closed`"
+                  ],
+                  [
+                    "Event",
+                    "伺服器傳來的一切，例如 `TextMessage` 或 `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "頻道、用戶和伺服器資訊，始終是最新的"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "透過 UDP 或 TCP 通道收發語音，附帶統計"
+                  ],
+                  [
+                    "query",
+                    "用於伺服器 ping 的 `encode_query` 和 `decode_answer`"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "檢查並固定憑證"
+                  ],
+                  [
+                    "PacketTap",
+                    "查看封包，例如用於封包檢查器"
+                  ]
+                ]
+              },
+              {
+                "p": "包含所有型別的完整參考在 docs.rs 上。"
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "針對真實伺服器的測試",
+            "blocks": [
+              {
+                "p": "儲存庫在 Docker 裏附帶了 Mumble 伺服器 1.3、1.4 和 1.5（`testenv/`）。像這樣執行線上測試："
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "語言",
+    "title": "你的語言裏的 Mumcord",
+    "description": "哪些國家可以用主要語言使用 Mumcord。一張世界地圖，加上每種語言的清單和翻譯狀態。",
+    "intro": "Mumcord 和這個網站有很多種語言。地圖顯示一個國家的主要語言是否已經有了，以及它的翻譯檢查得有多仔細。",
+    "status": {
+      "reviewed": "已校對",
+      "machine": "AI 翻譯",
+      "missing": "缺少"
+    },
+    "statusLong": {
+      "reviewed": "已由真人校對",
+      "machine": "用 AI 翻譯，還沒有校對",
+      "missing": "還沒有翻譯"
+    },
+    "mapTitle": "依主要語言劃分的國家",
+    "mapNote": "每個國家依當地多數人說的官方語言計算。如果一個國家有好幾種大語言，例如比利時、瑞士或加拿大，這裏只算其中一種。小國家會顯示成一個點。",
+    "summary": "{reviewed} 個國家已校對，{machine} 個是 AI 翻譯，還缺 {missing} 個。",
+    "tableTitle": "所有語言",
+    "head": {
+      "language": "語言",
+      "code": "Code",
+      "status": "狀態",
+      "countries": "國家"
+    },
+    "siteOnly": "目前只有網站",
+    "noCountry": "沒有國家，純粹好玩",
+    "mainLanguage": "主要語言",
+    "notOffered": "主要語言還沒有翻譯",
+    "helpTitle": "幫忙校對",
+    "helpBody": "黃色的語言裏有你的母語嗎？讀一讀文字，告訴我們哪裏讀起來怪怪的。就算只改幾處也有幫助。如果完全沒有你的語言，可以在 issue 裏提出來。",
+    "helpLink": "開一個 issue"
   }
 }

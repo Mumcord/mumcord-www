@@ -18,7 +18,8 @@
       "skip": "本文へスキップ",
       "langSwitch": "English",
       "language": "言語",
-      "menu": "メニュー"
+      "menu": "メニュー",
+      "mobile": "モバイル"
     },
     "menu": {
       "product": "製品",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Mumcordをシェア",
         "desc": "友だちに送るリンク、文章、画像"
+      },
+      "libs": "ライブラリ",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1とVP9のエンコード、FFmpegなし"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Rust用のMumbleプロトコル"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "カメラの背景をリアルタイムで"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Linuxゲームの中にオーバーレイを"
+      },
+      "languages": {
+        "title": "言語",
+        "desc": "Mumcordがあなたの言語を話す場所"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 & Wayland · AppImage",
           "warn": "先に chmod +x Mumcord_*.AppImage を実行してください。WebKitGTK 4.1とSecret Serviceのキーリングが必要です。"
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · パッケージ (.pkg)",
+          "warn": "アップデートはpkg upgradeで届きます。カメラ、ゲーム内オーバーレイ、画面共有の音は、残念ながらFreeBSDでは使えません。"
         }
       },
       "unsigned": "ビルドはいまのところ未署名です。WindowsとmacOSの署名は準備ができていて、証明書がそろいしだい始めます。",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debian/Ubuntuパッケージ",
           "rpm": "Fedora/openSUSEパッケージ",
-          "other": "ファイル"
+          "other": "ファイル",
+          "pkg": "FreeBSDパッケージ"
         },
         "arch": {
           "x86_64": "x86_64（Intel/AMD）",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Homebrewで",
-        "soon": "近日公開"
+        "soon": "近日公開",
+        "pkgAdd": "ターミナルでインストール"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "SSE4.2対応のx86_64またはARM64、X11とWayland",
           "WebKitGTK 4.1とSecret Serviceのキーリング（GNOME Keyring、KWallet）"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x、SSE4.2対応のamd64、X11",
+          "Intelグラフィックスにはdrm-66-kmod、リアルタイムオーディオにはrealtimeグループが必要です"
         ]
       },
       "verifyTitle": "ダウンロードしたものを確認する",
@@ -2801,7 +2834,11 @@
     "statReleases": "リリース",
     "statNext": "次の目標",
     "mockupsTitle": "Issueに載っているスケッチ",
-    "mockupsNote": "デザインのスケッチで、完成形ではありません。名前や内容は架空のものです。"
+    "mockupsNote": "デザインのスケッチで、完成形ではありません。名前や内容は架空のものです。",
+    "epicProgress": "{total}件中{done}件完了",
+    "epicBack": "ロードマップに戻る",
+    "epicPrev": "前のエピック",
+    "epicNext": "次のエピック"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "チャットに貼られたEFT形式のフィットを見つけて、艦船とモジュールのカードを出します",
           "フィッティングの詳しい画面を、Mumcordの中でオフラインのまま開けます",
           "「フィッティングをコピー」ボタンつきで、無料です"
+        ]
+      },
+      "whiteboard": {
+        "name": "ホワイトボード",
+        "tagline": "ボイスチャンネルのみんなで使える、果てしなく広い共有ボード。",
+        "points": [
+          "ペン、蛍光ペン、図形、矢印、付箋、テキスト。みんなのカーソルと線がその場で見えます",
+          "レーザーポインターで説明すると、ほかの人があなたの表示を追ってくれます",
+          "PNG、SVG、PDF、ボードファイルで書き出せます。画像をチャットに投稿することもできます",
+          "サーバーのリレー経由で届き、誰が描けるかはホストが決めます"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "メニュー項目、ボタン、リンクの末尾に「…」が付かなくなりました(#1120)。すべての言語が対象です。「読み込み中…」のように処理が続いているときと、検索欄には残ります。",
             "設定の画面共有から「新着」バッジが消えました(#1121)。Mumcordには何バージョンも前から入っています。",
             "低遅延モードはベータではなくなりました（#1099）。スイッチからベータのバッジが外れ、クイック設定ではベータのグループから音声のグループに移りました。あなたの設定はそのままです。",
-            "音声バーに、録画ボタンの代わりに画面共有ボタンが付きました（#1108）。録画は、ボイスチャンネルのチャットの「アプリ」メニューに移りました。"
+            "音声バーに、録画ボタンの代わりに画面共有ボタンが付きました（#1108）。録画は、ボイスチャンネルのチャットの「アプリ」メニューに移りました。",
+            "設定の「音声とオーディオ」ページが、「マイク」と「オーディオ」の2ページになりました（#1117）。あまり使わないカードは、各ページの最後にある折りたたまれた「詳細設定」の行にまとめました。",
+            "「チャットと通知」も2ページになりました（#1115）。「通知」ページでは、イベントごとにオフ、通知、音、または両方から選べ、通知には専用の音量もあります。",
+            "新しい「共有」ページに、Mumcordが他の人と共有する内容と、他のサイトから読み込む内容をまとめました（#1118）。クイック設定の「共有」グループにも同じスイッチが並びます。",
+            "カメラの背景エフェクトが bgmatte 0.3.0 を使うようになりました（#1138）。ぼかしの見た目は以前と全く同じです。bgmatte への貢献に @chriexpe さんへ感謝します。"
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "開発中",
           "items": [
             "自分だけのサウンドパック。自分で用意した通知音をまるごと1セット使うことも、一部の音だけ差し替えることもできます（#1113）。",
-            "設定に専用の「通知」ページを追加する予定です。イベントごとに、オフ、通知、音、または両方から選べます（#1115）。",
             "すべての通知に、それぞれ専用の音を付ける予定です（#1116）。今は21のイベントが14個の音を共有しています。",
-            "設定の「音声とオーディオ」ページを、「マイク」と「オーディオ」に分けて整理する予定です（#1117）。",
-            "クイック設定の「共有」グループに対応する「共有」ページを、設定に追加する予定です（#1118）。",
             "クイック設定のグループを、サブメニューとして横に開くようにする予定です。メニューが伸びず、何も飛び跳ねなくなります（#1119）。",
             "サーバーからキックされたときに、カメラがオフになる予定です(#1124)。今は動き続けます。",
             "ダウンロード中に更新の確認が走っても、アップデーターが固まらないようにする予定です(#1126)。",
-            "プラグインの音声部分が止まったときに、プラグインの音をあなたの声にミックスする処理がきれいに終わる予定です(#1128)。"
+            "プラグインの音声部分が止まったときに、プラグインの音をあなたの声にミックスする処理がきれいに終わる予定です(#1128)。",
+            "カメラエフェクトは、カメラ自身の色エンコード（BT.709）を使う予定で、色が正確なままになります（#1141）。",
+            "通知は、自分の操作や、メンバーの参加と退出について、より控えめな初期設定になる予定です（#1144）。"
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "アイコン",
     "iconBody": "投稿やWiki、サーバーのリンク集にどうぞ。MumcordのアイコンのPNGで、512 × 512ピクセル、背景は透明です。",
     "iconAlt": "Mumcordのアイコン"
+  },
+  "serverDefaults": {
+    "name": "私たちのサーバー",
+    "welcome": "ようこそ！チャットで挨拶してね。"
+  },
+  "libs": {
+    "label": "ライブラリ",
+    "contents": "このページの内容",
+    "release": "最新バージョン",
+    "noRelease": "まだリリースなし",
+    "license": "ライセンス",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "source": "ソースコード",
+    "docsRs": "docs.rsのAPIリファレンス",
+    "crates": "crates.io",
+    "issues": "アイデアとバグ",
+    "changelog": "変更履歴",
+    "alsoTitle": "Mumcordのほかのライブラリ",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1とVP9のエンコード、FFmpegなし",
+        "description": "hwcodecは、リアルタイムのAV1とVP9動画のためのRustライブラリです。ハードウェアはNVENC、Quick Sync、AMF、VA-API、ソフトウェアはSVT-AV1、libvpx、dav1dに対応しています。",
+        "lead": "Rust用のリアルタイムAV1・VP9動画。FFmpegは不要です。ハードウェアエンコーダー（NVENC、Quick Sync、AMF、VA-API）とソフトウェアコーデック（SVT-AV1、libvpx、dav1d）を、1つのインターフェースにまとめています。Mumcordは画面共有とカメラにhwcodecを使っています。",
+        "status": "バージョン0.1、ベストエフォートです。ハードウェアは一部しか自分たちでテストできていません。",
+        "highlights": [
+          {
+            "title": "1つのインターフェース",
+            "body": "エンコーダーはGPUでもCPUでも`VideoEncoder`です。`open_best_encoder`が、このマシンで実際に動く中で最適なものを選びます。"
+          },
+          {
+            "title": "FFmpegなし",
+            "body": "hwcodecは、GPUドライバーのライブラリを実行時に読み込むだけです。だから対応するGPUがないマシンでもプログラムは起動し、ソフトウェアに切り替わるだけです。"
+          },
+          {
+            "title": "ライブ映像向け",
+            "body": "低レイテンシで最大120 fps、解像度とビットレートはその場で変えられます。AV1とVP9には3つのtemporal layerが付いているので、送信側は再エンコードなしで、特定の視聴者向けにlayerを落とせます。"
+          },
+          {
+            "title": "動くものと動かない理由がわかる",
+            "body": "`detect_encoders`がすべてのエンコーダーを調べ、デバイス名、ドライバーのバージョン、ここで動かない理由を教えてくれます。"
+          },
+          {
+            "title": "必要なものだけ",
+            "body": "どのコーデックもCargoのfeatureです。featureなしなら、ビルドにCコンパイラもlibclangもpkg-configもいりません。"
+          },
+          {
+            "title": "静か",
+            "body": "ライブラリは何も保存せず、コンソールにも何も出力しません。診断情報は`log`クレート経由です。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "インストール",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "コーデックはデフォルトですべてオンです。一部だけ必要なら、デフォルトのfeatureをオフにして自分で選んでください。"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "最初のビルドは、同梱のコーデックのソースをコンパイルするので数分かかります。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "クイックスタート",
+            "blocks": [
+              {
+                "p": "このマシンで動くAV1エンコーダーはどれ？"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "最適なエンコーダーを開きます。ハードウェアが先で、フォールバックはソフトウェアです。`Some(&[EncoderKind::Software])`で自分の順番も渡せますし、`default_order(codec)`でデフォルトの順番が手に入ります。"
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "リポジトリのexampleはそのまま実行できます。`encode_decode`はソフトウェアでエンコードとデコードをするので、GPUはいりません。"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "エンコーダーとプラットフォーム",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "エンコーダー",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "コーデック"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API（Mesa AMD、Intel media driver）",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.1ではデコードはソフトウェアで行い、AV1はdav1d、VP9はlibvpxを使います。macOSは今のところソフトウェアのみで、VideoToolboxは予定しています。FreeBSDはベストエフォートで未テスト、AndroidとiOSはコンパイルの確認だけです。"
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo feature",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "有効になるもの"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC（Windows、Linux）"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF（Windows）"
+                    ],
+                    [
+                      "`qsv`",
+                      "oneVPL経由のIntel Quick Sync（Windows）"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API（Linux）"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "ソフトウェアのAV1エンコーダー（SVT-AV1）"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9のエンコーダーとデコーダー"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1のデコーダー"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "ハードウェアのfeatureは、ほかのプラットフォームでは何にもコンパイルされません。コーデックがオフのときは、その型は存在せず、`open_best_encoder`や`open_software_decoder`は`Error::NotBuilt`を返します。"
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "ビルド",
+            "blocks": [
+              {
+                "list": [
+                  "CとC++のコンパイラ、make、perl、cmake、meson、ninja、libclang",
+                  "x86ではnasm",
+                  "Windows x86_64（MSVC）：ビルド済みの静的ライブラリがあるので、必要なのはlibclangだけです。`HWCODEC_NO_DOWNLOAD=1`でダウンロードを禁止できます。",
+                  "自前のライブラリ：`LIBVPX_STATIC_DIR`、`SVTAV1_STATIC_DIR`、`DAV1D_STATIC_DIR`、`HWENC_SDK_DIR`、または`HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主な型",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9`または`Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "幅、高さ、fps、ビットレート、さらにtemporal layer、thread数、最大サイズ"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "フレームをエンコードし、解像度とビットレートをその場で変更します"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "AV1またはVP9を`I420Frame`にデコードします"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "順番の中で最初に動くエンコーダーを開きます"
+                  ],
+                  [
+                    "detect_encoders",
+                    "すべてのハードウェアエンコーダーを調べ、それぞれの`EncoderReport`を返します"
+                  ],
+                  [
+                    "convert",
+                    "色変換です。たとえば画面キャプチャ用の`bgra_to_i420`があります"
+                  ],
+                  [
+                    "selftest",
+                    "このCPUでソフトウェアAV1がリアルタイムで動くかを測ります"
+                  ]
+                ]
+              },
+              {
+                "p": "すべての型を載せた完全なリファレンスはdocs.rsにあります。"
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "テスト済みのハードウェア",
+            "blocks": [
+              {
+                "p": "これまでに、LinuxのAMD Radeon RX 9070 XT（Mesa 26.2.5）で、VA-APIのAV1をテストしました。NVENC、AMF、Quick Sync、そしてIntelのVA-APIやVP9はまだ未テストです。そのハードウェアをお持ちなら、`cargo run --example detect`を実行して、出力をissueに投稿してください。"
+              },
+              {
+                "p": "0.2で予定：ハードウェアデコードとクオリティのプリセット。"
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "カメラの背景をリアルタイムで",
+        "description": "bgmatteは、カメラ映像の背景ぼかしと背景画像のためのRustライブラリです。ONNX Runtimeによる人物のセグメンテーションで、輪郭はきれいで、ちらつきもありません。",
+        "lead": "カメラ映像のためのリアルタイムの背景ぼかしと背景置き換えを、Rustで。同梱のセグメンテーションモデルがONNX Runtime経由でCPU上で人物を見つけ、輪郭と切り替わりもきれいなままです。Mumcordはカメラの背景にbgmatteを使っています。",
+        "status": "バージョン0.4、ベストエフォートです。測定したのはまだ数台のマシンだけなので、報告を歓迎します。",
+        "highlights": [
+          {
+            "title": "人物のセグメンテーション",
+            "body": "MediaPipe Selfie Segmenterを、ONNX Runtime経由でCPU上で動かします。2つのモデルは同梱されていて、ビルド時にも実行時にもダウンロードしません。"
+          },
+          {
+            "title": "きれいな輪郭",
+            "body": "guided filterがマスクを髪や肩にフル解像度で吸い付かせ、時間方向のスムージングが、ゴーストなしでちらつきを消します。"
+          },
+          {
+            "title": "ぼかしか画像か",
+            "body": "強さを調整できるぼかしか、画像への置き換えを選べます。画像のときはlight wrapで、背景の色が人物の輪郭に少しなじみます。"
+          },
+          {
+            "title": "自分で適応",
+            "body": "クオリティはAuto、Best、Lightです。Autoはマシンの実力を測り、遅れたりバッテリー駆動になったりすると段階を下げます。"
+          },
+          {
+            "title": "フレームを入れて、フレームを出す",
+            "body": "NV12はその場で処理し、RGBやRGBAにも対応します。ウォームアップ後は、フレームの処理でメモリを確保しません。"
+          },
+          {
+            "title": "速い",
+            "body": "CPU 1コアで、720pのフレームあたり、フルレベルで約8 ms、ライトレベルで5 ms未満です。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "インストール",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatteはまだcrates.ioにありません。それまでは、ソースコードがGitHubにあります。"
+              },
+              {
+                "p": "bgmatteはONNX Runtimeを同梱せず、ダウンロードもしません。ライブラリ（バージョン1.23以降、1.23.2でテスト済み）はアプリケーション側で用意し、bgmatteが実行時に読み込みます。見つからなくてもプログラムは起動します。その場合、エフェクトは理由つきで`Error::Unavailable`を返し、フレームはそのまま通ります。"
+              },
+              {
+                "p": "0.3.0から、Cargoのfeature `onnx`がデフォルトでオンです。`default-features = false`にすると、ONNXバインディングと同梱モデルはビルドから外れます。`Pipeline`、`Effects::with_segmenters`、自前の`Segmenter`、背景画像、クオリティの制御は引き続き動きますが、`OnnxSegmenter`、`Effects::new`、`init_runtime`、`availability`にはこのfeatureが必要です。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "クイックスタート",
+            "blocks": [
+              {
+                "p": "すべてのカメラのフレームで背景をぼかします。"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "代わりに、背景を画像に置き換えます。"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`、`set_quality`、`set_on_battery`は、フレームが流れ続けている間にエフェクトを変えます。リポジトリのexampleに、完全なプログラムがあります。"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtimeを見つける",
+            "blocks": [
+              {
+                "list": [
+                  "ライブラリのパスを渡す`bgmatte::init_runtime(path)`。たとえば実行ファイルの隣です。最初のフレームの前に呼んでください。",
+                  "環境変数`ORT_DYLIB_PATH`。",
+                  "システムのライブラリ検索パスにある、プラットフォームごとのライブラリ名（`onnxruntime.dll`、`libonnxruntime.so`、`libonnxruntime.dylib`）。"
+                ]
+              },
+              {
+                "p": "公式のCPU用ビルドは、MicrosoftのONNX Runtimeのリリースにあります。`bgmatte::availability()`で、読み込めたかどうか、だめなら理由がわかります。"
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "フレーム",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "フォーマット",
+                    "レイアウト",
+                    "処理のしかた"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Yプレーンのあとに、半分の解像度でU/Vがインターリーブされます。BT.601のリミテッドレンジ、または`Pipeline::with_encoding`でBT.709やフルレンジ",
+                      "その場で"
+                    ],
+                    [
+                      "RGB",
+                      "1ピクセル3バイト",
+                      "NV12に変換して処理し、変わったピクセルだけを戻します"
+                    ],
+                    [
+                      "RGBA",
+                      "1ピクセル4バイト",
+                      "RGBと同じ。アルファには触れません"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.3.0から、`Pipeline::with_encoding`と`YuvEncoding`で、BT.601とBT.709のNV12フレームを、それぞれリミテッドとフルのレンジで、変換せずに扱えます。`Pipeline::new`は引き続きBT.601のリミテッドレンジです。0.4.0からは`Effects`でも同じことができます。`Effects::set_encoding`でカメラのフォーマットがわかった時点でエンコーディングを設定し、`Effects::reset_history`でカメラの切り替えのような飛びのあとにスムージングをクリアします。"
+              },
+              {
+                "p": "行はすき間なく詰め、両辺とも64ピクセル以上で8で割り切れる必要があります。人物のピクセルは、どのフォーマットでも値が正確に保たれます。スムージングが履歴を持つので、1台のカメラのフレームを、キャプチャ時のタイムスタンプ付きで順番に渡してください。"
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "クオリティレベル",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "設定",
+                    "挙動"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "常にフルレベル：すべてのフレームで正方形のモデル、guided filterの輪郭、画像用のlight wrap、より細かいぼかし。"
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "常にライトレベル：15 fpsの横長モデル、より単純な輪郭、より粗いぼかし。作業量は約半分です。"
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "最初のフレームでフルレベルを測り、フレーム間隔の60 %に収まるならそのまま使います。予算オーバーが3秒続くかバッテリー駆動になると段階を下げ、AC電源で予算内が30秒続くと上げ直します。"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "パフォーマンス",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "ケース",
+                    "中央値",
+                    "モデルの割合"
+                  ],
+                  "rows": [
+                    [
+                      "フルレベル、ぼかし",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "フルレベル、画像",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "ライトレベル、ぼかし",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "ライトレベル、画像",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "フルレベル、ぼかし、RGBAフレーム",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Linux上でONNX Runtime 1.23.2を使い、AMD Ryzen 7 5800X3D（モデルは1コア）で`cargo run --release --example bench`を実行したときの、1280×720フレームあたりの中央値です。"
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主な型",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "1台のカメラのためのエフェクト：背景、クオリティ、バッテリーモード、統計"
+                  ],
+                  [
+                    "Config",
+                    "最初のフレームレートと背景"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }`または`Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "NV12、RGB、RGBAのいずれかの1枚の画像"
+                  ],
+                  [
+                    "Pipeline",
+                    "1フレームの処理です。フレームサイズごとに1つ"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "マスクを作ります。たとえばテストでは、自前の実装も使えます"
+                  ],
+                  [
+                    "LevelController",
+                    "測ったフレーム時間をレベルに変えます"
+                  ]
+                ]
+              },
+              {
+                "p": "すべての型を載せた完全なリファレンスは、APIドキュメント（`cargo doc --open`）にあります。"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "制限とモデル",
+            "blocks": [
+              {
+                "list": [
+                  "CPUのみ：0.4はONNX RuntimeのGPU execution providerを使いません。",
+                  "ビデオ通話向け：カメラの近くに1人か2人。遠くに何人もいる場合や誰もいない場合は、マスクが弱くなります。",
+                  "フレームの辺は8で割り切れ、行にパディングなし。",
+                  "RGBとRGBAのフレームは、NV12のおよそ2倍の時間がかかります。"
+                ]
+              },
+              {
+                "p": "2つのモデルは、GoogleのMediaPipe Selfie Segmenter（256×256と256×144）をONNX Communityが変換したもので、Apache-2.0です。bgmatteを同梱するアプリケーションは、NOTICEファイルも一緒に同梱してください。"
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Linuxゲームの中にオーバーレイを",
+        "description": "ingame-overlayは、Linuxゲームの中のオーバーレイのためのRustライブラリです。Vulkan layer、OpenGL hook、それらに内容を届けるローカルチャンネルを備えています。",
+        "lead": "Linuxゲーム向けのゲーム内オーバーレイを、Rustで。Vulkan layerとOpenGLのLD_PRELOAD hookが、アプリケーションのオーバーレイをゲームの中に描画し、ローカルチャンネルがそこに内容を届けます。Mumcordは、プレイ中に誰が話しているかを表示するのに使っています。",
+        "status": "バージョン0.1。Mumcordから切り出したもので、Mumcordではすでに何回ものリリースで、ゲーム内で誰が話しているかを表示してきました。",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "implicit layerなので、DXVKやVKD3DのゲームをWineやProtonで動かす場合も含め、すべてのVulkanゲームが読み込みます。Steam Linux Runtimeのコンテナの中のゲームにも届きます。"
+          },
+          {
+            "title": "OpenGL",
+            "body": "同じライブラリを`LD_PRELOAD`で読み込み、`glXSwapBuffers`と`eglSwapBuffers`の中で描画します。"
+          },
+          {
+            "title": "あなたの内容、あなたのレンダラー",
+            "body": "チャンネルが運ぶのは中身の見えないバイト列です。意味を決めるのはアプリケーションで、layerライブラリが、内容が変わったときだけ、フレームごとではなく、それを画像にします。"
+          },
+          {
+            "title": "邪魔をしない",
+            "body": "オーバーレイは描画だけです。入力は一切受け取らず、何か失敗しても何も描画しないだけで、ゲームは動き続けます。"
+          },
+          {
+            "title": "ゲームをブロックしない",
+            "body": "チャンネルとレンダリングはバックグラウンドのthreadで動きます。レンダーthreadは、できあがった画像を受け取るだけです。"
+          },
+          {
+            "title": "同じユーザーだけ",
+            "body": "エンドポイントはabstract Unix socketです。両側が相手のユーザーを確認し、ほかの人は拒否します。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "インストール",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "アプリケーション側にほかに必要なものはありません。ゲーム側は独立したcrateで、`crate-type = [\"cdylib\"]`を指定し、feature `layer`付きで`ingame-overlay`に依存します。"
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "全体のつながり",
+            "blocks": [
+              {
+                "list": [
+                  "ゲームは、Vulkanのマニフェストか`LD_PRELOAD`を通じて、あなたのlayerライブラリを読み込みます。最初のフレームで、layerはバックグラウンドのthreadを起動してアプリケーションに接続し、どのゲームかを伝えます（`Hello`：グラフィックスAPI、pid、Steam app id、実行ファイル名）。",
+                  "アプリケーションの`server::Provider`が、ゲームごとに何を表示するかを決め、バイト列として返します。サーバーは変更を100 msごとにポーリングして送り、heartbeatを毎秒送ります。",
+                  "ゲーム側では、あなたの`render`関数がそのバイト列を、premultiplied RGBAの`Image`と、コーナーとマージンに変えます。レンダーthreadはそれを1回だけアップロードし、表示されるすべてのフレームの上に描画します。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "クイックスタート",
+            "blocks": [
+              {
+                "p": "名前は最初に1回だけ決めてください。両側で同じ値を使う必要があります。"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "アプリケーション側、Linuxの場合："
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "ゲーム側、別の`cdylib` crateで："
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "アプリケーションのバイナリでは`export_layer!`を絶対に呼ばないでください。`glXSwapBuffers`などをexportしてしまい、あなた自身のGL関数を置き換えてしまいます。"
+              },
+              {
+                "p": "リポジトリには、そのまま動かせる完成した一組、`demo_app`と`demo_layer`があります。右上のコーナーで上がり下がりするレベルメーターです。"
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Vulkan layerのインストール",
+            "blocks": [
+              {
+                "p": "Vulkanローダーは、JSONのマニフェストでimplicit layerを見つけます。1人のユーザー向けなら、マニフェストを`$XDG_DATA_HOME/vulkan/implicit_layer.d/`（デフォルトは`~/.local/share/vulkan/implicit_layer.d/`）に書きます。システムパッケージなら`/usr/share/vulkan/implicit_layer.d/`が使えます。その後に起動したすべてのVulkanプログラムが、このlayerを読み込みます。"
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name`は自由です。`VK_LAYER_`で始まり、システム内で一意である必要があります。",
+                  "`library_path`は絶対パスにしてください。動かない場所に置いたライブラリのコピーを指します。実行中のゲームはライブラリをマップしたままなので、アプリケーションの更新や削除で、ファイルを取り上げてはいけません。",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion`は、必ず`ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`にしてください。",
+                  "`disable_environment`を使うと、ユーザーが特定のゲームでオーバーレイをオフにできます。たとえばSteamの起動オプションで：`MYAPP_OVERLAY_DISABLE=1 %command%`。",
+                  "ユーザーがオーバーレイを完全にオフにしたら、マニフェストを削除します。そうすればどのゲームもlayerをまったく読み込みません。",
+                  "ゲームが読み込んだか確認するには、`VK_LOADER_DEBUG=layer`で読み込まれたlayerが一覧でき、`MYAPP_OVERLAY_DEBUG=1`でlayer自身の診断情報がゲームのstderrに出ます。中身はサイズと個数だけで、あなたのコンテンツは含まれません。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGLゲーム",
+            "blocks": [
+              {
+                "p": "OpenGLゲームはVulkan layerを読み込みません。ライブラリをpreloadして起動してください。たとえばSteamの起動オプションで：`LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`。"
+              },
+              {
+                "p": "swap関数を、自分のライブラリハンドルに対する`dlsym`で探すプログラムには届きません。1つのプロセスでOpenGLをhookできるのは、このcrateで作ったライブラリ1つだけで、最初にpreloadされたものが優先されます。複数のアプリケーションのVulkan layerは、並んで動きます。"
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "頼れる挙動",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "入力のパススルー",
+                    "layerは描画するだけです。キーボード、マウス、コントローラーの入力を読んだり、奪ったり、フィルターしたり、遅らせたりすることは一切なく、ゲームのウィンドウやカーソルも変えません。"
+                  ],
+                  [
+                    "クラッシュしても安全なフォールバック",
+                    "アプリケーションが動いていない、終了した、クラッシュした、フリーズしたときは、ゲーム側は何も描画しません。接続が閉じればすぐにセッションが終わり、heartbeatが3秒途切れたときも同じです。2秒ごとに再接続を試みます。"
+                  ],
+                  [
+                    "panicは内側で止まる",
+                    "すべてのエントリポイントがpanicをキャッチし、レンダラーは`catch_unwind`の中で動き、ゲーム自身のpresentやswapの呼び出しは、描画が失敗したときも必ず通ります。"
+                  ],
+                  [
+                    "ゲームをブロックしない",
+                    "レンダーthreadは、できあがった画像を`try_lock`で受け取り、ロック中なら前の画像をそのまま使います。"
+                  ],
+                  [
+                    "同じユーザーだけ",
+                    "エンドポイントはabstract Unix socket（`@<id>-<uid>`）で、Steam Linux RuntimeとFlatpakからも届きます。両側が`SO_PEERCRED`で相手のuidを確認し、ほかのユーザーは拒否します。"
+                  ],
+                  [
+                    "入力の上限",
+                    "フレームは最大64 KiBです。すべての長さが検証され、不正なものがあれば接続は閉じられます。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "アンチチート",
+            "blocks": [
+              {
+                "p": "出荷する前に、リポジトリの`ANTI-CHEAT.md`を読んでください。layerはゲームのプロセスの中で動くコードで、SteamオーバーレイやMangoHudと同じ手法であり、一部のanti-cheatシステムはこれを拒否したり罰したりします。反対しているとわかっているゲームではオーバーレイをデフォルトでオフにし、ユーザーにははっきり伝えてください。"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "プラットフォーム",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "プラットフォーム",
+                    "動くもの"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "すべて：サーバー、クライアント、layer"
+                    ],
+                    [
+                      "Windows",
+                      "プロトコル、クライアント、named-pipeのエンドポイントはビルドできます。将来のグラフィックスhook向けです。サーバーもlayerもありません。"
+                    ],
+                    [
+                      "macOSとその他",
+                      "プロトコルはビルドできます。クライアントは`Unsupported`を報告します。"
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Rust用のMumbleプロトコル",
+        "description": "mumble-client-protocolは、Rust用のMumbleプロトコルのクライアント側です。TLSのコントロールチャンネル、サーバーの状態、暗号化されたUDP音声、サーバーへの問い合わせに対応しています。",
+        "lead": "Rust用のMumbleプロトコルのクライアント側です。TLSのコントロールチャンネル、すべてのprotobufメッセージ、サーバーの状態、UDPによる暗号化された音声トランスポートを網羅しています。Mumcordのサーバーへの接続はすべてこれで動いていて、自分のクライアントやボットも作れます。",
+        "status": "バージョン0.3。1.0までにインターフェースが変わる可能性があり、変更は変更履歴に載ります。",
+        "highlights": [
+          {
+            "title": "コントロールチャンネル",
+            "body": "オプションのクライアント証明書付きのTLS、ログイン、すべてのprotobufメッセージ。コマンドは`Handle`経由で送り、サーバーからのものはすべて`Event`として届きます。証明書を信頼するかどうかは、あなたが決めます。0.5.0から、サーバーが対応していれば（OpenSSL 3.5以降）、耐量子鍵交換のX25519MLKEM768で接続します。"
+          },
+          {
+            "title": "サーバーの状態",
+            "body": "チャンネルツリー、ユーザー、サーバー設定が、自動で最新に保たれます。"
+          },
+          {
+            "title": "コマンド",
+            "body": "テキストメッセージ、チャンネルへの参加と管理、ウィスパーとシャウト、チャンネルのリスニング、ACL、キックとBAN、BANリスト、登録ユーザー、権限、プラグインデータ。"
+          },
+          {
+            "title": "UDPによる音声",
+            "body": "OCB2-AES128で暗号化し、レガシーとprotobufの両方のパケット形式に対応します。UDPがブロックされているときは音声がTCPトンネルを通り、UDPが使えるようになればすぐに戻ります。"
+          },
+          {
+            "title": "サーバーへの問い合わせ",
+            "body": "接続せずに、UDP pingでバージョン、ユーザー数、上限を取得します。ネットワーク処理はライブラリ自身では行わず、datagramは自分で送ります。"
+          },
+          {
+            "title": "レート制限を内蔵",
+            "body": "サーバーが制限するメッセージは、最初はバーストで、そのあとはキューから送られます。`Handle::disconnect`は、先にすべてを送り切ります。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "インストール",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "ライブラリにはtokioが必要です。TLSはrustlsとaws-lc-rsで動き、OpenSSLはいりません。0.5.0から、ビルドにはCコンパイラが必要で、一部のターゲットではCMakeも必要です。protobufファイルは、protocをインストールしなくてもビルドできます。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "クイックスタート",
+            "blocks": [
+              {
+                "p": "接続して、テキストメッセージを読みます。"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "`text_bot`のexampleは`!ping`に答えます。"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "サーバーからのテキスト、名前、コメントは信頼できません。HTMLとして表示する前にサニタイズしてください。"
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "互換性",
+            "blocks": [
+              {
+                "p": "このライブラリは、標準の改造されていないMumbleサーバーと話し、Mumble 1.5、1.4、1.3に対して実環境でテストしています。チャンネルのリスニングやプラグインデータのように新しいサーバーが必要な機能は、古いサーバーではエラーで拒否されます。0.2からは、Mumble 1.6のプロトコルで追加されたものにも対応しています。新しい接続を受け付けていないサーバーからの拒否、証明書とアドレスで別々になったBANのフィールド、ローリングのパケット統計です。0.3からは、サーバーが定義するメニュー項目（コンテキストアクション）を受け取り、実行できます。0.4からは、元のMumbleクライアントと同じように、音声をリアルタイムのトラフィック（DSCP EF）としてマークします。そのため、ルーターやWi-Fiは大きなダウンロードよりも先に音声を送ります。"
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "含まれないもの",
+            "blocks": [
+              {
+                "list": [
+                  "音声のキャプチャと再生、Opusコーデック、ジッターバッファ、ミキシング：トランスポートが運ぶのは、エンコード済みのOpusフレームです。",
+                  "ユーザーインターフェース",
+                  "サーバーのコード"
+                ]
+              },
+              {
+                "p": "これらはMumcordが、ライブラリの上で自分で行っています。"
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主な型",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "接続してログインします。`events`と`Handle`を持つ`Connection`を返します"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "ホスト、ポート、名前、パスワード、アクセストークン、identity、証明書チェック、ログインのタイムアウト"
+                  ],
+                  [
+                    "Handle",
+                    "サーバーへのコマンド。`flush`、`disconnect`、`closed`もあります"
+                  ],
+                  [
+                    "Event",
+                    "サーバーが送るすべてのもの。たとえば`TextMessage`や`Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "チャンネル、ユーザー、サーバー情報。常に最新です"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "UDPまたはTCPトンネルで音声を送受信し、統計も取れます"
+                  ],
+                  [
+                    "query",
+                    "サーバーのpingのための`encode_query`と`decode_answer`"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "証明書をチェックし、ピン留めします"
+                  ],
+                  [
+                    "PacketTap",
+                    "パケットを監視します。たとえばパケットインスペクター向けです"
+                  ]
+                ]
+              },
+              {
+                "p": "すべての型を載せた完全なリファレンスはdocs.rsにあります。"
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "実サーバーに対するテスト",
+            "blocks": [
+              {
+                "p": "リポジトリには、Mumbleサーバー1.3、1.4、1.5がDockerで入っています（`testenv/`）。実環境のテストは次のように実行します。"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "言語",
+    "title": "あなたの言語のMumcord",
+    "description": "どの国がその国の主要言語でMumcordを使えるかを示します。世界地図と、すべての言語の一覧、そして各翻訳の状態です。",
+    "intro": "Mumcordとこのサイトは、たくさんの言語に対応しています。地図では、その国の主要言語がすでに入っているか、翻訳がどれだけ丁寧に確認されているかがわかります。",
+    "status": {
+      "reviewed": "確認済み",
+      "machine": "AI翻訳",
+      "missing": "未対応"
+    },
+    "statusLong": {
+      "reviewed": "人が確認済み",
+      "machine": "AIで翻訳、まだ未確認",
+      "missing": "まだ翻訳なし"
+    },
+    "mapTitle": "主要言語ごとの国",
+    "mapNote": "各国は、そこで最も多くの人が話す公用語で数えています。ベルギー、スイス、カナダのように大きな言語が複数ある国では、そのうちの1つだけです。小さな国は点で表示されます。",
+    "summary": "{reviewed}か国が確認済み、{machine}か国がAI翻訳、{missing}か国がまだ未対応です。",
+    "tableTitle": "すべての言語",
+    "head": {
+      "language": "言語",
+      "code": "Code",
+      "status": "状態",
+      "countries": "国"
+    },
+    "siteOnly": "今のところウェブサイトのみ",
+    "noCountry": "国なし、お楽しみ用",
+    "mainLanguage": "主要言語",
+    "notOffered": "主要言語はまだ翻訳されていません",
+    "helpTitle": "レビューに協力",
+    "helpBody": "黄色い言語の中に、あなたの母語はありますか？ テキストを読んで、不自然なところを教えてください。少しの修正でも助かります。あなたの言語がまったく無いときは、issueでリクエストしてください。",
+    "helpLink": "issueを開く"
   }
 }

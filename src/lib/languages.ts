@@ -6,6 +6,7 @@
 // tooltip can point. Tiny countries are dots at their capital.
 import world from "./world-map.json";
 import { LANGS, LANG_INFO, type Lang } from "../i18n/langs";
+import { bundles } from "../i18n/locales";
 
 export type LangStatus = "reviewed" | "machine" | "missing";
 
@@ -209,4 +210,17 @@ const text: Record<"de" | "en", LanguagesText> = {
   },
 };
 
-export const languagesText = (lang: Lang): LanguagesText => (lang === "de" ? text.de : text.en);
+/** The other languages replace the English texts key by key; anything missing stays English. */
+export const languagesText = (lang: Lang): LanguagesText => {
+  if (lang === "de" || lang === "en") return text[lang];
+  const tr = (bundles as Record<string, { languages?: Partial<LanguagesText> } | undefined>)[lang]?.languages;
+  if (!tr) return text.en;
+  const pick = <T extends object>(en: T, t: Partial<T> | undefined): T =>
+    Object.fromEntries(Object.entries(en).map(([k, v]) => [k, typeof (t as Record<string, unknown> | undefined)?.[k] === "string" ? (t as Record<string, unknown>)[k] : v])) as T;
+  return {
+    ...pick(text.en, tr),
+    status: pick(text.en.status, tr.status),
+    statusLong: pick(text.en.statusLong, tr.statusLong),
+    head: pick(text.en.head, tr.head),
+  };
+};

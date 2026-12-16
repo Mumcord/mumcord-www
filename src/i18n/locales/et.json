@@ -18,7 +18,8 @@
       "skip": "Mine sisu juurde",
       "langSwitch": "English",
       "language": "Keel",
-      "menu": "Menüü"
+      "menu": "Menüü",
+      "mobile": "Mobiil"
     },
     "menu": {
       "product": "Toode",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Jaga Mumcordi",
         "desc": "Lingid, tekstid ja pildid sõpradele"
+      },
+      "libs": "Teegid",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1 ja VP9 kodeerimine, ilma FFmpegita"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Mumble'i protokoll Rustile"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Kaamera taustad reaalajas"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Sinu overlay Linuxi mängudes"
+      },
+      "languages": {
+        "title": "Keeled",
+        "desc": "Kus Mumcord räägib sinu keelt"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 ja Wayland · AppImage",
           "warn": "Käivita kõigepealt chmod +x Mumcord_*.AppImage. Vaja on WebKitGTK 4.1 ja Secret Service'i võtmehoidlat."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · pakett (.pkg)",
+          "warn": "Uuendused tulevad käsuga pkg upgrade. Kaamera, mängusisene overlay ja ekraanijagamise heli pole FreeBSD-s kahjuks saadaval."
         }
       },
       "unsigned": "Praegu on paketid veel allkirjastamata. Windowsi ja macOS-i allkirjastamine on valmis ja hakkab tööle, kui sertifikaadid on paigas.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debiani/Ubuntu pakett",
           "rpm": "Fedora/openSUSE pakett",
-          "other": "Fail"
+          "other": "Fail",
+          "pkg": "FreeBSD pakett"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Homebrew'ga",
-        "soon": "Varsti tulemas"
+        "soon": "Varsti tulemas",
+        "pkgAdd": "Paigalda terminalis"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 koos SSE4.2-ga või ARM64, X11 ja Wayland",
           "WebKitGTK 4.1 ja Secret Service'i võtmehoidla (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 with SSE4.2, X11",
+          "Inteli graafika vajab drm-66-kmod'i, reaalajaheli vajab gruppi realtime"
         ]
       },
       "verifyTitle": "Kontrolli, mida alla laadid",
@@ -2801,7 +2834,11 @@
     "statReleases": "Väljalasked",
     "statNext": "Järgmine siht",
     "mockupsTitle": "Visandid issue'dest",
-    "mockupsNote": "Kujundusvisandid, mitte lõplik tulemus. Nimed ja sisu on välja mõeldud."
+    "mockupsNote": "Kujundusvisandid, mitte lõplik tulemus. Nimed ja sisu on välja mõeldud.",
+    "epicProgress": "{done} / {total} valmis",
+    "epicBack": "Tagasi teekaardile",
+    "epicPrev": "Eelmine epic",
+    "epicNext": "Järgmine epic"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Tunneb vestlusesse kleebitud EFT-fitid ära ja näitab kaarti laeva ja moodulitega",
           "Avab täieliku fittingu vaate võrguühenduseta, otse Mumcordis",
           "Nupp „Kopeeri fitting“ ja see on tasuta"
+        ]
+      },
+      "whiteboard": {
+        "name": "Tahvel",
+        "tagline": "Üks ühine lõputu tahvel kõigile häälkanalis.",
+        "points": [
+          "Pliiats, markeerija, kujundid, nooled, märkmepaberid ja tekst, kõigi kursorid ja jooned reaalajas",
+          "Esita laserosutiga, kui teised jälgivad sinu vaadet",
+          "Ekspordi PNG, SVG, PDF või tahvlifailina või postita pilt vestlusesse",
+          "Liigub läbi serveri releei ning host otsustab, kes tohib joonistada"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "Menüükirjed, nupud ja lingid ei lõpe enam märgiga „…“ (#1120), kõigis keeltes. See jääb vaid sinna, kus midagi alles toimub, näiteks „Laadin…“, ja otsinguväljadele.",
             "Ekraanijagamisel pole seadetes enam märki „Uus“ (#1121). See on olnud Mumcordi osa juba mitu versiooni.",
             "Madala latentsusega režiim ei ole enam beeta (#1099). Selle lüliti kaotas Beeta märgi ja kolis kiirseadetes rühmast Beeta rühma Hääl. Sinu seadistus jääb nii, nagu oli.",
-            "Häälriba all on salvestusnupu asemel ekraanijagamise nupp (#1108). Salvestamine kolis menüüsse „Rakendused“ sinu häälkanali vestluses."
+            "Häälriba all on salvestusnupu asemel ekraanijagamise nupp (#1108). Salvestamine kolis menüüsse „Rakendused“ sinu häälkanali vestluses.",
+            "Seadete leht „Hääl ja heli“ on nüüd kaks lehte, „Mikrofon“ ja „Heli“ (#1117). Harva kasutatavad kaardid ootavad iga lehe lõpus kokku volditud real „Täpsemalt“.",
+            "Ka „Vestlus ja teavitused“ on nüüd kaks lehte (#1115). Lehel „Teavitused“ valid iga sündmuse jaoks väljas, teavituse, heli või mõlema vahel ning teavitustel on oma helitugevus.",
+            "Uus seadete leht „Jagamine“ koondab selle, mida Mumcord teistega jagab ja mida ta teistelt saitidelt laadib (#1118). Kiirseadete grupp „Jagamine“ loetleb samu lüliteid.",
+            "Kaamera tausta efektid kasutavad nüüd bgmatte 0.3.0 (#1138). Hägustus näeb välja täpselt nagu varem. Täname @chriexpe panuse eest bgmatte'i."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Alles töös",
           "items": [
             "Sinu enda helipaketid: terve komplekt sinu enda teavitusheli või üksikud asendatud helid (#1113).",
-            "Seadetel peab olema oma leht „Teavitused“, kus valid iga sündmuse jaoks väljas, teavituse, heli või mõlema vahel (#1115).",
             "Iga teavitus peab saama oma heli (#1116). Praegu jagavad 21 sündmust 14 heli.",
-            "Seadete leht „Hääl ja heli“ peab jagunema lehtedeks „Mikrofon“ ja „Heli“ ning korda saama (#1117).",
-            "Seaded peavad saama lehe „Jagamine“, mis vastab kiirseadete grupile „Jagamine“ (#1118).",
             "Kiirseadete grupid peavad avanema küljele alammenüüdena, et menüü enam ei kasvaks ja miski ei hüppaks (#1119).",
             "Kaamera peab välja lülituma, kui server sind välja viskab (#1124). Praegu jätkab see tööd.",
             "Uuendaja peab lõpetama kinnijäämise, kui uuenduste kontroll käib allalaadimise ajal (#1126).",
-            "Pluginate helide segamine sinu häälde peab lõppema puhtalt, kui plugina heliosa peatub (#1128)."
+            "Pluginate helide segamine sinu häälde peab lõppema puhtalt, kui plugina heliosa peatub (#1128).",
+            "Kaamera efektid peavad kasutama kaamera enda värvikodeeringut (BT.709), et värvid jääksid täpseks (#1141).",
+            "Teavitused peavad saama vaiksemad vaikeväärtused sinu enda tegevuste ning liituvate ja lahkuvate inimeste jaoks (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Ikoon",
     "iconBody": "Postituse, wiki või oma serveri lingiloendi jaoks: Mumcordi ikoon PNG-na, 512 × 512 pikslit, läbipaistva taustaga.",
     "iconAlt": "Mumcordi ikoon"
+  },
+  "serverDefaults": {
+    "name": "Meie server",
+    "welcome": "Tere tulemast! Ütle vestluses tere."
+  },
+  "libs": {
+    "label": "Teek",
+    "contents": "Sellel lehel",
+    "release": "Viimane versioon",
+    "noRelease": "Väljalaset veel pole",
+    "license": "Litsents",
+    "copy": "Kopeeri",
+    "copied": "Kopeeritud",
+    "source": "Lähtekood",
+    "docsRs": "API viide docs.rs-is",
+    "crates": "crates.io",
+    "issues": "Ideed ja vead",
+    "changelog": "Muudatuste logi",
+    "alsoTitle": "Veel Mumcordilt",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1 ja VP9 kodeerimine, ilma FFmpegita",
+        "description": "hwcodec on Rusti teek reaalajas AV1 ja VP9 videoks: NVENC, Quick Sync, AMF ja VA-API riistvaras, SVT-AV1, libvpx ja dav1d tarkvaras.",
+        "lead": "Reaalajas AV1 ja VP9 video Rustile, ilma FFmpegita. Riistvaralised kodeerijad (NVENC, Quick Sync, AMF, VA-API) ja tarkvaralised koodekid (SVT-AV1, libvpx, dav1d) asuvad ühe liidese taga. Mumcord kasutab hwcodecit ekraanijagamiseks ja kaamera jaoks.",
+        "status": "Versioon 0.1, parima jõupingutuse põhimõttel. Ise oleme testinud vaid osa riistvarast.",
+        "highlights": [
+          {
+            "title": "Üks liides",
+            "body": "Kodeerija on `VideoEncoder`, olgu see GPU-l või CPU-l. `open_best_encoder` valib parima, mis sellel masinal päriselt töötab."
+          },
+          {
+            "title": "Ilma FFmpegita",
+            "body": "hwcodec laadib GPU draiveri teegid alles käitusajal. Nii käivitub sinu programm ka masinal, kus sobivat GPU-d pole, ja läheb lihtsalt tarkvarale üle."
+          },
+          {
+            "title": "Ehitatud otsevideo jaoks",
+            "body": "Madal latentsus, kuni 120 fps, ja resolutsiooni ning bitrate'i saab lennult muuta. AV1 ja VP9 tulevad kolme temporal layeriga, nii et saatja saab üksikutele vaatajatele layereid ära jätta ilma ümberkodeerimata."
+          },
+          {
+            "title": "Ütleb, mis töötab ja miks mitte",
+            "body": "`detect_encoders` kontrollib iga kodeerijat ja nimetab seadme, draiveri versiooni või põhjuse, miks see siin ei tööta."
+          },
+          {
+            "title": "Ainult see, mida vajad",
+            "body": "Iga koodek on Cargo feature. Ilma featuriteta ei vaja ehitus C kompilaatorit, libclangi ega pkg-configi."
+          },
+          {
+            "title": "Vaikne",
+            "body": "Teek ei salvesta midagi ega prindi konsooli midagi. Diagnostika läheb läbi `log` crate'i."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Paigaldus",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Kõik koodekid on vaikimisi sees. Vajad vaid mõnda? Lülita vaikimisi featuredid välja ja vali enda omad:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Esimene ehitus võtab paar minutit, sest see kompileerib kaasas olevad koodekite lähtekoodid."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Kiirstart",
+            "blocks": [
+              {
+                "p": "Millised AV1 kodeerijad sellel masinal töötavad?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Ava parim kodeerija, kõigepealt riistvaraline ja varuks tarkvaraline. Saad anda oma järjekorra näiteks `Some(&[EncoderKind::Software])`, ja `default_order(codec)` annab vaikejärjekorra."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Hoidlas olevad näited töötavad otse. `encode_decode` kodeerib ja dekodeerib tarkvaras ega vaja GPU-d:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kodeerijad ja platvormid",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kodeerija",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Koodekid"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Tarkvara (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Versioonis 0.1 toimub dekodeerimine tarkvaras, AV1 jaoks dav1d ja VP9 jaoks libvpx. macOS-il on seni ainult tarkvara, VideoToolbox on plaanis. FreeBSD on parima jõupingutuse põhimõttel ja testimata, ning Android ja iOS on ainult kompileerimisel kontrollitud."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo featuredid",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Lubab"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync oneVPL kaudu (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1 kodeerija tarkvaras (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 kodeerija ja dekooder"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 dekooder"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Riistvara featuredid ei kompileeri teistel platvormidel midagi. Kui koodek on välja lülitatud, tema tüüpi ei eksisteeri, ja `open_best_encoder` või `open_software_decoder` tagastavad `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Ehitamine",
+            "blocks": [
+              {
+                "list": [
+                  "C ja C++ kompilaator, make, perl, cmake, meson, ninja ja libclang",
+                  "nasm x86-l",
+                  "Windows x86_64 (MSVC): eelehitatud staatilised teegid, vaja on ainult libclangi. `HWCODEC_NO_DOWNLOAD=1` keelab allalaadimise.",
+                  "Sinu enda teegid: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` või `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Peamised tüübid",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` või `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Laius, kõrgus, fps ja bitrate, lisaks temporal layerid, threadid ja maksimaalne suurus"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Kodeerib framee ning muudab lennult resolutsiooni ja bitrate'i"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Dekodeerib AV1 või VP9 `I420Frame`iks"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Avab järjekorra esimese töötava kodeerija"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Kontrollib kõiki riistvaralisi kodeerijaid ja tagastab igaühe kohta `EncoderReport`i"
+                  ],
+                  [
+                    "convert",
+                    "Värvikonversioon, näiteks `bgra_to_i420` ekraanipiltide jaoks"
+                  ],
+                  [
+                    "selftest",
+                    "Mõõdab, kas tarkvaraline AV1 töötab sellel CPU-l reaalajas"
+                  ]
+                ]
+              },
+              {
+                "p": "Täielik viide kõigi tüüpidega on docs.rs-is."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Testitud riistvara",
+            "blocks": [
+              {
+                "p": "Seni oleme testinud VA-API-d AV1-ga AMD Radeon RX 9070 XT peal Linuxis (Mesa 26.2.5). NVENC, AMF, Quick Sync ning VA-API Inteliga või VP9-ga on veel testimata. Kui sul on see riistvara, käivita `cargo run --example detect` ja postita väljund issue'sse."
+              },
+              {
+                "p": "Plaanis versiooniks 0.2: riistvaraline dekodeerimine ja kvaliteedi preset."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Kaamera taustad reaalajas",
+        "description": "bgmatte on Rusti teek tausta hägustamiseks ja taustapiltideks kaamerapildis: inimese segmenteerimine ONNX Runtime'iga, puhtad servad, ilma vilkumiseta.",
+        "lead": "Reaalajas tausta hägustamine ja asendamine kaamerapiltidele, Rustis. Kaasasolev segmenteerimismudel leiab inimese ONNX Runtime'i kaudu CPU-l ning servad ja üleminekud jäävad puhtaks. Mumcord kasutab bgmatte'i oma kaamera taustade jaoks.",
+        "status": "Versioon 0.4, parima jõupingutuse põhimõttel. Seni mõõdetud vaid mõnel masinal, nii et teated on teretulnud.",
+        "highlights": [
+          {
+            "title": "Inimese segmenteerimine",
+            "body": "MediaPipe Selfie Segmenter töötab ONNX Runtime'i kaudu CPU-l. Mõlemad mudelid on kaasas; ehitusel ega käitusajal ei laadita midagi alla."
+          },
+          {
+            "title": "Puhtad servad",
+            "body": "Guided filter sobitab maski juuste ja õlgadega täisresolutsioonil ning ajaline silumine kõrvaldab vilkumise ilma kummituspildita."
+          },
+          {
+            "title": "Hägu või pilt",
+            "body": "Hägusta tausta reguleeritava tugevusega või asenda see pildiga, light wrapiga, mis laseb tausta värvil inimese serva puudutada."
+          },
+          {
+            "title": "Kohandub ise",
+            "body": "Kvaliteet Auto, Best või Light. Auto mõõdab, mida masin jaksab, ja astub tasemelt alla, kui jääb maha või töötab akult."
+          },
+          {
+            "title": "Frame sisse, frame välja",
+            "body": "NV12 kohapeal, RGB või RGBA. Pärast soojenemist ei alloka frame'i töötlemine midagi."
+          },
+          {
+            "title": "Kiire",
+            "body": "Umbes 8 ms 720p frame'i kohta täistasemel ja alla 5 ms light-tasemel, ühel CPU tuumal."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Paigaldus",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte pole veel crates.io-s. Seni on lähtekood GitHubis."
+              },
+              {
+                "p": "bgmatte ei tarni ONNX Runtime'i ega lae seda kunagi alla. Teegi annab sinu rakendus (versioon 1.23 või uuem, testitud versiooniga 1.23.2) ja bgmatte laadib selle käitusajal. Kui see puudub, käivitub sinu programm siiski. Efektid teatavad siis põhjusega `Error::Unavailable` ja frame'id lähevad muutmata läbi."
+              },
+              {
+                "p": "Alates 0.3.0 on Cargo feature `onnx` vaikimisi sees. Valikuga `default-features = false` jäävad ONNX-i bindingud ja kaasasolevad mudelid ehitusest välja: `Pipeline`, `Effects::with_segmenters`, sinu enda `Segmenter`, taustapildid ja kvaliteedijuhtimine töötavad edasi, samas kui `OnnxSegmenter`, `Effects::new`, `init_runtime` ja `availability` vajavad featuret."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Kiirstart",
+            "blocks": [
+              {
+                "p": "Hägusta iga kaamera frame'i tausta:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Asenda taust hoopis pildiga:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` ja `set_on_battery` muudavad efekti, kuni frame'e tuleb edasi. Hoidla näited näitavad täielikke programme:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime'i leidmine",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` teegi teega, näiteks sinu käivitusfaili kõrval. Kutsu see enne esimest frame'i.",
+                  "Keskkonnamuutuja `ORT_DYLIB_PATH`.",
+                  "Platvormi teegi nimi (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) süsteemi teegiotsingu teel."
+                ]
+              },
+              {
+                "p": "Ametlikud CPU ehitused on Microsofti ONNX Runtime'i väljalasetes. `bgmatte::availability()` ütleb, kas laadimine õnnestus ja miks mitte."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame'id",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formaat",
+                    "Paigutus",
+                    "Kuidas töödeldakse"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y-tasand, seejärel põimitud U/V poole resolutsiooniga; BT.601 piiratud vahemik, või BT.709 ja täisvahemik `Pipeline::with_encoding`iga",
+                      "Kohapeal"
+                    ],
+                    [
+                      "RGB",
+                      "3 baiti piksli kohta",
+                      "Konverteeritakse NV12-ks, töödeldakse, muutunud pikslid konverteeritakse tagasi"
+                    ],
+                    [
+                      "RGBA",
+                      "4 baiti piksli kohta",
+                      "Nagu RGB; alfat ei puututa"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Alates 0.3.0 käsitleb `Pipeline::with_encoding` koos `YuvEncoding`iga NV12 frame'e BT.601 või BT.709 kujul, kumbki piiratud või täisvahemikus, neid konverteerimata. `Pipeline::new` jääb BT.601 piiratud vahemikku. Alates 0.4.0 töötab sama `Effects`iga: `Effects::set_encoding` määrab kodeeringu, kui kaamera formaat on teada, ja `Effects::reset_history` tühjendab silumise pärast hüpet, näiteks kaamera vahetust."
+              },
+              {
+                "p": "Read peavad olema tihedalt pakitud, mõlemad küljed vähemalt 64 pikslit ja jaguvad 8-ga. Inimese pikslid säilitavad igas formaadis täpsed väärtused. Anna ühe kaamera frame'e järjekorras, nende jäädvustuse ajatemplitega, sest silumine hoiab ajalugu."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Kvaliteeditasemed",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Säte",
+                    "Käitumine"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Alati täistase: ruudukujuline mudel igal frame'il, guided filter servad, light wrap piltidele, peenem hägu."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Alati light-tase: horisontaalne mudel 15 fps juures, lihtsamad servad, jämedam hägu. Umbes pool tööst."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Mõõdab täistaset esimestel frame'idel ja jätab selle alles, kui see mahub 60 % frame'i intervallist. Astub alla pärast 3 s eelarve ületamist või akul, ja tagasi üles pärast 30 s eelarve all olemist võrgutoitel."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Jõudlus",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Juhtum",
+                    "Mediaan",
+                    "Mudeli osa"
+                  ],
+                  "rows": [
+                    [
+                      "Täistase, hägu",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Täistase, pilt",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Light-tase, hägu",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Light-tase, pilt",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Täistase, hägu, RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediaan 1280×720 frame'i kohta käsust `cargo run --release --example bench` AMD Ryzen 7 5800X3D peal (üks tuum mudelile), ONNX Runtime 1.23.2 Linuxis."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Peamised tüübid",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Ühe kaamera efekt: taust, kvaliteet, akurežiim ja statistika"
+                  ],
+                  [
+                    "Config",
+                    "Kaadrisagedus ja taust, millega alustada"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` või `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Üks pilt NV12, RGB või RGBA kujul"
+                  ],
+                  [
+                    "Pipeline",
+                    "Töö ühe frame'iga, üks iga frame'i suuruse kohta"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Teeb maski; sinu enda implementatsioon sobib samuti, näiteks testides"
+                  ],
+                  [
+                    "LevelController",
+                    "Muudab mõõdetud frame'i ajad tasemeks"
+                  ]
+                ]
+              },
+              {
+                "p": "Täielik viide on API dokumentatsioonis (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Piirid ja mudelid",
+            "blocks": [
+              {
+                "list": [
+                  "Ainult CPU: 0.4 ei kasuta ONNX Runtime'i GPU execution providereid.",
+                  "Mõeldud videokõnedele: üks või kaks inimest kaamera lähedal. Mitu inimest kaugel või mitte keegi annavad nõrgad maskid.",
+                  "Frame'i küljed jaguvad 8-ga, read ilma paddinguta.",
+                  "RGB ja RGBA frame'id võtavad umbes kaks korda rohkem aega kui NV12."
+                ]
+              },
+              {
+                "p": "Kaks mudelit on Google'i MediaPipe Selfie Segmenter (256×256 ja 256×144) ONNX Community teisendustes, litsentsi Apache-2.0 all. Rakendused, mis bgmatte'i kaasa annavad, peaksid kaasa andma ka NOTICE-faili."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Sinu overlay Linuxi mängudes",
+        "description": "ingame-overlay on Rusti teek overlay jaoks Linuxi mängudes: Vulkani layer, OpenGL hook ja kohalik kanal, mis neid toidab.",
+        "lead": "Mängusisene overlay Linuxi mängudele, Rustis. Vulkani layer ja OpenGL LD_PRELOAD hook joonistavad sinu rakenduse overlay mängude sisse ning kohalik kanal toidab neid. Mumcord kasutab seda, et näidata, kes räägib, kui mängid.",
+        "status": "Versioon 0.1. Välja eraldatud Mumcordist, kus see on mitu väljalaset näidanud, kes mängudes räägib.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, nii et iga Vulkani mäng laadib selle, sealhulgas DXVK ja VKD3D mängud Wine'i või Proton'i all. See jõuab mängudeni Steam Linux Runtime konteineris."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Sama teek, laaditud `LD_PRELOAD`iga, joonistab funktsioonides `glXSwapBuffers` ja `eglSwapBuffers`."
+          },
+          {
+            "title": "Sinu sisu, sinu renderer",
+            "body": "Kanal kannab läbipaistmatuid baite. Sinu rakendus otsustab, mida need tähendavad, ja sinu layeri teek muudab need pildiks alati, kui need muutuvad, mitte kunagi frame'i kohta."
+          },
+          {
+            "title": "Ei sega kunagi",
+            "body": "Overlay ainult joonistab. See ei võta kunagi sisendit ja iga tõrge tähendab, et see ei joonista midagi, samal ajal kui mäng töötab edasi."
+          },
+          {
+            "title": "Ei blokeeri mängu kunagi",
+            "body": "Kanal ja renderdamine töötavad taustal thread'is. Render thread võtab ainult valmis pildi."
+          },
+          {
+            "title": "Ainult sama kasutaja",
+            "body": "Endpoint on abstraktne Unixi socket. Mõlemad pooled kontrollivad teise poole kasutajat ja keelavad kõik teised."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Paigaldus",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Rakenduse pool ei vaja midagi muud. Mängu pool on eraldi crate, kus on `crate-type = [\"cdylib\"]` ja mis sõltub `ingame-overlay`st featuregaga `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Kuidas see kokku sobib",
+            "blocks": [
+              {
+                "list": [
+                  "Mäng laadib sinu layeri teegi Vulkani manifesti või `LD_PRELOAD` kaudu. Esimesel frame'il käivitab layer taustal thread'i, mis ühendub sinu rakendusega ja ütleb, milline mäng see on (`Hello`: graafika API, pid, Steam app id, käivitusfaili nimi).",
+                  "Sinu rakenduse `server::Provider` otsustab iga mängu kohta, mida näidata, ja tagastab selle baitidena. Server saadab muudatused, päritud iga 100 ms järel, ja heartbeat'i iga sekund.",
+                  "Mängu poolel muudab sinu `render` funktsioon need baidid premultiplied RGBA `Image`iks pluss nurk ja veeris. Render thread laadib selle korra üles ja joonistab iga esitatud frame'i peale."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Kiirstart",
+            "blocks": [
+              {
+                "p": "Vali oma nimed üks kord. Mõlemad pooled peavad kasutama samu väärtusi:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Rakenduse pool Linuxis:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Mängu pool, eraldi `cdylib` crate'is:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Ära kunagi kutsu `export_layer!` oma rakenduse binaaris: see ekspordib `glXSwapBuffers` ja sarnased, mis asendaksid sinu enda GL-funktsioonid."
+              },
+              {
+                "p": "Hoidlas on täielik paar käivitamiseks, `demo_app` ja `demo_layer`: tasememõõtja, mis tõuseb ja langeb paremas ülanurgas."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Vulkani layeri paigaldamine",
+            "blocks": [
+              {
+                "p": "Vulkani loader leiab implicit layerid JSON-manifestide kaudu. Ühe kasutaja jaoks kirjuta manifest kausta `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (vaikimisi `~/.local/share/vulkan/implicit_layer.d/`); süsteemipakett võib kasutada `/usr/share/vulkan/implicit_layer.d/`. Iga hiljem käivitatud Vulkani programm laadib layeri."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` on sinu oma. See peab algama `VK_LAYER_`iga ja olema süsteemis unikaalne.",
+                  "`library_path` peab olema absoluutne. Suuna see teegi koopiale, mis jääb paigale, sest töötavad mängud hoiavad teeki mapituna: sinu rakenduse uuendamine või eemaldamine ei tohi neilt faili ära võtta.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` peab olema täpselt `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` lubab kasutajal overlay ühe mängu jaoks välja lülitada, näiteks Steami käivitusvalikuna: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Eemalda manifest, kui kasutaja lülitab overlay täielikult välja. Siis ükski mäng ei lae layerit.",
+                  "Et kontrollida, kas mäng selle üles võttis, loetleb `VK_LOADER_DEBUG=layer` laaditud layerid ja `MYAPP_OVERLAY_DEBUG=1` prindib layeri enda diagnostika mängu stderr'i. Need sisaldavad suurusi ja arvusid, mitte kunagi sinu sisu."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL mängud",
+            "blocks": [
+              {
+                "p": "OpenGL mängud ei lae Vulkani layereid. Käivita need eellaaditud teegiga, näiteks Steami käivitusvalikuna: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programmideni, mis otsivad swap-funktsiooni `dlsym`iga oma teegi handle'ilt, ei jõuta. Ainult üks sellele crate'ile ehitatud teek saab protsessis OpenGL-i hookida, võidab esimesena eellaaditud. Mitme rakenduse Vulkani layerid töötavad kõrvuti."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Käitumine, millele saad loota",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Sisendi läbilaskmine",
+                    "Layer ainult joonistab. See ei loe, ei haara, ei filtreeri ega viivita kunagi klaviatuuri, hiire ega kontrolleri sisendit ning ei muuda mängu akent ega kursorit."
+                  ],
+                  [
+                    "Krahhikindel varuvariant",
+                    "Kui sinu rakendus ei tööta, sulgub, jookseb kokku või hangub, ei joonista mängu pool midagi: suletud ühendus lõpetab sessiooni kohe, puuduv heartbeat 3 sekundi pärast. See proovib uuesti iga 2 sekundi järel."
+                  ],
+                  [
+                    "Panicud jäävad sisse",
+                    "Iga sisenemispunkt püüab panicud kinni, sinu renderer töötab `catch_unwind` sees ja mängu enda present või swap kutse läheb alati läbi, ka siis, kui joonistamine ebaõnnestub."
+                  ],
+                  [
+                    "Ei blokeeri mängu kunagi",
+                    "Render thread võtab valmis pildi `try_lock`iga ja jätab eelmise alles, kui see on hõivatud."
+                  ],
+                  [
+                    "Ainult sama kasutaja",
+                    "Endpoint on abstraktne Unixi socket (`@<id>-<uid>`), ligipääsetav Steam Linux Runtime'ist ja Flatpakist. Mõlemad pooled kontrollivad teise poole uid'i `SO_PEERCRED`iga ja keelavad teised kasutajad."
+                  ],
+                  [
+                    "Piiratud sisend",
+                    "Iga frame on kõige rohkem 64 KiB. Iga pikkus kontrollitakse ja iga vigane asi sulgeb ühenduse."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Loe hoidlas faili `ANTI-CHEAT.md` enne väljalaset. Layer on kood mängu protsessi sees, sama tehnika nagu Steami overlay või MangoHud, ja mõned anti-cheat süsteemid keelavad või karistavad seda. Hoia overlay vaikimisi väljas mängudes, mis teadaolevalt vastu on, ja ütle kasutajatele seda selgelt."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platvormid",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platvorm",
+                    "Mis töötab"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Kõik: server, klient ja layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokoll, klient ja named pipe endpoint ehituvad, tulevase graafikahooki jaoks. Serverit ega layerit pole."
+                    ],
+                    [
+                      "macOS ja teised",
+                      "Protokoll ehitub; klient teatab `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Mumble'i protokoll Rustile",
+        "description": "mumble-client-protocol on Mumble'i protokolli kliendipool Rustile: TLS juhtkanal, serveri olek, krüpteeritud UDP hääl ja serveripäringud.",
+        "lead": "Mumble'i protokolli kliendipool Rustile. See katab TLS juhtkanali, kõik protobuf sõnumid, serveri oleku ja krüpteeritud häälevoo UDP kaudu. Mumcordi kogu ühendus serveriga töötab sellel ja sa saad sellega ehitada ka oma kliente ja bote.",
+        "status": "Versioon 0.3. Liides võib enne 1.0 veel muutuda ja muudatused on loetletud muudatuste logis.",
+        "highlights": [
+          {
+            "title": "Juhtkanal",
+            "body": "TLS valikulise kliendisertifikaadiga, login ja kõik protobuf sõnumid. Käsud lähevad läbi `Handle`i, kõik serverilt tulev saabub `Event`ina. Kas sertifikaati usaldad, on sinu otsustada. Alates 0.5.0 kasutab ühendus post-kvantvõtmevahetust X25519MLKEM768, kui server seda toetab (OpenSSL 3.5 või uuem)."
+          },
+          {
+            "title": "Serveri olek",
+            "body": "Kanalite puu, kasutajad ja serveri sätted püsivad ise ajakohased."
+          },
+          {
+            "title": "Käsud",
+            "body": "Tekstisõnumid, kanalitega liitumine ja nende haldamine, whisper ja shout, kanali kuulamine, ACL-id, kick ja ban, bännide loend, registreeritud kasutajad, õigused ja pluginate andmed."
+          },
+          {
+            "title": "Hääl UDP kaudu",
+            "body": "Krüpteeritud OCB2-AES128-ga, legacy ja protobuf paketivormingus. Kui UDP on blokeeritud, läheb hääl TCP tunneli kaudu ja pöördub tagasi, kui UDP taas töötab."
+          },
+          {
+            "title": "Serveripäring",
+            "body": "Versioon, kasutajate arv ja piir UDP pingi kaudu, ilma ühendumata. See ei tee ise võrgutööd, datagrammi saadad sina."
+          },
+          {
+            "title": "Kiirusepiirangud sisse ehitatud",
+            "body": "Sõnumid, mida server piirab, lähevad välja hoona ja siis järjekorrast. `Handle::disconnect` saadab kõigepealt kõik ära."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Paigaldus",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Teek vajab tokiot. TLS töötab rustlsil koos aws-lc-rs-iga, ilma OpenSSL-ita. Alates 0.5.0 nõuab see ehitamiseks C kompilaatorit ja mõnel targetil CMake'i. Protobuf failid ehituvad ilma paigaldatud protoc'ita."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Kiirstart",
+            "blocks": [
+              {
+                "p": "Ühendu ja loe tekstisõnumeid:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Näide `text_bot` vastab käsule `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Serverilt tulev tekst, nimed ja kommentaarid ei ole usaldusväärsed. Puhasta need enne HTML-ina näitamist."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Ühilduvus",
+            "blocks": [
+              {
+                "p": "Teek räägib tavaliste muutmata Mumble'i serveritega ja on elavalt testitud Mumble 1.5, 1.4 ja 1.3 vastu. Funktsioonid, mis vajavad uuemat serverit, nagu kanali kuulamine või pluginate andmed, lükatakse vanematel tagasi veaga. Alates 0.2 käsitleb see ka seda, mida Mumble 1.6 protokoll lisas. See on keeldumine serverilt, mis ei võta uusi ühendusi vastu, eraldi bänniväljad sertifikaadi ja aadressi jaoks ning veerevad paketistatistikad. Alates 0.3 võtab see vastu menüükirjeid, mille server määrab (context actions), ja käivitab need. Alates 0.4 märgib see hääle reaalajaliiklusena (DSCP EF), nagu originaalne Mumble'i klient, nii et ruuterid ja Wi-Fi saadavad selle suurte allalaadimiste ette."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Ei kuulu hulka",
+            "blocks": [
+              {
+                "list": [
+                  "Heli salvestamine ja taasesitus, Opuse koodek, jitter buffer ja miksimine: transport kannab kodeeritud Opuse frame'e.",
+                  "Kasutajaliides",
+                  "Serverikood"
+                ]
+              },
+              {
+                "p": "Mumcord teeb need ise, teegi peal."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Peamised tüübid",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Ühendub ja logib sisse; tagastab `Connection`i koos `events` ja `Handle`iga"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, nimi, parool, access tokenid, identiteet, sertifikaadi kontroll ja logini timeout"
+                  ],
+                  [
+                    "Handle",
+                    "Käsud serverile, lisaks `flush`, `disconnect` ja `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Kõik, mida server saadab, näiteks `TextMessage` või `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanalid, kasutajad ja serveri info, alati värske"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Saadab ja võtab vastu häält UDP või TCP tunneli kaudu, koos statistikaga"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` ja `decode_answer` serveri pingi jaoks"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Kontrollivad ja kinnitavad sertifikaate"
+                  ],
+                  [
+                    "PacketTap",
+                    "Jälgib pakette, näiteks paketiinspektori jaoks"
+                  ]
+                ]
+              },
+              {
+                "p": "Täielik viide kõigi tüüpidega on docs.rs-is."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Testid päris serverite vastu",
+            "blocks": [
+              {
+                "p": "Hoidla sisaldab Mumble'i servereid 1.3, 1.4 ja 1.5 Dockeris (`testenv/`). Käivita elavad testid nii:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Keeled",
+    "title": "Mumcord sinu keeles",
+    "description": "Millised riigid saavad Mumcordi kasutada oma põhikeeles. Maailmakaart ja kõigi keelte loend iga tõlke seisuga.",
+    "intro": "Mumcord ja see veebisait on saadaval paljudes keeltes. Kaart näitab, kus riigi põhikeel on juba olemas ja kui hoolikalt selle tõlget on üle vaadatud.",
+    "status": {
+      "reviewed": "Üle vaadatud",
+      "machine": "Tehisintellektiga tõlgitud",
+      "missing": "Puudub"
+    },
+    "statusLong": {
+      "reviewed": "Inimeste poolt üle vaadatud",
+      "machine": "Tõlgitud tehisintellektiga, veel üle vaatamata",
+      "missing": "Veel tõlkimata"
+    },
+    "mapTitle": "Riigid põhikeele järgi",
+    "mapNote": "Iga riik loetakse selle ametliku keelega, mida enamik seal räägib. Kui riigis on mitu suurt keelt, nagu Belgias, Šveitsis või Kanadas, on siin ainult üks neist. Väikesed riigid näevad välja nagu täpp.",
+    "summary": "{reviewed} riiki üle vaadatud, {machine} tehisintellektiga tõlgitud, {missing} veel puudu.",
+    "tableTitle": "Kõik keeled",
+    "head": {
+      "language": "Keel",
+      "code": "Code",
+      "status": "Seis",
+      "countries": "Riigid"
+    },
+    "siteOnly": "seni ainult veebisait",
+    "noCountry": "riiki pole, lihtsalt lõbu pärast",
+    "mainLanguage": "Põhikeel",
+    "notOffered": "Põhikeel veel tõlkimata",
+    "helpTitle": "Aita üle vaadata",
+    "helpBody": "Kas mõni kollane keel on sinu emakeel? Loe tekstid läbi ja ütle meile, kus need kõlavad valesti. Isegi mõned parandused aitavad. Kui sinu keel puudub täiesti, küsi seda issue kaudu.",
+    "helpLink": "Ava issue"
   }
 }

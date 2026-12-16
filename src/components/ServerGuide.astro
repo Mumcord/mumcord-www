@@ -5,7 +5,7 @@ import ServerConfigurator from "./ServerConfigurator.astro";
 import { highlight, langOf } from "../lib/highlight";
 import { type Lang } from "../i18n";
 import { guides } from "../lib/server-guide";
-import { DEFAULTS } from "../lib/compose";
+import { serverDefaults } from "../lib/server-guide";
 import { WIKI_URL, ISSUES_URL } from "../lib/release";
 
 interface Props {
@@ -13,7 +13,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const g = guides[lang];
-const demo = DEFAULTS[lang === "de" ? "de" : "en"].name;
+const demo = serverDefaults(lang).name;
 // The decorative server card in the hero: what the compose file starts.
 const services = [
   { name: "mumble-server", port: "64738" },

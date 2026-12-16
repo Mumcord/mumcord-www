@@ -18,7 +18,8 @@
       "skip": "Fara í efnið",
       "langSwitch": "English",
       "language": "Tungumál",
-      "menu": "Valmynd"
+      "menu": "Valmynd",
+      "mobile": "Farsími"
     },
     "menu": {
       "product": "Varan",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Deildu Mumcord",
         "desc": "Tenglar, textar og myndir fyrir vini þína"
+      },
+      "libs": "Söfn",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1- og VP9-kóðun, án FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Mumble-samskiptareglurnar fyrir Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Bakgrunnur myndavélar í rauntíma"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Yfirlagið þitt inni í Linux-leikjum"
+      },
+      "languages": {
+        "title": "Tungumál",
+        "desc": "Þar sem Mumcord talar þitt tungumál"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 og Wayland · AppImage",
           "warn": "Keyrðu fyrst chmod +x Mumcord_*.AppImage. Þú þarft WebKitGTK 4.1 og Secret Service-lyklakippu."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · pakki (.pkg)",
+          "warn": "Uppfærslur koma með pkg upgrade. Myndavél, yfirlag í leik og hljóð í skjádeilingu eru því miður ekki í boði á FreeBSD."
         }
       },
       "unsigned": "Smíðarnar eru enn óundirritaðar í bili. Undirritun fyrir Windows og macOS er tilbúin og fer í gang þegar skilríkin eru komin.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debian/Ubuntu-pakki",
           "rpm": "Fedora/openSUSE-pakki",
-          "other": "Skrá"
+          "other": "Skrá",
+          "pkg": "FreeBSD pakki"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Með Homebrew",
-        "soon": "Kemur bráðum"
+        "soon": "Kemur bráðum",
+        "pkgAdd": "Settu upp í skipanalínunni"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 með SSE4.2 eða ARM64, X11 og Wayland",
           "WebKitGTK 4.1 og Secret Service-lyklakippa (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 með SSE4.2, X11",
+          "Intel skjákort þurfa drm-66-kmod, rauntímahljóð þarf realtime hópinn"
         ]
       },
       "verifyTitle": "Athugaðu það sem þú sækir",
@@ -2801,7 +2834,11 @@
     "statReleases": "Útgáfur",
     "statNext": "Næsta markmið",
     "mockupsTitle": "Skissur úr issues",
-    "mockupsNote": "Hönnunarskissur, ekki lokaútgáfan. Nöfn og efni eru uppspuni."
+    "mockupsNote": "Hönnunarskissur, ekki lokaútgáfan. Nöfn og efni eru uppspuni.",
+    "epicProgress": "{done} af {total} búið",
+    "epicBack": "Aftur á vegvísinn",
+    "epicPrev": "Fyrri áfangi",
+    "epicNext": "Næsti áfangi"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Þekkir EFT-fittings sem eru límd í spjallið og sýnir spjald með skipi og einingum",
           "Opnar alla fitting-sýnina án nettengingar, beint í Mumcord",
           "Hnappur til að afrita fittingið, og viðbótin er ókeypis"
+        ]
+      },
+      "whiteboard": {
+        "name": "Töflu",
+        "tagline": "Ein sameiginleg, endalaus tafla fyrir alla í talrásinni.",
+        "points": [
+          "Penni, yfirstrikunarpenni, form, örvar, límmiðar og texti, með bendli og strikum allra í rauntíma",
+          "Kynntu með leysibendli á meðan hinir fylgja sýn þinni",
+          "Fluttu út sem PNG, SVG, PDF eða töfluskrá, eða sendu mynd í spjallið",
+          "Fer um miðlara netþjónsins og gestgjafinn ákveður hver má teikna"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "Valmyndaratriði, hnappar og tenglar enda ekki lengur á „…“ (#1120), á öllum tungumálum. Það helst aðeins þar sem eitthvað er enn í gangi, eins og „Hleð…“, og í leitarreitum.",
             "Skjádeiling er ekki lengur með „Nýtt“ merki í stillingunum (#1121). Hún hefur verið hluti af Mumcord í nokkrar útgáfur.",
             "Lágseinkunarhamurinn er ekki lengur beta (#1099). Rofinn missti Beta-merkið og fluttist úr Beta-hópnum í Rödd-hópinn í flýtistillingunum. Stillingin þín helst eins.",
-            "Raddstikan er með hnapp fyrir skjádeilingu í stað upptökuhnappsins (#1108). Upptakan fluttist í Forrit-valmyndina í spjalli raddrásarinnar þinnar."
+            "Raddstikan er með hnapp fyrir skjádeilingu í stað upptökuhnappsins (#1108). Upptakan fluttist í Forrit-valmyndina í spjalli raddrásarinnar þinnar.",
+            "Stillingasíðunni „Rödd og hljóð“ er nú skipt í tvær síður, „Hljóðnemi“ og „Hljóð“ (#1117). Sjaldan notuð spjöld bíða í samanbrotinni röð „Ítarlegt“ aftast á hverri síðu.",
+            "„Spjall og tilkynningar“ eru líka orðnar tvær síður (#1115). Á „Tilkynningar“ velur þú fyrir hvern atburð slökkt, tilkynning, hljóð eða hvort tveggja, og tilkynningar hafa sína eigin hljóðstyrk.",
+            "Ný stillingasíða, „Deiling“, safnar því sem Mumcord deilir með öðrum og því sem það sækir af öðrum vefsvæðum (#1118). Hópurinn Deiling í flýtistillingunum sýnir sömu rofa.",
+            "Bakgrunnsáhrif myndavélarinnar nota nú bgmatte 0.3.0 (#1138). Móða lítur út nákvæmlega eins og áður. Þakkir til @chriexpe fyrir framlagið til bgmatte."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Enn í vinnslu",
           "items": [
             "Þín eigin hljóðpakkar: heilt sett af þínum eigin tilkynningahljóðum eða stök hljóð skipt út (#1113).",
-            "Stillingarnar eiga að fá sína eigin síðu, „Tilkynningar“, þar sem þú velur fyrir hvern atburð á milli slökkt, tilkynning, hljóð eða hvort tveggja (#1115).",
             "Hver tilkynning á að fá sitt eigið hljóð (#1116). Í dag deila 21 atburðir 14 hljóðum.",
-            "Stillingasíðunni „Rödd og hljóð“ á að skipta í „Hljóðnemi“ og „Hljóð“ og taka til í henni (#1117).",
-            "Stillingarnar eiga að fá síðuna „Deiling“ sem passar við hópinn Deiling í flýtistillingunum (#1118).",
             "Hópar í flýtistillingunum eiga að opnast til hliðar sem undirvalmyndir, svo valmyndin stækkar ekki lengur og ekkert hoppar til (#1119).",
             "Myndavélin á að slokkna þegar þjónninn sparkar þér (#1124). Núna heldur hún áfram.",
             "Uppfærslan á að hætta að hanga þegar athugun á uppfærslu fer fram meðan á niðurhali stendur (#1126).",
-            "Blöndun hljóða úr viðbótum við röddina þína á að enda hreint þegar hljóðhluti viðbótar stöðvast (#1128)."
+            "Blöndun hljóða úr viðbótum við röddina þína á að enda hreint þegar hljóðhluti viðbótar stöðvast (#1128).",
+            "Myndavélaráhrifin eiga að nota eigin litakóðun myndavélarinnar (BT.709) svo litir haldist réttir (#1141).",
+            "Tilkynningar eiga að fá hljóðlátari sjálfgefin gildi fyrir þínar eigin aðgerðir og fyrir fólk sem kemur og fer (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Táknið",
     "iconBody": "Fyrir færsluna þína, wiki-síðuna eða tenglalista netþjónsins: Mumcord-táknið sem PNG, 512 × 512 dílar með gagnsæjum bakgrunni.",
     "iconAlt": "Mumcord-táknið"
+  },
+  "serverDefaults": {
+    "name": "Netþjónninn okkar",
+    "welcome": "Velkomin! Heilsaðu í spjallinu."
+  },
+  "libs": {
+    "label": "Safn",
+    "contents": "Á þessari síðu",
+    "release": "Nýjasta útgáfa",
+    "noRelease": "Engin útgáfa enn",
+    "license": "Leyfi",
+    "copy": "Afrita",
+    "copied": "Afritað",
+    "source": "Frumkóði",
+    "docsRs": "API-skjölun á docs.rs",
+    "crates": "crates.io",
+    "issues": "Hugmyndir og villur",
+    "changelog": "Breytingaskrá",
+    "alsoTitle": "Fleira frá Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1- og VP9-kóðun, án FFmpeg",
+        "description": "hwcodec er Rust-safn fyrir AV1- og VP9-myndband í rauntíma: NVENC, Quick Sync, AMF og VA-API í vélbúnaði, SVT-AV1, libvpx og dav1d í hugbúnaði.",
+        "lead": "AV1- og VP9-myndband í rauntíma fyrir Rust, án þess að þurfa FFmpeg. Vélbúnaðarkóðarar (NVENC, Quick Sync, AMF, VA-API) og hugbúnaðarkóðekar (SVT-AV1, libvpx, dav1d) liggja á bak við eitt viðmót. Mumcord notar hwcodec fyrir skjádeilingu og myndavélina.",
+        "status": "Útgáfa 0.1, best effort. Við höfum aðeins prófað hluta af vélbúnaðinum sjálf.",
+        "highlights": [
+          {
+            "title": "Eitt viðmót",
+            "body": "Kóðari er `VideoEncoder`, hvort sem hann keyrir á skjákortinu eða örgjörvanum. `open_best_encoder` velur þann besta sem virkar í raun á þessari vél."
+          },
+          {
+            "title": "Ekkert FFmpeg",
+            "body": "hwcodec hleður aðeins skjákortsreklasöfnum á keyrslutíma. Forritið þitt ræsist því líka á vél án viðeigandi skjákorts og fellur einfaldlega aftur á hugbúnað."
+          },
+          {
+            "title": "Gert fyrir bein myndbönd",
+            "body": "Lítil seinkun, allt að 120 fps, og þú getur breytt upplausn og bitahraða á flugi. AV1 og VP9 koma með þremur temporal layers, svo sendandi getur sleppt layers fyrir einstaka áhorfendur án þess að kóða aftur."
+          },
+          {
+            "title": "Segir hvað virkar og hvers vegna ekki",
+            "body": "`detect_encoders` athugar hvern kóðara og nefnir tækið, útgáfu rekilsins eða ástæðuna fyrir því að hann keyrir ekki hér."
+          },
+          {
+            "title": "Bara það sem þú þarft",
+            "body": "Hver kóðek er Cargo feature. Án features þarf smíðin hvorki C-þýðanda, libclang né pkg-config."
+          },
+          {
+            "title": "Hljóðlátt",
+            "body": "Safnið geymir ekkert og skrifar ekkert í stjórnborðið. Greiningarupplýsingar fara í gegnum `log` crate."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Uppsetning",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Allir kóðekar eru sjálfgefið virkir. Þarftu bara suma? Slökktu á sjálfgefnum features og veldu þína eigin:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Fyrsta smíðin tekur nokkrar mínútur því hún þýðir kóðekaframkóðann sem fylgir með."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Fljótleg byrjun",
+            "blocks": [
+              {
+                "p": "Hvaða AV1-kóðarar virka á þessari vél?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Opnaðu besta kóðarann, vélbúnað fyrst og hugbúnað til vara. Þú getur gefið þína eigin röð með `Some(&[EncoderKind::Software])` og `default_order(codec)` gefur þér þá sjálfgefnu."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Dæmin í safninu keyra eins og þau eru. `encode_decode` kóðar og afkóðar í hugbúnaði og þarf ekkert skjákort:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kóðarar og stýrikerfi",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kóðari",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Hugbúnaður (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Í 0.1 fer afkóðun fram í hugbúnaði, með dav1d fyrir AV1 og libvpx fyrir VP9. macOS hefur aðeins hugbúnað enn sem komið er, VideoToolbox er á dagskrá. FreeBSD er best effort og óprófað, og Android og iOS eru aðeins þýðingarprófuð."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Virkjar"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync í gegnum oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1-kóðari í hugbúnaði (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9-kóðari og -afkóðari"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1-afkóðari"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Vélbúnaðar-features þýðast í ekkert á öðrum stýrikerfum. Þegar kóðek er slökktur er tegund hans ekki til og `open_best_encoder` eða `open_software_decoder` skila `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Smíði",
+            "blocks": [
+              {
+                "list": [
+                  "C- og C++-þýðandi, make, perl, cmake, meson, ninja og libclang",
+                  "nasm á x86",
+                  "Windows x86_64 (MSVC): fyrirfram smíðuð föst söfn, aðeins libclang er nauðsynlegt. `HWCODEC_NO_DOWNLOAD=1` bannar niðurhalið.",
+                  "Þín eigin söfn: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` eða `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Helstu gerðir",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` or `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Breidd, hæð, fps og bitahraði, ásamt temporal layers, threads og hámarksstærð"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Kóðar frames og breytir upplausn og bitahraða á flugi"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Afkóðar AV1 eða VP9 í `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Opnar fyrsta kóðarann í röð sem virkar"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Athugar alla vélbúnaðarkóðara og skilar `EncoderReport` fyrir hvern"
+                  ],
+                  [
+                    "convert",
+                    "Litabreyting, eins og `bgra_to_i420` fyrir skjáupptökur"
+                  ],
+                  [
+                    "selftest",
+                    "Mælir hvort AV1 í hugbúnaði keyrir í rauntíma á þessum örgjörva"
+                  ]
+                ]
+              },
+              {
+                "p": "Öll skjölunin með hverri gerð er á docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Prófaður vélbúnaður",
+            "blocks": [
+              {
+                "p": "Hingað til höfum við prófað VA-API með AV1 á AMD Radeon RX 9070 XT undir Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync og VA-API með Intel eða VP9 eru enn óprófuð. Ef þú átt þennan vélbúnað skaltu keyra `cargo run --example detect` og birta úttakið í issue."
+              },
+              {
+                "p": "Á dagskrá fyrir 0.2: vélbúnaðarafkóðun og gæðaforstilling."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Bakgrunnur myndavélar í rauntíma",
+        "description": "bgmatte er Rust-safn fyrir bakgrunnsþoku og bakgrunnsmyndir á myndavélamyndum: skipting á manneskju með ONNX Runtime, hreinar brúnir, ekkert flökt.",
+        "lead": "Bakgrunnsþoka og bakgrunnsskipti í rauntíma fyrir myndavélamyndir, í Rust. Innbyggt skiptingarlíkan finnur manneskjuna í gegnum ONNX Runtime á örgjörvanum og brúnir og skil haldast hrein. Mumcord notar bgmatte fyrir bakgrunn myndavélarinnar.",
+        "status": "Útgáfa 0.4, best effort. Mælt á aðeins fáum vélum enn sem komið er, svo skýrslur eru vel þegnar.",
+        "highlights": [
+          {
+            "title": "Skipting á manneskju",
+            "body": "MediaPipe Selfie Segmenter keyrir í gegnum ONNX Runtime á örgjörvanum. Bæði líkönin fylgja með; ekkert er sótt við smíði eða keyrslu."
+          },
+          {
+            "title": "Hreinar brúnir",
+            "body": "Guided filter límir grímuna að hári og öxlum í fullri upplausn og temporal smoothing fjarlægir flökt án skuggamynda."
+          },
+          {
+            "title": "Þoka eða mynd",
+            "body": "Gerðu bakgrunninn þokukenndan með stillanlegum styrk eða skiptu honum út fyrir mynd, með light wrap sem lætur lit bakgrunnsins snerta brún manneskjunnar."
+          },
+          {
+            "title": "Aðlagar sig sjálft",
+            "body": "Gæði Auto, Best eða Light. Auto mælir hvað vélin ræður við og stígur niður þegar hún dregst aftur úr eða gengur á rafhlöðu."
+          },
+          {
+            "title": "Frame inn, frame út",
+            "body": "NV12 á staðnum, RGB eða RGBA. Þegar vinnslan er orðin heit úthlutar hún engu minni fyrir hvert frame."
+          },
+          {
+            "title": "Hratt",
+            "body": "Um 8 ms á hvert 720p frame á fullu stigi og undir 5 ms á létta stiginu, á einum örgjörvakjarna."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Uppsetning",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte er ekki á crates.io enn. Þangað til er frumkóðinn á GitHub."
+              },
+              {
+                "p": "bgmatte fylgir ekki með ONNX Runtime og sækir það aldrei. Forritið þitt leggur til safnið (útgáfa 1.23 eða nýrri, prófað með 1.23.2) og bgmatte hleður því á keyrslutíma. Ef það vantar ræsist forritið þitt samt. Effectarnir skila þá `Error::Unavailable` með ástæðunni og frames fara í gegn óbreytt."
+              },
+              {
+                "p": "Frá 0.3.0 er Cargo feature `onnx` sjálfgefið virkt. Með `default-features = false` eru ONNX-bindingar og innbyggðu líkönin skilin eftir utan smíðinnar: `Pipeline`, `Effects::with_segmenters`, þinn eigin `Segmenter`, bakgrunnsmyndir og gæðastýring virka áfram, en `OnnxSegmenter`, `Effects::new`, `init_runtime` og `availability` þurfa featureið."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Fljótleg byrjun",
+            "blocks": [
+              {
+                "p": "Þokaðu bakgrunninn í hverju myndavélar-frame:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Skiptu frekar bakgrunninum út fyrir mynd:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` og `set_on_battery` breyta effectnum á meðan frames halda áfram að berast. Dæmin í safninu sýna heil forrit:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Að finna ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` með slóð safnsins, til dæmis við hliðina á keyrsluskránni þinni. Kallaðu á það fyrir fyrsta frame.",
+                  "Umhverfisbreytan `ORT_DYLIB_PATH`.",
+                  "Safnaheiti stýrikerfisins (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) á leitarslóð kerfisins fyrir söfn."
+                ]
+              },
+              {
+                "p": "Opinberar CPU-smíðar eru í útgáfum Microsoft af ONNX Runtime. `bgmatte::availability()` segir þér hvort hleðslan tókst og hvers vegna ekki."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Snið",
+                    "Uppsetning",
+                    "Hvernig það er unnið"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y-plan, svo samofið U/V í hálfri upplausn; BT.601 limited range, eða BT.709 og full range með `Pipeline::with_encoding`",
+                      "Á staðnum"
+                    ],
+                    [
+                      "RGB",
+                      "3 bæti á pixla",
+                      "Breytt í NV12, unnið, breyttir pixlar umbreyttir til baka"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bæti á pixla",
+                      "Eins og RGB; alfa er látið ósnert"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Frá 0.3.0 meðhöndlar `Pipeline::with_encoding` með `YuvEncoding` NV12-frames í BT.601 eða BT.709, hvort um sig í limited eða full range, án þess að breyta þeim. `Pipeline::new` helst BT.601 limited range. Frá 0.4.0 virkar það sama með `Effects`: `Effects::set_encoding` stillir kóðunina þegar snið myndavélarinnar er þekkt og `Effects::reset_history` hreinsar mýkinguna eftir stökk eins og myndavélaskipti."
+              },
+              {
+                "p": "Raðir verða að vera þétt pakkaðar, báðar hliðar að minnsta kosti 64 pixlar og deilanlegar með 8. Pixlar manneskjunnar halda nákvæmum gildum sínum í öllum sniðum. Gefðu frames úr einni myndavél í réttri röð, með upptökutímastimplum þeirra, því mýkingin geymir sögu."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Gæðastig",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Stilling",
+                    "Hegðun"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Alltaf fulla stigið: ferningslaga líkan á hverju frame, brúnir með guided filter, light wrap fyrir myndir, fínni þoka."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Alltaf létta stigið: breiðmyndalíkan á 15 fps, einfaldari brúnir, grófari þoka. Um helmingi minni vinna."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Mælir fulla stigið á fyrstu frames og heldur því ef það rúmast innan 60 % af frame-bilinu. Stígur niður eftir 3 s umfram budget eða á rafhlöðu, og aftur upp eftir 30 s undir budget á rafmagni."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Afköst",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Tilvik",
+                    "Miðgildi",
+                    "Hlutur líkans"
+                  ],
+                  "rows": [
+                    [
+                      "Fullt stig, þoka",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Fullt stig, mynd",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Létt stig, þoka",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Létt stig, mynd",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Fullt stig, þoka, RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Miðgildi á hvert 1280×720 frame úr `cargo run --release --example bench` á AMD Ryzen 7 5800X3D (einn kjarni fyrir líkanið), með ONNX Runtime 1.23.2 á Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Helstu gerðir",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Effectinn fyrir eina myndavél: bakgrunnur, gæði, rafhlöðuhamur og tölfræði"
+                  ],
+                  [
+                    "Config",
+                    "Rammatíðni og bakgrunnur til að byrja með"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` or `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Ein mynd sem NV12, RGB eða RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Vinnan á einu frame, eitt fyrir hverja frame-stærð"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Býr til grímuna; þín eigin útfærsla virkar líka, til dæmis í prófunum"
+                  ],
+                  [
+                    "LevelController",
+                    "Breytir mældum frame-tímum í stig"
+                  ]
+                ]
+              },
+              {
+                "p": "Öll skjölunin er í API-skjölunum (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Takmarkanir og líkön",
+            "blocks": [
+              {
+                "list": [
+                  "Aðeins örgjörvi: 0.4 notar ekki GPU execution providers ONNX Runtime.",
+                  "Gert fyrir myndsímtöl: ein eða tvær manneskjur nálægt myndavélinni. Margar manneskjur langt frá, eða enginn, gefa veikar grímur.",
+                  "Hliðar frames deilanlegar með 8, raðir án fyllingar.",
+                  "RGB- og RGBA-frames taka um það bil tvöfalt lengri tíma en NV12."
+                ]
+              },
+              {
+                "p": "Líkönin tvö eru MediaPipe Selfie Segmenter frá Google (256×256 og 256×144) í umbreytingum ONNX Community, með Apache-2.0 leyfi. Forrit sem dreifa bgmatte ættu líka að dreifa NOTICE-skránni."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Yfirlagið þitt inni í Linux-leikjum",
+        "description": "ingame-overlay er Rust-safn fyrir yfirlag inni í Linux-leikjum: Vulkan layer, OpenGL hook og staðbundna rásin sem fóðrar þau.",
+        "lead": "Yfirlag í leikjum fyrir Linux-leiki, í Rust. Vulkan layer og OpenGL LD_PRELOAD hook teikna yfirlag forritsins þíns inni í leikjum og staðbundin rás fóðrar þau. Mumcord notar það til að sýna hver er að tala á meðan þú spilar.",
+        "status": "Útgáfa 0.1. Dregið út úr Mumcord, þar sem það hefur sýnt hver er að tala inni í leikjum í nokkrum útgáfum.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, svo hver einasti Vulkan-leikur hleður því, þar á meðal DXVK- og VKD3D-leikir undir Wine eða Proton. Það nær til leikja inni í Steam Linux Runtime gámnum."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Sama safnið, hlaðið með `LD_PRELOAD`, teiknar í `glXSwapBuffers` og `eglSwapBuffers`."
+          },
+          {
+            "title": "Þitt efni, þinn renderer",
+            "body": "Rásin flytur ógegnsæ bæti. Forritið þitt ákveður hvað þau þýða og layer-safnið þitt breytir þeim í mynd þegar þau breytast, aldrei á hvert frame."
+          },
+          {
+            "title": "Aldrei fyrir",
+            "body": "Yfirlagið teiknar bara. Það tekur aldrei við inntaki og öll bilun þýðir að það teiknar ekkert á meðan leikurinn heldur áfram."
+          },
+          {
+            "title": "Hindrar aldrei leikinn",
+            "body": "Rásin og teikningin keyra á bakgrunns-thread. Render thread tekur aðeins við fullunninni myndinni."
+          },
+          {
+            "title": "Aðeins sami notandi",
+            "body": "Endapunkturinn er abstract Unix socket. Báðar hliðar athuga notanda hinnar hliðarinnar og hafna öllum öðrum."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Uppsetning",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Forritshliðin þarf ekkert annað. Leikjahliðin er sérstakt crate með `crate-type = [\"cdylib\"]` sem er háð `ingame-overlay` með featureinu `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Hvernig þetta passar saman",
+            "blocks": [
+              {
+                "list": [
+                  "Leikurinn hleður layer-safninu þínu, í gegnum Vulkan-manifestið eða `LD_PRELOAD`. Á fyrsta frame ræsir layerinn bakgrunns-thread sem tengist forritinu þínu og segir hvaða leikur þetta er (`Hello`: grafíkviðmót, pid, Steam app id, heiti keyrsluskrár).",
+                  "`server::Provider` forritsins þíns ákveður fyrir hvern leik hvað er sýnt og skilar því sem bætum. Þjónninn sendir breytingar, sóttar á 100 ms fresti, og heartbeat á hverri sekúndu.",
+                  "Á leikjahliðinni breytir `render` fallið þitt þessum bætum í premultiplied RGBA `Image` ásamt horni og jaðri. Render thread hleður því upp einu sinni og teiknar það ofan á hvert birt frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Fljótleg byrjun",
+            "blocks": [
+              {
+                "p": "Veldu nöfnin þín einu sinni. Báðar hliðar verða að nota sömu gildi:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Forritshliðin, á Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Leikjahliðin, í sérstöku `cdylib` crate:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Kallaðu aldrei á `export_layer!` í keyrsluskrá forritsins þíns: það flytur út `glXSwapBuffers` og fleiri, sem myndu koma í stað þinna eigin GL-falla."
+              },
+              {
+                "p": "Í safninu er heilt par til að keyra, `demo_app` og `demo_layer`: styrkmælir sem rís og fellur í efra hægra horninu."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Að setja upp Vulkan layer",
+            "blocks": [
+              {
+                "p": "Vulkan loader finnur implicit layers í gegnum JSON-manifest. Fyrir einn notanda skaltu skrifa manifestið í `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (sjálfgefið `~/.local/share/vulkan/implicit_layer.d/`); kerfispakki getur notað `/usr/share/vulkan/implicit_layer.d/`. Öll Vulkan-forrit sem ræst eru eftir það hlaða layernum."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` er þitt. Það verður að byrja á `VK_LAYER_` og vera einstakt á kerfinu.",
+                  "`library_path` verður að vera algild slóð. Láttu það benda á afrit af safninu sem helst á sínum stað, því leikir í gangi halda safninu mappuðu: uppfærsla eða fjarlæging forritsins þíns má aldrei kippa skránni undan þeim.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` verður að vera nákvæmlega `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` leyfir notanda að slökkva á yfirlaginu fyrir einn leik, til dæmis sem Steam launch option: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Fjarlægðu manifestið þegar notandinn slekkur alveg á yfirlaginu. Þá hleður enginn leikur layernum yfirleitt.",
+                  "Til að athuga hvort leikur hafi tekið það upp listar `VK_LOADER_DEBUG=layer` hlöðnu layers og `MYAPP_OVERLAY_DEBUG=1` prentar eigin greiningarupplýsingar layersins á stderr leiksins. Þær innihalda stærðir og fjölda, aldrei efnið þitt."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL-leikir",
+            "blocks": [
+              {
+                "p": "OpenGL-leikir hlaða ekki Vulkan layers. Ræstu þá með safnið forhlaðið, til dæmis sem Steam launch option: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Forrit sem leita að swap-fallinu með `dlsym` á sínu eigin safnahandfangi nást ekki. Aðeins eitt safn byggt á þessu crate getur hookað OpenGL í ferli, það fyrsta sem er forhlaðið vinnur. Vulkan layers nokkurra forrita virka hlið við hlið."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Hegðun sem þú getur treyst á",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Inntak fer óhindrað í gegn",
+                    "Layerinn teiknar bara. Hann les, grípur, síar eða tefur aldrei inntak frá lyklaborði, mús eða stýripinna og breytir aldrei glugga eða bendli leiksins."
+                  ],
+                  [
+                    "Hrunöruggt viðbragð",
+                    "Ef forritið þitt er ekki í gangi, hættir, hrynur eða frýs teiknar leikjahliðin ekkert: lokuð tenging endar lotunni strax, vantandi heartbeat eftir 3 sekúndur. Hún reynir aftur á 2 sekúndna fresti."
+                  ],
+                  [
+                    "Panics haldast inni",
+                    "Hver inngangspunktur grípur panics, renderinn þinn keyrir inni í `catch_unwind` og present- eða swap-kall leiksins sjálfs fer alltaf í gegn, líka þegar teikning mistekst."
+                  ],
+                  [
+                    "Hindrar aldrei leikinn",
+                    "Render thread tekur fullunnu myndina með `try_lock` og heldur þeirri fyrri ef hún er upptekin."
+                  ],
+                  [
+                    "Aðeins sami notandi",
+                    "Endapunkturinn er abstract Unix socket (`@<id>-<uid>`), aðgengilegur úr Steam Linux Runtime og Flatpak. Báðar hliðar athuga uid hinnar hliðarinnar með `SO_PEERCRED` og hafna öðrum notendum."
+                  ],
+                  [
+                    "Takmarkað inntak",
+                    "Hvert frame er í mesta lagi 64 KiB. Hver lengd er athuguð og allt sem er rangt myndað lokar tengingunni."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Svindlvarnir",
+            "blocks": [
+              {
+                "p": "Lestu `ANTI-CHEAT.md` í safninu áður en þú gefur út. Layerinn er kóði inni í leikjaferlinu, sama tækni og Steam-yfirlagið eða MangoHud, og sum svindlvarnakerfi hafna því eða refsa fyrir það. Hafðu yfirlagið slökkt sjálfgefið fyrir leiki sem vitað er að hafa á móti því og segðu notendum það skýrt."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Stýrikerfi",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Stýrikerfi",
+                    "Hvað virkar"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Allt: þjónn, biðlari og layer"
+                    ],
+                    [
+                      "Windows",
+                      "Samskiptareglurnar, biðlarinn og named-pipe endapunkturinn þýðast, fyrir framtíðar grafík-hook. Enginn þjónn, enginn layer."
+                    ],
+                    [
+                      "macOS og önnur",
+                      "Samskiptareglurnar þýðast; biðlarinn skilar `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Mumble-samskiptareglurnar fyrir Rust",
+        "description": "mumble-client-protocol er biðlarahlið Mumble-samskiptareglnanna fyrir Rust: TLS-stjórnrás, staða netþjóns, dulkóðað UDP-hljóð og fyrirspurnir til netþjóns.",
+        "lead": "Biðlarahlið Mumble-samskiptareglnanna fyrir Rust. Það nær yfir TLS-stjórnrásina, öll protobuf-skilaboð, stöðu netþjóns og dulkóðaðan hljóðflutning yfir UDP. Öll tenging Mumcord við netþjóninn keyrir á því og þú getur líka smíðað þína eigin biðlara og vélmenni með því.",
+        "status": "Útgáfa 0.3. Viðmótið getur enn breyst fyrir 1.0 og breytingar eru taldar upp í breytingaskránni.",
+        "highlights": [
+          {
+            "title": "Stjórnrás",
+            "body": "TLS með valfrjálsu biðlaraskírteini, innskráning og öll protobuf-skilaboð. Skipanir fara í gegnum `Handle`, allt frá netþjóninum berst sem `Event`. Hvort þú treystir skírteini er þitt val. Frá 0.5.0 notar tengingin post-quantum lyklaskipti X25519MLKEM768 þegar netþjónninn styður það (OpenSSL 3.5 eða nýrra)."
+          },
+          {
+            "title": "Staða netþjóns",
+            "body": "Rásatré, notendur og stillingar netþjóns haldast uppfærð af sjálfu sér."
+          },
+          {
+            "title": "Skipanir",
+            "body": "Textaskilaboð, að ganga í rásir og stjórna þeim, whisper og shout, channel listening, ACL, kick og ban, bannlistinn, skráðir notendur, réttindi og gögn viðbóta."
+          },
+          {
+            "title": "Hljóð yfir UDP",
+            "body": "Dulkóðað með OCB2-AES128, bæði í legacy og protobuf pakkasniði. Þegar UDP er lokað fer hljóðið um TCP-göng og snýr aftur um leið og UDP virkar á ný."
+          },
+          {
+            "title": "Fyrirspurn til netþjóns",
+            "body": "Útgáfa, fjöldi notenda og hámark með UDP ping, án þess að tengjast. Það sér ekki sjálft um netsamskipti, þú sendir datagram sjálfur."
+          },
+          {
+            "title": "Hraðatakmarkanir innbyggðar",
+            "body": "Skilaboð sem netþjónninn takmarkar fara út í lotu og svo úr biðröð. `Handle::disconnect` sendir allt fyrst."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Uppsetning",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Safnið þarf tokio. TLS keyrir á rustls með aws-lc-rs, ekkert OpenSSL. Frá 0.5.0 þarf C-þýðanda til að smíða það, og CMake á sumum skotmörkum. Protobuf-skrárnar smíðast án uppsetts protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Fljótleg byrjun",
+            "blocks": [
+              {
+                "p": "Tengstu og lestu textaskilaboð:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Dæmið `text_bot` svarar `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Texti, nöfn og athugasemdir frá netþjóninum eru ótraust. Hreinsaðu þau áður en þú birtir þau sem HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Samhæfni",
+            "blocks": [
+              {
+                "p": "Safnið talar við hefðbundna, óbreytta Mumble-netþjóna og er prófað í beinni gegn Mumble 1.5, 1.4 og 1.3. Eiginleikum sem þurfa nýrri netþjón, eins og channel listening eða gögnum viðbóta, er hafnað með villu á eldri netþjónum. Frá 0.2 ræður það líka við það sem Mumble 1.6 samskiptareglurnar bættu við. Það er höfnun frá netþjóni sem tekur ekki við nýjum tengingum, aðskilin banreit fyrir skírteini og vistfang og rúllandi pakkatölfræði. Frá 0.3 tekur það við valmyndarfærslum sem netþjónn skilgreinir (context actions) og ræsir þær. Frá 0.4 merkir það hljóð sem rauntímaumferð (DSCP EF), eins og upprunalegi Mumble-biðlarinn gerir, svo beinar og Wi-Fi senda það á undan stórum niðurhölum."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Ekki innifalið",
+            "blocks": [
+              {
+                "list": [
+                  "Hljóðupptaka og afspilun, Opus-kóðekið, jitter buffer og blöndun: flutningurinn ber kóðuð Opus-frames.",
+                  "Notendaviðmót",
+                  "Netþjónskóði"
+                ]
+              },
+              {
+                "p": "Mumcord sér sjálft um þetta, ofan á safninu."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Helstu gerðir",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Tengist og skráir inn; skilar `Connection` með `events` og `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, nafn, lykilorð, aðgangslyklar, auðkenni, athugun skírteinis og tímamörk innskráningar"
+                  ],
+                  [
+                    "Handle",
+                    "Skipanir til netþjónsins, auk `flush`, `disconnect` og `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Allt sem netþjónninn sendir, eins og `TextMessage` eða `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Rásir, notendur og upplýsingar um netþjón, alltaf nýjar"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Sendir og tekur við hljóði yfir UDP eða TCP-göng, með tölfræði"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` and `decode_answer` for the server ping"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Athuga og festa skírteini"
+                  ],
+                  [
+                    "PacketTap",
+                    "Fylgjast með pökkum, til dæmis fyrir pakkaskoðara"
+                  ]
+                ]
+              },
+              {
+                "p": "Öll skjölunin með hverri gerð er á docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Prófanir gegn alvöru netþjónum",
+            "blocks": [
+              {
+                "p": "Í safninu fylgja Mumble-netþjónar 1.3, 1.4 og 1.5 í Docker (`testenv/`). Keyrðu beinu prófanirnar svona:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Tungumál",
+    "title": "Mumcord á þínu tungumáli",
+    "description": "Hvaða lönd geta notað Mumcord á aðaltungumáli sínu. Heimskort og listi yfir hvert tungumál, með stöðu hverrar þýðingar.",
+    "intro": "Mumcord og þessi vefsíða koma á mörgum tungumálum. Kortið sýnir hvar aðaltungumál lands er þegar til staðar og hversu vandlega þýðingin hefur verið yfirfarin.",
+    "status": {
+      "reviewed": "Yfirfarið",
+      "machine": "Þýtt með gervigreind",
+      "missing": "Vantar"
+    },
+    "statusLong": {
+      "reviewed": "Yfirfarið af fólki",
+      "machine": "Þýtt með gervigreind, ekki yfirfarið enn",
+      "missing": "Ekki þýtt enn"
+    },
+    "mapTitle": "Lönd eftir aðaltungumáli",
+    "mapNote": "Hvert land telst með því opinbera tungumáli sem flestir þar tala. Ef land á nokkur stór tungumál, eins og Belgía, Sviss eða Kanada, er það aðeins eitt þeirra. Lítil lönd birtast sem punktur.",
+    "summary": "{reviewed} lönd yfirfarin, {machine} þýdd með gervigreind, {missing} vantar enn.",
+    "tableTitle": "Öll tungumál",
+    "head": {
+      "language": "Tungumál",
+      "code": "Code",
+      "status": "Staða",
+      "countries": "Lönd"
+    },
+    "siteOnly": "aðeins vefsíðan enn sem komið er",
+    "noCountry": "ekkert land, bara til gamans",
+    "mainLanguage": "Aðaltungumál",
+    "notOffered": "Aðaltungumálið er ekki þýtt enn",
+    "helpTitle": "Hjálpaðu til við yfirferð",
+    "helpBody": "Er eitt af gulu tungumálunum móðurmálið þitt? Lestu textana og segðu okkur hvar þeir hljóma undarlega. Jafnvel nokkrar leiðréttingar hjálpa. Ef tungumálið þitt vantar alveg geturðu beðið um það í issue.",
+    "helpLink": "Opna issue"
   }
 }

@@ -18,7 +18,8 @@
       "skip": "Ugrás a tartalomra",
       "langSwitch": "English",
       "language": "Nyelv",
-      "menu": "Menü"
+      "menu": "Menü",
+      "mobile": "Mobil"
     },
     "menu": {
       "product": "Termék",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Oszd meg a Mumcordot",
         "desc": "Linkek, szövegek és képek a barátaidnak"
+      },
+      "libs": "Könyvtárak",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1- és VP9-kódolás, FFmpeg nélkül"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "A Mumble protokoll Rusthoz"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Kamerahátterek valós időben"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Az overlayed a Linuxos játékokban"
+      },
+      "languages": {
+        "title": "Nyelvek",
+        "desc": "Ahol a Mumcord a te nyelveden szól"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 és Wayland · AppImage",
           "warn": "Először futtasd: chmod +x Mumcord_*.AppImage. Kell hozzá a WebKitGTK 4.1 és egy Secret Service kulcstartó."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · csomag (.pkg)",
+          "warn": "A frissítés a pkg upgrade-en keresztül megy. Kamera, játékon belüli overlay és képernyőmegosztás-hang sajnos nincs FreeBSD-n."
         }
       },
       "unsigned": "A buildek egyelőre aláíratlanok. A Windows és macOS aláírása készen áll, és a tanúsítványok beállítása után indul.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debian/Ubuntu csomag",
           "rpm": "Fedora/openSUSE csomag",
-          "other": "Fájl"
+          "other": "Fájl",
+          "pkg": "FreeBSD csomag"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Homebrew-val",
-        "soon": "Hamarosan"
+        "soon": "Hamarosan",
+        "pkgAdd": "Telepítés a terminálban"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 SSE4.2-vel vagy ARM64, X11 és Wayland",
           "WebKitGTK 4.1 és egy Secret Service kulcstartó (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 SSE4.2-vel, X11",
+          "Intel grafikához drm-66-kmod kell, a valós idejű hanghoz a realtime csoport"
         ]
       },
       "verifyTitle": "Ellenőrizd, mit töltesz le",
@@ -2801,7 +2834,11 @@
     "statReleases": "Kiadások",
     "statNext": "Következő cél",
     "mockupsTitle": "Vázlatok az issue-kból",
-    "mockupsNote": "Tervvázlatok, nem a végleges változat. A nevek és a tartalom kitaláltak."
+    "mockupsNote": "Tervvázlatok, nem a végleges változat. A nevek és a tartalom kitaláltak.",
+    "epicProgress": "{done} / {total} kész",
+    "epicBack": "Vissza a roadmaphoz",
+    "epicPrev": "Előző epic",
+    "epicNext": "Következő epic"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Felismeri a csevegésbe illesztett EFT-fitteket, és kártyát mutat a hajóval és a modulokkal",
           "A teljes fittingnézet offline nyílik meg, közvetlenül a Mumcordban",
           "Van „Fitting másolása” gomb, és ingyenes"
+        ]
+      },
+      "whiteboard": {
+        "name": "Táblázó",
+        "tagline": "Egy közös, végtelen tábla mindenkinek a hangcsatornában.",
+        "points": [
+          "Toll, szövegkiemelő, alakzatok, nyilak, post-itek és szöveg, mindenki kurzorával és vonásaival élőben",
+          "Mutass lézermutatóval, miközben a többiek követik a nézetedet",
+          "Exportáld PNG, SVG, PDF vagy táblafájl formában, vagy küldj egy képet a csevegésbe",
+          "A szerver relén keresztül utazik, és a házigazda dönti el, ki rajzolhat"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "A menüpontok, gombok és hivatkozások már nem végződnek „…” jellel (#1120), minden nyelven. Csak ott marad, ahol még folyik valami, például a „Betöltés…” feliratnál, és a keresőmezőkben.",
             "A képernyőmegosztás mellől eltűnt az „Új” jelvény a beállításokban (#1121). Már több verzió óta a Mumcord része.",
             "Az alacsony késleltetésű mód már nem béta (#1099). A kapcsolója elvesztette a Béta jelvényt, és a gyorsbeállításokban a Béta csoportból a Hang csoportba került. A beállításod változatlan marad.",
-            "A hangsávon a felvétel gomb helyett képernyőmegosztás gomb van (#1108). A felvétel az Alkalmazások menübe költözött a hangcsatornád csevegésében."
+            "A hangsávon a felvétel gomb helyett képernyőmegosztás gomb van (#1108). A felvétel az Alkalmazások menübe költözött a hangcsatornád csevegésében.",
+            "A „Hang és audio” beállításoldal mostantól két oldal, „Mikrofon” és „Audio” (#1117). A ritkán használt kártyák minden oldal végén egy összecsukott „Speciális” sorban várnak.",
+            "A „Csevegés és értesítések” is két oldal lett (#1115). Az „Értesítések” oldalon minden eseményhez kiválaszthatod: ki, értesítés, hang vagy mindkettő, és az értesítéseknek saját hangerejük van.",
+            "Az új „Megosztás” beállításoldal összegyűjti, mit oszt meg a Mumcord másokkal, és mit tölt be más oldalakról (#1118). A gyorsbeállítások Megosztás csoportja ugyanezeket a kapcsolókat listázza.",
+            "A kamera háttéreffektjei mostantól a bgmatte 0.3.0-t használják (#1138). Az elmosás pontosan úgy néz ki, mint eddig. Köszönet @chriexpe-nek a bgmatte-hez nyújtott közreműködésért."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Még dolgozunk rajta",
           "items": [
             "Saját hangcsomagok: a saját értesítési hangjaid teljes készlete, vagy egyes hangok lecserélése (#1113).",
-            "A beállítások kapjanak egy saját „Értesítések” oldalt, ahol eseményenként választhatsz: ki, értesítés, hang vagy mindkettő (#1115).",
             "Minden értesítés kapjon saját hangot (#1116). Ma 21 esemény osztozik 14 hangon.",
-            "A „Hang és audio” beállításoldal szétválik „Mikrofon” és „Audio” oldalra, és rendezettebb lesz (#1117).",
-            "A beállítások kapjanak egy „Megosztás” oldalt, amely megfelel a gyorsbeállítások Megosztás csoportjának (#1118).",
             "A gyorsbeállítások csoportjai oldalra nyíljanak almenükként, hogy a menü ne nőjön tovább, és semmi ne ugráljon (#1119).",
             "A kameának ki kell kapcsolnia, ha a szerver kirúg (#1124). Most tovább fut.",
             "A frissítőnek abba kell hagynia a lefagyást, ha a frissítés ellenőrzése letöltés közben fut (#1126).",
-            "A bővítményhangok hangodba keverésének tisztán véget kell érnie, amikor a bővítmény hangrésze leáll (#1128)."
+            "A bővítményhangok hangodba keverésének tisztán véget kell érnie, amikor a bővítmény hangrésze leáll (#1128).",
+            "A kameraeffektek a kamera saját színkódolását (BT.709) használnák, hogy a színek pontosak maradjanak (#1141).",
+            "Az értesítések csendesebb alapértékeket kapnának a saját műveleteidhez, valamint a csatlakozókhoz és kilépőkhöz (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Az ikon",
     "iconBody": "A posztodhoz, a wikidhez vagy a szervered linklistájához: a Mumcord ikonja PNG-ben, 512 × 512 pixel, átlátszó háttérrel.",
     "iconAlt": "A Mumcord ikonja"
+  },
+  "serverDefaults": {
+    "name": "A mi szerverünk",
+    "welcome": "Üdv! Köszönj be a csevegésben."
+  },
+  "libs": {
+    "label": "Könyvtár",
+    "contents": "Ezen az oldalon",
+    "release": "Legújabb verzió",
+    "noRelease": "Még nincs kiadás",
+    "license": "Licenc",
+    "copy": "Másolás",
+    "copied": "Átmásolva",
+    "source": "Forráskód",
+    "docsRs": "API-referencia a docs.rs-en",
+    "crates": "crates.io",
+    "issues": "Ötletek és hibák",
+    "changelog": "Változásnapló",
+    "alsoTitle": "A Mumcordtól még",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1- és VP9-kódolás, FFmpeg nélkül",
+        "description": "A hwcodec egy Rust könyvtár valós idejű AV1- és VP9-videóhoz: NVENC, Quick Sync, AMF és VA-API hardveresen, SVT-AV1, libvpx és dav1d szoftveresen.",
+        "lead": "Valós idejű AV1- és VP9-videó Rusthoz, FFmpeg nélkül. A hardveres kódolók (NVENC, Quick Sync, AMF, VA-API) és a szoftveres kodekek (SVT-AV1, libvpx, dav1d) egyetlen felület mögött vannak. A Mumcord a hwcodecet használja a képernyőmegosztáshoz és a kamerához.",
+        "status": "0.1-es verzió, best effort. A hardvernek csak egy részét teszteltük magunk.",
+        "highlights": [
+          {
+            "title": "Egyetlen felület",
+            "body": "A kódoló egy `VideoEncoder`, akár a GPU-n fut, akár a CPU-n. Az `open_best_encoder` a legjobbat választja, amelyik tényleg működik ezen a gépen."
+          },
+          {
+            "title": "Nincs FFmpeg",
+            "body": "A hwcodec a GPU-illesztőprogramok könyvtárait csak futásidőben tölti be. Így a programod olyan gépen is elindul, amelyben nincs megfelelő GPU, és egyszerűen visszaesik szoftverre."
+          },
+          {
+            "title": "Élő videóra tervezve",
+            "body": "Kis késleltetés, akár 120 fps, és a felbontást meg a bitrate-et menet közben változtathatod. Az AV1 és a VP9 három temporális layerrel jön, így a küldő újrakódolás nélkül eldobhat layereket egyes nézők számára."
+          },
+          {
+            "title": "Megmondja, mi működik, és mi miért nem",
+            "body": "A `detect_encoders` minden kódolót ellenőriz, és megnevezi az eszközt, az illesztőprogram verzióját vagy azt az okot, amiért itt nem fut."
+          },
+          {
+            "title": "Csak amire szükséged van",
+            "body": "Minden kodek egy Cargo feature. Feature-ök nélkül a buildhez nem kell C fordító, libclang és pkg-config sem."
+          },
+          {
+            "title": "Csendes",
+            "body": "A könyvtár semmit sem tárol, és semmit sem ír a konzolra. A diagnosztika a `log` cratén át megy."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Telepítés",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Alapból minden kodek be van kapcsolva. Csak néhány kell? Kapcsold ki az alapértelmezett feature-öket, és válaszd ki a sajátjaidat:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Az első build néhány percig tart, mert lefordítja a mellékelt kodekforrásokat."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Gyors kezdés",
+            "blocks": [
+              {
+                "p": "Mely AV1-kódolók működnek ezen a gépen?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Nyisd meg a legjobb kódolót, előbb a hardveres, tartalékként a szoftveres. Megadhatod a saját sorrendedet a `Some(&[EncoderKind::Software])` hívással, a `default_order(codec)` pedig az alapértelmezettet adja."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "A repóban lévő példák úgy futnak, ahogy vannak. Az `encode_decode` szoftveresen kódol és dekódol, és nem kell hozzá GPU:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kódolók és platformok",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kódoló",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Szoftver (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "A 0.1-ben a dekódolás szoftveresen történik, AV1-hez dav1d-vel, VP9-hez libvpx-szel. macOS-en egyelőre csak szoftver van, a VideoToolbox tervben van. A FreeBSD best effort és nem tesztelt, az Android és az iOS pedig csak fordítási ellenőrzést kap."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo feature-ök",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Mit kapcsol be"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync oneVPL-en keresztül (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1-kódoló szoftveresen (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9-kódoló és -dekódoló"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1-dekódoló"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "A hardveres feature-ök más platformokon semmivé fordulnak. Ha egy kodek ki van kapcsolva, a típusa nem létezik, és az `open_best_encoder` vagy az `open_software_decoder` `Error::NotBuilt` hibát ad vissza."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Fordítás",
+            "blocks": [
+              {
+                "list": [
+                  "C és C++ fordító, make, perl, cmake, meson, ninja és libclang",
+                  "nasm x86-on",
+                  "Windows x86_64 (MSVC): előre elkészített statikus könyvtárak, csak a libclang kell. A `HWCODEC_NO_DOWNLOAD=1` megtiltja a letöltést.",
+                  "Saját könyvtáraid: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` vagy `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "A fő típusok",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` or `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Szélesség, magasság, fps és bitrate, plusz temporális layerek, threadek és maximális méret"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Frame-eket kódol, és menet közben változtatja a felbontást és a bitrate-et"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "AV1-et vagy VP9-et dekódol `I420Frame`-mé"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Megnyitja egy sorrend első működő kódolóját"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Ellenőrzi az összes hardveres kódolót, és mindegyikhez ad egy `EncoderReport`-ot"
+                  ],
+                  [
+                    "convert",
+                    "Színkonverzió, például `bgra_to_i420` képernyőfelvételekhez"
+                  ],
+                  [
+                    "selftest",
+                    "Megméri, hogy a szoftveres AV1 valós időben fut-e ezen a CPU-n"
+                  ]
+                ]
+              },
+              {
+                "p": "A teljes referencia az összes típussal a docs.rs-en van."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Tesztelt hardver",
+            "blocks": [
+              {
+                "p": "Eddig a VA-API-t teszteltük AV1-gyel egy AMD Radeon RX 9070 XT-n, Linuxon (Mesa 26.2.5). Az NVENC, az AMF, a Quick Sync, valamint a VA-API Intellel vagy VP9-cel még nincs tesztelve. Ha megvan neked ez a hardver, futtasd a `cargo run --example detect` parancsot, és tedd közzé a kimenetet egy issue-ban."
+              },
+              {
+                "p": "Tervben a 0.2-re: hardveres dekódolás és egy minőségi preset."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Kamerahátterek valós időben",
+        "description": "A bgmatte egy Rust könyvtár háttérelmosáshoz és háttérképekhez kamerás képeken: személyszegmentálás ONNX Runtime-mal, tiszta élek, villogás nélkül.",
+        "lead": "Valós idejű háttérelmosás és háttércsere kamerás képekhez, Rustban. A mellékelt szegmentáló modell az ONNX Runtime-on át a CPU-n találja meg a személyt, az élek és az átmenetek pedig tiszták maradnak. A Mumcord a bgmatte-et használja a kamerahátterekhez.",
+        "status": "0.4-es verzió, best effort. Eddig csak néhány gépen mértük, ezért szívesen fogadunk jelentéseket.",
+        "highlights": [
+          {
+            "title": "Személyszegmentálás",
+            "body": "A MediaPipe Selfie Segmenter az ONNX Runtime-on át fut a CPU-n. Mindkét modell mellékelve van; semmi sem töltődik le buildkor vagy futáskor."
+          },
+          {
+            "title": "Tiszta élek",
+            "body": "Egy guided filter teljes felbontásban a hajhoz és a vállhoz igazítja a maszkot, a temporális simítás pedig szellemképek nélkül szünteti meg a villogást."
+          },
+          {
+            "title": "Elmosás vagy kép",
+            "body": "Mosd el a hátteret állítható erősséggel, vagy cseréld le egy képre, light wrappel, amely engedi, hogy a háttér színe megérintse a személy szélét."
+          },
+          {
+            "title": "Magától alkalmazkodik",
+            "body": "Auto, Best vagy Light minőség. Az Auto megméri, mire képes a gép, és visszavesz, ha lemarad vagy akkumulátorról megy."
+          },
+          {
+            "title": "Frame be, frame ki",
+            "body": "NV12 helyben, RGB vagy RGBA. Bemelegedés után egy frame feldolgozása semmit sem foglal le."
+          },
+          {
+            "title": "Gyors",
+            "body": "Egy CPU-magon kb. 8 ms egy 720p-s frame-re teljes szinten, és 5 ms alatt a könnyű szinten."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Telepítés",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "A bgmatte még nincs fent a crates.io-n. Addig a forráskód a GitHubon van."
+              },
+              {
+                "p": "A bgmatte nem szállít ONNX Runtime-ot, és soha nem tölti le. A könyvtárat az alkalmazásod adja (1.23-as vagy újabb verzió, 1.23.2-vel tesztelve), a bgmatte pedig futásidőben tölti be. Ha hiányzik, a programod ettől még elindul. Az effektek ilyenkor `Error::Unavailable` hibát jelentenek az okkal, a frame-ek pedig változatlanul mennek át."
+              },
+              {
+                "p": "A 0.3.0 óta az `onnx` Cargo feature alapból be van kapcsolva. `default-features = false` mellett az ONNX-kötések és a mellékelt modellek kimaradnak a buildből: a `Pipeline`, az `Effects::with_segmenters`, a saját `Segmenter`ed, a háttérképek és a minőségvezérlés tovább működik, az `OnnxSegmenter`, az `Effects::new`, az `init_runtime` és az `availability` viszont igényli a feature-t."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Gyors kezdés",
+            "blocks": [
+              {
+                "p": "Mosd el a hátteret minden kamera-frame-en:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Cseréld le inkább a hátteret egy képre:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "Az `Effects::set_background`, a `set_quality` és a `set_on_battery` megváltoztatja az effektet, miközben a frame-ek jönnek tovább. A repóban lévő példák teljes programokat mutatnak:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Az ONNX Runtime megtalálása",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` a könyvtár útvonalával, például a futtatható fájlod mellett. Hívd meg az első frame előtt.",
+                  "A `ORT_DYLIB_PATH` környezeti változó.",
+                  "A platform könyvtárneve (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) a rendszer könyvtárkeresési útvonalán."
+                ]
+              },
+              {
+                "p": "A hivatalos CPU-s buildek a Microsoft ONNX Runtime kiadásaiban vannak. A `bgmatte::availability()` megmondja, sikerült-e a betöltés, és ha nem, miért."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame-ek",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formátum",
+                    "Elrendezés",
+                    "Hogyan dolgozza fel"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y sík, majd átlapolt U/V fél felbontásban; BT.601 limited range, vagy BT.709 és full range a `Pipeline::with_encoding` használatával",
+                      "Helyben"
+                    ],
+                    [
+                      "RGB",
+                      "3 bájt pixelenként",
+                      "NV12-vé alakítja, feldolgozza, a megváltozott pixeleket visszaalakítja"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bájt pixelenként",
+                      "Mint az RGB; az alfát érintetlenül hagyja"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "A 0.3.0 óta a `Pipeline::with_encoding` a `YuvEncoding`-gal konvertálás nélkül kezeli az NV12 frame-eket BT.601-ben vagy BT.709-ben, mindkettőt limited és full rangeben. A `Pipeline::new` BT.601 limited range marad. A 0.4.0 óta ugyanez működik az `Effects`-szel is: az `Effects::set_encoding` beállítja a kódolást, amint ismert a kamera formátuma, az `Effects::reset_history` pedig törli a simítást egy ugrás, például kameraváltás után."
+              },
+              {
+                "p": "A soroknak szorosan csomagoltnak kell lenniük, mindkét oldaluk legalább 64 pixel és osztható 8-cal. A személy pixelei minden formátumban megtartják pontos értéküket. Egy kamera frame-jeit sorrendben add be, a rögzítési időbélyegükkel, mert a simítás előzményt tart."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Minőségi szintek",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Beállítás",
+                    "Viselkedés"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Mindig a teljes szint: négyzetes modell minden frame-en, guided filteres élek, light wrap a képekhez, finomabb elmosás."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Mindig a könnyű szint: fekvő modell 15 fps-sel, egyszerűbb élek, durvább elmosás. Nagyjából fele a munka."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Az első frame-eken megméri a teljes szintet, és megtartja, ha belefér a frame-intervallum 60 %-ába. 3 s költségvetés fölötti futás után vagy akkumulátoron visszavesz, hálózati tápon pedig 30 s költségvetés alatti futás után visszalép."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Teljesítmény",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Eset",
+                    "Medián",
+                    "Modell aránya"
+                  ],
+                  "rows": [
+                    [
+                      "Teljes szint, elmosás",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Teljes szint, kép",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Könnyű szint, elmosás",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Könnyű szint, kép",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Teljes szint, elmosás, RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Medián 1280×720-as frame-enként a `cargo run --release --example bench` futtatásából, AMD Ryzen 7 5800X3D-n (egy mag a modellnek), ONNX Runtime 1.23.2-vel Linuxon."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "A fő típusok",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Az effekt egy kamerához: háttér, minőség, akkumulátoros mód és statisztika"
+                  ],
+                  [
+                    "Config",
+                    "Frame rate és kezdő háttér"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` or `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Egy kép NV12, RGB vagy RGBA formában"
+                  ],
+                  [
+                    "Pipeline",
+                    "Egy frame feldolgozása, frame-méretenként egy"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Elkészíti a maszkot; a saját implementációd is működik, például tesztekben"
+                  ],
+                  [
+                    "LevelController",
+                    "A mért frame-időket szintté alakítja"
+                  ]
+                ]
+              },
+              {
+                "p": "A teljes referencia az API-dokumentációban van (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Korlátok és modellek",
+            "blocks": [
+              {
+                "list": [
+                  "Csak CPU: a 0.4 nem használja az ONNX Runtime GPU-s execution providereit.",
+                  "Videohívásra készült: egy-két ember a kamera közelében. Több ember messziről, vagy senki, gyenge maszkot ad.",
+                  "A frame oldalai oszthatók 8-cal, a sorok kitöltés nélkül.",
+                  "Az RGB és RGBA frame-ek nagyjából kétszer annyi időt vesznek igénybe, mint az NV12."
+                ]
+              },
+              {
+                "p": "A két modell a Google MediaPipe Selfie Segmenterje (256×256 és 256×144) az ONNX Community konverzióiban, Apache-2.0 alatt. A bgmatte-et szállító alkalmazások szállítsák a NOTICE fájlt is."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Az overlayed a Linuxos játékokban",
+        "description": "Az ingame-overlay egy Rust könyvtár Linuxos játékokon belüli overlayhez: egy Vulkan layer, egy OpenGL hook és a helyi csatorna, amely ellátja őket.",
+        "lead": "Játékon belüli overlay Linuxos játékokhoz, Rustban. Egy Vulkan layer és egy OpenGL LD_PRELOAD hook rajzolja ki az alkalmazásod overlayét a játékokban, egy helyi csatorna pedig ellátja őket. A Mumcord ezzel mutatja, ki beszél játék közben.",
+        "status": "0.1-es verzió. A Mumcordból kiemelve, ahol több kiadás óta mutatja, ki beszél a játékokban.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, így minden Vulkan-játék betölti, a Wine vagy Proton alatti DXVK- és VKD3D-játékokat is beleértve. Eléri a Steam Linux Runtime konténerben futó játékokat is."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Ugyanaz a könyvtár, `LD_PRELOAD`-dal betöltve, a `glXSwapBuffers` és az `eglSwapBuffers` függvényben rajzol."
+          },
+          {
+            "title": "A te tartalmad, a te rendererd",
+            "body": "A csatorna átlátszatlan bájtokat visz. Az alkalmazásod dönti el, mit jelentenek, a layer könyvtárad pedig akkor alakítja őket képpé, amikor változnak, soha nem frame-enként."
+          },
+          {
+            "title": "Soha nincs útban",
+            "body": "Az overlay csak rajzol. Soha nem vesz át bemenetet, és bármilyen hiba azt jelenti, hogy nem rajzol semmit, miközben a játék fut tovább."
+          },
+          {
+            "title": "Soha nem blokkolja a játékot",
+            "body": "A csatorna és a renderelés háttérthreaden fut. A render thread csak a kész képet veszi át."
+          },
+          {
+            "title": "Csak ugyanaz a felhasználó",
+            "body": "A végpont egy absztrakt Unix socket. Mindkét oldal ellenőrzi a másik oldal felhasználóját, és mindenki mást elutasít."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Telepítés",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Az alkalmazás oldalának nincs szüksége másra. A játék oldala egy különálló crate `crate-type = [\"cdylib\"]` beállítással, amely az `ingame-overlay`-tól függ a `layer` feature-rel."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Hogyan áll össze",
+            "blocks": [
+              {
+                "list": [
+                  "A játék betölti a layer könyvtáradat a Vulkan-manifesten vagy az `LD_PRELOAD`-on keresztül. Az első frame-nél a layer elindít egy háttérthreadet, amely csatlakozik az alkalmazásodhoz, és megmondja, melyik játékról van szó (`Hello`: grafikus API, pid, Steam app id, a futtatható fájl neve).",
+                  "Az alkalmazásod `server::Provider`-e játékonként dönti el, mit mutasson, és bájtokként adja vissza. A szerver a változásokat küldi, 100 ms-onként lekérdezve, és másodpercenként egy heartbeatet.",
+                  "A játék oldalán a `render` függvényed alakítja ezeket a bájtokat premultiplied RGBA `Image`-dzsé, plusz egy sarokká és egy margóvá. A render thread egyszer feltölti, és minden megjelenített frame tetejére kirajzolja."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Gyors kezdés",
+            "blocks": [
+              {
+                "p": "Válaszd ki egyszer a neveidet. Mindkét oldalnak ugyanazokat az értékeket kell használnia:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Az alkalmazás oldala, Linuxon:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "A játék oldala, a különálló `cdylib` crate-ben:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Soha ne hívd meg az `export_layer!`-et az alkalmazásod binárisában: exportálja a `glXSwapBuffers` függvényt és társait, amelyek lecserélnék a saját GL-függvényeidet."
+              },
+              {
+                "p": "A repóban van egy teljes futtatható páros, a `demo_app` és a `demo_layer`: egy szintmérő, amely a jobb felső sarokban emelkedik és süllyed."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "A Vulkan layer telepítése",
+            "blocks": [
+              {
+                "p": "A Vulkan loader JSON-manifestek alapján találja meg az implicit layereket. Egy felhasználónak írd a manifestet a `$XDG_DATA_HOME/vulkan/implicit_layer.d/` mappába (alapból `~/.local/share/vulkan/implicit_layer.d/`); egy rendszercsomag használhatja a `/usr/share/vulkan/implicit_layer.d/` mappát. Minden ezután indított Vulkan-program betölti a layert."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "A `name` a tiéd. `VK_LAYER_`-rel kell kezdődnie, és egyedinek kell lennie a rendszeren.",
+                  "A `library_path`-nak abszolútnak kell lennie. Egy olyan példányra mutasson, amely a helyén marad, mert a futó játékok mapelve tartják a könyvtárat: az alkalmazásod frissítése vagy eltávolítása soha nem húzhatja ki alóluk a fájlt.",
+                  "A `functions.vkNegotiateLoaderLayerInterfaceVersion` értékének pontosan `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion` kell lennie.",
+                  "A `disable_environment` lehetővé teszi, hogy a felhasználó egy játéknál kikapcsolja az overlayt, például Steam indítási beállításként: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Töröld a manifestet, amikor a felhasználó teljesen kikapcsolja az overlayt. Ekkor egy játék sem tölti be a layert.",
+                  "Annak ellenőrzéséhez, hogy egy játék felvette-e, a `VK_LOADER_DEBUG=layer` kilistázza a betöltött layereket, a `MYAPP_OVERLAY_DEBUG=1` pedig a layer saját diagnosztikáját a játék stderr-jére írja. Méreteket és darabszámokat tartalmaznak, soha nem a te tartalmadat."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL-játékok",
+            "blocks": [
+              {
+                "p": "Az OpenGL-játékok nem töltenek be Vulkan layereket. Indítsd őket előre betöltött könyvtárral, például Steam indítási beállításként: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Azokat a programokat, amelyek a swap függvényt a saját könyvtár-handle-jükön `dlsym`-mel keresik, nem éri el. Egy folyamatban csak egyetlen, erre a crate-re épülő könyvtár hookolhatja az OpenGL-t, az nyer, amelyik elsőként töltődött be. Több alkalmazás Vulkan layere egymás mellett működik."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Viselkedés, amire számíthatsz",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Bemenet átengedése",
+                    "A layer csak rajzol. Soha nem olvassa, ragadja meg, szűri vagy késlelteti a billentyűzet-, egér- vagy kontrollerbemenetet, és soha nem változtatja meg a játék ablakát vagy kurzorát."
+                  ],
+                  [
+                    "Összeomlásbiztos tartalék",
+                    "Ha az alkalmazásod nem fut, kilép, összeomlik vagy lefagy, a játék oldala nem rajzol semmit: a lezárt kapcsolat azonnal véget vet a munkamenetnek, a hiányzó heartbeat 3 másodperc után. 2 másodpercenként újra próbálkozik."
+                  ],
+                  [
+                    "A pánikok bent maradnak",
+                    "Minden belépési pont elkapja a pánikokat, a rendereled a `catch_unwind` belsejében fut, a játék saját present vagy swap hívása pedig mindig átmegy, akkor is, ha a rajzolás meghiúsul."
+                  ],
+                  [
+                    "Soha nem blokkolja a játékot",
+                    "A render thread a kész képet `try_lock`-kal veszi át, és megtartja az előzőt, ha foglalt."
+                  ],
+                  [
+                    "Csak ugyanaz a felhasználó",
+                    "A végpont egy absztrakt Unix socket (`@<id>-<uid>`), a Steam Linux Runtime-ból és a Flatpakból elérhető. Mindkét oldal a `SO_PEERCRED`-del ellenőrzi a másik fél uid-ját, és elutasítja a többi felhasználót."
+                  ],
+                  [
+                    "Korlátozott bemenet",
+                    "Minden frame legfeljebb 64 KiB. Minden hosszt ellenőriz, és bármi hibás lezárja a kapcsolatot."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Olvasd el a repóban az `ANTI-CHEAT.md` fájlt, mielőtt kiadod. A layer a játékfolyamaton belüli kód, ugyanaz a technika, mint a Steam overlay vagy a MangoHud esetében, és néhány anti-cheat rendszer elutasítja vagy bünteti. Tartsd alapból kikapcsolva az overlayt azoknál a játékoknál, amelyekről tudni, hogy kifogásolják, és mondd meg egyenesen a felhasználóknak."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platformok",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platform",
+                    "Mi működik"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Minden: szerver, kliens és layer"
+                    ],
+                    [
+                      "Windows",
+                      "A protokoll, a kliens és a named-pipe végpont lefordul, egy jövőbeli grafikus hookhoz. Szerver és layer nincs."
+                    ],
+                    [
+                      "macOS és mások",
+                      "A protokoll lefordul; a kliens `Unsupported` választ ad."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "A Mumble protokoll Rusthoz",
+        "description": "A mumble-client-protocol a Mumble protokoll kliensoldala Rusthoz: TLS vezérlőcsatorna, szerverállapot, titkosított UDP-hang és szerverlekérdezések.",
+        "lead": "A Mumble protokoll kliensoldala Rusthoz. Lefedi a TLS vezérlőcsatornát, minden protobuf-üzenetet, a szerverállapotot és a titkosított hangtovábbítást UDP-n. A Mumcord teljes szerverkapcsolata ezen fut, és te is építhetsz vele saját klienseket és botokat.",
+        "status": "0.3-as verzió. A felület az 1.0 előtt még változhat, a változások a változásnaplóban vannak felsorolva.",
+        "highlights": [
+          {
+            "title": "Vezérlőcsatorna",
+            "body": "TLS opcionális klienstanúsítvánnyal, bejelentkezés és minden protobuf-üzenet. A parancsok egy `Handle`-on át mennek, minden, ami a szervertől jön, `Event`-ként érkezik. Hogy megbízol-e egy tanúsítványban, a te döntésed. A 0.5.0 óta a kapcsolat a posztkvantum X25519MLKEM768 kulcscserét használja, ha a szerver támogatja (OpenSSL 3.5 vagy újabb)."
+          },
+          {
+            "title": "Szerverállapot",
+            "body": "A csatornafa, a felhasználók és a szerverbeállítások maguktól naprakészek maradnak."
+          },
+          {
+            "title": "Parancsok",
+            "body": "Szöveges üzenetek, csatornákhoz csatlakozás és kezelésük, whisper és shout, channel listening, ACL-ek, kick és ban, a tiltólista, regisztrált felhasználók, jogosultságok és bővítményadatok."
+          },
+          {
+            "title": "Hang UDP-n",
+            "body": "OCB2-AES128-cal titkosítva, a legacy és a protobuf csomagformátumban is. Ha az UDP blokkolt, a hang a TCP-alagúton megy, és visszatér, amint az UDP megint működik."
+          },
+          {
+            "title": "Szerverlekérdezés",
+            "body": "Verzió, felhasználószám és korlát UDP pinggel, csatlakozás nélkül. Nem végez saját hálózati műveletet, a datagramot te küldöd el."
+          },
+          {
+            "title": "Beépített sebességkorlátok",
+            "body": "A szerver által korlátozott üzenetek egy löketben mennek ki, utána egy sorból. A `Handle::disconnect` előbb mindent elküld."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Telepítés",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "A könyvtárhoz tokio kell. A TLS rustlsen fut aws-lc-rs-sel, OpenSSL nélkül. A 0.5.0 óta ehhez a buildhez C fordító kell, néhány célon CMake is. A protobuf-fájlok telepített protoc nélkül épülnek."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Gyors kezdés",
+            "blocks": [
+              {
+                "p": "Csatlakozz, és olvass szöveges üzeneteket:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "A `text_bot` példa a `!ping`-re válaszol:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "A szervertől érkező szövegek, nevek és megjegyzések nem megbízhatók. Tisztítsd meg őket, mielőtt HTML-ként megjelenítenéd."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Kompatibilitás",
+            "blocks": [
+              {
+                "p": "A könyvtár szabványos, módosítatlan Mumble-szerverekkel beszél, és élőben tesztelve van a Mumble 1.5, 1.4 és 1.3 ellen. Az újabb szervert igénylő funkciókat, például a channel listeninget vagy a bővítményadatokat, a régebbi szervereken hibával elutasítják. A 0.2 óta azt is kezeli, amit a Mumble 1.6 protokoll hozzáadott. Ez az új kapcsolatokat nem fogadó szerver elutasítása, külön tiltási mezők a tanúsítványhoz és a címhez, valamint a gördülő csomagstatisztika. A 0.3 óta fogadja a szerver által definiált menüpontokat (context actions), és elindítja őket. A 0.4 óta valós idejű forgalomnak jelöli a hangot (DSCP EF), ahogy az eredeti Mumble-kliens is, így a routerek és a Wi-Fi a nagy letöltések elé engedik."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Nem tartalmazza",
+            "blocks": [
+              {
+                "list": [
+                  "Hangfelvétel és lejátszás, az Opus kodek, a jitter buffer és a keverés: a transzport kódolt Opus-frame-eket visz.",
+                  "Felhasználói felület",
+                  "Szerverkód"
+                ]
+              },
+              {
+                "p": "Ezeket a Mumcord maga végzi, a könyvtár tetején."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "A fő típusok",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Csatlakozik és bejelentkezik; egy `Connection`-t ad vissza `events`-szel és egy `Handle`-lel"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, név, jelszó, hozzáférési tokenek, identitás, tanúsítványellenőrzés és bejelentkezési időtúllépés"
+                  ],
+                  [
+                    "Handle",
+                    "Parancsok a szervernek, plusz `flush`, `disconnect` és `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Minden, amit a szerver küld, például `TextMessage` vagy `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Csatornák, felhasználók és szerverinfó, mindig naprakész"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Hangot küld és fogad UDP-n vagy a TCP-alagúton, statisztikával"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` and `decode_answer` for the server ping"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Tanúsítványok ellenőrzése és rögzítése"
+                  ],
+                  [
+                    "PacketTap",
+                    "Csomagok figyelése, például egy csomagvizsgálóhoz"
+                  ]
+                ]
+              },
+              {
+                "p": "A teljes referencia az összes típussal a docs.rs-en van."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Tesztek valódi szerverek ellen",
+            "blocks": [
+              {
+                "p": "A repó Mumble 1.3, 1.4 és 1.5 szervereket szállít Dockerben (`testenv/`). Az élő teszteket így futtathatod:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Nyelvek",
+    "title": "A Mumcord a te nyelveden",
+    "description": "Mely országok használhatják a Mumcordot a főnyelvükön. Világtérkép és minden nyelv listája, az egyes fordítások állapotával.",
+    "intro": "A Mumcord és ez a weboldal sok nyelven elérhető. A térkép megmutatja, hol van már meg egy ország főnyelve, és mennyire gondosan ellenőrizték a fordítását.",
+    "status": {
+      "reviewed": "Ellenőrizve",
+      "machine": "AI-fordítás",
+      "missing": "Hiányzik"
+    },
+    "statusLong": {
+      "reviewed": "Emberek ellenőrizték",
+      "machine": "AI fordította, még nincs ellenőrizve",
+      "missing": "Még nincs lefordítva"
+    },
+    "mapTitle": "Országok főnyelv szerint",
+    "mapNote": "Minden ország azzal a hivatalos nyelvvel számít, amelyet ott a legtöbben beszélnek. Ha egy országban több nagy nyelv is van, például Belgiumban, Svájcban vagy Kanadában, ez csak az egyik közülük. A kis országok pontként jelennek meg.",
+    "summary": "{reviewed} ország ellenőrizve, {machine} AI-fordítással, {missing} még hiányzik.",
+    "tableTitle": "Minden nyelv",
+    "head": {
+      "language": "Nyelv",
+      "code": "Code",
+      "status": "Állapot",
+      "countries": "Országok"
+    },
+    "siteOnly": "egyelőre csak a weboldal",
+    "noCountry": "nincs ország, csak a móka kedvéért",
+    "mainLanguage": "Főnyelv",
+    "notOffered": "A főnyelv még nincs lefordítva",
+    "helpTitle": "Segíts az ellenőrzésben",
+    "helpBody": "A sárga nyelvek egyike az anyanyelved? Olvasd át a szövegeket, és írd meg, hol hangzik furcsán. Néhány javítás is sokat segít. Ha a nyelved egyáltalán nincs a listán, kérd egy issue-ban.",
+    "helpLink": "Issue megnyitása"
   }
 }

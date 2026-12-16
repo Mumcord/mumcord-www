@@ -18,7 +18,8 @@
       "skip": "Pereiti prie turinio",
       "langSwitch": "English",
       "language": "Kalba",
-      "menu": "Meniu"
+      "menu": "Meniu",
+      "mobile": "Mobilioji"
     },
     "menu": {
       "product": "Produktas",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Pasidalyk Mumcord",
         "desc": "Nuorodos, tekstai ir paveikslėliai tavo draugams"
+      },
+      "libs": "Bibliotekos",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1 ir VP9 kodavimas be FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Mumble protokolas Rust kalbai"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Kameros fonai realiu laiku"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Tavo perdanga Linux žaidimuose"
+      },
+      "languages": {
+        "title": "Kalbos",
+        "desc": "Kur Mumcord kalba tavo kalba"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 ir Wayland · AppImage",
           "warn": "Pirmiausia paleisk chmod +x Mumcord_*.AppImage. Reikės WebKitGTK 4.1 ir Secret Service raktinės."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · paketas (.pkg)",
+          "warn": "Atnaujinimai ateina per pkg upgrade. Kamera, žaidimo perdanga ir ekrano bendrinimo garsas FreeBSD sistemoje, deja, nepasiekiami."
         }
       },
       "unsigned": "Kol kas versijos dar nepasirašytos. Pasirašymas Windows ir macOS jau paruoštas ir prasidės, kai tik bus sutvarkyti sertifikatai.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debian/Ubuntu paketas",
           "rpm": "Fedora/openSUSE paketas",
-          "other": "Failas"
+          "other": "Failas",
+          "pkg": "FreeBSD paketas"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Su Homebrew",
-        "soon": "Netrukus"
+        "soon": "Netrukus",
+        "pkgAdd": "Įdiek terminale"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 su SSE4.2 arba ARM64, X11 ir Wayland",
           "WebKitGTK 4.1 ir Secret Service raktinė (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 su SSE4.2, X11",
+          "Intel grafikai reikia drm-66-kmod, realaus laiko garsui reikia realtime grupės"
         ]
       },
       "verifyTitle": "Patikrink, ką atsisiunti",
@@ -2801,7 +2834,11 @@
     "statReleases": "Leidimai",
     "statNext": "Kitas tikslas",
     "mockupsTitle": "Eskizai iš issues",
-    "mockupsNote": "Dizaino eskizai, ne galutinis variantas. Vardai ir turinys išgalvoti."
+    "mockupsNote": "Dizaino eskizai, ne galutinis variantas. Vardai ir turinys išgalvoti.",
+    "epicProgress": "Atlikta {done} iš {total}",
+    "epicBack": "Atgal į planą",
+    "epicPrev": "Ankstesnis epikas",
+    "epicNext": "Kitas epikas"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Atpažįsta pokalbyje įklijuotus EFT fitingus ir rodo kortelę su laivu ir moduliais",
           "Atidaro pilną fitingo vaizdą be interneto, tiesiai Mumcord",
           "Mygtukas „Kopijuoti fitingą“, ir jis nemokamas"
+        ]
+      },
+      "whiteboard": {
+        "name": "Lenta",
+        "tagline": "Viena bendra begalinė lenta visiems balso kanale.",
+        "points": [
+          "Rašiklis, žymeklis, figūros, rodyklės, lipnūs lapeliai ir tekstas, su visų žymekliais ir brūkšniais realiu laiku",
+          "Rodyk lazerine rodykle, o kiti seka tavo vaizdą",
+          "Eksportuok kaip PNG, SVG, PDF ar lentos failą arba įkelk paveikslėlį į pokalbį",
+          "Keliauja per serverio relė, o šeimininkas nusprendžia, kas gali piešti"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "Meniu elementai, mygtukai ir nuorodos nebesibaigia „…“ (#1120), visomis kalbomis. Jis lieka tik ten, kur dar kažkas vyksta, pavyzdžiui, „Įkeliama…“, ir paieškos laukuose.",
             "Ekrano bendrinimas nebeturi ženklelio „Nauja“ nustatymuose (#1121). Jis yra Mumcord dalis jau kelias versijas.",
             "Mažos delsos režimas nebėra beta (#1099). Jo jungiklis neteko ženklelio Beta ir greituosiuose nustatymuose iš grupės Beta persikėlė į grupę Balsas. Tavo nustatymas liko toks pat.",
-            "Balso juostoje vietoj įrašymo mygtuko yra ekrano bendrinimo mygtukas (#1108). Įrašymas persikėlė į meniu Programos tavo balso kanalo pokalbyje."
+            "Balso juostoje vietoj įrašymo mygtuko yra ekrano bendrinimo mygtukas (#1108). Įrašymas persikėlė į meniu Programos tavo balso kanalo pokalbyje.",
+            "Nustatymų puslapis „Balsas ir garsas“ dabar yra du puslapiai, „Mikrofonas“ ir „Garsas“ (#1117). Retai naudojamos kortelės laukia sutrauktoje eilutėje „Išplėstiniai“ kiekvieno puslapio gale.",
+            "„Pokalbiai ir pranešimai“ taip pat tapo dviem puslapiais (#1115). Puslapyje „Pranešimai“ kiekvienam įvykiui renkiesi: išjungta, pranešimas, garsas ar abu, o pranešimai turi savo garsumą.",
+            "Naujas nustatymų puslapis „Bendrinimas“ sujungia tai, kuo Mumcord dalijasi su kitais ir ką įkelia iš kitų svetainių (#1118). Grupė Bendrinimas sparčiuosiuose nustatymuose rodo tuos pačius jungiklius.",
+            "Kameros fono efektai dabar naudoja bgmatte 0.3.0 (#1138). Suliejimas atrodo lygiai taip pat kaip anksčiau. Dėkojame @chriexpe už indėlį į bgmatte."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Dar kuriama",
           "items": [
             "Tavo paties garso paketai: ištisas tavo pranešimų garsų rinkinys arba pavieniai pakeisti garsai (#1113).",
-            "Nustatymai turėtų gauti atskirą puslapį „Pranešimai“, kuriame kiekvienam įvykiui renkiesi: išjungta, pranešimas, garsas ar abu (#1115).",
             "Kiekvienas pranešimas turėtų gauti savo garsą (#1116). Šiandien 21 įvykis dalijasi 14 garsų.",
-            "Nustatymų puslapis „Balsas ir garsas“ turėtų būti padalytas į „Mikrofonas“ ir „Garsas“ ir sutvarkytas (#1117).",
-            "Nustatymai turėtų gauti puslapį „Bendrinimas“, atitinkantį grupę Bendrinimas sparčiuosiuose nustatymuose (#1118).",
             "Sparčiųjų nustatymų grupės turėtų atsiverti į šoną kaip submeniu, kad meniu nebeaugtų ir niekas nešokinėtų (#1119).",
             "Kamera turėtų išsijungti, kai serveris tave išmeta (#1124). Dabar ji toliau veikia.",
             "Atnaujinimo programa turėtų nebesustoti, kai atnaujinimų patikra prasideda atsisiuntimo metu (#1126).",
-            "Papildinių garsų maišymas į tavo balsą turėtų pasibaigti švariai, kai sustoja papildinio garso dalis (#1128)."
+            "Papildinių garsų maišymas į tavo balsą turėtų pasibaigti švariai, kai sustoja papildinio garso dalis (#1128).",
+            "Kameros efektai turėtų naudoti paties fotoaparato spalvų kodavimą (BT.709), kad spalvos išliktų tikslios (#1141).",
+            "Pranešimai turėtų gauti tylesnes numatytąsias reikšmes tavo paties veiksmams ir žmonėms, kurie prisijungia ar išeina (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Piktograma",
     "iconBody": "Tavo įrašui, vikiui ar serverio nuorodų sąrašui: Mumcord piktograma PNG formatu, 512 × 512 pikselių, permatomu fonu.",
     "iconAlt": "Mumcord piktograma"
+  },
+  "serverDefaults": {
+    "name": "Mūsų serveris",
+    "welcome": "Sveikas! Pasisveikink pokalbyje."
+  },
+  "libs": {
+    "label": "Biblioteka",
+    "contents": "Šiame puslapyje",
+    "release": "Naujausia versija",
+    "noRelease": "Dar nėra leidimo",
+    "license": "Licencija",
+    "copy": "Kopijuoti",
+    "copied": "Nukopijuota",
+    "source": "Šaltinio kodas",
+    "docsRs": "API nuoroda docs.rs",
+    "crates": "crates.io",
+    "issues": "Idėjos ir klaidos",
+    "changelog": "Pakeitimų sąrašas",
+    "alsoTitle": "Dar iš Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1 ir VP9 kodavimas be FFmpeg",
+        "description": "hwcodec yra Rust biblioteka realaus laiko AV1 ir VP9 vaizdui: NVENC, Quick Sync, AMF ir VA-API aparatūra, SVT-AV1, libvpx ir dav1d programine įranga.",
+        "lead": "Realaus laiko AV1 ir VP9 vaizdas Rust kalbai, FFmpeg nereikia. Aparatūriniai kodavikliai (NVENC, Quick Sync, AMF, VA-API) ir programiniai kodekai (SVT-AV1, libvpx, dav1d) slypi už vienos sąsajos. Mumcord naudoja hwcodec ekrano bendrinimui ir kamerai.",
+        "status": "Versija 0.1, daroma geriausia, ką galime. Pačių išbandyta tik dalis aparatūros.",
+        "highlights": [
+          {
+            "title": "Viena sąsaja",
+            "body": "Kodaviklis yra `VideoEncoder`, nesvarbu, ar veikia GPU, ar CPU. `open_best_encoder` pasirenka geriausią, kuris šiame kompiuteryje tikrai veikia."
+          },
+          {
+            "title": "Be FFmpeg",
+            "body": "hwcodec tik paleidimo metu įkelia GPU tvarkyklių bibliotekas. Todėl tavo programa vis tiek startuoja kompiuteryje be tinkamo GPU ir tiesiog persijungia į programinį kodavimą."
+          },
+          {
+            "title": "Sukurta tiesioginiam vaizdui",
+            "body": "Maža delsa, iki 120 fps, o skiriamąją gebą ir bitų spartą gali keisti bėgant laikui. AV1 ir VP9 turi tris temporal layer, tad siuntėjas gali numesti layer atskiriems žiūrovams be perkodavimo."
+          },
+          {
+            "title": "Pasako, kas veikia ir kodėl ne",
+            "body": "`detect_encoders` patikrina kiekvieną kodaviklį ir įvardija įrenginį, tvarkyklės versiją arba priežastį, kodėl čia jis neveikia."
+          },
+          {
+            "title": "Tik tai, ko reikia",
+            "body": "Kiekvienas kodekas yra Cargo feature. Be feature kūrimui nereikia nei C kompiliatoriaus, nei libclang, nei pkg-config."
+          },
+          {
+            "title": "Tyli",
+            "body": "Biblioteka nieko nesaugo ir nieko nespausdina į konsolę. Diagnostika eina per `log` crate."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Diegimas",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Visi kodekai įjungti pagal numatymą. Reikia tik kai kurių? Išjunk numatytuosius feature ir pasirink savo:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Pirmas kūrimas užtrunka kelias minutes, nes kompiliuojami pridėti kodekų šaltiniai."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Greita pradžia",
+            "blocks": [
+              {
+                "p": "Kurie AV1 kodavikliai veikia šiame kompiuteryje?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Atidaryk geriausią kodaviklį, pirmiausia aparatūrinį, o atsarginis variantas yra programinis. Savo tvarką gali perduoti per `Some(&[EncoderKind::Software])`, o `default_order(codec)` duoda numatytąją."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Saugyklos pavyzdžiai veikia iš karto. `encode_decode` koduoja ir dekoduoja programiškai ir GPU nereikalauja:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kodavikliai ir platformos",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kodaviklis",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Kodekai"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Versijoje 0.1 dekodavimas vyksta programiškai: AV1 su dav1d, VP9 su libvpx. macOS kol kas turi tik programinį, VideoToolbox planuojamas. FreeBSD palaikomas pagal galimybes ir neišbandytas, o Android ir iOS tik patikrinti kompiliavimu."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo feature",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Ką įjungia"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync per oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1 kodavikliai programiškai (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 kodaviklis ir dekoderis"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 dekoderis"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Aparatūriniai feature kitose platformose nekompiliuojami į nieką. Kai kodekas išjungtas, jo tipo nėra, o `open_best_encoder` arba `open_software_decoder` grąžina `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Kūrimas",
+            "blocks": [
+              {
+                "list": [
+                  "C ir C++ kompiliatorius, make, perl, cmake, meson, ninja ir libclang",
+                  "nasm x86 platformoje",
+                  "Windows x86_64 (MSVC): paruoštos statinės bibliotekos, reikia tik libclang. `HWCODEC_NO_DOWNLOAD=1` uždraudžia atsisiuntimą.",
+                  "Tavo paties bibliotekos: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` arba `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Pagrindiniai tipai",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` arba `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Plotis, aukštis, fps ir bitų sparta, taip pat temporal layer, thread skaičius ir didžiausias dydis"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Koduoja frame ir keičia skiriamąją gebą bei bitų spartą bėgant laikui"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Dekoduoja AV1 arba VP9 į `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Atidaro pirmą veikiantį kodaviklį iš tvarkos"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Patikrina visus aparatūrinius kodaviklius ir kiekvienam grąžina `EncoderReport`"
+                  ],
+                  [
+                    "convert",
+                    "Spalvų konvertavimas, pavyzdžiui, `bgra_to_i420` ekrano nuotraukoms"
+                  ],
+                  [
+                    "selftest",
+                    "Išmatuoja, ar programinis AV1 šiame CPU veikia realiu laiku"
+                  ]
+                ]
+              },
+              {
+                "p": "Pilna nuoroda su visais tipais yra docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Išbandyta aparatūra",
+            "blocks": [
+              {
+                "p": "Kol kas išbandėme VA-API su AV1 AMD Radeon RX 9070 XT kortele Linux sistemoje (Mesa 26.2.5). NVENC, AMF, Quick Sync ir VA-API su Intel arba VP9 dar neišbandyti. Jei turi tokią aparatūrą, paleisk `cargo run --example detect` ir paskelbk rezultatą issue."
+              },
+              {
+                "p": "Planuojama 0.2: aparatūrinis dekodavimas ir kokybės išankstinis nustatymas."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Kameros fonai realiu laiku",
+        "description": "bgmatte yra Rust biblioteka fono suliejimui ir fono paveikslėliams kameros vaizde: žmogaus segmentavimas su ONNX Runtime, švarūs kraštai, jokio mirgėjimo.",
+        "lead": "Realaus laiko fono suliejimas ir fono keitimas kameros vaizdui, Rust kalba. Pridėtas segmentavimo modelis suranda žmogų per ONNX Runtime procesoriuje, o kraštai ir perėjimai lieka švarūs. Mumcord naudoja bgmatte kameros fonams.",
+        "status": "Versija 0.4, daroma geriausia, ką galime. Kol kas matuota tik keliuose kompiuteriuose, todėl pranešimai laukiami.",
+        "highlights": [
+          {
+            "title": "Žmogaus segmentavimas",
+            "body": "MediaPipe Selfie Segmenter veikia per ONNX Runtime procesoriuje. Abu modeliai pridėti, nieko neatsisiunčiama nei kuriant, nei paleidžiant."
+          },
+          {
+            "title": "Švarūs kraštai",
+            "body": "Guided filter pritraukia kaukę prie plaukų ir pečių pilna skiriamąja geba, o laiko išlyginimas pašalina mirgėjimą be šmėklų."
+          },
+          {
+            "title": "Sulieti ar paveikslėlis",
+            "body": "Sulieti foną reguliuojamu stiprumu arba pakeisk jį paveikslėliu su light wrap, kuris leidžia fono spalvai šiek tiek paliesti žmogaus kraštą."
+          },
+          {
+            "title": "Prisitaiko pati",
+            "body": "Kokybė Auto, Best arba Light. Auto išmatuoja, ką kompiuteris gali, ir nulipa žemyn, kai atsilieka arba veikia iš baterijos."
+          },
+          {
+            "title": "Frame įeina, frame išeina",
+            "body": "NV12 vietoje, RGB arba RGBA. Kai apšilsta, frame apdorojimas nieko neskiria atmintyje."
+          },
+          {
+            "title": "Greita",
+            "body": "Apie 8 ms vienam 720p frame pilnu lygiu ir mažiau nei 5 ms lengvu lygiu, vienu CPU branduoliu."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Diegimas",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte dar nėra crates.io. Kol kas šaltinio kodas yra GitHub."
+              },
+              {
+                "p": "bgmatte neturi savyje ONNX Runtime ir jos niekada neatsisiunčia. Biblioteką (versija 1.23 ar naujesnė, išbandyta su 1.23.2) pateikia tavo programa, o bgmatte ją įkelia paleidimo metu. Jei jos nėra, programa vis tiek startuoja. Tuomet efektai praneša `Error::Unavailable` su priežastimi, o frame praeina nepakeisti."
+              },
+              {
+                "p": "Nuo 0.3.0 Cargo feature `onnx` įjungtas pagal numatymą. Su `default-features = false` ONNX ryšiai ir pridėti modeliai išmetami iš kūrimo: `Pipeline`, `Effects::with_segmenters`, tavo paties `Segmenter`, fono paveikslėliai ir kokybės valdymas toliau veikia, o `OnnxSegmenter`, `Effects::new`, `init_runtime` ir `availability` reikalauja feature."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Greita pradžia",
+            "blocks": [
+              {
+                "p": "Sulieti kiekvieno kameros frame foną:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Vietoj to pakeisk foną paveikslėliu:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` ir `set_on_battery` keičia efektą, kol frame toliau plaukia. Saugyklos pavyzdžiuose yra pilnos programos:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime paieška",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` su bibliotekos keliu, pavyzdžiui, šalia vykdomojo failo. Iškviesk prieš pirmą frame.",
+                  "Aplinkos kintamasis `ORT_DYLIB_PATH`.",
+                  "Platformos bibliotekos pavadinimas (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) sistemos bibliotekų paieškos kelyje."
+                ]
+              },
+              {
+                "p": "Oficialūs CPU variantai yra Microsoft ONNX Runtime leidimuose. `bgmatte::availability()` pasako, ar įkėlimas pavyko, o jei ne, kodėl."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formatas",
+                    "Išdėstymas",
+                    "Kaip apdorojama"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y plokštuma, tada persipynę U/V per pusę skiriamosios gebos; BT.601 ribotas diapazonas arba BT.709 ir pilnas diapazonas su `Pipeline::with_encoding`",
+                      "Vietoje"
+                    ],
+                    [
+                      "RGB",
+                      "3 baitai vienam pikseliui",
+                      "Konvertuojama į NV12, apdorojama, pasikeitę pikseliai konvertuojami atgal"
+                    ],
+                    [
+                      "RGBA",
+                      "4 baitai vienam pikseliui",
+                      "Kaip RGB; alfa paliekama nepaliesta"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Nuo 0.3.0 `Pipeline::with_encoding` su `YuvEncoding` apdoroja NV12 frame BT.601 arba BT.709, kiekvieną ribotu arba pilnu diapazonu, jų nekonvertuodamas. `Pipeline::new` lieka BT.601 ribotu diapazonu. Nuo 0.4.0 tas pats veikia ir su `Effects`: `Effects::set_encoding` nustato kodavimą, kai tampa žinomas kameros formatas, o `Effects::reset_history` išvalo išlyginimą po šuolio, pavyzdžiui, perjungus kamerą."
+              },
+              {
+                "p": "Eilutės turi būti sandariai supakuotos, abi kraštinės bent 64 pikselių ir dalijasi iš 8. Žmogaus pikseliai visuose formatuose išlaiko tiksliai tas pačias reikšmes. Vienos kameros frame tiek iš eilės su jų užfiksavimo laiko žymomis, nes išlyginimas laiko istoriją."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Kokybės lygiai",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Nustatymas",
+                    "Elgesys"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Visada pilnas lygis: kvadratinis modelis kiekvienam frame, guided filter kraštai, light wrap paveikslėliams, smulkesnis suliejimas."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Visada lengvas lygis: horizontalus modelis 15 fps, paprastesni kraštai, grubesnis suliejimas. Maždaug perpus mažiau darbo."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Pirmuosiuose frame išmatuoja pilną lygį ir jį palieka, jei telpa į 60 % frame intervalo. Nulipa žemyn po 3 s virš biudžeto arba veikiant iš baterijos, o vėl pakyla po 30 s po biudžetu esant maitinimui iš tinklo."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Našumas",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Atvejis",
+                    "Mediana",
+                    "Modelio dalis"
+                  ],
+                  "rows": [
+                    [
+                      "Pilnas lygis, suliejimas",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Pilnas lygis, paveikslėlis",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Lengvas lygis, suliejimas",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Lengvas lygis, paveikslėlis",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Pilnas lygis, suliejimas, RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediana vienam 1280×720 frame iš `cargo run --release --example bench` su AMD Ryzen 7 5800X3D (vienas branduolys modeliui), ONNX Runtime 1.23.2, Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Pagrindiniai tipai",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Efektas vienai kamerai: fonas, kokybė, baterijos režimas ir statistika"
+                  ],
+                  [
+                    "Config",
+                    "Pradinis kadrų dažnis ir fonas"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` arba `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Vienas vaizdas kaip NV12, RGB arba RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Darbas su vienu frame, po vieną kiekvienam frame dydžiui"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Sukuria kaukę; tinka ir tavo paties įgyvendinimas, pavyzdžiui, testuose"
+                  ],
+                  [
+                    "LevelController",
+                    "Pamatuotus frame laikus paverčia lygiu"
+                  ]
+                ]
+              },
+              {
+                "p": "Pilna nuoroda yra API dokumentacijoje (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Ribos ir modeliai",
+            "blocks": [
+              {
+                "list": [
+                  "Tik CPU: 0.4 nenaudoja ONNX Runtime GPU execution provider.",
+                  "Sukurta vaizdo skambučiams: vienas ar du žmonės prie kameros. Keli žmonės toli arba niekas duoda silpnas kaukes.",
+                  "Frame kraštinės dalijasi iš 8, eilutės be papildymo.",
+                  "RGB ir RGBA frame užtrunka maždaug dvigubai ilgiau nei NV12."
+                ]
+              },
+              {
+                "p": "Du modeliai yra Google MediaPipe Selfie Segmenter (256×256 ir 256×144) ONNX Community konversijose pagal Apache-2.0. Programos, kurios platina bgmatte, turėtų platinti ir NOTICE failą."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Tavo perdanga Linux žaidimuose",
+        "description": "ingame-overlay yra Rust biblioteka perdangai Linux žaidimuose: Vulkan layer, OpenGL hook ir vietinis kanalas, kuris juos maitina.",
+        "lead": "Perdanga žaidimo viduje Linux žaidimams, Rust kalba. Vulkan layer ir OpenGL LD_PRELOAD hook piešia tavo programos perdangą žaidimuose, o vietinis kanalas juos maitina. Mumcord naudoja ją parodyti, kas kalba, kol žaidi.",
+        "status": "Versija 0.1. Išskirta iš Mumcord, kur ji kelis leidimus rodė, kas kalba žaidimuose.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, todėl jį įkelia kiekvienas Vulkan žaidimas, įskaitant DXVK ir VKD3D žaidimus su Wine ar Proton. Pasiekia žaidimus Steam Linux Runtime konteinerio viduje."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Ta pati biblioteka, įkelta su `LD_PRELOAD`, piešia `glXSwapBuffers` ir `eglSwapBuffers` viduje."
+          },
+          {
+            "title": "Tavo turinys, tavo renderintojas",
+            "body": "Kanalas neša neskaidrius baitus. Ką jie reiškia, sprendžia tavo programa, o tavo layer biblioteka paverčia juos paveikslėliu, kai tik jie pasikeičia, o ne kiekvieną frame."
+          },
+          {
+            "title": "Niekada netrukdo",
+            "body": "Perdanga tik piešia. Ji niekada nepriima įvesties, o bet koks gedimas reiškia, kad nieko nepiešiama, o žaidimas veikia toliau."
+          },
+          {
+            "title": "Niekada neblokuoja žaidimo",
+            "body": "Kanalas ir piešimas vyksta fono thread. Piešimo thread tik pasiima paruoštą paveikslėlį."
+          },
+          {
+            "title": "Tik tas pats naudotojas",
+            "body": "Galinis taškas yra abstract Unix socket. Abi pusės patikrina kitos pusės naudotoją ir kitų nepriima."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Diegimas",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Programos pusei daugiau nieko nereikia. Žaidimo pusė yra atskiras crate su `crate-type = [\"cdylib\"]`, priklausantis nuo `ingame-overlay` su feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Kaip viskas susijungia",
+            "blocks": [
+              {
+                "list": [
+                  "Žaidimas įkelia tavo layer biblioteką per Vulkan manifestą arba `LD_PRELOAD`. Pirmame frame layer paleidžia fono thread, kuris prisijungia prie tavo programos ir pasako, koks tai žaidimas (`Hello`: grafikos API, pid, Steam app id, vykdomojo failo pavadinimas).",
+                  "Tavo programos `server::Provider` kiekvienam žaidimui nusprendžia, ką rodyti, ir grąžina tai baitais. Serveris siunčia pakeitimus, tikrinamus kas 100 ms, ir heartbeat kas sekundę.",
+                  "Žaidimo pusėje tavo `render` funkcija paverčia tuos baitus premultiplied RGBA `Image` su kampu ir paraštėmis. Piešimo thread įkelia jį vieną kartą ir piešia virš kiekvieno parodyto frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Greita pradžia",
+            "blocks": [
+              {
+                "p": "Pasirink pavadinimus vieną kartą. Abi pusės turi naudoti tas pačias reikšmes:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Programos pusė Linux sistemoje:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Žaidimo pusė, atskirame `cdylib` crate:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Niekada nekviesk `export_layer!` savo programos binarėje: jis eksportuoja `glXSwapBuffers` ir panašias funkcijas, kurios pakeistų tavo paties GL funkcijas."
+              },
+              {
+                "p": "Saugykloje yra pilna pora paleidimui, `demo_app` ir `demo_layer`: lygio matuoklis, kuris kyla ir krenta viršutiniame dešiniajame kampe."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Vulkan layer diegimas",
+            "blocks": [
+              {
+                "p": "Vulkan krautuvas implicit layer randa per JSON manifestus. Vienam naudotojui įrašyk manifestą į `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (pagal numatymą `~/.local/share/vulkan/implicit_layer.d/`); sistemos paketas gali naudoti `/usr/share/vulkan/implicit_layer.d/`. Kiekviena po to paleista Vulkan programa įkelia layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` yra tavo. Jis turi prasidėti `VK_LAYER_` ir būti unikalus sistemoje.",
+                  "`library_path` turi būti absoliutus. Nurodyk bibliotekos kopiją, kuri lieka vietoje, nes veikiantys žaidimai laiko biblioteką įkeltą: tavo programos atnaujinimas ar pašalinimas niekada neturi ištraukti failo iš po jų.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` turi būti tiksliai `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` leidžia naudotojui išjungti perdangą vienam žaidimui, pavyzdžiui, kaip Steam paleidimo parinktį: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Pašalink manifestą, kai naudotojas išjungia perdangą visiškai. Tada jokio žaidimo layer neįkelia.",
+                  "Norint patikrinti, ar žaidimas jį pasiėmė, `VK_LOADER_DEBUG=layer` išvardija įkeltus layer, o `MYAPP_OVERLAY_DEBUG=1` spausdina paties layer diagnostiką į žaidimo stderr. Jose yra dydžiai ir skaičiai, bet niekada tavo turinys."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL žaidimai",
+            "blocks": [
+              {
+                "p": "OpenGL žaidimai neįkelia Vulkan layer. Paleisk juos su iš anksto įkelta biblioteka, pavyzdžiui, kaip Steam paleidimo parinktį: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programų, kurios swap funkciją ieško per `dlsym` savo bibliotekos rankenoje, tai nepasiekia. Procese OpenGL gali hook'inti tik viena biblioteka, sukurta su šiuo crate, laimi pirmoji iš anksto įkelta. Kelių programų Vulkan layer veikia kartu."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Elgesys, kuriuo gali pasikliauti",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Įvesties praleidimas",
+                    "Layer tik piešia. Jis niekada neskaito, nepaima, nefiltruoja ir nevėlina klaviatūros, pelės ar valdiklio įvesties ir nekeičia žaidimo lango ar žymeklio."
+                  ],
+                  [
+                    "Saugus atsarginis veikimas po gedimo",
+                    "Jei tavo programa neveikia, užsidaro, strigsta ar pakimba, žaidimo pusė nieko nepiešia: uždarytas ryšys sesiją baigia iš karto, trūkstamas heartbeat po 3 sekundžių. Bandoma iš naujo kas 2 sekundes."
+                  ],
+                  [
+                    "Panic lieka viduje",
+                    "Kiekvienas įėjimo taškas pagauna panic, tavo renderintojas veikia `catch_unwind` viduje, o paties žaidimo present ar swap iškvietimas visada praeina, net kai piešimas nepavyksta."
+                  ],
+                  [
+                    "Niekada neblokuoja žaidimo",
+                    "Piešimo thread paruoštą paveikslėlį pasiima su `try_lock` ir, jei užimta, palieka ankstesnį."
+                  ],
+                  [
+                    "Tik tas pats naudotojas",
+                    "Galinis taškas yra abstract Unix socket (`@<id>-<uid>`), pasiekiamas iš Steam Linux Runtime ir Flatpak. Abi pusės tikrina kitos pusės uid su `SO_PEERCRED` ir kitų naudotojų nepriima."
+                  ],
+                  [
+                    "Ribojama įvestis",
+                    "Kiekvienas frame ne didesnis nei 64 KiB. Kiekvienas ilgis tikrinamas, o bet kas netinkamo uždaro ryšį."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Prieš platindamas perskaityk `ANTI-CHEAT.md` saugykloje. Layer yra kodas žaidimo procese, ta pati technika kaip Steam perdanga ar MangoHud, o kai kurios anti-cheat sistemos tai atmeta arba baudžia. Pagal numatymą laikyk perdangą išjungtą žaidimuose, kurie, kaip žinoma, prieštarauja, ir aiškiai pasakyk naudotojams."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platformos",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platforma",
+                    "Kas veikia"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Viskas: serveris, klientas ir layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokolas, klientas ir named pipe galinis taškas kuriami būsimam grafikos hook. Nėra nei serverio, nei layer."
+                    ],
+                    [
+                      "macOS ir kitos",
+                      "Protokolas kuriamas; klientas praneša `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Mumble protokolas Rust kalbai",
+        "description": "mumble-client-protocol yra Mumble protokolo kliento pusė Rust kalbai: TLS valdymo kanalas, serverio būsena, šifruotas UDP balsas ir serverio užklausos.",
+        "lead": "Mumble protokolo kliento pusė Rust kalbai. Ji apima TLS valdymo kanalą, kiekvieną protobuf pranešimą, serverio būseną ir šifruotą balso transportą per UDP. Visas Mumcord ryšys su serveriu veikia ja, ir su ja gali kurti savo klientus bei botus.",
+        "status": "Versija 0.3. Sąsaja iki 1.0 dar gali keistis, o pakeitimai surašyti pakeitimų sąraše.",
+        "highlights": [
+          {
+            "title": "Valdymo kanalas",
+            "body": "TLS su pasirenkamu kliento sertifikatu, prisijungimas ir kiekvienas protobuf pranešimas. Komandos eina per `Handle`, viskas iš serverio ateina kaip `Event`. Ar pasitiki sertifikatu, sprendi tu. Nuo 0.5.0 ryšys naudoja postkvantinį raktų mainą X25519MLKEM768, kai serveris jį palaiko (OpenSSL 3.5 ar naujesnis)."
+          },
+          {
+            "title": "Serverio būsena",
+            "body": "Kanalų medis, naudotojai ir serverio nustatymai atnaujinami patys."
+          },
+          {
+            "title": "Komandos",
+            "body": "Tekstiniai pranešimai, prisijungimas prie kanalų ir jų valdymas, whisper ir shout, kanalo klausymas, ACL, išmetimas ir uždraudimas, draudimų sąrašas, registruoti naudotojai, teisės ir įskiepių duomenys."
+          },
+          {
+            "title": "Balsas per UDP",
+            "body": "Šifruojama OCB2-AES128, senuoju ir protobuf paketo formatu. Kai UDP užblokuotas, balsas eina per TCP tunelį ir grįžta, vos UDP vėl veikia."
+          },
+          {
+            "title": "Serverio užklausa",
+            "body": "Versija, naudotojų skaičius ir riba per UDP ping, neprisijungiant. Pati biblioteka tinklu nesinaudoja, datagramą išsiunti pats."
+          },
+          {
+            "title": "Įmontuoti greičio apribojimai",
+            "body": "Pranešimai, kuriuos serveris riboja, išeina pliūpsniu, o paskui iš eilės. `Handle::disconnect` pirmiausia išsiunčia viską."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Diegimas",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Bibliotekai reikia tokio. TLS veikia su rustls ir aws-lc-rs, be OpenSSL. Nuo 0.5.0 kūrimui reikia C kompiliatoriaus, o kai kuriems taikiniams ir CMake. Protobuf failai kuriami be įdiegto protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Greita pradžia",
+            "blocks": [
+              {
+                "p": "Prisijunk ir skaityk tekstinius pranešimus:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Pavyzdys `text_bot` atsako į `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Serverio tekstas, vardai ir komentarai yra nepatikimi. Išvalyk juos prieš rodydamas kaip HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Suderinamumas",
+            "blocks": [
+              {
+                "p": "Biblioteka kalba su standartiniais, nemodifikuotais Mumble serveriais ir išbandyta gyvai su Mumble 1.5, 1.4 ir 1.3. Funkcijos, kurioms reikia naujesnio serverio, kaip kanalo klausymas ar įskiepių duomenys, senesniuose atmetamos su klaida. Nuo 0.2 ji tvarko ir tai, ką pridėjo Mumble 1.6 protokolas: atsisakymą iš serverio, kuris nepriima naujų ryšių, atskirus draudimo laukus sertifikatui ir adresui bei slenkančią paketų statistiką. Nuo 0.3 ji gauna serverio apibrėžtus meniu įrašus (context actions) ir juos suaktyvina. Nuo 0.4 ji žymi balsą kaip realaus laiko srautą (DSCP EF), kaip ir originalus Mumble klientas, todėl maršrutizatoriai ir Wi-Fi jį siunčia pirmiau didelių atsisiuntimų."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Neįtraukta",
+            "blocks": [
+              {
+                "list": [
+                  "Garso įrašymas ir atkūrimas, Opus kodekas, jitter buffer ir maišymas: transportas neša užkoduotus Opus frame.",
+                  "Naudotojo sąsaja",
+                  "Serverio kodas"
+                ]
+              },
+              {
+                "p": "Visa tai Mumcord daro pati, ant bibliotekos."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Pagrindiniai tipai",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Prisijungia ir autentifikuoja; grąžina `Connection` su `events` ir `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Serveris, prievadas, vardas, slaptažodis, prieigos žetonai, tapatybė, sertifikato patikra ir prisijungimo skirtasis laikas"
+                  ],
+                  [
+                    "Handle",
+                    "Komandos serveriui, plius `flush`, `disconnect` ir `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Viskas, ką siunčia serveris, pavyzdžiui, `TextMessage` ar `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanalai, naudotojai ir serverio informacija, visada naujausia"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Siunčia ir gauna balsą per UDP arba TCP tunelį, su statistika"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` ir `decode_answer` serverio ping"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Tikrina ir prisega sertifikatus"
+                  ],
+                  [
+                    "PacketTap",
+                    "Stebi paketus, pavyzdžiui, paketų inspektoriui"
+                  ]
+                ]
+              },
+              {
+                "p": "Pilna nuoroda su visais tipais yra docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Testai su tikrais serveriais",
+            "blocks": [
+              {
+                "p": "Saugykloje yra Mumble serveriai 1.3, 1.4 ir 1.5 Docker aplinkoje (`testenv/`). Gyvus testus paleisk taip:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Kalbos",
+    "title": "Mumcord tavo kalba",
+    "description": "Kuriose šalyse Mumcord galima naudoti pagrindine šalies kalba. Pasaulio žemėlapis ir visų kalbų sąrašas su kiekvieno vertimo būsena.",
+    "intro": "Mumcord ir ši svetainė veikia daugybe kalbų. Žemėlapyje matyti, kur šalies pagrindinė kalba jau yra ir kaip kruopščiai jos vertimas patikrintas.",
+    "status": {
+      "reviewed": "Peržiūrėta",
+      "machine": "Išversta DI",
+      "missing": "Trūksta"
+    },
+    "statusLong": {
+      "reviewed": "Peržiūrėjo žmonės",
+      "machine": "Išversta DI, dar neperžiūrėta",
+      "missing": "Dar neišversta"
+    },
+    "mapTitle": "Šalys pagal pagrindinę kalbą",
+    "mapNote": "Kiekviena šalis skaičiuojama pagal oficialią kalbą, kuria ten kalba daugiausia žmonių. Jei šalyje yra kelios didelės kalbos, kaip Belgijoje, Šveicarijoje ar Kanadoje, parodoma tik viena iš jų. Mažos šalys rodomos kaip taškas.",
+    "summary": "Peržiūrėta šalių: {reviewed}, išversta DI: {machine}, dar trūksta: {missing}.",
+    "tableTitle": "Visos kalbos",
+    "head": {
+      "language": "Kalba",
+      "code": "Code",
+      "status": "Būsena",
+      "countries": "Šalys"
+    },
+    "siteOnly": "kol kas tik svetainė",
+    "noCountry": "be šalies, dėl linksmumo",
+    "mainLanguage": "Pagrindinė kalba",
+    "notOffered": "Pagrindinė kalba dar neišversta",
+    "helpTitle": "Padėk peržiūrėti",
+    "helpBody": "Ar kuri nors geltona kalba yra tavo gimtoji? Perskaityk tekstus ir pasakyk, kur skamba keistai. Net kelios pataisos padeda. Jei tavo kalbos nėra visai, paprašyk jos issue.",
+    "helpLink": "Atidaryti issue"
   }
 }

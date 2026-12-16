@@ -18,7 +18,8 @@
       "skip": "Skoči na vsebino",
       "langSwitch": "English",
       "language": "Jezik",
-      "menu": "Meni"
+      "menu": "Meni",
+      "mobile": "Mobilno"
     },
     "menu": {
       "product": "Izdelek",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Deli Mumcord",
         "desc": "Povezave, besedila in slike za tvoje prijatelje"
+      },
+      "libs": "Knjižnice",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Kodiranje AV1 in VP9 brez FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Protokol Mumble za Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Ozadja kamere v realnem času"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Tvoj overlay znotraj iger na Linuxu"
+      },
+      "languages": {
+        "title": "Jeziki",
+        "desc": "Kjer Mumcord govori tvoj jezik"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 in Wayland · AppImage",
           "warn": "Najprej zaženi chmod +x Mumcord_*.AppImage. Potrebuješ WebKitGTK 4.1 in obesek za ključe Secret Service."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · paket (.pkg)",
+          "warn": "Posodobitve pridejo prek pkg upgrade. Kamera, igralni overlay in zvok pri deljenju zaslona v FreeBSD niso na voljo, žal."
         }
       },
       "unsigned": "Paketi zaenkrat še niso podpisani. Podpisovanje za Windows in macOS je pripravljeno in se začne, ko bodo potrdila urejena.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Paket za Debian/Ubuntu",
           "rpm": "Paket za Fedoro/openSUSE",
-          "other": "Datoteka"
+          "other": "Datoteka",
+          "pkg": "Paket FreeBSD"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "S Homebrew",
-        "soon": "Kmalu"
+        "soon": "Kmalu",
+        "pkgAdd": "Namesti v terminalu"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 s SSE4.2 ali ARM64, X11 in Wayland",
           "WebKitGTK 4.1 in obesek za ključe Secret Service (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 s SSE4.2, X11",
+          "Intelova grafika potrebuje drm-66-kmod, zvok v realnem času potrebuje skupino realtime"
         ]
       },
       "verifyTitle": "Preveri, kaj preneseš",
@@ -2801,7 +2834,11 @@
     "statReleases": "Izdaje",
     "statNext": "Naslednji cilj",
     "mockupsTitle": "Skice iz prijav",
-    "mockupsNote": "Oblikovalske skice, ne končna podoba. Imena in vsebina so izmišljeni."
+    "mockupsNote": "Oblikovalske skice, ne končna podoba. Imena in vsebina so izmišljeni.",
+    "epicProgress": "{done} od {total} končano",
+    "epicBack": "Nazaj na načrt razvoja",
+    "epicPrev": "Prejšnji epik",
+    "epicNext": "Naslednji epik"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Prepozna opreme EFT, prilepljene v klepet, in pokaže kartico z ladjo in moduli",
           "Celoten pogled opreme odpre brez povezave, kar v Mumcordu",
           "Gumb „Kopiraj opremo“, in je zastonj"
+        ]
+      },
+      "whiteboard": {
+        "name": "Tabla",
+        "tagline": "Ena skupna neskončna tabla za vse v glasovnem kanalu.",
+        "points": [
+          "Pero, marker, liki, puščice, lepljivi listki in besedilo, s kazalcem in potezami vseh v živo",
+          "Predstavljaj z laserskim kazalnikom, medtem ko drugi spremljajo tvoj pogled",
+          "Izvozi kot PNG, SVG, PDF ali datoteko table ali objavi sliko v klepet",
+          "Potuje prek releja strežnika, gostitelj pa odloči, kdo sme risati"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "Elementi menijev, gumbi in povezave se ne končajo več z »…« (#1120), v vseh jezikih. Ostane le tam, kjer se še kaj dogaja, na primer pri »Nalaganje…«, in v iskalnih poljih.",
             "Deljenje zaslona v nastavitvah nima več oznake »New« (#1121). Je del Mumcord že več različic.",
             "Način z nizko zakasnitvijo ni več beta (#1099). Njegovo stikalo je izgubilo značko Beta in se v hitrih nastavitvah preselilo iz skupine Beta v skupino Voice. Tvoja nastavitev ostane taka, kot je bila.",
-            "Glasovna vrstica ima namesto gumba za snemanje gumb za deljenje zaslona (#1108). Snemanje se je preselilo v meni “Apps” v klepetu tvojega glasovnega kanala."
+            "Glasovna vrstica ima namesto gumba za snemanje gumb za deljenje zaslona (#1108). Snemanje se je preselilo v meni “Apps” v klepetu tvojega glasovnega kanala.",
+            "Stran nastavitev “Voice & Audio” je zdaj razdeljena na dve strani, “Microphone” in “Audio” (#1117). Redko uporabljene kartice čakajo v strnjeni vrstici “Advanced” na koncu vsake strani.",
+            "Tudi “Chat & Notifications” sta zdaj dve strani (#1115). V “Notifications” za vsak dogodek izbereš izklopljeno, obvestilo, zvok ali oboje, obvestila pa imajo svojo glasnost.",
+            "Nova stran nastavitev “Sharing” zbira, kaj Mumcord deli z drugimi in kaj nalaga z drugih strani (#1118). Skupina Sharing v hitrih nastavitvah našteva ista stikala.",
+            "Učinki ozadja kamere zdaj uporabljajo bgmatte 0.3.0 (#1138). Zameglitev izgleda povsem enako kot prej. Hvala @chriexpe za prispevke k bgmatte."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Še v delu",
           "items": [
             "Tvoji lastni paketi zvokov: cel nabor tvojih zvokov obvestil ali posamezni zamenjani zvoki (#1113).",
-            "Nastavitve naj bi dobile svojo stran “Notifications”, kjer za vsak dogodek izbereš med izklopljeno, obvestilo, zvok ali oboje (#1115).",
             "Vsako obvestilo naj bi dobilo svoj zvok (#1116). Danes si 21 dogodkov deli 14 zvokov.",
-            "Stran nastavitev “Voice & Audio” naj bi razdelili na “Microphone” in “Audio” ter uredili (#1117).",
-            "Nastavitve naj bi dobile stran “Sharing”, ki ustreza skupini Sharing v hitrih nastavitvah (#1118).",
             "Skupine v hitrih nastavitvah naj bi se odpirale vstran kot podmeniji, da meni ne raste več in nič ne skače (#1119).",
             "Kamera naj bi se izklopila, ko te strežnik vrže ven (#1124). Zdaj še vedno teče.",
             "Posodabljalnik naj bi nehal obstati, ko se preverjanje posodobitev izvaja med prenosom (#1126).",
-            "Mešanje zvokov vtičnika v tvoj glas naj bi se čisto končalo, ko se zvočni del vtičnika ustavi (#1128)."
+            "Mešanje zvokov vtičnika v tvoj glas naj bi se čisto končalo, ko se zvočni del vtičnika ustavi (#1128).",
+            "Učinki kamere naj bi uporabljali kamerino lastno barvno kodiranje (BT.709), da barve ostanejo točne (#1141).",
+            "Obvestila naj bi dobila tišje privzete nastavitve za tvoja dejanja ter za ljudi, ki prihajajo ali odhajajo (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Ikona",
     "iconBody": "Za tvojo objavo, tvoj wiki ali seznam povezav tvojega strežnika: ikona Mumcord kot PNG, 512 × 512 pikslov s prozornim ozadjem.",
     "iconAlt": "Ikona Mumcord"
+  },
+  "serverDefaults": {
+    "name": "Naš strežnik",
+    "welcome": "Dobrodošel! Pozdravi v klepetu."
+  },
+  "libs": {
+    "label": "Knjižnica",
+    "contents": "Na tej strani",
+    "release": "Zadnja različica",
+    "noRelease": "Še brez izdaje",
+    "license": "Licenca",
+    "copy": "Kopiraj",
+    "copied": "Kopirano",
+    "source": "Izvorna koda",
+    "docsRs": "Referenca API na docs.rs",
+    "crates": "crates.io",
+    "issues": "Ideje in napake",
+    "changelog": "Dnevnik sprememb",
+    "alsoTitle": "Še iz Mumcorda",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Kodiranje AV1 in VP9 brez FFmpeg",
+        "description": "hwcodec je knjižnica za Rust za video AV1 in VP9 v realnem času: NVENC, Quick Sync, AMF in VA-API v strojni opremi, SVT-AV1, libvpx in dav1d v programski opremi.",
+        "lead": "Video AV1 in VP9 v realnem času za Rust, FFmpeg ni potreben. Strojni kodirniki (NVENC, Quick Sync, AMF, VA-API) in programski kodeki (SVT-AV1, libvpx, dav1d) so za enim vmesnikom. Mumcord uporablja hwcodec za deljenje zaslona in kamero.",
+        "status": "Različica 0.1, best effort. Del strojne opreme smo preizkusili le delno.",
+        "highlights": [
+          {
+            "title": "En vmesnik",
+            "body": "Kodirnik je `VideoEncoder`, ne glede na to, ali teče na GPE ali CPE. `open_best_encoder` izbere najboljšega, ki na tem računalniku res deluje."
+          },
+          {
+            "title": "Brez FFmpeg",
+            "body": "hwcodec med izvajanjem naloži samo knjižnice gonilnika GPE. Tvoj program se tako zažene tudi na računalniku brez ustrezne grafične kartice in preprosto preklopi na programsko kodiranje."
+          },
+          {
+            "title": "Narejen za video v živo",
+            "body": "Nizka zakasnitev, do 120 fps, ločljivost in bitno hitrost pa lahko spreminjaš sproti. AV1 in VP9 imata tri časovne plasti (temporal layers), zato lahko pošiljatelj posameznim gledalcem izpusti plasti brez ponovnega kodiranja."
+          },
+          {
+            "title": "Pove, kaj deluje in zakaj ne",
+            "body": "`detect_encoders` preveri vsak kodirnik in poimenuje napravo, različico gonilnika ali razlog, zakaj tu ne teče."
+          },
+          {
+            "title": "Samo, kar potrebuješ",
+            "body": "Vsak kodek je feature v Cargo. Brez featurov build ne potrebuje prevajalnika C, libclang ali pkg-config."
+          },
+          {
+            "title": "Tih",
+            "body": "Knjižnica ničesar ne shranjuje in ničesar ne izpisuje v konzolo. Diagnostika gre prek crate `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Namestitev",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Vsi kodeki so privzeto vklopljeni. Potrebuješ le nekatere? Izklopi privzete featurje in izberi svoje:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Prvi build traja nekaj minut, ker prevede priložene izvorne kode kodekov."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hiter začetek",
+            "blocks": [
+              {
+                "p": "Kateri kodirniki AV1 delujejo na tem računalniku?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Odpri najboljši kodirnik, najprej strojnega, programski kot rezerva. Lahko podaš svoj vrstni red z `Some(&[EncoderKind::Software])`, `default_order(codec)` pa ti vrne privzetega."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Primeri v repozitoriju tečejo takšni, kot so. `encode_decode` kodira in dekodira programsko in ne potrebuje GPE:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kodirniki in platforme",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kodirnik",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Kodeki"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Programsko (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "V 0.1 poteka dekodiranje programsko, z dav1d za AV1 in libvpx za VP9. macOS ima zaenkrat samo programsko, VideoToolbox je v načrtu. FreeBSD je best effort in nepreizkušen, Android in iOS se le prevedeta."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Omogoča"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync prek oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Kodirnik AV1 programsko (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Kodirnik in dekodirnik VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Dekodirnik AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Strojni featurji se na drugih platformah prevedejo v nič. Ko je kodek izklopljen, njegov tip ne obstaja in `open_best_encoder` ali `open_software_decoder` vrneta `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Prevajanje",
+            "blocks": [
+              {
+                "list": [
+                  "Prevajalnik za C in C++, make, perl, cmake, meson, ninja in libclang",
+                  "nasm na x86",
+                  "Windows x86_64 (MSVC): vnaprej prevedene statične knjižnice, potreben je samo libclang. `HWCODEC_NO_DOWNLOAD=1` prepove prenos.",
+                  "Tvoje lastne knjižnice: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` ali `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Glavni tipi",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` ali `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Širina, višina, fps in bitna hitrost, poleg tega temporal layers, threadi in največja velikost"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Kodira frame in sproti spreminja ločljivost in bitno hitrost"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Dekodira AV1 ali VP9 v `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Odpre prvi delujoči kodirnik iz vrstnega reda"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Preveri vse strojne kodirnike in za vsakega vrne `EncoderReport`"
+                  ],
+                  [
+                    "convert",
+                    "Pretvorba barv, na primer `bgra_to_i420` za zajem zaslona"
+                  ],
+                  [
+                    "selftest",
+                    "Izmeri, ali programski AV1 teče v realnem času na tem CPE"
+                  ]
+                ]
+              },
+              {
+                "p": "Celotna referenca z vsemi tipi je na docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Preizkušena strojna oprema",
+            "blocks": [
+              {
+                "p": "Doslej smo preizkusili VA-API z AV1 na AMD Radeon RX 9070 XT pod Linuxom (Mesa 26.2.5). NVENC, AMF, Quick Sync in VA-API z Intelom ali VP9 so še nepreizkušeni. Če imaš tako opremo, zaženi `cargo run --example detect` in objavi izpis v issue."
+              },
+              {
+                "p": "Načrtovano za 0.2: strojno dekodiranje in prednastavitev kakovosti."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Ozadja kamere v realnem času",
+        "description": "bgmatte je knjižnica za Rust za zameglitev ozadja in slike v ozadju na sliki kamere: segmentacija oseb z ONNX Runtime, čisti robovi, brez utripanja.",
+        "lead": "Zameglitev in zamenjava ozadja v realnem času za sliko kamere, v Rustu. Priložen segmentacijski model najde osebo prek ONNX Runtime na CPE, robovi in prehodi pa ostanejo čisti. Mumcord uporablja bgmatte za ozadja kamere.",
+        "status": "Različica 0.4, best effort. Zaenkrat izmerjeno le na nekaj računalnikih, zato so poročila dobrodošla.",
+        "highlights": [
+          {
+            "title": "Segmentacija oseb",
+            "body": "MediaPipe Selfie Segmenter teče prek ONNX Runtime na CPE. Oba modela sta priložena, ob buildu ali izvajanju se nič ne prenaša."
+          },
+          {
+            "title": "Čisti robovi",
+            "body": "Guided filter prilepi masko na lase in ramena v polni ločljivosti, časovno glajenje pa odstrani utripanje brez duhov."
+          },
+          {
+            "title": "Zameglitev ali slika",
+            "body": "Zamegli ozadje z nastavljivo močjo ali ga zamenjaj s sliko, z light wrap, ki barvi ozadja dovoli, da se dotakne roba osebe."
+          },
+          {
+            "title": "Prilagodi se sama",
+            "body": "Kakovost Auto, Best ali Light. Auto izmeri, kaj zmore računalnik, in zniža raven, ko zaostaja ali teče na bateriji."
+          },
+          {
+            "title": "Frame noter, frame ven",
+            "body": "NV12 na mestu, RGB ali RGBA. Ko se ogreje, obdelava framea ne alocira ničesar."
+          },
+          {
+            "title": "Hitro",
+            "body": "Okoli 8 ms na frame 720p na polni ravni in pod 5 ms na lahki ravni, na enem jedru CPE."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Namestitev",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte še ni na crates.io. Do takrat je izvorna koda na GitHubu."
+              },
+              {
+                "p": "bgmatte ne vsebuje ONNX Runtime in ga nikoli ne prenese. Knjižnico priskrbi tvoja aplikacija (različica 1.23 ali novejša, preizkušeno z 1.23.2), bgmatte pa jo naloži med izvajanjem. Če manjka, se tvoj program vseeno zažene. Učinki potem sporočijo `Error::Unavailable` z razlogom, framei pa gredo skozi nespremenjeni."
+              },
+              {
+                "p": "Od 0.3.0 je Cargo feature `onnx` privzeto vklopljen. Z `default-features = false` ostanejo povezave ONNX in priloženi modeli zunaj builda: `Pipeline`, `Effects::with_segmenters`, tvoj lasten `Segmenter`, slike v ozadju in nadzor kakovosti še delujejo, medtem ko `OnnxSegmenter`, `Effects::new`, `init_runtime` in `availability` feature potrebujejo."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hiter začetek",
+            "blocks": [
+              {
+                "p": "Zamegli ozadje vsakega framea kamere:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Namesto tega zamenjaj ozadje s sliko:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` in `set_on_battery` spreminjajo učinek, medtem ko framei še prihajajo. Primeri v repozitoriju kažejo celotne programe:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Iskanje ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` s potjo do knjižnice, na primer ob tvoji izvršljivi datoteki. Pokliči pred prvim frameom.",
+                  "Spremenljivka okolja `ORT_DYLIB_PATH`.",
+                  "Ime knjižnice za platformo (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) na sistemski poti za iskanje knjižnic."
+                ]
+              },
+              {
+                "p": "Uradni CPE buildi so v izdajah ONNX Runtime pri Microsoftu. `bgmatte::availability()` ti pove, ali je nalaganje uspelo in zakaj ne."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Framei",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Format",
+                    "Razporeditev",
+                    "Kako se obdeluje"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Ravnina Y, nato prepleteni U/V v polovični ločljivosti; BT.601 limited range ali BT.709 in full range z `Pipeline::with_encoding`",
+                      "Na mestu"
+                    ],
+                    [
+                      "RGB",
+                      "3 bajti na piksel",
+                      "Pretvori se v NV12, obdela, spremenjeni pikseli se pretvorijo nazaj"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bajti na piksel",
+                      "Kot RGB; alfa ostane nedotaknjena"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Od 0.3.0 `Pipeline::with_encoding` z `YuvEncoding` obdela frame NV12 v BT.601 ali BT.709, vsakega v limited ali full range, brez pretvorbe. `Pipeline::new` ostaja pri BT.601 limited range. Od 0.4.0 enako deluje z `Effects`: `Effects::set_encoding` nastavi kodiranje, ko je znan format kamere, `Effects::reset_history` pa izbriše glajenje po skoku, na primer ob zamenjavi kamere."
+              },
+              {
+                "p": "Vrstice morajo biti tesno pakirane, obe stranici vsaj 64 pikslov in deljivi z 8. Piksli osebe v vseh formatih ohranijo natančne vrednosti. Podajaj frame ene kamere po vrsti, z njihovimi časovnimi žigi zajema, ker glajenje hrani zgodovino."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Ravni kakovosti",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Nastavitev",
+                    "Vedenje"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Vedno polna raven: kvadratni model na vsakem frameu, robovi z guided filter, light wrap za slike, finejša zameglitev."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Vedno lahka raven: ležeči model pri 15 fps, preprostejši robovi, grobša zameglitev. Približno pol dela."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Izmeri polno raven na prvih frameih in jo obdrži, če gre v 60 % intervala framea. Zniža raven po 3 s nad proračunom ali na bateriji in jo spet dvigne po 30 s pod proračunom pri omrežnem napajanju."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Zmogljivost",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Primer",
+                    "Mediana",
+                    "Delež modela"
+                  ],
+                  "rows": [
+                    [
+                      "Polna raven, zameglitev",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Polna raven, slika",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Lahka raven, zameglitev",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Lahka raven, slika",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Polna raven, zameglitev, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediana na frame 1280×720 iz `cargo run --release --example bench` na AMD Ryzen 7 5800X3D (eno jedro za model), z ONNX Runtime 1.23.2 na Linuxu."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Glavni tipi",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Učinek za eno kamero: ozadje, kakovost, način baterije in statistika"
+                  ],
+                  [
+                    "Config",
+                    "Hitrost sličic in ozadje na začetku"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` ali `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Ena slika kot NV12, RGB ali RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Delo na enem frameu, ena na velikost framea"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Naredi masko; deluje tudi tvoja lastna implementacija, na primer v testih"
+                  ],
+                  [
+                    "LevelController",
+                    "Pretvori izmerjene čase framea v raven"
+                  ]
+                ]
+              },
+              {
+                "p": "Celotna referenca je v dokumentaciji API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Omejitve in modeli",
+            "blocks": [
+              {
+                "list": [
+                  "Samo CPE: 0.4 ne uporablja izvajalcev GPE iz ONNX Runtime.",
+                  "Narejeno za videoklice: ena ali dve osebi blizu kamere. Več oseb daleč ali nihče dajo šibke maske.",
+                  "Stranici framea deljivi z 8, vrstice brez paddinga.",
+                  "Framei RGB in RGBA trajajo približno dvakrat dlje kot NV12."
+                ]
+              },
+              {
+                "p": "Oba modela sta Googlov MediaPipe Selfie Segmenter (256×256 in 256×144) v pretvorbah ONNX Community, pod licenco Apache-2.0. Aplikacije, ki dobavljajo bgmatte, naj dobavijo tudi datoteko NOTICE."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Tvoj overlay znotraj iger na Linuxu",
+        "description": "ingame-overlay je knjižnica za Rust za overlay znotraj iger na Linuxu: Vulkan layer, hook OpenGL in lokalni kanal, ki ju napaja.",
+        "lead": "Overlay znotraj iger na Linuxu, v Rustu. Vulkan layer in OpenGL hook prek LD_PRELOAD rišeta overlay tvoje aplikacije v igre, lokalni kanal pa ju napaja. Mumcord ga uporablja za prikaz, kdo govori, medtem ko igraš.",
+        "status": "Različica 0.1. Izluščeno iz Mumcorda, kjer že več izdaj kaže, kdo govori znotraj iger.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicitni layer, zato ga naloži vsaka igra z Vulkanom, vključno z igrami DXVK in VKD3D pod Wine ali Proton. Doseže igre znotraj vsebnika Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Ista knjižnica, naložena z `LD_PRELOAD`, riše v `glXSwapBuffers` in `eglSwapBuffers`."
+          },
+          {
+            "title": "Tvoja vsebina, tvoj renderer",
+            "body": "Kanal prenaša neprosojne bajte. Kaj pomenijo, odloči tvoja aplikacija, tvoja knjižnica layerja pa jih pretvori v sliko vsakič, ko se spremenijo, nikoli na frame."
+          },
+          {
+            "title": "Nikoli na poti",
+            "body": "Overlay samo riše. Nikoli ne prevzame vnosa, vsaka napaka pa pomeni, da ne nariše ničesar, medtem ko igra teče naprej."
+          },
+          {
+            "title": "Nikoli ne blokira igre",
+            "body": "Kanal in izrisovanje tečeta v threadu v ozadju. Render thread samo pobere dokončano sliko."
+          },
+          {
+            "title": "Samo isti uporabnik",
+            "body": "Endpoint je abstraktni Unix socket. Obe strani preverita uporabnika druge strani in zavrneta vsakogar drugega."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Namestitev",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Stran aplikacije ne potrebuje ničesar drugega. Stran igre je lasten crate s `crate-type = [\"cdylib\"]`, ki je odvisen od `ingame-overlay` s featurjem `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Kako se sestavi",
+            "blocks": [
+              {
+                "list": [
+                  "Igra naloži tvojo knjižnico layerja, prek manifesta Vulkana ali `LD_PRELOAD`. Ob prvem frameu layer zažene thread v ozadju, ki se poveže s tvojo aplikacijo in pove, za katero igro gre (`Hello`: grafični API, pid, Steam app id, ime izvršljive datoteke).",
+                  "`server::Provider` tvoje aplikacije za vsako igro odloči, kaj pokazati, in to vrne kot bajte. Strežnik pošilja spremembe, preverjene vsakih 100 ms, in heartbeat vsako sekundo.",
+                  "Na strani igre tvoja funkcija `render` te bajte pretvori v `Image` RGBA s premnoženo alfo ter kot in rob. Render thread ga enkrat naloži in nariše čez vsak prikazani frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hiter začetek",
+            "blocks": [
+              {
+                "p": "Imena izberi enkrat. Obe strani morata uporabljati iste vrednosti:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Stran aplikacije, na Linuxu:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Stran igre, v ločenem crateu `cdylib`:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Nikoli ne kliči `export_layer!` v binarki svoje aplikacije: izvozi `glXSwapBuffers` in druge, ki bi nadomestile tvoje lastne funkcije GL."
+              },
+              {
+                "p": "Repozitorij ima popoln par za zagon, `demo_app` in `demo_layer`: merilnik ravni, ki se dviga in spušča v zgornjem desnem kotu."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Namestitev layerja Vulkan",
+            "blocks": [
+              {
+                "p": "Loader Vulkana najde implicitne layerje prek manifestov JSON. Za enega uporabnika zapiši manifest v `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (privzeto `~/.local/share/vulkan/implicit_layer.d/`); sistemski paket lahko uporabi `/usr/share/vulkan/implicit_layer.d/`. Vsak program z Vulkanom, zagnan potem, naloži layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` je tvoj. Začeti se mora z `VK_LAYER_` in biti v sistemu edinstven.",
+                  "`library_path` mora biti absolutna. Usmeri jo na kopijo knjižnice, ki ostane na mestu, ker tekoče igre drže knjižnico preslikano: posodobitev ali odstranitev tvoje aplikacije jim nikoli ne sme odtegniti datoteke.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` mora biti natanko `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` uporabniku omogoča, da izklopi overlay za eno igro, na primer kot zagonsko možnost Steama: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Manifest odstrani, ko uporabnik overlay izklopi povsem. Potem layerja ne naloži nobena igra.",
+                  "Da preveriš, ali ga je igra prevzela, `VK_LOADER_DEBUG=layer` našteje naložene layerje, `MYAPP_OVERLAY_DEBUG=1` pa izpiše lastno diagnostiko layerja na stderr igre. Vsebuje velikosti in števila, nikoli tvoje vsebine."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Igre OpenGL",
+            "blocks": [
+              {
+                "p": "Igre OpenGL ne nalagajo layerjev Vulkana. Zaženi jih z vnaprej naloženo knjižnico, na primer kot zagonsko možnost Steama: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programi, ki funkcijo swap iščejo z `dlsym` na lastnem handlu knjižnice, niso zajeti. OpenGL v procesu lahko hooka samo ena knjižnica, zgrajena na tem crateu, zmaga prva vnaprej naložena. Layerji Vulkana več aplikacij delujejo drug ob drugem."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Vedenje, na katero se lahko zaneseš",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Prehod vnosa",
+                    "Layer samo riše. Nikoli ne bere, prestreza, filtrira ali zakasnjuje vnosa s tipkovnice, miške ali krmilnika in nikoli ne spreminja okna ali kazalca igre."
+                  ],
+                  [
+                    "Varna rezerva ob zrušitvi",
+                    "Če tvoja aplikacija ne teče, se zapre, zruši ali obvisi, stran igre ne nariše ničesar: zaprta povezava konča sejo takoj, manjkajoč heartbeat po 3 sekundah. Poskuša znova vsaki 2 sekundi."
+                  ],
+                  [
+                    "Paniki ostanejo znotraj",
+                    "Vsaka vstopna točka ujame panike, tvoj renderer teče znotraj `catch_unwind`, klic present ali swap same igre pa vedno steče, tudi ko risanje spodleti."
+                  ],
+                  [
+                    "Nikoli ne blokira igre",
+                    "Render thread vzame dokončano sliko z `try_lock` in obdrži prejšnjo, če je zaseden."
+                  ],
+                  [
+                    "Samo isti uporabnik",
+                    "Endpoint je abstraktni Unix socket (`@<id>-<uid>`), dosegljiv iz Steam Linux Runtime in Flatpaka. Obe strani preverita uid druge strani s `SO_PEERCRED` in zavrneta druge uporabnike."
+                  ],
+                  [
+                    "Omejen vnos",
+                    "Vsak frame ima največ 64 KiB. Vsaka dolžina se preveri in karkoli napačno oblikovanega zapre povezavo."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Pred izidom preberi `ANTI-CHEAT.md` v repozitoriju. Layer je koda znotraj procesa igre, ista tehnika kot overlay Steama ali MangoHud, nekateri sistemi anti-cheat pa to zavračajo ali kaznujejo. Overlay naj bo privzeto izklopljen za igre, za katere veš, da temu nasprotujejo, in uporabnikom to jasno povej."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platforme",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platforma",
+                    "Kaj deluje"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Vse: strežnik, odjemalec in layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokol, odjemalec in endpoint z named pipe se prevedejo, za prihodnji grafični hook. Brez strežnika, brez layerja."
+                    ],
+                    [
+                      "macOS in drugi",
+                      "Protokol se prevede; odjemalec sporoča `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Protokol Mumble za Rust",
+        "description": "mumble-client-protocol je odjemalska stran protokola Mumble za Rust: nadzorni kanal TLS, stanje strežnika, šifriran glas prek UDP in poizvedbe strežnika.",
+        "lead": "Odjemalska stran protokola Mumble za Rust. Pokriva nadzorni kanal TLS, vsako sporočilo protobuf, stanje strežnika in šifriran prenos glasu prek UDP. Celotna povezava Mumcorda s strežnikom teče na njej, z njo pa lahko zgradiš tudi svoje odjemalce in bote.",
+        "status": "Različica 0.3. Vmesnik se pred 1.0 še lahko spremeni, spremembe pa so navedene v dnevniku sprememb.",
+        "highlights": [
+          {
+            "title": "Nadzorni kanal",
+            "body": "TLS z neobveznim odjemalskim certifikatom, prijava in vsako sporočilo protobuf. Ukazi gredo prek `Handle`, vse s strežnika prispe kot `Event`. Ali certifikatu zaupaš, je tvoja odločitev. Od 0.5.0 povezava uporablja postkvantno izmenjavo ključev X25519MLKEM768, če jo strežnik podpira (OpenSSL 3.5 ali novejši)."
+          },
+          {
+            "title": "Stanje strežnika",
+            "body": "Drevo kanalov, uporabniki in nastavitve strežnika ostajajo posodobljeni sami."
+          },
+          {
+            "title": "Ukazi",
+            "body": "Besedilna sporočila, pridružitev kanalom in upravljanje z njimi, whisper in shout, poslušanje kanalov, ACL, kick in ban, seznam banov, registrirani uporabniki, dovoljenja in podatki vtičnikov."
+          },
+          {
+            "title": "Glas prek UDP",
+            "body": "Šifrirano z OCB2-AES128, v legacy in protobuf formatu paketov. Ko je UDP blokiran, gre glas prek tunela TCP in se vrne takoj, ko UDP spet deluje."
+          },
+          {
+            "title": "Poizvedba strežnika",
+            "body": "Različica, število uporabnikov in omejitev prek UDP pinga, brez povezovanja. Sama ne dela nič z omrežjem, datagram pošlješ ti."
+          },
+          {
+            "title": "Vgrajene omejitve hitrosti",
+            "body": "Sporočila, ki jih strežnik omejuje, gredo ven v naletu, nato iz vrste. `Handle::disconnect` najprej pošlje vse."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Namestitev",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Knjižnica potrebuje tokio. TLS teče na rustls z aws-lc-rs, brez OpenSSL. Od 0.5.0 to za build zahteva prevajalnik C, na nekaterih ciljih pa CMake. Datoteke protobuf se prevedejo brez nameščenega protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hiter začetek",
+            "blocks": [
+              {
+                "p": "Poveži se in beri besedilna sporočila:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Primer `text_bot` odgovarja na `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Besedilo, imena in komentarji s strežnika niso zaupanja vredni. Očisti jih, preden jih prikažeš kot HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Združljivost",
+            "blocks": [
+              {
+                "p": "Knjižnica komunicira s standardnimi, nespremenjenimi strežniki Mumble in je testirana v živo proti Mumble 1.5, 1.4 in 1.3. Featurji, ki potrebujejo novejši strežnik, kot poslušanje kanalov ali podatki vtičnikov, so na starejših zavrnjeni z napako. Od 0.2 obvlada tudi, kar je dodal protokol Mumble 1.6. To je zavrnitev strežnika, ki ne sprejema novih povezav, ločena polja banov za certifikat in naslov ter tekoča statistika paketov. Od 0.3 prejme vnose menija, ki jih definira strežnik (context actions), in jih sproži. Od 0.4 glas označi kot promet v realnem času (DSCP EF), tako kot izvirni odjemalec Mumble, zato ga usmerjevalniki in Wi-Fi pošljejo pred velikimi prenosi."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Ni vključeno",
+            "blocks": [
+              {
+                "list": [
+                  "Zajem in predvajanje zvoka, kodek Opus, jitter buffer in mešanje: transport prenaša kodirane frame Opus.",
+                  "Uporabniški vmesnik",
+                  "Strežniška koda"
+                ]
+              },
+              {
+                "p": "To Mumcord naredi sam, nad knjižnico."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Glavni tipi",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Poveže in prijavi; vrne `Connection` z `events` in `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Gostitelj, vrata, ime, geslo, dostopni žetoni, identiteta, preverjanje certifikata in časovna omejitev prijave"
+                  ],
+                  [
+                    "Handle",
+                    "Ukazi strežniku, poleg `flush`, `disconnect` in `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Vse, kar pošlje strežnik, kot `TextMessage` ali `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanali, uporabniki in podatki o strežniku, vedno ažurni"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Pošilja in sprejema glas prek UDP ali tunela TCP, s statistiko"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` in `decode_answer` za ping strežnika"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Preverjanje in pripenjanje certifikatov"
+                  ],
+                  [
+                    "PacketTap",
+                    "Opazuj pakete, na primer za inšpektor paketov"
+                  ]
+                ]
+              },
+              {
+                "p": "Celotna referenca z vsemi tipi je na docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Testi proti pravim strežnikom",
+            "blocks": [
+              {
+                "p": "Repozitorij vsebuje strežnike Mumble 1.3, 1.4 in 1.5 v Dockerju (`testenv/`). Teste v živo zaženeš takole:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Jeziki",
+    "title": "Mumcord v tvojem jeziku",
+    "description": "Katere države lahko uporabljajo Mumcord v svojem glavnem jeziku. Zemljevid sveta in seznam vseh jezikov s stanjem vsakega prevoda.",
+    "intro": "Mumcord in ta spletna stran obstajata v mnogih jezikih. Zemljevid kaže, kje je glavni jezik države že vključen in kako skrbno je bil njegov prevod preverjen.",
+    "status": {
+      "reviewed": "Pregledano",
+      "machine": "Prevedeno z UI",
+      "missing": "Manjka"
+    },
+    "statusLong": {
+      "reviewed": "Pregledali so ljudje",
+      "machine": "Prevedeno z UI, še nepregledano",
+      "missing": "Še ni prevedeno"
+    },
+    "mapTitle": "Države po glavnem jeziku",
+    "mapNote": "Vsaka država se šteje z uradnim jezikom, ki ga tam govori največ ljudi. Če ima država več velikih jezikov, kot Belgija, Švica ali Kanada, je to le eden izmed njih. Majhne države se pokažejo kot pika.",
+    "summary": "{reviewed} držav pregledanih, {machine} prevedenih z UI, {missing} še manjka.",
+    "tableTitle": "Vsi jeziki",
+    "head": {
+      "language": "Jezik",
+      "code": "Code",
+      "status": "Stanje",
+      "countries": "Države"
+    },
+    "siteOnly": "zaenkrat samo spletna stran",
+    "noCountry": "brez države, za zabavo",
+    "mainLanguage": "Glavni jezik",
+    "notOffered": "Glavni jezik še ni preveden",
+    "helpTitle": "Pomagaj pri pregledu",
+    "helpBody": "Je kateri od rumenih jezikov tvoj materni? Preberi besedila in nam povej, kje zvenijo čudno. Pomaga že nekaj popravkov. Če tvojega jezika sploh ni, ga zahtevaj v issue.",
+    "helpLink": "Odpri issue"
   }
 }

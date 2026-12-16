@@ -18,7 +18,8 @@
       "skip": "Preskočiť na obsah",
       "langSwitch": "English",
       "language": "Jazyk",
-      "menu": "Menu"
+      "menu": "Menu",
+      "mobile": "Mobil"
     },
     "menu": {
       "product": "Produkt",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Zdieľaj Mumcord",
         "desc": "Odkazy, texty a obrázky pre tvojich kamarátov"
+      },
+      "libs": "Knižnice",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Kódovanie AV1 a VP9 bez FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Protokol Mumble pre Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Pozadia kamery v reálnom čase"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Tvoj overlay vo hrách na Linuxe"
+      },
+      "languages": {
+        "title": "Jazyky",
+        "desc": "Kde Mumcord hovorí tvojím jazykom"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 a Wayland · AppImage",
           "warn": "Najprv spusti chmod +x Mumcord_*.AppImage. Potrebuješ WebKitGTK 4.1 a kľúčenku Secret Service."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · balík (.pkg)",
+          "warn": "Aktualizácie prichádzajú cez pkg upgrade. Kamera, herný overlay a zvuk pri zdieľaní obrazovky nie sú na FreeBSD dostupné, ospravedlňujeme sa."
         }
       },
       "unsigned": "Zostavenia sú zatiaľ nepodpísané. Podpisovanie pre Windows a macOS je pripravené a rozbehne sa, keď budú hotové certifikáty.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Balík pre Debian/Ubuntu",
           "rpm": "Balík pre Fedoru/openSUSE",
-          "other": "Súbor"
+          "other": "Súbor",
+          "pkg": "Balík FreeBSD"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Cez Homebrew",
-        "soon": "Čoskoro"
+        "soon": "Čoskoro",
+        "pkgAdd": "Inštalovať v termináli"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 s SSE4.2 alebo ARM64, X11 aj Wayland",
           "WebKitGTK 4.1 a kľúčenka Secret Service (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 s SSE4.2, X11",
+          "Intel grafika potrebuje drm-66-kmod, zvuk v reálnom čase potrebuje skupinu realtime"
         ]
       },
       "verifyTitle": "Over si, čo sťahuješ",
@@ -2801,7 +2834,11 @@
     "statReleases": "Vydania",
     "statNext": "Ďalší cieľ",
     "mockupsTitle": "Návrhy z issues",
-    "mockupsNote": "Návrhy dizajnu, nie finálna podoba. Mená a obsah sú vymyslené."
+    "mockupsNote": "Návrhy dizajnu, nie finálna podoba. Mená a obsah sú vymyslené.",
+    "epicProgress": "{done} z {total} hotovo",
+    "epicBack": "Späť na plán vývoja",
+    "epicPrev": "Predchádzajúci epic",
+    "epicNext": "Ďalší epic"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Spozná fitty EFT vložené do chatu a ukáže kartu s loďou a modulmi",
           "Otvorí celé zobrazenie fittingu offline, priamo v Mumcorde",
           "Tlačidlo „Kopírovať fitting“, a je zadarmo"
+        ]
+      },
+      "whiteboard": {
+        "name": "Tabuľa",
+        "tagline": "Jedna spoločná nekonečná tabuľa pre všetkých v hlasovom kanáli.",
+        "points": [
+          "Pero, zvýrazňovač, tvary, šípky, lepiace poznámky a text, s kurzorom a ťahmi všetkých naživo",
+          "Prezentuj laserovým ukazovateľom, zatiaľ čo ostatní sledujú tvoj pohľad",
+          "Exportuj ako PNG, SVG, PDF alebo súbor tabule, alebo pošli obrázok do chatu",
+          "Prechádza cez relé servera a hostiteľ rozhoduje, kto smie kresliť"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "Položky ponuky, tlačidlá a odkazy už nekončia znakmi „…“ (#1120), vo všetkých jazykoch. Zostávajú len tam, kde sa ešte niečo deje, napríklad pri „Načítava sa…“, a vo vyhľadávacích poliach.",
             "Zdieľanie obrazovky už nemá v nastaveniach štítok „New“ (#1121). Je súčasťou Mumcord už niekoľko verzií.",
             "Režim s nízkou latenciou už nie je beta (#1099). Jeho prepínač stratil odznak Beta a presunul sa zo skupiny Beta do skupiny Voice v rýchlych nastaveniach. Tvoje nastavenie zostáva také, aké bolo.",
-            "Hlasový panel má namiesto tlačidla nahrávania tlačidlo zdieľania obrazovky (#1108). Nahrávanie sa presunulo do ponuky “Apps” v chate tvojho hlasového kanála."
+            "Hlasový panel má namiesto tlačidla nahrávania tlačidlo zdieľania obrazovky (#1108). Nahrávanie sa presunulo do ponuky “Apps” v chate tvojho hlasového kanála.",
+            "Stránka nastavení “Voice & Audio” je teraz rozdelená na dve stránky, “Microphone” a “Audio” (#1117). Zriedka používané karty čakajú v zbalenom riadku “Advanced” na konci každej stránky.",
+            "Aj “Chat & Notifications” sú teraz dve stránky (#1115). V “Notifications” pre každú udalosť vyberieš vypnuté, upozornenie, zvuk alebo oboje a upozornenia majú vlastnú hlasitosť.",
+            "Nová stránka nastavení “Sharing” zhromažďuje, čo Mumcord zdieľa s ostatnými a čo načítava z iných stránok (#1118). Skupina Sharing v rýchlych nastaveniach obsahuje tie isté prepínače.",
+            "Efekty pozadia kamery teraz používajú bgmatte 0.3.0 (#1138). Rozmazanie vyzerá presne ako predtým. Ďakujeme @chriexpe za príspevky do bgmatte."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Ešte v práci",
           "items": [
             "Tvoje vlastné balíky zvukov: celá sada tvojich vlastných zvukov upozornení alebo jednotlivé nahradené zvuky (#1113).",
-            "Nastavenia by mali dostať vlastnú stránku “Notifications”, kde pre každú udalosť vyberieš: vypnuté, upozornenie, zvuk alebo oboje (#1115).",
             "Každé upozornenie by malo dostať vlastný zvuk (#1116). Dnes 21 udalostí zdieľa 14 zvukov.",
-            "Stránka nastavení “Voice & Audio” by sa mala rozdeliť na “Microphone” a “Audio” a upratať (#1117).",
-            "Nastavenia by mali dostať stránku “Sharing”, ktorá zodpovedá skupine Sharing v rýchlych nastaveniach (#1118).",
             "Skupiny v rýchlych nastaveniach by sa mali otvárať nabok ako podponuky, aby ponuka prestala rásť a nič neskákalo (#1119).",
             "Kamera sa má vypnúť, keď ťa server vyhodí (#1124). Dnes beží ďalej.",
             "Aktualizátor má prestať visieť, keď kontrola aktualizácií beží počas sťahovania (#1126).",
-            "Primiešavanie zvukov pluginu do tvojho hlasu má skončiť čisto, keď sa zvuková časť pluginu zastaví (#1128)."
+            "Primiešavanie zvukov pluginu do tvojho hlasu má skončiť čisto, keď sa zvuková časť pluginu zastaví (#1128).",
+            "Efekty kamery by mali používať vlastné farebné kódovanie kamery (BT.709), aby farby zostali presné (#1141).",
+            "Upozornenia by mali dostať tichšie predvolené hodnoty pre tvoje vlastné akcie a pre ľudí, ktorí prichádzajú alebo odchádzajú (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Ikona",
     "iconBody": "Do príspevku, na wiki alebo do zoznamu odkazov tvojho servera: ikona Mumcordu ako PNG, 512 × 512 pixelov s priehľadným pozadím.",
     "iconAlt": "Ikona Mumcordu"
+  },
+  "serverDefaults": {
+    "name": "Náš server",
+    "welcome": "Vitaj! Pozdrav v chate."
+  },
+  "libs": {
+    "label": "Knižnica",
+    "contents": "Na tejto stránke",
+    "release": "Najnovšia verzia",
+    "noRelease": "Zatiaľ žiadne vydanie",
+    "license": "Licencia",
+    "copy": "Kopírovať",
+    "copied": "Skopírované",
+    "source": "Zdrojový kód",
+    "docsRs": "Referencia API na docs.rs",
+    "crates": "crates.io",
+    "issues": "Nápady a chyby",
+    "changelog": "Zoznam zmien",
+    "alsoTitle": "Ďalšie od Mumcordu",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Kódovanie AV1 a VP9 bez FFmpeg",
+        "description": "hwcodec je knižnica pre Rust na video AV1 a VP9 v reálnom čase: NVENC, Quick Sync, AMF a VA-API v hardvéri, SVT-AV1, libvpx a dav1d v softvéri.",
+        "lead": "Video AV1 a VP9 v reálnom čase pre Rust, FFmpeg nie je potrebný. Hardvérové enkódery (NVENC, Quick Sync, AMF, VA-API) a softvérové kodeky (SVT-AV1, libvpx, dav1d) sú ukryté za jedným rozhraním. Mumcord používa hwcodec na zdieľanie obrazovky a pre kameru.",
+        "status": "Verzia 0.1, best effort. Časť hardvéru sme si sami vyskúšali len čiastočne.",
+        "highlights": [
+          {
+            "title": "Jedno rozhranie",
+            "body": "Enkóder je `VideoEncoder`, či už beží na GPU alebo na CPU. `open_best_encoder` vyberie najlepší, ktorý na tomto stroji naozaj funguje."
+          },
+          {
+            "title": "Bez FFmpeg",
+            "body": "hwcodec za behu načíta len knižnice ovládača GPU. Tvoj program sa tak spustí aj na stroji bez vhodného GPU a jednoducho prejde na softvér."
+          },
+          {
+            "title": "Stavaný pre živé video",
+            "body": "Nízka latencia, až 120 fps a rozlíšenie aj bitrate môžeš meniť za behu. AV1 a VP9 prichádzajú s tromi časovými vrstvami (temporal layers), takže odosielateľ môže jednotlivým divákom zahadzovať vrstvy bez opätovného kódovania."
+          },
+          {
+            "title": "Povie, čo funguje a prečo nie",
+            "body": "`detect_encoders` skontroluje každý enkóder a uvedie zariadenie, verziu ovládača alebo dôvod, prečo tu nebeží."
+          },
+          {
+            "title": "Len to, čo potrebuješ",
+            "body": "Každý kodek je feature v Cargo. Bez features build nepotrebuje C kompilátor, libclang ani pkg-config."
+          },
+          {
+            "title": "Tichý",
+            "body": "Knižnica nič neukladá a nič nevypisuje do konzoly. Diagnostika ide cez crate `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Inštalácia",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Všetky kodeky sú predvolene zapnuté. Potrebuješ len niektoré? Vypni predvolené features a vyber si vlastné:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Prvý build trvá niekoľko minút, pretože kompiluje priložené zdrojáky kodekov."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Rýchly štart",
+            "blocks": [
+              {
+                "p": "Ktoré enkódery AV1 fungujú na tomto stroji?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Otvor najlepší enkóder, najprv hardvérový, softvér ako záloha. Môžeš odovzdať vlastné poradie cez `Some(&[EncoderKind::Software])` a `default_order(codec)` ti vráti to predvolené."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Príklady v repozitári bežia tak, ako sú. `encode_decode` kóduje a dekóduje v softvéri a GPU nepotrebuje:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Enkódery a platformy",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Enkóder",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Kodeky"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Softvér (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "V 0.1 prebieha dekódovanie v softvéri, s dav1d pre AV1 a libvpx pre VP9. macOS má zatiaľ len softvér, VideoToolbox je v pláne. FreeBSD je best effort a nevyskúšané, Android a iOS sa len kompilujú."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Povoľuje"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync cez oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Enkóder AV1 v softvéri (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Enkóder a dekodér VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Dekodér AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Hardvérové features sa na iných platformách skompilujú do ničoho. Keď je kodek vypnutý, jeho typ neexistuje a `open_best_encoder` alebo `open_software_decoder` vrátia `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Build",
+            "blocks": [
+              {
+                "list": [
+                  "C a C++ kompilátor, make, perl, cmake, meson, ninja a libclang",
+                  "nasm na x86",
+                  "Windows x86_64 (MSVC): predkompilované statické knižnice, treba len libclang. `HWCODEC_NO_DOWNLOAD=1` sťahovanie zakáže.",
+                  "Vlastné knižnice: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` alebo `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Hlavné typy",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` alebo `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Šírka, výška, fps a bitrate, plus temporal layers, thready a maximálna veľkosť"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Kóduje frames a mení rozlíšenie a bitrate za behu"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Dekóduje AV1 alebo VP9 do `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Otvorí prvý fungujúci enkóder z daného poradia"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Skontroluje všetky hardvérové enkódery a pre každý vráti `EncoderReport`"
+                  ],
+                  [
+                    "convert",
+                    "Konverzia farieb, napríklad `bgra_to_i420` pre zábery obrazovky"
+                  ],
+                  [
+                    "selftest",
+                    "Zmeria, či softvérové AV1 beží na tomto CPU v reálnom čase"
+                  ]
+                ]
+              },
+              {
+                "p": "Úplná referencia so všetkými typmi je na docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Otestovaný hardvér",
+            "blocks": [
+              {
+                "p": "Zatiaľ sme vyskúšali VA-API s AV1 na AMD Radeon RX 9070 XT pod Linuxom (Mesa 26.2.5). NVENC, AMF, Quick Sync a VA-API s Intelom alebo VP9 sú stále neotestované. Ak máš takýto hardvér, spusti `cargo run --example detect` a výstup pošli do issue."
+              },
+              {
+                "p": "Plánované pre 0.2: hardvérové dekódovanie a predvoľba kvality."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Kamerové pozadia v reálnom čase",
+        "description": "bgmatte je knižnica pre Rust na rozmazanie pozadia a obrázky na pozadí v obraze z kamery: segmentácia osôb cez ONNX Runtime, čisté okraje, bez blikania.",
+        "lead": "Rozmazanie a nahradenie pozadia v reálnom čase pre obraz z kamery, v Ruste. Priložený segmentačný model nájde osobu cez ONNX Runtime na CPU a okraje aj prechody zostanú čisté. Mumcord používa bgmatte pre pozadia kamery.",
+        "status": "Verzia 0.4, best effort. Zatiaľ zmerané len na pár strojoch, takže správy sú vítané.",
+        "highlights": [
+          {
+            "title": "Segmentácia osôb",
+            "body": "MediaPipe Selfie Segmenter beží cez ONNX Runtime na CPU. Oba modely sú priložené, pri builde ani za behu sa nič nesťahuje."
+          },
+          {
+            "title": "Čisté okraje",
+            "body": "Guided filter prichytí masku k vlasom a ramenám v plnom rozlíšení a časové vyhladzovanie odstráni blikanie bez duchov."
+          },
+          {
+            "title": "Rozmazanie alebo obrázok",
+            "body": "Rozmaž pozadie s nastaviteľnou silou alebo ho nahraď obrázkom, so svetelným obalom (light wrap), vďaka ktorému farba pozadia zasahuje do okraja osoby."
+          },
+          {
+            "title": "Prispôsobí sa sama",
+            "body": "Kvalita Auto, Best alebo Light. Auto zmeria, čo stroj zvládne, a zníži úroveň, keď zaostáva alebo beží na batériu."
+          },
+          {
+            "title": "Frame dnu, frame von",
+            "body": "NV12 priamo na mieste, RGB alebo RGBA. Po zahriatí spracovanie framu nealokuje nič."
+          },
+          {
+            "title": "Rýchle",
+            "body": "Asi 8 ms na frame 720p v plnej úrovni a pod 5 ms v ľahkej úrovni, na jednom jadre CPU."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Inštalácia",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte zatiaľ nie je na crates.io. Dovtedy je zdrojový kód na GitHube."
+              },
+              {
+                "p": "bgmatte nepribaľuje ONNX Runtime a nikdy ho nesťahuje. Knižnicu poskytuje tvoja aplikácia (verzia 1.23 alebo novšia, testované s 1.23.2) a bgmatte ju načíta za behu. Ak chýba, tvoj program sa aj tak spustí. Efekty potom nahlásia `Error::Unavailable` s dôvodom a frames prejdú nezmenené."
+              },
+              {
+                "p": "Od 0.3.0 je Cargo feature `onnx` predvolene zapnutý. S `default-features = false` zostanú väzby ONNX a priložené modely mimo buildu: `Pipeline`, `Effects::with_segmenters`, tvoj vlastný `Segmenter`, obrázky na pozadí a ovládanie kvality fungujú ďalej, kým `OnnxSegmenter`, `Effects::new`, `init_runtime` a `availability` feature potrebujú."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Rýchly štart",
+            "blocks": [
+              {
+                "p": "Rozmaž pozadie každého framu z kamery:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Namiesto toho nahraď pozadie obrázkom:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` a `set_on_battery` menia efekt, kým frames stále prichádzajú. Príklady v repozitári ukazujú kompletné programy:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Nájdenie ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` s cestou ku knižnici, napríklad vedľa tvojho spustiteľného súboru. Zavolaj to pred prvým framom.",
+                  "Premenná prostredia `ORT_DYLIB_PATH`.",
+                  "Názov knižnice podľa platformy (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) v systémovej ceste na vyhľadávanie knižníc."
+                ]
+              },
+              {
+                "p": "Oficiálne CPU buildy sú vo vydaniach ONNX Runtime od Microsoftu. `bgmatte::availability()` ti povie, či načítanie fungovalo a prečo nie."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formát",
+                    "Rozloženie",
+                    "Ako sa spracúva"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Rovina Y, potom prekladané U/V v polovičnom rozlíšení; BT.601 limited range, alebo BT.709 a full range cez `Pipeline::with_encoding`",
+                      "Priamo na mieste"
+                    ],
+                    [
+                      "RGB",
+                      "3 bajty na pixel",
+                      "Prevedie sa na NV12, spracuje sa, zmenené pixely sa prevedú späť"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bajty na pixel",
+                      "Ako RGB; alfa zostane nedotknutá"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Od 0.3.0 `Pipeline::with_encoding` s `YuvEncoding` spracuje frames NV12 v BT.601 alebo BT.709, každý v limited alebo full range, bez prevodu. `Pipeline::new` zostáva pri BT.601 limited range. Od 0.4.0 to isté funguje s `Effects`: `Effects::set_encoding` nastaví kódovanie, keď je známy formát kamery, a `Effects::reset_history` vymaže vyhladzovanie po skoku, napríklad pri prepnutí kamery."
+              },
+              {
+                "p": "Riadky musia byť tesne zabalené, obe strany aspoň 64 pixelov a deliteľné 8. Pixely osoby si vo všetkých formátoch zachovajú presné hodnoty. Podávaj frames jednej kamery v poradí, s časovými značkami zachytenia, pretože vyhladzovanie si pamätá históriu."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Úrovne kvality",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Nastavenie",
+                    "Správanie"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Vždy plná úroveň: štvorcový model na každom frame, okraje cez guided filter, light wrap pre obrázky, jemnejšie rozmazanie."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Vždy ľahká úroveň: model na šírku pri 15 fps, jednoduchšie okraje, hrubšie rozmazanie. Asi polovica práce."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Zmeria plnú úroveň na prvých frames a ponechá ju, ak sa zmestí do 60 % intervalu framu. Zníži úroveň po 3 s nad rozpočtom alebo na batériu a zvýši ju späť po 30 s pod rozpočtom na sieťové napájanie."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Výkon",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Prípad",
+                    "Medián",
+                    "Podiel modelu"
+                  ],
+                  "rows": [
+                    [
+                      "Plná úroveň, rozmazanie",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Plná úroveň, obrázok",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Ľahká úroveň, rozmazanie",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Ľahká úroveň, obrázok",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Plná úroveň, rozmazanie, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Medián na frame 1280×720 z `cargo run --release --example bench` na AMD Ryzen 7 5800X3D (jedno jadro pre model), s ONNX Runtime 1.23.2 na Linuxe."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Hlavné typy",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Efekt pre jednu kameru: pozadie, kvalita, režim batérie a štatistiky"
+                  ],
+                  [
+                    "Config",
+                    "Snímková frekvencia a pozadie, s ktorými sa začína"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` alebo `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Jeden obraz ako NV12, RGB alebo RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Práca na jednom frame, jeden na každú veľkosť framu"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Vytvára masku; funguje aj tvoja vlastná implementácia, napríklad v testoch"
+                  ],
+                  [
+                    "LevelController",
+                    "Premieňa namerané časy framov na úroveň"
+                  ]
+                ]
+              },
+              {
+                "p": "Úplná referencia je v dokumentácii API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Limity a modely",
+            "blocks": [
+              {
+                "list": [
+                  "Len CPU: 0.4 nepoužíva GPU execution providers z ONNX Runtime.",
+                  "Určené pre videohovory: jedna alebo dve osoby blízko kamery. Viac osôb ďaleko alebo nikto dávajú slabé masky.",
+                  "Strany framu deliteľné 8, riadky bez paddingu.",
+                  "Frames RGB a RGBA trvajú asi dvakrát dlhšie ako NV12."
+                ]
+              },
+              {
+                "p": "Oba modely sú MediaPipe Selfie Segmenter od Googlu (256×256 a 256×144) v konverziách ONNX Community, pod licenciou Apache-2.0. Aplikácie, ktoré dodávajú bgmatte, by mali dodať aj súbor NOTICE."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Tvoj overlay vo hrách na Linuxe",
+        "description": "ingame-overlay je knižnica pre Rust na overlay vo hrách na Linuxe: Vulkan layer, hook OpenGL a lokálny kanál, ktorý ich napája.",
+        "lead": "Overlay vo hrách na Linuxe, v Ruste. Vulkan layer a OpenGL hook cez LD_PRELOAD kreslia overlay tvojej aplikácie priamo do hier a lokálny kanál ich napája. Mumcord ho používa na zobrazenie toho, kto práve hovorí, kým hráš.",
+        "status": "Verzia 0.1. Vyňaté z Mumcordu, kde už niekoľko vydaní ukazuje, kto hovorí vo hrách.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicitný layer, takže ho načíta každá hra na Vulkane, vrátane hier s DXVK a VKD3D pod Wine alebo Proton. Dosiahne aj hry v kontajneri Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Tá istá knižnica, načítaná cez `LD_PRELOAD`, kreslí v `glXSwapBuffers` a `eglSwapBuffers`."
+          },
+          {
+            "title": "Tvoj obsah, tvoj renderer",
+            "body": "Kanál prenáša nepriehľadné bajty. Čo znamenajú, rozhoduje tvoja aplikácia a tvoja knižnica layeru ich premení na obraz vždy, keď sa zmenia, nikdy nie na každý frame."
+          },
+          {
+            "title": "Nikdy v ceste",
+            "body": "Overlay len kreslí. Nikdy neberie vstup a akákoľvek chyba znamená, že nenakreslí nič, kým hra beží ďalej."
+          },
+          {
+            "title": "Nikdy nezablokuje hru",
+            "body": "Kanál a renderovanie bežia v thread na pozadí. Render thread si len prevezme hotový obraz."
+          },
+          {
+            "title": "Len ten istý používateľ",
+            "body": "Endpoint je abstraktný Unix socket. Obe strany skontrolujú používateľa druhej strany a odmietnu každého iného."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Inštalácia",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Strana aplikácie nepotrebuje nič iné. Strana hry je samostatný crate s `crate-type = [\"cdylib\"]`, ktorý závisí od `ingame-overlay` s feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Ako to do seba zapadá",
+            "blocks": [
+              {
+                "list": [
+                  "Hra načíta tvoju knižnicu layeru, cez manifest Vulkanu alebo `LD_PRELOAD`. Pri prvom frame layer spustí thread na pozadí, ktorý sa pripojí k tvojej aplikácii a povie, o akú hru ide (`Hello`: grafické API, pid, Steam app id, názov spustiteľného súboru).",
+                  "`server::Provider` tvojej aplikácie rozhoduje pre každú hru, čo zobraziť, a vráti to ako bajty. Server posiela zmeny, kontrolované každých 100 ms, a heartbeat každú sekundu.",
+                  "Na strane hry tvoja funkcia `render` premení tie bajty na `Image` RGBA s premultiplikovanou alfou plus roh a okraj. Render thread ho raz nahrá a nakreslí cez každý prezentovaný frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Rýchly štart",
+            "blocks": [
+              {
+                "p": "Vyber si svoje názvy raz. Obe strany musia používať rovnaké hodnoty:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Strana aplikácie, na Linuxe:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Strana hry, v samostatnom crate `cdylib`:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Nikdy nevolaj `export_layer!` v binárke svojej aplikácie: exportuje `glXSwapBuffers` a ďalšie, ktoré by nahradili tvoje vlastné funkcie GL."
+              },
+              {
+                "p": "Repozitár obsahuje kompletný pár na spustenie, `demo_app` a `demo_layer`: merač úrovne, ktorý stúpa a klesá v pravom hornom rohu."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Inštalácia Vulkan layeru",
+            "blocks": [
+              {
+                "p": "Loader Vulkanu nachádza implicitné layery cez manifesty JSON. Pre jedného používateľa zapíš manifest do `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (predvolene `~/.local/share/vulkan/implicit_layer.d/`); systémový balík môže použiť `/usr/share/vulkan/implicit_layer.d/`. Každý program na Vulkane spustený potom načíta layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` je tvoj. Musí začínať `VK_LAYER_` a byť v systéme jedinečný.",
+                  "`library_path` musí byť absolútna. Nasmeruj ju na kópiu knižnice, ktorá zostane na mieste, pretože bežiace hry majú knižnicu namapovanú: aktualizácia alebo odstránenie tvojej aplikácie im nikdy nesmie vytiahnuť súbor spod nôh.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` musí byť presne `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` umožní používateľovi vypnúť overlay pre jednu hru, napríklad ako spúšťaciu voľbu Steamu: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Keď používateľ overlay vypne úplne, manifest odstráň. Potom layer nenačíta žiadna hra.",
+                  "Aby si overil, že ho hra zachytila, `VK_LOADER_DEBUG=layer` vypíše načítané layery a `MYAPP_OVERLAY_DEBUG=1` vypíše vlastnú diagnostiku layeru na stderr hry. Obsahuje veľkosti a počty, nikdy tvoj obsah."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Hry na OpenGL",
+            "blocks": [
+              {
+                "p": "Hry na OpenGL nenačítavajú layery Vulkanu. Spusti ich s predpripravenou knižnicou, napríklad ako spúšťaciu voľbu Steamu: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programy, ktoré hľadajú funkciu swap cez `dlsym` na vlastnom handle knižnice, sa nedosiahnu. OpenGL môže v procese hookovať len jedna knižnica postavená na tomto crate, vyhráva prvá predpripravená. Layery Vulkanu viacerých aplikácií fungujú vedľa seba."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Správanie, na ktoré sa môžeš spoľahnúť",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Prepúšťanie vstupu",
+                    "Layer len kreslí. Nikdy nečíta, nezachytáva, nefiltruje ani nezdržiava vstup z klávesnice, myši či ovládača a nikdy nemení okno ani kurzor hry."
+                  ],
+                  [
+                    "Záloha bezpečná pri páde",
+                    "Ak tvoja aplikácia nebeží, skončí, spadne alebo sa zasekne, strana hry nenakreslí nič: zatvorené spojenie ukončí reláciu hneď, chýbajúci heartbeat po 3 sekundách. Skúša to znova každé 2 sekundy."
+                  ],
+                  [
+                    "Panics zostanú vnútri",
+                    "Každý vstupný bod zachytáva panics, tvoj renderer beží v `catch_unwind` a vlastné volanie present alebo swap hry vždy prejde, aj keď kreslenie zlyhá."
+                  ],
+                  [
+                    "Nikdy nezablokuje hru",
+                    "Render thread preberá hotový obraz cez `try_lock` a ak je zámok obsadený, ponechá predchádzajúci."
+                  ],
+                  [
+                    "Len ten istý používateľ",
+                    "Endpoint je abstraktný Unix socket (`@<id>-<uid>`), dostupný zo Steam Linux Runtime a Flatpaku. Obe strany skontrolujú uid protistrany cez `SO_PEERCRED` a odmietnu iných používateľov."
+                  ],
+                  [
+                    "Ohraničený vstup",
+                    "Každý frame má najviac 64 KiB. Každá dĺžka sa kontroluje a čokoľvek poškodené zatvorí spojenie."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Pred vydaním si prečítaj `ANTI-CHEAT.md` v repozitári. Layer je kód vnútri procesu hry, rovnaká technika ako overlay Steamu alebo MangoHud, a niektoré systémy anti-cheat ju odmietajú alebo trestajú. Nechaj overlay predvolene vypnutý pre hry, o ktorých vieš, že proti tomu majú námietky, a povedz to používateľom narovinu."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platformy",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platforma",
+                    "Čo funguje"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Všetko: server, klient a layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokol, klient a endpoint s named pipe sa dajú zostaviť, pre budúci grafický hook. Bez servera, bez layeru."
+                    ],
+                    [
+                      "macOS a ďalšie",
+                      "Protokol sa dá zostaviť; klient hlási `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Protokol Mumble pre Rust",
+        "description": "mumble-client-protocol je klientská strana protokolu Mumble pre Rust: riadiaci kanál TLS, stav servera, šifrovaný hlas cez UDP a dotazy na server.",
+        "lead": "Klientská strana protokolu Mumble pre Rust. Pokrýva riadiaci kanál TLS, každú správu protobuf, stav servera a šifrovaný hlasový prenos cez UDP. Celé pripojenie Mumcordu k serveru beží na ňom a môžeš s ním postaviť aj vlastných klientov a botov.",
+        "status": "Verzia 0.3. Rozhranie sa pred 1.0 ešte môže meniť a zmeny sú uvedené v zozname zmien.",
+        "highlights": [
+          {
+            "title": "Riadiaci kanál",
+            "body": "TLS s voliteľným klientskym certifikátom, prihlásenie a každá správa protobuf. Príkazy idú cez `Handle`, všetko zo servera prichádza ako `Event`. Či certifikátu dôveruješ, je tvoja vec. Od 0.5.0 používa pripojenie postkvantovú výmenu kľúčov X25519MLKEM768, ak ju server podporuje (OpenSSL 3.5 alebo novší)."
+          },
+          {
+            "title": "Stav servera",
+            "body": "Strom kanálov, používatelia a nastavenia servera sa udržiavajú aktuálne samy."
+          },
+          {
+            "title": "Príkazy",
+            "body": "Textové správy, vstup do kanálov a ich správa, whisper a shout, počúvanie kanálov, ACL, kick a ban, zoznam banov, registrovaní používatelia, oprávnenia a dáta doplnkov."
+          },
+          {
+            "title": "Hlas cez UDP",
+            "body": "Šifrovaný pomocou OCB2-AES128, v legacy aj v protobuf formáte paketov. Keď je UDP zablokované, hlas ide cez tunel TCP a vráti sa, len čo UDP znova funguje."
+          },
+          {
+            "title": "Dotaz na server",
+            "body": "Verzia, počet používateľov a limit cez UDP ping, bez pripojenia. Sama nerobí žiadnu sieťovú komunikáciu, datagram posielaš ty."
+          },
+          {
+            "title": "Vstavané limity rýchlosti",
+            "body": "Správy, ktoré server obmedzuje, odídu v dávke a potom z fronty. `Handle::disconnect` najprv pošle všetko."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Inštalácia",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Knižnica potrebuje tokio. TLS beží na rustls s aws-lc-rs, bez OpenSSL. Od 0.5.0 to na build vyžaduje C kompilátor a na niektorých cieľoch CMake. Súbory protobuf sa zostavia bez nainštalovaného protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Rýchly štart",
+            "blocks": [
+              {
+                "p": "Pripoj sa a čítaj textové správy:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Príklad `text_bot` odpovedá na `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Text, mená a komentáre zo servera sú nedôveryhodné. Vyčisti ich, kým ich zobrazíš ako HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Kompatibilita",
+            "blocks": [
+              {
+                "p": "Knižnica komunikuje so štandardnými, neupravenými servermi Mumble a je naživo testovaná proti Mumble 1.5, 1.4 a 1.3. Features, ktoré potrebujú novší server, ako počúvanie kanálov alebo dáta doplnkov, sú na starších odmietnuté s chybou. Od 0.2 zvláda aj to, čo pridal protokol Mumble 1.6. Teda odmietnutie zo servera, ktorý neprijíma nové pripojenia, samostatné polia banu pre certifikát a adresu a priebežné štatistiky paketov. Od 0.3 prijíma položky menu, ktoré server definuje (context actions), a spúšťa ich. Od 0.4 označuje hlas ako prevádzku v reálnom čase (DSCP EF), rovnako ako pôvodný klient Mumble, takže ho routery a Wi-Fi posielajú pred veľkými sťahovaniami."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Čo tu nie je",
+            "blocks": [
+              {
+                "list": [
+                  "Zachytávanie a prehrávanie zvuku, kodek Opus, jitter buffer a miešanie: transport prenáša zakódované frames Opus.",
+                  "Používateľské rozhranie",
+                  "Serverový kód"
+                ]
+              },
+              {
+                "p": "Toto všetko si Mumcord robí sám, nad knižnicou."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Hlavné typy",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Pripojí a prihlási; vráti `Connection` s `events` a `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, meno, heslo, prístupové tokeny, identita, kontrola certifikátu a timeout prihlásenia"
+                  ],
+                  [
+                    "Handle",
+                    "Príkazy na server, plus `flush`, `disconnect` a `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Všetko, čo server pošle, ako `TextMessage` alebo `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanály, používatelia a informácie o serveri, vždy aktuálne"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Posiela a prijíma hlas cez UDP alebo tunel TCP, so štatistikami"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` a `decode_answer` pre ping servera"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Kontrola a pinning certifikátov"
+                  ],
+                  [
+                    "PacketTap",
+                    "Sleduj pakety, napríklad pre inšpektor paketov"
+                  ]
+                ]
+              },
+              {
+                "p": "Úplná referencia so všetkými typmi je na docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Testy proti skutočným serverom",
+            "blocks": [
+              {
+                "p": "Repozitár obsahuje servery Mumble 1.3, 1.4 a 1.5 v Dockeri (`testenv/`). Živé testy spustíš takto:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Jazyky",
+    "title": "Mumcord vo tvojom jazyku",
+    "description": "Ktoré krajiny môžu používať Mumcord vo svojom hlavnom jazyku. Mapa sveta a zoznam všetkých jazykov so stavom každého prekladu.",
+    "intro": "Mumcord a táto webstránka existujú v mnohých jazykoch. Mapa ukazuje, kde už je hlavný jazyk krajiny k dispozícii a ako starostlivo bol jeho preklad skontrolovaný.",
+    "status": {
+      "reviewed": "Skontrolované",
+      "machine": "Preložené AI",
+      "missing": "Chýba"
+    },
+    "statusLong": {
+      "reviewed": "Skontrolované ľuďmi",
+      "machine": "Preložené pomocou AI, zatiaľ neskontrolované",
+      "missing": "Zatiaľ nepreložené"
+    },
+    "mapTitle": "Krajiny podľa hlavného jazyka",
+    "mapNote": "Každá krajina sa počíta s úradným jazykom, ktorým tam hovorí najviac ľudí. Ak má krajina viac veľkých jazykov, ako Belgicko, Švajčiarsko alebo Kanada, ide len o jeden z nich. Malé krajiny sa zobrazia ako bodka.",
+    "summary": "{reviewed} krajín skontrolovaných, {machine} preložených AI, {missing} stále chýba.",
+    "tableTitle": "Všetky jazyky",
+    "head": {
+      "language": "Jazyk",
+      "code": "Code",
+      "status": "Stav",
+      "countries": "Krajiny"
+    },
+    "siteOnly": "zatiaľ len webstránka",
+    "noCountry": "žiadna krajina, len tak",
+    "mainLanguage": "Hlavný jazyk",
+    "notOffered": "Hlavný jazyk zatiaľ nie je preložený",
+    "helpTitle": "Pomôž s kontrolou",
+    "helpBody": "Je niektorý zo žltých jazykov tvojím materinským? Prečítaj si texty a daj nám vedieť, kde znejú divne. Pomôže aj pár opráv. Ak tvoj jazyk úplne chýba, vypýtaj si ho v issue.",
+    "helpLink": "Otvoriť issue"
   }
 }

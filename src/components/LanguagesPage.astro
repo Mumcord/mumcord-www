@@ -10,7 +10,8 @@ interface Props {
 const { lang } = Astro.props;
 const t = languagesText(lang);
 // Language and country names in the page's own language, the language's native name next to it.
-const locale = lang === "de" ? "de" : "en";
+// A language Intl has no names for (Klingon) gets the English ones.
+const locale = Intl.DisplayNames.supportedLocalesOf([langTag(lang)])[0] ?? "en";
 const names = new Intl.DisplayNames([locale], { type: "language", fallback: "none" });
 const regions = new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
 const langName = (code: string) => names.of(code) ?? code;

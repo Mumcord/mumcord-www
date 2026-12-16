@@ -18,7 +18,8 @@
       "skip": "Hoppa till innehållet",
       "langSwitch": "English",
       "language": "Språk",
-      "menu": "Meny"
+      "menu": "Meny",
+      "mobile": "Mobil"
     },
     "menu": {
       "product": "Produkt",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Dela Mumcord",
         "desc": "Länkar, texter och bilder till dina kompisar"
+      },
+      "libs": "Bibliotek",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1- och VP9-kodning utan FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Mumble-protokollet för Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Kamerabakgrunder i realtid"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Din overlay inne i Linux-spel"
+      },
+      "languages": {
+        "title": "Språk",
+        "desc": "Där Mumcord talar ditt språk"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 och Wayland · AppImage",
           "warn": "Kör chmod +x Mumcord_*.AppImage först. Du behöver WebKitGTK 4.1 och en Secret Service-nyckelring."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · paket (.pkg)",
+          "warn": "Uppdateringar kommer via pkg upgrade. Kameran, överlägget i spel och ljud vid skärmdelning finns inte på FreeBSD, tyvärr."
         }
       },
       "unsigned": "Byggena är osignerade än så länge. Signering för Windows och macOS är förberedd och kommer i gång när certifikaten är på plats.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Paket för Debian/Ubuntu",
           "rpm": "Paket för Fedora/openSUSE",
-          "other": "Fil"
+          "other": "Fil",
+          "pkg": "FreeBSD-paket"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Med Homebrew",
-        "soon": "Kommer snart"
+        "soon": "Kommer snart",
+        "pkgAdd": "Installera i terminalen"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 med SSE4.2 eller ARM64, X11 och Wayland",
           "WebKitGTK 4.1 och en Secret Service-nyckelring (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 med SSE4.2, X11",
+          "Intel-grafik behöver drm-66-kmod, realtidsljud behöver gruppen realtime"
         ]
       },
       "verifyTitle": "Kolla det du laddar ner",
@@ -2803,7 +2836,11 @@
     "statReleases": "Versioner",
     "statNext": "Nästa mål",
     "mockupsTitle": "Skisser från issues",
-    "mockupsNote": "Designskisser, inte den färdiga versionen. Namn och innehåll är påhittade."
+    "mockupsNote": "Designskisser, inte den färdiga versionen. Namn och innehåll är påhittade.",
+    "epicProgress": "{done} av {total} klara",
+    "epicBack": "Tillbaka till roadmapen",
+    "epicPrev": "Föregående epic",
+    "epicNext": "Nästa epic"
   },
   "blocked": [
     {
@@ -3553,6 +3590,16 @@
           "Hittar EFT-fittings som klistras in i chatten och visar ett kort med skepp och moduler",
           "Öppnar hela fitting-vyn offline, direkt i Mumcord",
           "En knapp ”Kopiera fitting”, och det kostar inget"
+        ]
+      },
+      "whiteboard": {
+        "name": "Whiteboard",
+        "tagline": "En delad, ändlös tavla för alla i röstkanalen.",
+        "points": [
+          "Penna, överstrykningspenna, former, pilar, post-it-lappar och text, med allas markör och penndrag live",
+          "Presentera med laserpekare medan de andra följer din vy",
+          "Exportera som PNG, SVG, PDF eller en tavelfil, eller posta en bild i chatten",
+          "Går via serverns relä, och värden bestämmer vem som får rita"
         ]
       }
     },
@@ -4306,7 +4353,11 @@
             "Menyposter, knappar och länkar slutar inte längre med ”…” (#1120), på alla språk. Det finns kvar bara där något fortfarande pågår, som ”Laddar…”, och i sökfält.",
             "Skärmdelning har inte längre någon ”New”-märkning i inställningarna (#1121). Den har varit en del av Mumcord i flera versioner.",
             "Läget för låg latens är inte längre beta (#1099). Dess reglage har tappat Beta-märket och flyttat från gruppen Beta till gruppen Voice i snabbinställningarna. Din inställning är som den var.",
-            "Röstfältet har en knapp för skärmdelning i stället för inspelningsknappen (#1108). Inspelningen har flyttat till menyn ”Apps” i chatten för din röstkanal."
+            "Röstfältet har en knapp för skärmdelning i stället för inspelningsknappen (#1108). Inspelningen har flyttat till menyn ”Apps” i chatten för din röstkanal.",
+            "Inställningssidan ”Voice & Audio” är nu två sidor, ”Microphone” och ”Audio” (#1117). Sällan använda kort ligger i en hopfälld rad ”Advanced” längst ned på varje sida.",
+            "Även ”Chat & Notifications” är nu två sidor (#1115). Under ”Notifications” väljer du för varje händelse av, avisering, ljud eller båda, och aviseringar har en egen volym.",
+            "En ny inställningssida ”Sharing” samlar vad Mumcord delar med andra och vad som laddas från andra webbplatser (#1118). Gruppen Sharing i snabbinställningarna listar samma reglage.",
+            "Kamerans bakgrundseffekter använder nu bgmatte 0.3.0 (#1138). Oskärpan ser exakt ut som förut. Tack till @chriexpe för bidragen till bgmatte."
           ]
         },
         {
@@ -4342,14 +4393,13 @@
           "title": "Pågår fortfarande",
           "items": [
             "Egna ljudpaket: en hel uppsättning egna aviseringsljud, eller enskilda ljud som byts ut (#1113).",
-            "Inställningarna ska få en egen sida ”Notifications” där du för varje händelse väljer mellan av, avisering, ljud eller båda (#1115).",
             "Varje avisering ska få sitt eget ljud (#1116). Idag delar 21 händelser på 14 ljud.",
-            "Inställningssidan ”Voice & Audio” ska delas upp i ”Microphone” och ”Audio” och ses över (#1117).",
-            "Inställningarna ska få en sida ”Sharing” som motsvarar gruppen Sharing i snabbinställningarna (#1118).",
             "Grupperna i snabbinställningarna ska öppnas åt sidan som undermenyer, så att menyn inte växer och inget hoppar (#1119).",
             "Kameran ska stängas av när servern kickar dig (#1124). Idag fortsätter den att köra.",
             "Uppdateraren ska sluta hänga sig när en uppdateringskontroll körs under en nedladdning (#1126).",
-            "Att blanda in pluginljud i din röst ska avslutas rent när ljuddelen av ett plugin stannar (#1128)."
+            "Att blanda in pluginljud i din röst ska avslutas rent när ljuddelen av ett plugin stannar (#1128).",
+            "Kameraeffekter ska använda kamerans egen färgkodning (BT.709) så att färgerna förblir exakta (#1141).",
+            "Aviseringar ska få tystare standardvärden för dina egna handlingar och för personer som ansluter eller lämnar (#1144)."
           ]
         }
       ]
@@ -5538,5 +5588,919 @@
     "iconTitle": "Ikonen",
     "iconBody": "Till ditt inlägg, din wiki eller serverns länklista: Mumcords ikon som PNG, 512 × 512 pixlar med genomskinlig bakgrund.",
     "iconAlt": "Mumcords ikon"
+  },
+  "serverDefaults": {
+    "name": "Vår server",
+    "welcome": "Välkommen! Säg hej i chatten."
+  },
+  "libs": {
+    "label": "Bibliotek",
+    "contents": "På den här sidan",
+    "release": "Senaste version",
+    "noRelease": "Ingen release än",
+    "license": "Licens",
+    "copy": "Kopiera",
+    "copied": "Kopierat",
+    "source": "Källkod",
+    "docsRs": "API-referens på docs.rs",
+    "crates": "crates.io",
+    "issues": "Idéer och buggar",
+    "changelog": "Ändringslogg",
+    "alsoTitle": "Också från Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1- och VP9-kodning utan FFmpeg",
+        "description": "hwcodec är ett Rust-bibliotek för AV1- och VP9-video i realtid: NVENC, Quick Sync, AMF och VA-API i hårdvara, SVT-AV1, libvpx och dav1d i mjukvara.",
+        "lead": "AV1- och VP9-video i realtid för Rust, utan FFmpeg. Hårdvaruencoders (NVENC, Quick Sync, AMF, VA-API) och mjukvarucodecs (SVT-AV1, libvpx, dav1d) ligger bakom ett enda gränssnitt. Mumcord använder hwcodec för skärmdelning och kameran.",
+        "status": "Version 0.1, best effort. Vi har bara testat en del av hårdvaran själva.",
+        "highlights": [
+          {
+            "title": "Ett gränssnitt",
+            "body": "En encoder är en `VideoEncoder`, oavsett om den körs på GPU:n eller CPU:n. `open_best_encoder` väljer den bästa som faktiskt fungerar på den här maskinen."
+          },
+          {
+            "title": "Utan FFmpeg",
+            "body": "hwcodec laddar bara GPU-drivrutinens bibliotek vid körning. Ditt program startar alltså även på en maskin utan matchande GPU och faller bara tillbaka på mjukvara."
+          },
+          {
+            "title": "Byggt för livevideo",
+            "body": "Låg latens, upp till 120 fps, och du kan ändra upplösning och bitrate i farten. AV1 och VP9 levereras med tre temporala lager (temporal layers), så en sändare kan släppa lager för enskilda tittare utan att koda om."
+          },
+          {
+            "title": "Säger vad som fungerar och varför inte",
+            "body": "`detect_encoders` kontrollerar varje encoder och anger enheten, drivrutinsversionen eller anledningen till att den inte körs här."
+          },
+          {
+            "title": "Bara det du behöver",
+            "body": "Varje codec är en Cargo-feature. Utan features behöver bygget ingen C-kompilator, ingen libclang och ingen pkg-config."
+          },
+          {
+            "title": "Tyst",
+            "body": "Biblioteket lagrar ingenting och skriver ingenting till konsolen. Diagnostik går genom cratet `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installation",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Alla codecs är på som standard. Behöver du bara några? Stäng av standardfeatures och välj dina egna:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Det första bygget tar några minuter eftersom det kompilerar de medföljande codeckällorna."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snabbstart",
+            "blocks": [
+              {
+                "p": "Vilka AV1-encoders fungerar på den här maskinen?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Öppna den bästa encodern, hårdvara först och mjukvara som reserv. Du kan skicka din egen ordning med `Some(&[EncoderKind::Software])`, och `default_order(codec)` ger dig standardordningen."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Exemplen i repot går att köra som de är. `encode_decode` kodar och avkodar i mjukvara och behöver ingen GPU:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Encoders och plattformar",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Encoder",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Mjukvara (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "I 0.1 sker avkodningen i mjukvara, med dav1d för AV1 och libvpx för VP9. macOS har hittills bara mjukvara, VideoToolbox är planerat. FreeBSD är best effort och otestat, och Android och iOS är bara kompileringstestade."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo-features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Aktiverar"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync via oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1-encoder i mjukvara (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9-encoder och -decoder"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1-decoder"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Hårdvarufeatures kompileras till ingenting på andra plattformar. När en codec är avstängd finns dess typ inte, och `open_best_encoder` eller `open_software_decoder` returnerar `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Bygga",
+            "blocks": [
+              {
+                "list": [
+                  "C- och C++-kompilator, make, perl, cmake, meson, ninja och libclang",
+                  "nasm på x86",
+                  "Windows x86_64 (MSVC): förbyggda statiska bibliotek, bara libclang behövs. `HWCODEC_NO_DOWNLOAD=1` förbjuder nedladdningen.",
+                  "Egna bibliotek: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` eller `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "De viktigaste typerna",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` eller `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Bredd, höjd, fps och bitrate, plus temporal layers, threads och maximal storlek"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Kodar frames och ändrar upplösning och bitrate i farten"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Avkodar AV1 eller VP9 till en `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Öppnar den första fungerande encodern i en ordning"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Kontrollerar alla hårdvaruencoders och returnerar en `EncoderReport` för varje"
+                  ],
+                  [
+                    "convert",
+                    "Färgkonvertering, till exempel `bgra_to_i420` för skärminspelningar"
+                  ],
+                  [
+                    "selftest",
+                    "Mäter om AV1 i mjukvara körs i realtid på den här CPU:n"
+                  ]
+                ]
+              },
+              {
+                "p": "Den fullständiga referensen med alla typer finns på docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Testad hårdvara",
+            "blocks": [
+              {
+                "p": "Hittills har vi testat VA-API med AV1 på en AMD Radeon RX 9070 XT under Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync och VA-API med Intel eller VP9 är fortfarande otestade. Har du sådan hårdvara, kör `cargo run --example detect` och lägg resultatet i ett issue."
+              },
+              {
+                "p": "Planerat för 0.2: hårdvaruavkodning och en kvalitetsförinställning."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Kamerabakgrunder i realtid",
+        "description": "bgmatte är ett Rust-bibliotek för bakgrundssuddning och bakgrundsbilder i kamerabilder: personsegmentering med ONNX Runtime, rena kanter, ingen flimmer.",
+        "lead": "Suddad eller utbytt bakgrund i realtid för kamerabilder, i Rust. En medföljande segmenteringsmodell hittar personen via ONNX Runtime på CPU:n, och kanter och övergångar förblir rena. Mumcord använder bgmatte för sina kamerabakgrunder.",
+        "status": "Version 0.4, best effort. Hittills bara uppmätt på några få maskiner, så rapporter är välkomna.",
+        "highlights": [
+          {
+            "title": "Personsegmentering",
+            "body": "MediaPipe Selfie Segmenter körs via ONNX Runtime på CPU:n. Båda modellerna medföljer, ingenting laddas ner vid bygge eller körning."
+          },
+          {
+            "title": "Rena kanter",
+            "body": "Ett guided filter fäster masken mot hår och axlar i full upplösning, och temporal utjämning tar bort flimmer utan spöken."
+          },
+          {
+            "title": "Sudda eller bild",
+            "body": "Sudda bakgrunden med justerbar styrka eller byt ut den mot en bild, med en light wrap som låter bakgrundens färg nå personens kant."
+          },
+          {
+            "title": "Anpassar sig själv",
+            "body": "Kvalitet Auto, Best eller Light. Auto mäter vad maskinen klarar och går ner en nivå när den halkar efter eller går på batteri."
+          },
+          {
+            "title": "Frame in, frame ut",
+            "body": "NV12 på plats, RGB eller RGBA. När den väl är uppvärmd allokerar bearbetningen av en frame ingenting."
+          },
+          {
+            "title": "Snabb",
+            "body": "Cirka 8 ms per 720p-frame på full nivå och under 5 ms på lätt nivå, på en CPU-kärna."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installation",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte finns inte på crates.io än. Tills vidare ligger källkoden på GitHub."
+              },
+              {
+                "p": "bgmatte levererar inte ONNX Runtime och laddar aldrig ner det. Ditt program tillhandahåller biblioteket (version 1.23 eller nyare, testat med 1.23.2), och bgmatte laddar det vid körning. Saknas det startar ditt program ändå. Effekterna rapporterar då `Error::Unavailable` med orsaken, och frames passerar oförändrade."
+              },
+              {
+                "p": "Sedan 0.3.0 är Cargo-featuren `onnx` på som standard. Med `default-features = false` lämnas ONNX-bindningarna och de medföljande modellerna utanför bygget: `Pipeline`, `Effects::with_segmenters`, din egen `Segmenter`, bakgrundsbilder och kvalitetsstyrningen fungerar fortfarande, medan `OnnxSegmenter`, `Effects::new`, `init_runtime` och `availability` kräver featuren."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snabbstart",
+            "blocks": [
+              {
+                "p": "Sudda bakgrunden i varje kameraframe:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Byt i stället ut bakgrunden mot en bild:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` och `set_on_battery` ändrar effekten medan frames fortsätter komma. Exemplen i repot visar kompletta program:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Hitta ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` med bibliotekets sökväg, till exempel bredvid din körbara fil. Anropa den före första framen.",
+                  "Miljövariabeln `ORT_DYLIB_PATH`.",
+                  "Plattformens biblioteksnamn (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) i systemets söksökväg för bibliotek."
+                ]
+              },
+              {
+                "p": "De officiella CPU-byggena finns i Microsofts ONNX Runtime-releaser. `bgmatte::availability()` talar om ifall laddningen fungerade och varför inte."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Format",
+                    "Layout",
+                    "Hur den bearbetas"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y-plan, sedan interfolierad U/V i halv upplösning; BT.601 limited range, eller BT.709 och full range med `Pipeline::with_encoding`",
+                      "På plats"
+                    ],
+                    [
+                      "RGB",
+                      "3 byte per pixel",
+                      "Konverteras till NV12, bearbetas, ändrade pixlar konverteras tillbaka"
+                    ],
+                    [
+                      "RGBA",
+                      "4 byte per pixel",
+                      "Som RGB; alfa lämnas orörd"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Sedan 0.3.0 hanterar `Pipeline::with_encoding` med `YuvEncoding` NV12-frames i BT.601 eller BT.709, var och en i limited eller full range, utan att konvertera dem. `Pipeline::new` förblir BT.601 limited range. Sedan 0.4.0 fungerar samma sak med `Effects`: `Effects::set_encoding` ställer in kodningen när kameraformatet är känt, och `Effects::reset_history` rensar utjämningen efter ett hopp, till exempel vid kamerabyte."
+              },
+              {
+                "p": "Rader måste vara tätt packade, båda sidorna minst 64 pixlar och delbara med 8. Personens pixlar behåller sina exakta värden i varje format. Mata in en kameras frames i ordning, med deras tidsstämplar från inspelningen, eftersom utjämningen sparar historik."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Kvalitetsnivåer",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Inställning",
+                    "Beteende"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Alltid full nivå: kvadratisk modell på varje frame, kanter med guided filter, light wrap för bilder, finare suddning."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Alltid lätt nivå: liggande modell med 15 fps, enklare kanter, grövre suddning. Ungefär hälften av arbetet."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Mäter full nivå på de första framesen och behåller den om den ryms inom 60 % av frameintervallet. Går ner efter 3 s över budget eller på batteri, och upp igen efter 30 s under budget på nätström."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Prestanda",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Fall",
+                    "Median",
+                    "Modellandel"
+                  ],
+                  "rows": [
+                    [
+                      "Full nivå, suddning",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Full nivå, bild",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Lätt nivå, suddning",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Lätt nivå, bild",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Full nivå, suddning, RGBA-frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Median per 1280×720-frame från `cargo run --release --example bench` på en AMD Ryzen 7 5800X3D (en kärna för modellen), med ONNX Runtime 1.23.2 på Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "De viktigaste typerna",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Effekten för en kamera: bakgrund, kvalitet, batteriläge och statistik"
+                  ],
+                  [
+                    "Config",
+                    "Bildfrekvens och bakgrund att börja med"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` eller `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "En bild som NV12, RGB eller RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Arbetet på en frame, en per framestorlek"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Gör masken; din egen implementation fungerar också, till exempel i tester"
+                  ],
+                  [
+                    "LevelController",
+                    "Gör om uppmätta frametider till en nivå"
+                  ]
+                ]
+              },
+              {
+                "p": "Den fullständiga referensen finns i API-dokumentationen (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Begränsningar och modeller",
+            "blocks": [
+              {
+                "list": [
+                  "Bara CPU: 0.4 använder inte ONNX Runtimes GPU-execution providers.",
+                  "Gjord för videosamtal: en eller två personer nära kameran. Flera personer långt bort, eller ingen, ger svaga masker.",
+                  "Framesidor delbara med 8, rader utan padding.",
+                  "RGB- och RGBA-frames tar ungefär dubbelt så lång tid som NV12."
+                ]
+              },
+              {
+                "p": "De två modellerna är Googles MediaPipe Selfie Segmenter (256×256 och 256×144) i ONNX Communitys konverteringar, under Apache-2.0. Program som levererar bgmatte bör leverera NOTICE-filen också."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Din overlay inne i Linux-spel",
+        "description": "ingame-overlay är ett Rust-bibliotek för en overlay inne i Linux-spel: ett Vulkan-layer, en OpenGL-hook och den lokala kanalen som matar dem.",
+        "lead": "En overlay i spelet för Linux-spel, i Rust. Ett Vulkan-layer och en OpenGL-hook via LD_PRELOAD ritar ditt programs overlay inne i spel, och en lokal kanal matar dem. Mumcord använder det för att visa vem som pratar medan du spelar.",
+        "status": "Version 0.1. Utbrutet ur Mumcord, där det har visat vem som pratar inne i spel i flera releaser.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Ett implicit layer, så varje Vulkan-spel laddar det, inklusive DXVK- och VKD3D-spel under Wine eller Proton. Det når spel inne i Steam Linux Runtime-containern."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Samma bibliotek, laddat med `LD_PRELOAD`, ritar i `glXSwapBuffers` och `eglSwapBuffers`."
+          },
+          {
+            "title": "Ditt innehåll, din renderare",
+            "body": "Kanalen bär ogenomskinliga byte. Ditt program bestämmer vad de betyder, och ditt layerbibliotek gör om dem till en bild varje gång de ändras, aldrig per frame."
+          },
+          {
+            "title": "Aldrig i vägen",
+            "body": "Overlayn ritar bara. Den tar aldrig emot inmatning, och alla fel innebär att den inte ritar något medan spelet fortsätter köra."
+          },
+          {
+            "title": "Blockerar aldrig spelet",
+            "body": "Kanalen och renderingen körs på en bakgrundstråd (thread). Render thread hämtar bara den färdiga bilden."
+          },
+          {
+            "title": "Bara samma användare",
+            "body": "Endpointen är en abstrakt Unix-socket. Båda sidor kontrollerar den andra sidans användare och vägrar alla andra."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installation",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Programsidan behöver inget annat. Spelsidan är ett eget crate med `crate-type = [\"cdylib\"]` som beror på `ingame-overlay` med featuren `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Så hänger det ihop",
+            "blocks": [
+              {
+                "list": [
+                  "Spelet laddar ditt layerbibliotek, via Vulkan-manifestet eller `LD_PRELOAD`. På sin första frame startar layern en bakgrundstråd som ansluter till ditt program och talar om vilket spel det är (`Hello`: grafik-API, pid, Steam app id, namnet på den körbara filen).",
+                  "Ditt programs `server::Provider` bestämmer per spel vad som ska visas och returnerar det som byte. Servern skickar ändringar, pollade var 100:e ms, och en heartbeat varje sekund.",
+                  "På spelsidan gör din `render`-funktion om de byten till en `Image` i RGBA med premultiplicerad alfa plus ett hörn och en marginal. Render thread laddar upp den en gång och ritar den ovanpå varje presenterad frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snabbstart",
+            "blocks": [
+              {
+                "p": "Välj dina namn en gång. Båda sidor måste använda samma värden:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Programsidan, på Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Spelsidan, i det separata `cdylib`-cratet:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Anropa aldrig `export_layer!` i ditt programs binär: den exporterar `glXSwapBuffers` och liknande, som skulle ersätta dina egna GL-funktioner."
+              },
+              {
+                "p": "Repot har ett komplett par att köra, `demo_app` och `demo_layer`: en nivåmätare som stiger och sjunker i övre högra hörnet."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Installera Vulkan-layern",
+            "blocks": [
+              {
+                "p": "Vulkan-loadern hittar implicita layers via JSON-manifest. För en användare skriver du manifestet till `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (som standard `~/.local/share/vulkan/implicit_layer.d/`); ett systempaket kan använda `/usr/share/vulkan/implicit_layer.d/`. Varje Vulkan-program som startas efteråt laddar layern."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` bestämmer du. Det måste börja med `VK_LAYER_` och vara unikt i systemet.",
+                  "`library_path` måste vara absolut. Peka på en kopia av biblioteket som blir kvar, eftersom spel som körs håller biblioteket mappat: att uppdatera eller ta bort ditt program får aldrig dra undan filen under dem.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` måste vara exakt `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` låter en användare stänga av overlayn för ett spel, till exempel som startalternativ i Steam: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Ta bort manifestet när användaren stänger av overlayn helt. Då laddar inget spel layern alls.",
+                  "För att kontrollera att ett spel har plockat upp den listar `VK_LOADER_DEBUG=layer` de laddade layers och `MYAPP_OVERLAY_DEBUG=1` skriver layerns egen diagnostik till spelets stderr. De innehåller storlekar och antal, aldrig ditt innehåll."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL-spel",
+            "blocks": [
+              {
+                "p": "OpenGL-spel laddar inte Vulkan-layers. Starta dem med biblioteket förladdat, till exempel som startalternativ i Steam: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Program som slår upp swap-funktionen med `dlsym` på sitt eget biblioteks-handle nås inte. Bara ett bibliotek byggt på det här cratet kan hooka OpenGL i en process, det först förladdade vinner. Vulkan-layers från flera program fungerar sida vid sida."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Beteende du kan lita på",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Inmatning passerar igenom",
+                    "Layern ritar bara. Den läser, fångar, filtrerar eller fördröjer aldrig inmatning från tangentbord, mus eller handkontroll och ändrar aldrig spelets fönster eller markör."
+                  ],
+                  [
+                    "Kraschsäker reserv",
+                    "Om ditt program inte körs, avslutas, kraschar eller hänger sig ritar spelsidan ingenting: en stängd anslutning avslutar sessionen direkt, en uteblivande heartbeat efter 3 sekunder. Den försöker igen var 2:a sekund."
+                  ],
+                  [
+                    "Panics stannar inuti",
+                    "Varje ingångspunkt fångar panics, din renderare körs inuti `catch_unwind`, och spelets eget present- eller swap-anrop går alltid igenom, även när ritningen misslyckas."
+                  ],
+                  [
+                    "Blockerar aldrig spelet",
+                    "Render thread tar den färdiga bilden med `try_lock` och behåller den föregående om den är upptagen."
+                  ],
+                  [
+                    "Bara samma användare",
+                    "Endpointen är en abstrakt Unix-socket (`@<id>-<uid>`), nåbar från Steam Linux Runtime och Flatpak. Båda sidor kontrollerar motpartens uid med `SO_PEERCRED` och vägrar andra användare."
+                  ],
+                  [
+                    "Begränsad inmatning",
+                    "Varje frame är högst 64 KiB. Varje längd kontrolleras, och allt felformat stänger anslutningen."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Läs `ANTI-CHEAT.md` i repot innan du släpper. Layern är kod inne i spelprocessen, samma teknik som Steam-overlayn eller MangoHud, och vissa anti-cheat-system vägrar eller straffar det. Håll overlayn avstängd som standard för spel som är kända för att ha invändningar, och säg det rakt ut till användarna."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Plattformar",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Plattform",
+                    "Vad som fungerar"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Allt: server, klient och layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokollet, klienten och named pipe-endpointen byggs, för en framtida grafikhook. Ingen server, inget layer."
+                    ],
+                    [
+                      "macOS och övriga",
+                      "Protokollet byggs; klienten rapporterar `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Mumble-protokollet för Rust",
+        "description": "mumble-client-protocol är klientsidan av Mumble-protokollet för Rust: TLS-kontrollkanal, serverstatus, krypterat tal över UDP och serverförfrågningar.",
+        "lead": "Klientsidan av Mumble-protokollet för Rust. Det täcker TLS-kontrollkanalen, varje protobuf-meddelande, serverstatusen och den krypterade talöverföringen över UDP. Hela Mumcords anslutning till servern körs på det, och du kan bygga egna klienter och bottar med det också.",
+        "status": "Version 0.3. Gränssnittet kan fortfarande ändras före 1.0, och ändringarna listas i ändringsloggen.",
+        "highlights": [
+          {
+            "title": "Kontrollkanal",
+            "body": "TLS med valfritt klientcertifikat, inloggning och varje protobuf-meddelande. Kommandon går via en `Handle`, allt från servern kommer som ett `Event`. Om du litar på ett certifikat är ditt val. Sedan 0.5.0 använder anslutningen den postkvantsäkra nyckelutväxlingen X25519MLKEM768 när servern stöder den (OpenSSL 3.5 eller nyare)."
+          },
+          {
+            "title": "Serverstatus",
+            "body": "Kanalträd, användare och serverinställningar hålls uppdaterade av sig själva."
+          },
+          {
+            "title": "Kommandon",
+            "body": "Textmeddelanden, att gå med i och hantera kanaler, whisper och shout, kanallyssning, ACL, kick och ban, banlistan, registrerade användare, behörigheter och plugindata."
+          },
+          {
+            "title": "Tal över UDP",
+            "body": "Krypterat med OCB2-AES128, i både det äldre och protobuf-paketformatet. När UDP är blockerat går talet genom TCP-tunneln och återgår så fort UDP fungerar igen."
+          },
+          {
+            "title": "Serverförfrågan",
+            "body": "Version, antal användare och gräns via UDP-ping, utan att ansluta. Den gör ingen egen nätverkskommunikation, du skickar datagrammet själv."
+          },
+          {
+            "title": "Inbyggda hastighetsgränser",
+            "body": "Meddelanden som servern begränsar skickas i en skur och därefter från en kö. `Handle::disconnect` skickar allt först."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installation",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Biblioteket behöver tokio. TLS körs på rustls med aws-lc-rs, utan OpenSSL. Sedan 0.5.0 kräver det en C-kompilator för bygget, och CMake på vissa mål. Protobuf-filerna byggs utan installerad protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snabbstart",
+            "blocks": [
+              {
+                "p": "Anslut och läs textmeddelanden:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Exemplet `text_bot` svarar på `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Text, namn och kommentarer från servern är opålitliga. Sanera dem innan du visar dem som HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Kompatibilitet",
+            "blocks": [
+              {
+                "p": "Biblioteket pratar med vanliga, omodifierade Mumble-servrar och är live-testat mot Mumble 1.5, 1.4 och 1.3. Funktioner som kräver en nyare server, som kanallyssning eller plugindata, nekas med ett fel på äldre. Sedan 0.2 hanterar det också det som Mumble 1.6-protokollet lade till. Det vill säga nekandet från en server som inte tar emot nya anslutningar, separata banfält för certifikat och adress och den löpande paketstatistiken. Sedan 0.3 tar det emot de menyposter en server definierar (context actions) och utlöser dem. Sedan 0.4 märker det tal som realtidstrafik (DSCP EF), som den ursprungliga Mumble-klienten, så att routrar och Wi-Fi skickar det före stora nedladdningar."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Ingår inte",
+            "blocks": [
+              {
+                "list": [
+                  "Ljudinspelning och uppspelning, Opus-codecen, jitter buffer och mixning: transporten bär kodade Opus-frames.",
+                  "Användargränssnitt",
+                  "Serverkod"
+                ]
+              },
+              {
+                "p": "Mumcord gör det själv, ovanpå biblioteket."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "De viktigaste typerna",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Ansluter och loggar in; returnerar en `Connection` med `events` och en `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Värd, port, namn, lösenord, åtkomsttokens, identitet, certifikatkontroll och timeout för inloggning"
+                  ],
+                  [
+                    "Handle",
+                    "Kommandon till servern, plus `flush`, `disconnect` och `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Allt servern skickar, som `TextMessage` eller `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanaler, användare och serverinfo, alltid aktuella"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Skickar och tar emot tal över UDP eller TCP-tunneln, med statistik"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` och `decode_answer` för serverns ping"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Kontrollera och pinna certifikat"
+                  ],
+                  [
+                    "PacketTap",
+                    "Titta på paket, till exempel för en paketinspektör"
+                  ]
+                ]
+              },
+              {
+                "p": "Den fullständiga referensen med alla typer finns på docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Tester mot riktiga servrar",
+            "blocks": [
+              {
+                "p": "Repot levereras med Mumble-servrar 1.3, 1.4 och 1.5 i Docker (`testenv/`). Kör live-testerna så här:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Språk",
+    "title": "Mumcord på ditt språk",
+    "description": "Vilka länder som kan använda Mumcord på sitt huvudspråk. En världskarta och en lista över alla språk, med status för varje översättning.",
+    "intro": "Mumcord och den här webbplatsen finns på många språk. Kartan visar var ett lands huvudspråk redan finns med och hur noga översättningen har granskats.",
+    "status": {
+      "reviewed": "Granskad",
+      "machine": "AI-översatt",
+      "missing": "Saknas"
+    },
+    "statusLong": {
+      "reviewed": "Granskad av människor",
+      "machine": "Översatt med AI, inte granskad än",
+      "missing": "Inte översatt än"
+    },
+    "mapTitle": "Länder efter huvudspråk",
+    "mapNote": "Varje land räknas med det officiella språk som flest människor där talar. Om ett land har flera stora språk, som Belgien, Schweiz eller Kanada, är det bara ett av dem. Små länder syns som en prick.",
+    "summary": "{reviewed} länder granskade, {machine} AI-översatta, {missing} saknas fortfarande.",
+    "tableTitle": "Alla språk",
+    "head": {
+      "language": "Språk",
+      "code": "Code",
+      "status": "Status",
+      "countries": "Länder"
+    },
+    "siteOnly": "bara webbplatsen hittills",
+    "noCountry": "inget land, bara för skojs skull",
+    "mainLanguage": "Huvudspråk",
+    "notOffered": "Huvudspråket är inte översatt än",
+    "helpTitle": "Hjälp till att granska",
+    "helpBody": "Är något av de gula språken ditt modersmål? Läs igenom texterna och berätta var det låter konstigt. Redan några rättelser hjälper. Saknas ditt språk helt, be om det i ett issue.",
+    "helpLink": "Öppna ett issue"
   }
 }

@@ -18,7 +18,8 @@
       "skip": "Pāriet uz saturu",
       "langSwitch": "English",
       "language": "Valoda",
-      "menu": "Izvēlne"
+      "menu": "Izvēlne",
+      "mobile": "Mobilā"
     },
     "menu": {
       "product": "Produkts",
@@ -114,6 +115,27 @@
       "share": {
         "title": "Padalies ar Mumcord",
         "desc": "Saites, teksti un attēli taviem draugiem"
+      },
+      "libs": "Bibliotēkas",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1 un VP9 kodēšana bez FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Mumble protokols Rust valodai"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Kameras foni reāllaikā"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Tavs pārklājums Linux spēlēs"
+      },
+      "languages": {
+        "title": "Valodas",
+        "desc": "Kur Mumcord runā tavā valodā"
       }
     },
     "hero": {
@@ -496,6 +518,11 @@
           "name": "Linux",
           "sub": "X11 un Wayland · AppImage",
           "warn": "Vispirms palaid chmod +x Mumcord_*.AppImage. Tev vajadzēs WebKitGTK 4.1 un Secret Service atslēgu saišķi."
+        },
+        "freebsd": {
+          "name": "FreeBSD",
+          "sub": "15.x · amd64 · pakotne (.pkg)",
+          "warn": "Atjauninājumi nāk ar pkg upgrade. Kamera, spēles pārklājums un ekrāna kopīgošanas skaņa FreeBSD diemžēl nav pieejami."
         }
       },
       "unsigned": "Būvējumi pagaidām vēl nav parakstīti. Parakstīšana Windows un macOS ir gatava un sāksies, tiklīdz būs iestatīti sertifikāti.",
@@ -557,7 +584,8 @@
           "appimage": "AppImage",
           "deb": "Debian/Ubuntu pakotne",
           "rpm": "Fedora/openSUSE pakotne",
-          "other": "Fails"
+          "other": "Fails",
+          "pkg": "FreeBSD pakotne"
         },
         "arch": {
           "x86_64": "x86_64 (Intel/AMD)",
@@ -569,7 +597,8 @@
           "x86_64": "Intel"
         },
         "brew": "Ar Homebrew",
-        "soon": "Drīzumā"
+        "soon": "Drīzumā",
+        "pkgAdd": "Instalē terminālī"
       }
     },
     "changelog": {
@@ -732,6 +761,10 @@
         "linux": [
           "x86_64 ar SSE4.2 vai ARM64, X11 un Wayland",
           "WebKitGTK 4.1 un Secret Service atslēgu saišķis (GNOME Keyring, KWallet)"
+        ],
+        "freebsd": [
+          "FreeBSD 15.x, amd64 ar SSE4.2, X11",
+          "Intel grafikai vajag drm-66-kmod, reāllaika skaņai vajag realtime grupu"
         ]
       },
       "verifyTitle": "Pārbaudi, ko lejupielādē",
@@ -2801,7 +2834,11 @@
     "statReleases": "Laidieni",
     "statNext": "Nākamais mērķis",
     "mockupsTitle": "Skices no pieteikumiem",
-    "mockupsNote": "Dizaina skices, nevis gala rezultāts. Vārdi un saturs ir izdomāti."
+    "mockupsNote": "Dizaina skices, nevis gala rezultāts. Vārdi un saturs ir izdomāti.",
+    "epicProgress": "Gatavs {done} no {total}",
+    "epicBack": "Atpakaļ uz ceļvedi",
+    "epicPrev": "Iepriekšējais epiks",
+    "epicNext": "Nākamais epiks"
   },
   "blocked": [
     {
@@ -3551,6 +3588,16 @@
           "Atpazīst tērzēšanā ielīmētus EFT fitus un parāda kartīti ar kuģi un moduļiem",
           "Atver pilno fita skatu bezsaistē, turpat Mumcord",
           "Poga „Kopēt fitu“, un tas ir bez maksas"
+        ]
+      },
+      "whiteboard": {
+        "name": "Tāfele",
+        "tagline": "Viena kopīga bezgalīga tāfele visiem balss kanālā.",
+        "points": [
+          "Pildspalva, marķieris, formas, bultas, līmlapiņas un teksts, ar visu kursoriem un triepieniem tiešraidē",
+          "Prezentē ar lāzera rādītāju, kamēr citi seko tavam skatam",
+          "Eksportē kā PNG, SVG, PDF vai tāfeles failu vai ievieto attēlu tērzēšanā",
+          "Iet caur servera releju, un saimnieks izlemj, kam drīkst zīmēt"
         ]
       }
     },
@@ -4304,7 +4351,11 @@
             "Izvēlnes vienumi, pogas un saites vairs nebeidzas ar „…” (#1120), visās valodās. Tas paliek tikai tur, kur kaut kas vēl notiek, piemēram, „Ielādē…”, un meklēšanas laukos.",
             "Ekrāna kopīgošanai iestatījumos vairs nav zīmes „Jauns” (#1121). Tā ir Mumcord daļa jau vairākas versijas.",
             "Zemas latentuma režīms vairs nav beta (#1099). Tā slēdzis zaudēja zīmi Beta un ātrajos iestatījumos pārcēlās no grupas Beta uz grupu Balss. Tavs iestatījums paliek nemainīgs.",
-            "Balss joslā ieraksta pogas vietā ir ekrāna kopīgošanas poga (#1108). Ierakstīšana pārcēlās uz izvēlni “Apps” tava balss kanāla tērzēšanā."
+            "Balss joslā ieraksta pogas vietā ir ekrāna kopīgošanas poga (#1108). Ierakstīšana pārcēlās uz izvēlni “Apps” tava balss kanāla tērzēšanā.",
+            "Iestatījumu lapa “Voice & Audio” tagad ir divas lapas, “Microphone” un “Audio” (#1117). Reti lietotās kartītes gaida sakļautā rindā “Advanced” katras lapas beigās.",
+            "Arī “Chat & Notifications” tagad ir divas lapas (#1115). Lapā “Notifications” katram notikumam izvēlies: izslēgts, paziņojums, skaņa vai abi, un paziņojumiem ir sava skaļuma regulēšana.",
+            "Jaunā iestatījumu lapa “Sharing” apkopo, ko Mumcord dala ar citiem un ko ielādē no citām vietnēm (#1118). Grupa Sharing ātrajos iestatījumos parāda tos pašus slēdžus.",
+            "Kameras fona efekti tagad izmanto bgmatte 0.3.0 (#1138). Izplūdinājums izskatās tieši tāpat kā iepriekš. Paldies @chriexpe par ieguldījumu bgmatte."
           ]
         },
         {
@@ -4340,14 +4391,13 @@
           "title": "Vēl top",
           "items": [
             "Tavas skaņu paketes: vesela tavu paziņojumu skaņu kopa vai atsevišķas nomainītas skaņas (#1113).",
-            "Iestatījumiem vajadzētu iegūt savu lapu “Notifications”, kur katram notikumam izvēlies: izslēgts, paziņojums, skaņa vai abi (#1115).",
             "Katram paziņojumam vajadzētu iegūt savu skaņu (#1116). Šobrīd 21 notikums dala 14 skaņas.",
-            "Iestatījumu lapu “Voice & Audio” vajadzētu sadalīt lapās “Microphone” un “Audio” un sakārtot (#1117).",
-            "Iestatījumiem vajadzētu iegūt lapu “Sharing”, kas atbilst grupai Sharing ātrajos iestatījumos (#1118).",
             "Ātro iestatījumu grupām vajadzētu atvērties sāņus kā apakšizvēlnēm, lai izvēlne vairs neaugtu un nekas nelēkātu (#1119).",
             "Kamerai jāizslēdzas, kad serveris tevi izmet (#1124). Šobrīd tā turpina darboties.",
             "Atjauninātājam jāpārstāj uzkarties, kad atjauninājumu pārbaude notiek lejupielādes laikā (#1126).",
-            "Spraudņu skaņu iejaukšanai tavā balsī jābeidzas tīri, kad spraudņa skaņas daļa apstājas (#1128)."
+            "Spraudņu skaņu iejaukšanai tavā balsī jābeidzas tīri, kad spraudņa skaņas daļa apstājas (#1128).",
+            "Kameras efektiem vajadzētu izmantot pašas kameras krāsu kodējumu (BT.709), lai krāsas paliktu precīzas (#1141).",
+            "Paziņojumiem vajadzētu iegūt klusākas noklusējuma vērtības tavām darbībām un cilvēkiem, kas pievienojas vai aiziet (#1144)."
           ]
         }
       ]
@@ -5536,5 +5586,919 @@
     "iconTitle": "Ikona",
     "iconBody": "Tavam ierakstam, viki vai servera saišu sarakstam: Mumcord ikona kā PNG, 512 × 512 pikseļi ar caurspīdīgu fonu.",
     "iconAlt": "Mumcord ikona"
+  },
+  "serverDefaults": {
+    "name": "Mūsu serveris",
+    "welcome": "Sveiki! Pasveicini tērzēšanā."
+  },
+  "libs": {
+    "label": "Bibliotēka",
+    "contents": "Šajā lapā",
+    "release": "Jaunākā versija",
+    "noRelease": "Vēl nav laidiena",
+    "license": "Licence",
+    "copy": "Kopēt",
+    "copied": "Nokopēts",
+    "source": "Pirmkods",
+    "docsRs": "API atsauce docs.rs",
+    "crates": "crates.io",
+    "issues": "Idejas un kļūdas",
+    "changelog": "Izmaiņu žurnāls",
+    "alsoTitle": "Vēl no Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1 un VP9 kodēšana bez FFmpeg",
+        "description": "hwcodec ir Rust bibliotēka reāllaika AV1 un VP9 video: NVENC, Quick Sync, AMF un VA-API aparatūrā, SVT-AV1, libvpx un dav1d programmatūrā.",
+        "lead": "Reāllaika AV1 un VP9 video Rust valodai, FFmpeg nav vajadzīgs. Aparatūras kodētāji (NVENC, Quick Sync, AMF, VA-API) un programmatūras kodeki (SVT-AV1, libvpx, dav1d) atrodas aiz vienas saskarnes. Mumcord izmanto hwcodec ekrāna kopīgošanai un kamerai.",
+        "status": "Versija 0.1, dara visu iespējamo. Paši esam pārbaudījuši tikai daļu aparatūras.",
+        "highlights": [
+          {
+            "title": "Viena saskarne",
+            "body": "Kodētājs ir `VideoEncoder`, vienalga, vai tas darbojas uz GPU vai CPU. `open_best_encoder` izvēlas labāko, kas šajā datorā tiešām strādā."
+          },
+          {
+            "title": "Bez FFmpeg",
+            "body": "hwcodec tikai izpildes laikā ielādē GPU draiveru bibliotēkas. Tāpēc tava programma joprojām startē datorā bez piemērota GPU un vienkārši pāriet uz programmatūras kodēšanu."
+          },
+          {
+            "title": "Veidots tiešraides video",
+            "body": "Zems latentums, līdz 120 fps, un izšķirtspēju un bitu pārraides ātrumu var mainīt lidojumā. AV1 un VP9 nāk ar trim temporal layer, tāpēc sūtītājs var nomest layer atsevišķiem skatītājiem bez pārkodēšanas."
+          },
+          {
+            "title": "Pasaka, kas strādā un kāpēc ne",
+            "body": "`detect_encoders` pārbauda katru kodētāju un nosauc ierīci, draivera versiju vai iemeslu, kāpēc tas šeit nestrādā."
+          },
+          {
+            "title": "Tikai tas, kas vajadzīgs",
+            "body": "Katrs kodeks ir Cargo feature. Bez feature būvēšanai nevajag ne C kompilatoru, ne libclang, ne pkg-config."
+          },
+          {
+            "title": "Kluss",
+            "body": "Bibliotēka neko neglabā un neko neizdrukā konsolē. Diagnostika iet caur `log` crate."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalēšana",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Visi kodeki pēc noklusējuma ir ieslēgti. Vajag tikai dažus? Izslēdz noklusējuma feature un izvēlies savus:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Pirmā būvēšana aizņem dažas minūtes, jo tiek kompilēts komplektā iekļautais kodeku pirmkods."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Ātrais starts",
+            "blocks": [
+              {
+                "p": "Kuri AV1 kodētāji šajā datorā strādā?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Atver labāko kodētāju, vispirms aparatūras, rezerves variants ir programmatūras. Savu secību vari nodot ar `Some(&[EncoderKind::Software])`, bet `default_order(codec)` dod noklusējuma secību."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Repozitorija piemēri darbojas uzreiz. `encode_decode` kodē un dekodē programmatūrā, un GPU tam nevajag:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kodētāji un platformas",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kodētājs",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Kodeki"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Versijā 0.1 dekodēšana notiek programmatūrā: AV1 ar dav1d, VP9 ar libvpx. macOS pagaidām ir tikai programmatūra, VideoToolbox ir plānots. FreeBSD ir pēc iespējām un nepārbaudīts, bet Android un iOS ir tikai pārbaudīti kompilējot."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo feature",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Ko ieslēdz"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync ar oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1 kodētājs programmatūrā (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 kodētājs un dekodētājs"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 dekodētājs"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Aparatūras feature citās platformās nekompilējas uz neko. Kad kodeks ir izslēgts, tā tipa nav, un `open_best_encoder` vai `open_software_decoder` atgriež `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Būvēšana",
+            "blocks": [
+              {
+                "list": [
+                  "C un C++ kompilators, make, perl, cmake, meson, ninja un libclang",
+                  "nasm uz x86",
+                  "Windows x86_64 (MSVC): gatavas statiskās bibliotēkas, vajag tikai libclang. `HWCODEC_NO_DOWNLOAD=1` aizliedz lejupielādi.",
+                  "Tavas paša bibliotēkas: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` vai `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Galvenie tipi",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` vai `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Platums, augstums, fps un bitu pārraides ātrums, kā arī temporal layer, thread skaits un maksimālais izmērs"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Kodē frame un maina izšķirtspēju un bitu pārraides ātrumu lidojumā"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Dekodē AV1 vai VP9 uz `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Atver pirmo strādājošo kodētāju no secības"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Pārbauda visus aparatūras kodētājus un katram atgriež `EncoderReport`"
+                  ],
+                  [
+                    "convert",
+                    "Krāsu konvertēšana, piemēram, `bgra_to_i420` ekrāna uzņēmumiem"
+                  ],
+                  [
+                    "selftest",
+                    "Izmēra, vai programmatūras AV1 šajā CPU strādā reāllaikā"
+                  ]
+                ]
+              },
+              {
+                "p": "Pilna atsauce ar visiem tipiem ir docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Pārbaudītā aparatūra",
+            "blocks": [
+              {
+                "p": "Pagaidām esam pārbaudījuši VA-API ar AV1 uz AMD Radeon RX 9070 XT zem Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync un VA-API ar Intel vai VP9 vēl nav pārbaudīti. Ja tev ir šāda aparatūra, palaid `cargo run --example detect` un ieliec izvadi issue."
+              },
+              {
+                "p": "Plānots 0.2: aparatūras dekodēšana un kvalitātes iestatījums."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Kameras foni reāllaikā",
+        "description": "bgmatte ir Rust bibliotēka fona izplūdināšanai un fona attēliem kameras video: cilvēka segmentēšana ar ONNX Runtime, tīras malas, bez mirgošanas.",
+        "lead": "Reāllaika fona izplūdināšana un fona nomaiņa kameras attēlam, Rust valodā. Komplektā iekļauts segmentēšanas modelis atrod cilvēku ar ONNX Runtime uz CPU, un malas un pārejas paliek tīras. Mumcord izmanto bgmatte kameras fonu vajadzībām.",
+        "status": "Versija 0.4, dara visu iespējamo. Pagaidām mērīts tikai dažos datoros, tāpēc ziņojumi ir gaidīti.",
+        "highlights": [
+          {
+            "title": "Cilvēka segmentēšana",
+            "body": "MediaPipe Selfie Segmenter darbojas caur ONNX Runtime uz CPU. Abi modeļi ir komplektā, nekas netiek lejupielādēts ne būvējot, ne palaižot."
+          },
+          {
+            "title": "Tīras malas",
+            "body": "Guided filter pievelk masku matiem un pleciem pilnā izšķirtspējā, un laika izlīdzināšana novērš mirgošanu bez rēgiem."
+          },
+          {
+            "title": "Izplūdināt vai attēls",
+            "body": "Izplūdini fonu ar regulējamu stiprumu vai aizstāj to ar attēlu, izmantojot light wrap, kas ļauj fona krāsai viegli pieskarties cilvēka malai."
+          },
+          {
+            "title": "Pielāgojas pati",
+            "body": "Kvalitāte Auto, Best vai Light. Auto izmēra, ko dators var, un pāriet zemāk, kad atpaliek vai darbojas no akumulatora."
+          },
+          {
+            "title": "Frame iekšā, frame ārā",
+            "body": "NV12 uz vietas, RGB vai RGBA. Kad iesilusi, frame apstrāde neko nealokē."
+          },
+          {
+            "title": "Ātra",
+            "body": "Apmēram 8 ms uz 720p frame pilnā līmenī un mazāk par 5 ms vieglajā līmenī, uz viena CPU kodola."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalēšana",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte vēl nav crates.io. Līdz tam pirmkods ir GitHub."
+              },
+              {
+                "p": "bgmatte nepiegādā ONNX Runtime un nekad to nelejupielādē. Bibliotēku (versija 1.23 vai jaunāka, pārbaudīta ar 1.23.2) nodrošina tava lietotne, un bgmatte to ielādē izpildes laikā. Ja tās nav, tava programma joprojām startē. Tad efekti ziņo `Error::Unavailable` ar iemeslu, un frame iet cauri nemainīti."
+              },
+              {
+                "p": "Kopš 0.3.0 Cargo feature `onnx` pēc noklusējuma ir ieslēgts. Ar `default-features = false` ONNX saistījumi un komplektā iekļautie modeļi tiek izlaisti no būvējuma: `Pipeline`, `Effects::with_segmenters`, tavs paša `Segmenter`, fona attēli un kvalitātes vadība turpina strādāt, bet `OnnxSegmenter`, `Effects::new`, `init_runtime` un `availability` prasa feature."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Ātrais starts",
+            "blocks": [
+              {
+                "p": "Izplūdini katra kameras frame fonu:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Tā vietā aizstāj fonu ar attēlu:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` un `set_on_battery` maina efektu, kamēr frame turpina nākt. Repozitorija piemēros ir pilnas programmas:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime atrašana",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` ar bibliotēkas ceļu, piemēram, blakus tavam izpildāmajam failam. Izsauc pirms pirmā frame.",
+                  "Vides mainīgais `ORT_DYLIB_PATH`.",
+                  "Platformas bibliotēkas nosaukums (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) sistēmas bibliotēku meklēšanas ceļā."
+                ]
+              },
+              {
+                "p": "Oficiālie CPU būvējumi ir Microsoft ONNX Runtime laidienos. `bgmatte::availability()` pasaka, vai ielāde izdevās un kāpēc ne."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formāts",
+                    "Izkārtojums",
+                    "Kā tiek apstrādāts"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y plakne, tad savstarpēji ieausti U/V uz pusi mazākā izšķirtspējā; BT.601 ierobežots diapazons vai BT.709 un pilns diapazons ar `Pipeline::with_encoding`",
+                      "Uz vietas"
+                    ],
+                    [
+                      "RGB",
+                      "3 baiti uz pikseli",
+                      "Pārvērsts uz NV12, apstrādāts, izmainītie pikseļi pārvērsti atpakaļ"
+                    ],
+                    [
+                      "RGBA",
+                      "4 baiti uz pikseli",
+                      "Kā RGB; alfa netiek aiztikta"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Kopš 0.3.0 `Pipeline::with_encoding` ar `YuvEncoding` apstrādā NV12 frame BT.601 vai BT.709, katru ierobežotā vai pilnā diapazonā, tos nepārvēršot. `Pipeline::new` paliek BT.601 ierobežotā diapazonā. Kopš 0.4.0 tas pats darbojas ar `Effects`: `Effects::set_encoding` iestata kodējumu, kad kameras formāts ir zināms, un `Effects::reset_history` notīra izlīdzināšanu pēc lēciena, piemēram, pārslēdzot kameru."
+              },
+              {
+                "p": "Rindām jābūt cieši iepakotām, abām malām vismaz 64 pikseļu garām un dalāmām ar 8. Cilvēka pikseļi visos formātos saglabā precīzas vērtības. Baro ar vienas kameras frame pēc kārtas, ar to uzņemšanas laika zīmogiem, jo izlīdzināšana glabā vēsturi."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Kvalitātes līmeņi",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Iestatījums",
+                    "Uzvedība"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Vienmēr pilns līmenis: kvadrātveida modelis katram frame, guided filter malas, light wrap attēliem, smalkāka izplūdināšana."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Vienmēr viegls līmenis: platekrāna modelis ar 15 fps, vienkāršākas malas, rupjāka izplūdināšana. Apmēram uz pusi mazāk darba."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Pirmajos frame izmēra pilno līmeni un patur to, ja tas ietilpst 60 % no frame intervāla. Pāriet zemāk pēc 3 s pār budžetu vai uz akumulatora, un atkal augstāk pēc 30 s zem budžeta, darbojoties no tīkla."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Veiktspēja",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Gadījums",
+                    "Mediāna",
+                    "Modeļa daļa"
+                  ],
+                  "rows": [
+                    [
+                      "Pilns līmenis, izplūdināšana",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Pilns līmenis, attēls",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Vieglais līmenis, izplūdināšana",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Vieglais līmenis, attēls",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Pilns līmenis, izplūdināšana, RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediāna uz 1280×720 frame no `cargo run --release --example bench` uz AMD Ryzen 7 5800X3D (viens kodols modelim), ar ONNX Runtime 1.23.2 uz Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Galvenie tipi",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Efekts vienai kamerai: fons, kvalitāte, akumulatora režīms un statistika"
+                  ],
+                  [
+                    "Config",
+                    "Frame ātrums un fons, ar ko sākt"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` vai `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Viens attēls kā NV12, RGB vai RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Darbs ar vienu frame, viens katram frame izmēram"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Veido masku; der arī tava paša implementācija, piemēram, testos"
+                  ],
+                  [
+                    "LevelController",
+                    "Pārvērš izmērītos frame laikus līmenī"
+                  ]
+                ]
+              },
+              {
+                "p": "Pilna atsauce ir API dokumentācijā (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Ierobežojumi un modeļi",
+            "blocks": [
+              {
+                "list": [
+                  "Tikai CPU: 0.4 neizmanto ONNX Runtime GPU execution provider.",
+                  "Veidota video zvaniem: viens vai divi cilvēki pie kameras. Vairāki cilvēki tālu vai neviena dod vājas maskas.",
+                  "Frame malas dalās ar 8, rindas bez papildinājuma.",
+                  "RGB un RGBA frame aizņem apmēram divreiz ilgāk nekā NV12."
+                ]
+              },
+              {
+                "p": "Abi modeļi ir Google MediaPipe Selfie Segmenter (256×256 un 256×144) ONNX Community konvertācijās, ar Apache-2.0 licenci. Lietotnēm, kas piegādā bgmatte, jāpiegādā arī NOTICE fails."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Tavs pārklājums Linux spēlēs",
+        "description": "ingame-overlay ir Rust bibliotēka pārklājumam Linux spēlēs: Vulkan layer, OpenGL hook un lokālais kanāls, kas tos baro.",
+        "lead": "Spēles iekšējs pārklājums Linux spēlēm, Rust valodā. Vulkan layer un OpenGL LD_PRELOAD hook zīmē tavas lietotnes pārklājumu spēlēs, un lokālais kanāls tos baro. Mumcord to izmanto, lai parādītu, kas runā, kamēr tu spēlē.",
+        "status": "Versija 0.1. Izdalīta no Mumcord, kur tā vairākos laidienos ir rādījusi, kas runā spēlēs.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, tāpēc to ielādē katra Vulkan spēle, tostarp DXVK un VKD3D spēles zem Wine vai Proton. Tā sasniedz spēles Steam Linux Runtime konteinerā."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Tā pati bibliotēka, ielādēta ar `LD_PRELOAD`, zīmē `glXSwapBuffers` un `eglSwapBuffers` iekšienē."
+          },
+          {
+            "title": "Tavs saturs, tavs renderētājs",
+            "body": "Kanāls pārnes necaurspīdīgus baitus. Ko tie nozīmē, izlemj tava lietotne, un tava layer bibliotēka pārvērš tos attēlā, kad vien tie mainās, nevis katram frame."
+          },
+          {
+            "title": "Nekad netraucē",
+            "body": "Pārklājums tikai zīmē. Tas nekad nepieņem ievadi, un jebkura kļūme nozīmē, ka tiek zīmēts nekas, kamēr spēle turpina darboties."
+          },
+          {
+            "title": "Nekad nebloķē spēli",
+            "body": "Kanāls un renderēšana notiek fona thread. Renderēšanas thread tikai paņem gatavo attēlu."
+          },
+          {
+            "title": "Tikai tas pats lietotājs",
+            "body": "Gala punkts ir abstract Unix socket. Abas puses pārbauda otras puses lietotāju un citus noraida."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalēšana",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Lietotnes pusei nekā cita nevajag. Spēles puse ir atsevišķs crate ar `crate-type = [\"cdylib\"]`, kas atkarīgs no `ingame-overlay` ar feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Kā tas saslēdzas",
+            "blocks": [
+              {
+                "list": [
+                  "Spēle ielādē tavu layer bibliotēku, izmantojot Vulkan manifestu vai `LD_PRELOAD`. Pirmajā frame layer sāk fona thread, kas savienojas ar tavu lietotni un pasaka, kāda tā spēle ir (`Hello`: grafikas API, pid, Steam app id, izpildāmā faila nosaukums).",
+                  "Tavas lietotnes `server::Provider` katrai spēlei izlemj, ko rādīt, un atgriež to kā baitus. Serveris sūta izmaiņas, kas tiek aptaujātas ik pēc 100 ms, un heartbeat katru sekundi.",
+                  "Spēles pusē tava `render` funkcija pārvērš šos baitus par premultiplied RGBA `Image` ar stūri un malu. Renderēšanas thread to augšupielādē vienu reizi un zīmē virs katra parādītā frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Ātrais starts",
+            "blocks": [
+              {
+                "p": "Izvēlies nosaukumus vienreiz. Abām pusēm jālieto vienas un tās pašas vērtības:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Lietotnes puse uz Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Spēles puse, atsevišķā `cdylib` crate:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Nekad neizsauc `export_layer!` savā lietotnes binārajā failā: tas eksportē `glXSwapBuffers` un līdzīgas funkcijas, kas aizstātu tavas paša GL funkcijas."
+              },
+              {
+                "p": "Repozitorijā ir pilns pāris, ko palaist, `demo_app` un `demo_layer`: līmeņa mērītājs, kas augšējā labajā stūrī kāpj un krīt."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Vulkan layer instalēšana",
+            "blocks": [
+              {
+                "p": "Vulkan ielādētājs atrod implicit layer pēc JSON manifestiem. Vienam lietotājam ieraksti manifestu `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (pēc noklusējuma `~/.local/share/vulkan/implicit_layer.d/`); sistēmas pakotne var izmantot `/usr/share/vulkan/implicit_layer.d/`. Katra pēc tam startētā Vulkan programma ielādē layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` ir tavs. Tam jāsākas ar `VK_LAYER_` un jābūt unikālam sistēmā.",
+                  "`library_path` jābūt absolūtam. Norādi uz bibliotēkas kopiju, kas paliek uz vietas, jo darbojošās spēles tur bibliotēku ielādētu: tavas lietotnes atjaunināšana vai noņemšana nekad nedrīkst izraut failu no tām.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` jābūt precīzi `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` ļauj lietotājam izslēgt pārklājumu vienai spēlei, piemēram, kā Steam palaišanas opciju: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Noņem manifestu, kad lietotājs izslēdz pārklājumu pavisam. Tad neviena spēle layer vispār neielādē.",
+                  "Lai pārbaudītu, vai spēle to paņēmusi, `VK_LOADER_DEBUG=layer` uzskaita ielādētos layer, un `MYAPP_OVERLAY_DEBUG=1` izdrukā paša layer diagnostiku spēles stderr. Tajās ir izmēri un skaitļi, nekad tavs saturs."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL spēles",
+            "blocks": [
+              {
+                "p": "OpenGL spēles neielādē Vulkan layer. Startē tās ar iepriekš ielādētu bibliotēku, piemēram, kā Steam palaišanas opciju: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programmas, kas swap funkciju meklē ar `dlsym` uz savu bibliotēkas rokturi, netiek aizsniegtas. Procesā OpenGL var pārķert tikai viena bibliotēka, kas būvēta ar šo crate, uzvar pirmā iepriekš ielādētā. Vairāku lietotņu Vulkan layer strādā līdzās."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Uzvedība, uz ko vari paļauties",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Ievades caurlaide",
+                    "Layer tikai zīmē. Tas nekad nelasa, neuzķer, nefiltrē un nekavē tastatūras, peles vai kontrollera ievadi un nemaina spēles logu vai kursoru."
+                  ],
+                  [
+                    "Drošs rezerves režīms pēc avārijas",
+                    "Ja tava lietotne nedarbojas, aizveras, avarē vai uzkaras, spēles puse neko nezīmē: aizvērts savienojums sesiju beidz uzreiz, trūkstošs heartbeat pēc 3 sekundēm. Mēģina vēlreiz ik pēc 2 sekundēm."
+                  ],
+                  [
+                    "Panic paliek iekšā",
+                    "Katrs ieejas punkts noķer panic, tavs renderētājs darbojas `catch_unwind` iekšienē, un pašas spēles present vai swap izsaukums vienmēr tiek cauri, arī tad, kad zīmēšana neizdodas."
+                  ],
+                  [
+                    "Nekad nebloķē spēli",
+                    "Renderēšanas thread gatavo attēlu paņem ar `try_lock` un, ja aizņemts, patur iepriekšējo."
+                  ],
+                  [
+                    "Tikai tas pats lietotājs",
+                    "Gala punkts ir abstract Unix socket (`@<id>-<uid>`), sasniedzams no Steam Linux Runtime un Flatpak. Abas puses pārbauda otras puses uid ar `SO_PEERCRED` un citus lietotājus noraida."
+                  ],
+                  [
+                    "Ierobežota ievade",
+                    "Katrs frame ir ne lielāks par 64 KiB. Katrs garums tiek pārbaudīts, un jebkas nepareizi veidots aizver savienojumu."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Pirms piegādes izlasi `ANTI-CHEAT.md` repozitorijā. Layer ir kods spēles procesā, tā pati tehnika kā Steam pārklājumam vai MangoHud, un dažas anti-cheat sistēmas to noraida vai soda. Spēlēs, par kurām zināms, ka tās iebilst, pārklājumu pēc noklusējuma turi izslēgtu un saki lietotājiem atklāti."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platformas",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platforma",
+                    "Kas strādā"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Viss: serveris, klients un layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokols, klients un named pipe gala punkts tiek būvēti nākotnes grafikas hook. Nav servera, nav layer."
+                    ],
+                    [
+                      "macOS un citas",
+                      "Protokols tiek būvēts; klients ziņo `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Mumble protokols Rust valodai",
+        "description": "mumble-client-protocol ir Mumble protokola klienta puse Rust valodai: TLS vadības kanāls, servera stāvoklis, šifrēta UDP balss un servera vaicājumi.",
+        "lead": "Mumble protokola klienta puse Rust valodai. Tā aptver TLS vadības kanālu, katru protobuf ziņojumu, servera stāvokli un šifrētu balss transportu pa UDP. Visa Mumcord saziņa ar serveri darbojas uz tās, un ar to vari veidot arī savus klientus un botus.",
+        "status": "Versija 0.3. Saskarne līdz 1.0 vēl var mainīties, un izmaiņas ir uzskaitītas izmaiņu žurnālā.",
+        "highlights": [
+          {
+            "title": "Vadības kanāls",
+            "body": "TLS ar neobligātu klienta sertifikātu, pieteikšanās un katrs protobuf ziņojums. Komandas iet caur `Handle`, viss no servera ierodas kā `Event`. Vai uzticies sertifikātam, izlemj tu. Kopš 0.5.0 savienojums izmanto postkvantu atslēgu apmaiņu X25519MLKEM768, kad serveris to atbalsta (OpenSSL 3.5 vai jaunāks)."
+          },
+          {
+            "title": "Servera stāvoklis",
+            "body": "Kanālu koks, lietotāji un servera iestatījumi atjaunojas paši."
+          },
+          {
+            "title": "Komandas",
+            "body": "Teksta ziņojumi, pievienošanās kanāliem un to pārvaldība, whisper un shout, kanāla klausīšanās, ACL, izmešana un izslēgšana, izslēgto saraksts, reģistrēti lietotāji, atļaujas un spraudņu dati."
+          },
+          {
+            "title": "Balss pa UDP",
+            "body": "Šifrēta ar OCB2-AES128, gan vecajā, gan protobuf pakešu formātā. Kad UDP ir bloķēts, balss iet pa TCP tuneli un atgriežas, tiklīdz UDP atkal strādā."
+          },
+          {
+            "title": "Servera vaicājums",
+            "body": "Versija, lietotāju skaits un limits ar UDP ping, nepievienojoties. Tā pati neveic nekādu tīkla darbu, datagrammu nosūti pats."
+          },
+          {
+            "title": "Ierobežojumi iebūvēti",
+            "body": "Ziņojumi, ko serveris ierobežo, iziet uzreiz pa vairākiem, tad no rindas. `Handle::disconnect` vispirms nosūta visu."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalēšana",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Bibliotēkai vajag tokio. TLS darbojas ar rustls un aws-lc-rs, bez OpenSSL. Kopš 0.5.0 tam būvēšanai vajag C kompilatoru, un dažiem mērķiem arī CMake. Protobuf faili tiek būvēti bez uzstādīta protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Ātrais starts",
+            "blocks": [
+              {
+                "p": "Pievienojies un lasi teksta ziņojumus:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Piemērs `text_bot` atbild uz `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Teksts, vārdi un komentāri no servera nav uzticami. Notīri tos, pirms rādi kā HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Saderība",
+            "blocks": [
+              {
+                "p": "Bibliotēka sazinās ar standarta, nemodificētiem Mumble serveriem un ir pārbaudīta dzīvē pret Mumble 1.5, 1.4 un 1.3. Funkcijas, kurām vajag jaunāku serveri, piemēram, kanāla klausīšanās vai spraudņu dati, vecākos tiek noraidītas ar kļūdu. Kopš 0.2 tā apstrādā arī to, ko pievienoja Mumble 1.6 protokols: noraidījumu no servera, kas nepieņem jaunus savienojumus, atsevišķus izslēgšanas laukus sertifikātam un adresei un slīdošo pakešu statistiku. Kopš 0.3 tā saņem servera definētos izvēlnes ierakstus (context actions) un tos aktivizē. Kopš 0.4 tā atzīmē balsi kā reāllaika trafiku (DSCP EF), tāpat kā oriģinālais Mumble klients, tāpēc maršrutētāji un Wi-Fi to sūta pirms lielām lejupielādēm."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Nav iekļauts",
+            "blocks": [
+              {
+                "list": [
+                  "Audio ieraksts un atskaņošana, Opus kodeks, jitter buffer un miksēšana: transports pārnes kodētus Opus frame.",
+                  "Lietotāja saskarne",
+                  "Servera kods"
+                ]
+              },
+              {
+                "p": "Visu to Mumcord dara pati, virs bibliotēkas."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Galvenie tipi",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Pievienojas un pieteicas; atgriež `Connection` ar `events` un `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Hosts, ports, vārds, parole, piekļuves žetoni, identitāte, sertifikāta pārbaude un pieteikšanās taimauts"
+                  ],
+                  [
+                    "Handle",
+                    "Komandas serverim, plus `flush`, `disconnect` un `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Viss, ko sūta serveris, piemēram, `TextMessage` vai `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanāli, lietotāji un servera informācija, vienmēr aktuāli"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Sūta un saņem balsi pa UDP vai TCP tuneli, ar statistiku"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` un `decode_answer` servera ping"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Pārbauda un piesprauž sertifikātus"
+                  ],
+                  [
+                    "PacketTap",
+                    "Vēro paketes, piemēram, pakešu inspektoram"
+                  ]
+                ]
+              },
+              {
+                "p": "Pilna atsauce ar visiem tipiem ir docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Testi pret īstiem serveriem",
+            "blocks": [
+              {
+                "p": "Repozitorijā ir Mumble serveri 1.3, 1.4 un 1.5 Docker vidē (`testenv/`). Dzīvos testus palaid šādi:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Valodas",
+    "title": "Mumcord tavā valodā",
+    "description": "Kurās valstīs Mumcord var lietot valsts galvenajā valodā. Pasaules karte un visu valodu saraksts ar katra tulkojuma stāvokli.",
+    "intro": "Mumcord un šī vietne ir pieejami daudzās valodās. Kartē redzams, kur valsts galvenā valoda jau ir un cik rūpīgi tās tulkojums ir pārbaudīts.",
+    "status": {
+      "reviewed": "Pārbaudīts",
+      "machine": "Tulkots ar MI",
+      "missing": "Trūkst"
+    },
+    "statusLong": {
+      "reviewed": "Pārbaudījuši cilvēki",
+      "machine": "Tulkots ar MI, vēl nepārbaudīts",
+      "missing": "Vēl nav iztulkots"
+    },
+    "mapTitle": "Valstis pēc galvenās valodas",
+    "mapNote": "Katra valsts tiek skaitīta ar oficiālo valodu, kurā tur runā visvairāk cilvēku. Ja valstī ir vairākas lielas valodas, piemēram, Beļģijā, Šveicē vai Kanādā, tiek rādīta tikai viena no tām. Mazas valstis redzamas kā punkts.",
+    "summary": "Pārbaudītas {reviewed} valstis, ar MI tulkotas {machine}, vēl trūkst {missing}.",
+    "tableTitle": "Visas valodas",
+    "head": {
+      "language": "Valoda",
+      "code": "Code",
+      "status": "Stāvoklis",
+      "countries": "Valstis"
+    },
+    "siteOnly": "pagaidām tikai vietne",
+    "noCountry": "bez valsts, jautrības pēc",
+    "mainLanguage": "Galvenā valoda",
+    "notOffered": "Galvenā valoda vēl nav iztulkota",
+    "helpTitle": "Palīdzi pārbaudīt",
+    "helpBody": "Vai kāda no dzeltenajām valodām ir tava dzimtā? Izlasi tekstus un pasaki, kur skan dīvaini. Pat daži labojumi palīdz. Ja tavas valodas nav vispār, pieprasi to issue.",
+    "helpLink": "Atvērt issue"
   }
 }

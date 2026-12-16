@@ -2,14 +2,42 @@
 import Base from "../layouts/Base.astro";
 import { de } from "../i18n/de";
 import { en } from "../i18n/en";
+import { dicts, routes, EXTRA_LANGS } from "../i18n";
+
+// One 404 page serves every address, so it carries the words of every language and a small script
+// shows the ones that belong to the address (/fr/… is French). Without scripts it stays German and English.
+const words = Object.fromEntries(
+  (["en", ...EXTRA_LANGS] as const).map((l) => [l, { ...dicts[l].notFound, home: routes.home[l] }]),
+);
 ---
 
 <Base lang="de" page="home" title={`404 — ${de.notFound.title}`} description={de.notFound.body} noindex>
-  <section class="wrap notfound">
+  <section class="wrap notfound" data-notfound>
     <p class="code" aria-hidden="true">404</p>
-    <h1>{de.notFound.title}</h1>
-    <p>{de.notFound.body}</p>
-    <p lang="en">{en.notFound.body}</p>
-    <a class="btn btn-primary" href="/">{de.notFound.back}</a>
+    <h1 data-nf="title">{de.notFound.title}</h1>
+    <p data-nf="body">{de.notFound.body}</p>
+    <p lang="en" data-nf="english">{en.notFound.body}</p>
+    <a class="btn btn-primary" href="/" data-nf="back">{de.notFound.back}</a>
+    <script type="application/json" id="nf-words" set:html={JSON.stringify(words).replace(/</g, "\\u003c")} />
   </section>
 </Base>
+
+<script>
+  const words = JSON.parse(document.getElementById("nf-words")?.textContent ?? "{}") as Record<string, { title: string; body: string; back: string; home: string }>;
+  const lang = location.pathname.split("/")[1]?.toLowerCase() ?? "";
+  const w = words[lang];
+  const root = document.querySelector<HTMLElement>("[data-notfound]");
+  if (w && root) {
+    const set = (key: string, text: string) => {
+      const el = root.querySelector<HTMLElement>(`[data-nf="${key}"]`);
+      if (el) el.textContent = text;
+      return el;
+    };
+    root.lang = lang;
+    set("title", w.title);
+    set("body", w.body);
+    root.querySelector('[data-nf="english"]')?.remove();
+    set("back", w.back)?.setAttribute("href", w.home);
+    document.title = `404 — ${w.title}`;
+  }
+</script>
