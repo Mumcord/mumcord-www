@@ -4300,7 +4300,9 @@
             "Les réglages rapides ont un nouveau groupe repliable « Partage » au-dessus de « Bêta » (#1068). Il contient les aperçus de liens, ce que tu écoutes, ton jeu et les deux interrupteurs d’images en taille réelle.",
             "La suppression de bruit la plus forte, « Avancée (IA) », et « Retirer aussi le son des autres applications » ne sont plus en bêta (#1069). Les deux fonctionnent maintenant de façon fiable. Seul le badge a disparu, les réglages par défaut et le niveau recommandé restent les mêmes.",
             "La couche Vulkan, le hook OpenGL et le canal de jeu de l’overlay en jeu sous Linux vivent maintenant dans un crate open source, ingame-overlay, que d’autres programmes peuvent aussi utiliser (#456). Rien ne change pour toi.",
-            "Le projet a maintenant une gouvernance écrite, un code de conduite, un aperçu de ce que Mumcord protège et un modèle de menaces (#1079). La couverture des tests est mesurée à chaque pull request (#1078)."
+            "Le projet a maintenant une gouvernance écrite, un code de conduite, un aperçu de ce que Mumcord protège et un modèle de menaces (#1079). La couverture des tests est mesurée à chaque pull request (#1078).",
+            "Les entrées de menu, boutons et liens ne se terminent plus par « … » (#1120), dans toutes les langues. Il ne reste que là où quelque chose est encore en cours, comme « Chargement… », et dans les champs de recherche.",
+            "Le partage d’écran n’a plus de badge « Nouveau » dans les paramètres (#1121). Il fait partie de Mumcord depuis plusieurs versions."
           ]
         },
         {
@@ -4308,14 +4310,18 @@
           "items": [
             "Les entrées que les plugins ajoutent au menu Applications et à la palette de commandes peuvent maintenant s’afficher dans ta langue (#1064). Avant, elles restaient toujours en anglais.",
             "Un plugin que Mumcord avait désactivé après des plantages répétés démarre maintenant vraiment quand tu le réactives tout de suite (#1061). Avant, il restait désactivé jusqu’au deuxième essai.",
-            "La note audio dans les infos de connexion n’affiche plus Passable ou Mauvaise avec « charge CPU élevée » sur un ordinateur au repos (#1070). Seuls des retards répétés la font baisser maintenant, et la première minute affiche « Mesure en cours… »."
+            "La note audio dans les infos de connexion n’affiche plus Passable ou Mauvaise avec « charge CPU élevée » sur un ordinateur au repos (#1070). Seuls des retards répétés la font baisser maintenant, et la première minute affiche « Mesure en cours… ».",
+            "Soirée visionnage : les personnes qui lisent en synchro ne sont plus affichées « en retard » ou « en avance », et leur vidéo ne saute plus en arrière (#1105).",
+            "Soirée visionnage : le retour à la vidéo précédente atteint maintenant les autres de la soirée (#1127). Cela fonctionne entre des clients qui ont tous deux ce correctif.",
+            "Une image qui tient dans la fenêtre de la visionneuse d’images est de nouveau ajustée quand tu redimensionnes ou agrandis la fenêtre (#1122). Un zoom que tu as réglé toi-même reste."
           ]
         },
         {
           "title": "Sécurité",
           "items": [
             "L’application n’utilise plus paste 1.0.15, qui n’est plus maintenu (RUSTSEC-2024-0436) (#1075). Aucun problème de sécurité n’est connu, et il ne tournait que pendant la compilation de Mumcord, donc personne n’était concerné.",
-            "L’overlay en jeu n’utilise plus ttf-parser ni owned_ttf_parser, qui ne sont plus maintenus (RUSTSEC-2026-0192) (#1076). Il lit maintenant sa police avec skrifa 0.50, et le texte a le même aspect."
+            "L’overlay en jeu n’utilise plus ttf-parser ni owned_ttf_parser, qui ne sont plus maintenus (RUSTSEC-2026-0192) (#1076). Il lit maintenant sa police avec skrifa 0.50, et le texte a le même aspect.",
+            "semver 6.3.2 corrige l’analyse lente de plages de versions forgées (GHSA-rfgr-cjwv-66j6) (#1135). Seuls les outils de build et de test de Mumcord utilisent ce paquet, donc les utilisateurs n’étaient pas concernés."
           ]
         },
         {
@@ -4324,11 +4330,9 @@
             "Le mode à faible latence doit lui aussi sortir de la bêta (#1099).",
             "Dans l’en-tête du salon, le bouton « Écouter » doit arrêter de recouvrir les icônes à sa droite quand la fenêtre est étroite (#1098).",
             "Le sélecteur d’émojis doit arrêter de glisser derrière le panneau latéral des membres et de l’activité (#1100).",
-            "Les messages du chat ne devraient plus sauter quand tu cliques dans le champ de message (#1101).",
             "La barre de mise en forme au-dessus du champ de message doit arrêter de cacher la barre de réponse (#1102).",
             "L’avis « Lien copié » doit apparaître là où tu as cliqué, pas sous le champ de message (#1103).",
             "Pendant une soirée visionnage, le nom du canal, la pastille de la soirée et les boutons de l’en-tête du canal doivent arrêter de se chevaucher (#1104).",
-            "Une soirée visionnage doit arrêter de ramener en arrière les spectateurs qui sont synchronisés (#1105). La position de l’hôte n’arrive que toutes les cinq secondes, et entre-temps Mumcord prenait les spectateurs pour des gens en avance.",
             "Les indications clavier qui n’existent que pour les lecteurs d’écran doivent disparaître de l’écran (#1106).",
             "Le haut du panneau de qualité vocale doit devenir plus net : titre, note, ping et serveur sur deux lignes alignées (#1107).",
             "La barre vocale doit recevoir un bouton de partage d’écran à la place du bouton d’enregistrement, et l’enregistrement passe dans le menu « Applications » (#1108).",
@@ -4341,8 +4345,10 @@
             "La page de paramètres « Voix et audio » doit être scindée en « Microphone » et « Audio » et mieux rangée (#1117).",
             "Les paramètres doivent recevoir une page « Partage » qui correspond au groupe « Partage » des réglages rapides (#1118).",
             "Les groupes des réglages rapides doivent s’ouvrir sur le côté en sous-menus, pour que le menu ne grandisse plus et que rien ne saute (#1119).",
-            "Les éléments de menu, les boutons et les liens doivent perdre le “…” à leur fin (#1120).",
-            "Le partage d’écran doit perdre son badge « Nouveau » dans les paramètres (#1121)."
+            "Le champ de message doit arrêter de grandir en hauteur et de déplacer les messages quand tu cliques dedans (#1123).",
+            "La caméra doit s’éteindre quand le serveur t’expulse (#1124). Aujourd’hui elle continue de tourner.",
+            "Le programme de mise à jour doit arrêter de se bloquer quand une vérification de mise à jour a lieu pendant un téléchargement (#1126).",
+            "Le mixage des sons de plugins dans ta voix doit se terminer proprement quand la partie sonore d’un plugin s’arrête (#1128)."
           ]
         }
       ]
