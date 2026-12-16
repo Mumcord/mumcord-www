@@ -115,6 +115,27 @@
       "share": {
         "title": "Μοιράσου το Mumcord",
         "desc": "Σύνδεσμοι, κείμενα και εικόνες για τους φίλους σου"
+      },
+      "libs": "Βιβλιοθήκες",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Κωδικοποίηση AV1 και VP9, χωρίς FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Το πρωτόκολλο Mumble για Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Φόντα κάμερας σε πραγματικό χρόνο"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Το overlay σου μέσα σε παιχνίδια Linux"
+      },
+      "languages": {
+        "title": "Γλώσσες",
+        "desc": "Πού μιλάει το Mumcord τη γλώσσα σου"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Ο διακομιστής μας",
     "welcome": "Καλώς ήρθες! Πες γεια στο chat."
+  },
+  "libs": {
+    "label": "Βιβλιοθήκη",
+    "contents": "Σε αυτή τη σελίδα",
+    "release": "Τελευταία έκδοση",
+    "noRelease": "Καμία κυκλοφορία ακόμα",
+    "license": "Άδεια χρήσης",
+    "copy": "Αντιγραφή",
+    "copied": "Αντιγράφηκε",
+    "source": "Πηγαίος κώδικας",
+    "docsRs": "Αναφορά API στο docs.rs",
+    "crates": "crates.io",
+    "issues": "Ιδέες και bugs",
+    "changelog": "Changelog",
+    "alsoTitle": "Ακόμα από το Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Κωδικοποίηση AV1 και VP9, χωρίς FFmpeg",
+        "description": "Το hwcodec είναι μια βιβλιοθήκη Rust για βίντεο AV1 και VP9 σε πραγματικό χρόνο: NVENC, Quick Sync, AMF και VA-API σε hardware, SVT-AV1, libvpx και dav1d σε software.",
+        "lead": "Βίντεο AV1 και VP9 σε πραγματικό χρόνο για Rust, χωρίς FFmpeg. Hardware encoders (NVENC, Quick Sync, AMF, VA-API) και software codecs (SVT-AV1, libvpx, dav1d) βρίσκονται πίσω από ένα interface. Το Mumcord χρησιμοποιεί το hwcodec για κοινή χρήση οθόνης και για την κάμερα.",
+        "status": "Έκδοση 0.1, με βάση τις δυνατότητές μας. Έχουμε δοκιμάσει μόνοι μας μόνο ένα μέρος του hardware.",
+        "highlights": [
+          {
+            "title": "Ένα interface",
+            "body": "Ένας encoder είναι ένας `VideoEncoder`, είτε τρέχει στην GPU είτε στην CPU. Το `open_best_encoder` διαλέγει τον καλύτερο που πραγματικά δουλεύει σε αυτό το μηχάνημα."
+          },
+          {
+            "title": "Χωρίς FFmpeg",
+            "body": "Το hwcodec φορτώνει τις βιβλιοθήκες του driver της GPU μόνο κατά την εκτέλεση. Έτσι το πρόγραμμά σου ξεκινάει κανονικά και σε μηχάνημα χωρίς κατάλληλη GPU και απλώς πέφτει σε software."
+          },
+          {
+            "title": "Φτιαγμένο για ζωντανό βίντεο",
+            "body": "Χαμηλή καθυστέρηση, έως 120 fps, και μπορείς να αλλάζεις ανάλυση και bitrate εν κινήσει. Τα AV1 και VP9 έχουν τρία temporal layers, ώστε ο αποστολέας να μπορεί να ρίχνει layers για μεμονωμένους θεατές χωρίς νέα κωδικοποίηση."
+          },
+          {
+            "title": "Λέει τι δουλεύει και γιατί όχι",
+            "body": "Το `detect_encoders` ελέγχει κάθε encoder και αναφέρει τη συσκευή, την έκδοση του driver ή τον λόγο που δεν τρέχει εδώ."
+          },
+          {
+            "title": "Μόνο ό,τι χρειάζεσαι",
+            "body": "Κάθε codec είναι ένα Cargo feature. Χωρίς features το build δεν χρειάζεται C compiler, libclang ή pkg-config."
+          },
+          {
+            "title": "Ήσυχη",
+            "body": "Η βιβλιοθήκη δεν αποθηκεύει τίποτα και δεν τυπώνει τίποτα στην κονσόλα. Τα διαγνωστικά περνούν μέσα από το crate `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Εγκατάσταση",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Όλα τα codecs είναι ενεργά από προεπιλογή. Χρειάζεσαι μόνο μερικά; Απενεργοποίησε τα default features και διάλεξε τα δικά σου:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Το πρώτο build παίρνει μερικά λεπτά, γιατί κάνει compile τον πηγαίο κώδικα των codecs που περιλαμβάνεται."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Γρήγορη εκκίνηση",
+            "blocks": [
+              {
+                "p": "Ποιοι encoders AV1 δουλεύουν σε αυτό το μηχάνημα;"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Άνοιξε τον καλύτερο encoder, πρώτα hardware, με software ως εφεδρεία. Μπορείς να περάσεις τη δική σου σειρά με `Some(&[EncoderKind::Software])`, και το `default_order(codec)` σου δίνει την προεπιλεγμένη."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Τα παραδείγματα στο repository τρέχουν όπως είναι. Το `encode_decode` κωδικοποιεί και αποκωδικοποιεί σε software και δεν χρειάζεται GPU:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Encoders και πλατφόρμες",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Encoder",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Στο 0.1 η αποκωδικοποίηση γίνεται σε software, με dav1d για AV1 και libvpx για VP9. Το macOS έχει προς το παρόν μόνο software, το VideoToolbox είναι προγραμματισμένο. Το FreeBSD είναι με βάση τις δυνατότητές μας και αδοκίμαστο, και τα Android και iOS ελέγχονται μόνο ως προς το compile."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Ενεργοποιεί"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync μέσω oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Encoder AV1 σε software (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Encoder και decoder VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Decoder AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Τα hardware features δεν κάνουν compile σε τίποτα σε άλλες πλατφόρμες. Όταν ένα codec είναι ανενεργό, ο τύπος του δεν υπάρχει, και τα `open_best_encoder` ή `open_software_decoder` επιστρέφουν `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Build",
+            "blocks": [
+              {
+                "list": [
+                  "Compiler C και C++, make, perl, cmake, meson, ninja και libclang",
+                  "nasm σε x86",
+                  "Windows x86_64 (MSVC): έτοιμες στατικές βιβλιοθήκες, χρειάζεται μόνο το libclang. Το `HWCODEC_NO_DOWNLOAD=1` απαγορεύει τη λήψη.",
+                  "Δικές σου βιβλιοθήκες: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` ή `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Οι βασικοί τύποι",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` ή `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Πλάτος, ύψος, fps και bitrate, συν temporal layers, threads και μέγιστο μέγεθος"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Κωδικοποιεί frames και αλλάζει ανάλυση και bitrate εν κινήσει"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Αποκωδικοποιεί AV1 ή VP9 σε `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Ανοίγει τον πρώτο encoder που δουλεύει από μια σειρά"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Ελέγχει όλους τους hardware encoders και επιστρέφει ένα `EncoderReport` για τον καθένα"
+                  ],
+                  [
+                    "convert",
+                    "Μετατροπή χρώματος, όπως το `bgra_to_i420` για καταγραφές οθόνης"
+                  ],
+                  [
+                    "selftest",
+                    "Μετράει αν το software AV1 τρέχει σε πραγματικό χρόνο σε αυτή την CPU"
+                  ]
+                ]
+              },
+              {
+                "p": "Η πλήρης αναφορά με κάθε τύπο είναι στο docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Δοκιμασμένο hardware",
+            "blocks": [
+              {
+                "p": "Μέχρι τώρα έχουμε δοκιμάσει VA-API με AV1 σε AMD Radeon RX 9070 XT κάτω από Linux (Mesa 26.2.5). Τα NVENC, AMF, Quick Sync και VA-API με Intel ή VP9 είναι ακόμα αδοκίμαστα. Αν έχεις αυτό το hardware, τρέξε `cargo run --example detect` και ανάρτησε το αποτέλεσμα σε ένα issue."
+              },
+              {
+                "p": "Προγραμματισμένο για το 0.2: hardware αποκωδικοποίηση και ένα preset ποιότητας."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Φόντα κάμερας σε πραγματικό χρόνο",
+        "description": "Το bgmatte είναι μια βιβλιοθήκη Rust για θόλωμα φόντου και εικόνες φόντου σε εικόνα κάμερας: segmentation προσώπου με ONNX Runtime, καθαρές άκρες, χωρίς τρεμόπαιγμα.",
+        "lead": "Θόλωμα και αντικατάσταση φόντου σε πραγματικό χρόνο για εικόνα κάμερας, σε Rust. Ένα ενσωματωμένο μοντέλο segmentation βρίσκει το πρόσωπο μέσω ONNX Runtime στην CPU, και οι άκρες και οι μεταβάσεις μένουν καθαρές. Το Mumcord χρησιμοποιεί το bgmatte για τα φόντα της κάμερας.",
+        "status": "Έκδοση 0.4, με βάση τις δυνατότητές μας. Μετρημένο μέχρι τώρα μόνο σε λίγα μηχανήματα, οπότε οι αναφορές είναι ευπρόσδεκτες.",
+        "highlights": [
+          {
+            "title": "Segmentation προσώπου",
+            "body": "Το MediaPipe Selfie Segmenter τρέχει μέσω ONNX Runtime στην CPU. Και τα δύο μοντέλα περιλαμβάνονται· τίποτα δεν κατεβαίνει στο build ή κατά την εκτέλεση."
+          },
+          {
+            "title": "Καθαρές άκρες",
+            "body": "Ένα guided filter κολλάει τη μάσκα στα μαλλιά και τους ώμους σε πλήρη ανάλυση, και το temporal smoothing αφαιρεί το τρεμόπαιγμα χωρίς ghosting."
+          },
+          {
+            "title": "Θόλωμα ή εικόνα",
+            "body": "Θόλωσε το φόντο με ρυθμιζόμενη ένταση ή αντικατάστησέ το με εικόνα, με ένα light wrap που αφήνει το χρώμα του φόντου να αγγίξει την άκρη του προσώπου."
+          },
+          {
+            "title": "Προσαρμόζεται μόνο του",
+            "body": "Quality Auto, Best ή Light. Το Auto μετράει τι μπορεί το μηχάνημα και κατεβαίνει όταν μένει πίσω ή τρέχει σε μπαταρία."
+          },
+          {
+            "title": "Frame μέσα, frame έξω",
+            "body": "NV12 επιτόπου, RGB ή RGBA. Μόλις ζεσταθεί, η επεξεργασία ενός frame δεν κάνει καμία δέσμευση μνήμης."
+          },
+          {
+            "title": "Γρήγορη",
+            "body": "Περίπου 8 ms ανά frame 720p στο πλήρες επίπεδο και κάτω από 5 ms στο ελαφρύ επίπεδο, σε έναν πυρήνα CPU."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Εγκατάσταση",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "Το bgmatte δεν είναι ακόμα στο crates.io. Μέχρι τότε ο πηγαίος κώδικας είναι στο GitHub."
+              },
+              {
+                "p": "Το bgmatte δεν παραδίδει το ONNX Runtime και δεν το κατεβάζει ποτέ. Η εφαρμογή σου παρέχει τη βιβλιοθήκη (έκδοση 1.23 ή νεότερη, δοκιμασμένο με 1.23.2) και το bgmatte τη φορτώνει κατά την εκτέλεση. Αν λείπει, το πρόγραμμά σου ξεκινάει κανονικά. Τα εφέ τότε αναφέρουν `Error::Unavailable` με τον λόγο και τα frames περνούν αμετάβλητα."
+              },
+              {
+                "p": "Από το 0.3.0 το Cargo feature `onnx` είναι ενεργό από προεπιλογή. Με `default-features = false` τα ONNX bindings και τα ενσωματωμένα μοντέλα μένουν έξω από το build: τα `Pipeline`, `Effects::with_segmenters`, ο δικός σου `Segmenter`, οι εικόνες φόντου και ο έλεγχος ποιότητας συνεχίζουν να δουλεύουν, ενώ τα `OnnxSegmenter`, `Effects::new`, `init_runtime` και `availability` χρειάζονται το feature."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Γρήγορη εκκίνηση",
+            "blocks": [
+              {
+                "p": "Θόλωσε το φόντο κάθε frame της κάμερας:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Αντικατάστησε αντί γι' αυτό το φόντο με εικόνα:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "Τα `Effects::set_background`, `set_quality` και `set_on_battery` αλλάζουν το εφέ ενώ τα frames συνεχίζουν να έρχονται. Τα παραδείγματα στο repository δείχνουν ολόκληρα προγράμματα:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Εύρεση του ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` με τη διαδρομή της βιβλιοθήκης, για παράδειγμα δίπλα στο εκτελέσιμό σου. Κάλεσέ το πριν από το πρώτο frame.",
+                  "Η μεταβλητή περιβάλλοντος `ORT_DYLIB_PATH`.",
+                  "Το όνομα βιβλιοθήκης της πλατφόρμας (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) στη διαδρομή αναζήτησης βιβλιοθηκών του συστήματος."
+                ]
+              },
+              {
+                "p": "Τα επίσημα CPU builds βρίσκονται στις εκδόσεις ONNX Runtime της Microsoft. Το `bgmatte::availability()` σου λέει αν η φόρτωση πέτυχε και γιατί όχι."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Μορφή",
+                    "Διάταξη",
+                    "Πώς επεξεργάζεται"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Επίπεδο Y, μετά interleaved U/V σε μισή ανάλυση· BT.601 limited range, ή BT.709 και full range με `Pipeline::with_encoding`",
+                      "Επιτόπου"
+                    ],
+                    [
+                      "RGB",
+                      "3 bytes ανά pixel",
+                      "Μετατρέπεται σε NV12, επεξεργάζεται, και τα pixels που άλλαξαν μετατρέπονται πίσω"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bytes ανά pixel",
+                      "Όπως το RGB· το alpha μένει άθικτο"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Από το 0.3.0 το `Pipeline::with_encoding` με `YuvEncoding` χειρίζεται frames NV12 σε BT.601 ή BT.709, το καθένα σε limited ή full range, χωρίς να τα μετατρέπει. Το `Pipeline::new` μένει σε BT.601 limited range. Από το 0.4.0 το ίδιο δουλεύει με το `Effects`: το `Effects::set_encoding` ορίζει την κωδικοποίηση μόλις γίνει γνωστή η μορφή της κάμερας, και το `Effects::reset_history` καθαρίζει το smoothing μετά από ένα άλμα, όπως η αλλαγή κάμερας."
+              },
+              {
+                "p": "Οι γραμμές πρέπει να είναι σφιχτά πακεταρισμένες, με τις δύο πλευρές τουλάχιστον 64 pixels και διαιρετές με το 8. Τα pixels του προσώπου κρατούν τις ακριβείς τιμές τους σε κάθε μορφή. Δώσε τα frames μιας κάμερας με τη σειρά, με τα timestamps λήψης τους, γιατί το smoothing κρατάει ιστορικό."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Επίπεδα ποιότητας",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Ρύθμιση",
+                    "Συμπεριφορά"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Πάντα το πλήρες επίπεδο: τετράγωνο μοντέλο σε κάθε frame, άκρες με guided filter, light wrap για εικόνες, πιο λεπτό θόλωμα."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Πάντα το ελαφρύ επίπεδο: landscape μοντέλο στα 15 fps, πιο απλές άκρες, πιο χοντρό θόλωμα. Περίπου η μισή δουλειά."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Μετράει το πλήρες επίπεδο στα πρώτα frames και το κρατάει αν χωράει στο 60 % του διαστήματος του frame. Κατεβαίνει μετά από 3 s πάνω από τον προϋπολογισμό ή σε μπαταρία, και ανεβαίνει ξανά μετά από 30 s κάτω από τον προϋπολογισμό με ρεύμα δικτύου."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Απόδοση",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Περίπτωση",
+                    "Διάμεσος",
+                    "Μερίδιο μοντέλου"
+                  ],
+                  "rows": [
+                    [
+                      "Πλήρες επίπεδο, θόλωμα",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Πλήρες επίπεδο, εικόνα",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Ελαφρύ επίπεδο, θόλωμα",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Ελαφρύ επίπεδο, εικόνα",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Πλήρες επίπεδο, θόλωμα, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Διάμεσος ανά frame 1280×720 από `cargo run --release --example bench` σε AMD Ryzen 7 5800X3D (ένας πυρήνας για το μοντέλο), με ONNX Runtime 1.23.2 σε Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Οι βασικοί τύποι",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Το εφέ για μία κάμερα: φόντο, ποιότητα, λειτουργία μπαταρίας και στατιστικά"
+                  ],
+                  [
+                    "Config",
+                    "Ρυθμός frames και φόντο για αρχή"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` ή `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Μία εικόνα ως NV12, RGB ή RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Η δουλειά σε ένα frame, ένα για κάθε μέγεθος frame"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Φτιάχνει τη μάσκα· δουλεύει και η δική σου υλοποίηση, για παράδειγμα σε tests"
+                  ],
+                  [
+                    "LevelController",
+                    "Μετατρέπει μετρημένους χρόνους frames σε επίπεδο"
+                  ]
+                ]
+              },
+              {
+                "p": "Η πλήρης αναφορά είναι στην τεκμηρίωση του API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Όρια και μοντέλα",
+            "blocks": [
+              {
+                "list": [
+                  "Μόνο CPU: το 0.4 δεν χρησιμοποιεί τους GPU execution providers του ONNX Runtime.",
+                  "Φτιαγμένο για βιντεοκλήσεις: ένα ή δύο άτομα κοντά στην κάμερα. Πολλά άτομα μακριά, ή κανένα, δίνουν αδύναμες μάσκες.",
+                  "Πλευρές frame διαιρετές με το 8, γραμμές χωρίς padding.",
+                  "Τα frames RGB και RGBA παίρνουν περίπου διπλάσιο χρόνο από το NV12."
+                ]
+              },
+              {
+                "p": "Τα δύο μοντέλα είναι το MediaPipe Selfie Segmenter της Google (256×256 και 256×144) στις μετατροπές του ONNX Community, με Apache-2.0. Οι εφαρμογές που παραδίδουν το bgmatte πρέπει να παραδίδουν και το αρχείο NOTICE."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Το overlay σου μέσα σε παιχνίδια Linux",
+        "description": "Το ingame-overlay είναι μια βιβλιοθήκη Rust για overlay μέσα σε παιχνίδια Linux: ένα Vulkan layer, ένα OpenGL hook και το τοπικό κανάλι που τα τροφοδοτεί.",
+        "lead": "Ένα overlay μέσα στο παιχνίδι για παιχνίδια Linux, σε Rust. Ένα Vulkan layer και ένα OpenGL LD_PRELOAD hook ζωγραφίζουν το overlay της εφαρμογής σου μέσα στα παιχνίδια, και ένα τοπικό κανάλι τα τροφοδοτεί. Το Mumcord το χρησιμοποιεί για να δείχνει ποιος μιλάει όσο παίζεις.",
+        "status": "Έκδοση 0.1. Αποσπάστηκε από το Mumcord, όπου δείχνει ποιος μιλάει μέσα στα παιχνίδια εδώ και αρκετές εκδόσεις.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Ένα implicit layer, ώστε κάθε παιχνίδι Vulkan να το φορτώνει, μαζί με παιχνίδια DXVK και VKD3D κάτω από Wine ή Proton. Φτάνει σε παιχνίδια μέσα στο container του Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Η ίδια βιβλιοθήκη, φορτωμένη με `LD_PRELOAD`, ζωγραφίζει στα `glXSwapBuffers` και `eglSwapBuffers`."
+          },
+          {
+            "title": "Το περιεχόμενό σου, ο renderer σου",
+            "body": "Το κανάλι μεταφέρει αδιαφανή bytes. Η εφαρμογή σου αποφασίζει τι σημαίνουν και η βιβλιοθήκη layer τα κάνει εικόνα όποτε αλλάζουν, ποτέ ανά frame."
+          },
+          {
+            "title": "Ποτέ εμπόδιο",
+            "body": "Το overlay μόνο ζωγραφίζει. Δεν παίρνει ποτέ είσοδο και κάθε αποτυχία σημαίνει ότι δεν ζωγραφίζει τίποτα ενώ το παιχνίδι συνεχίζει."
+          },
+          {
+            "title": "Δεν μπλοκάρει ποτέ το παιχνίδι",
+            "body": "Το κανάλι και το rendering τρέχουν σε background thread. Το render thread απλώς παίρνει την ολοκληρωμένη εικόνα."
+          },
+          {
+            "title": "Μόνο ο ίδιος χρήστης",
+            "body": "Το endpoint είναι ένα abstract Unix socket. Και οι δύο πλευρές ελέγχουν τον χρήστη της άλλης και αρνούνται όποιον άλλον."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Εγκατάσταση",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Η πλευρά της εφαρμογής δεν χρειάζεται τίποτα άλλο. Η πλευρά του παιχνιδιού είναι ένα ξεχωριστό crate με `crate-type = [\"cdylib\"]` που εξαρτάται από το `ingame-overlay` με το feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Πώς ταιριάζουν όλα μαζί",
+            "blocks": [
+              {
+                "list": [
+                  "Το παιχνίδι φορτώνει τη βιβλιοθήκη layer σου, μέσω του manifest του Vulkan ή του `LD_PRELOAD`. Στο πρώτο του frame το layer ξεκινά ένα background thread που συνδέεται με την εφαρμογή σου και λέει ποιο παιχνίδι είναι (`Hello`: graphics API, pid, Steam app id, όνομα εκτελέσιμου).",
+                  "Ο `server::Provider` της εφαρμογής σου αποφασίζει ανά παιχνίδι τι θα δείξει και το επιστρέφει ως bytes. Ο server στέλνει τις αλλαγές, με polling ανά 100 ms, και ένα heartbeat κάθε δευτερόλεπτο.",
+                  "Στην πλευρά του παιχνιδιού η συνάρτησή σου `render` μετατρέπει αυτά τα bytes σε ένα premultiplied RGBA `Image` συν μια γωνία και ένα περιθώριο. Το render thread το ανεβάζει μία φορά και το ζωγραφίζει πάνω από κάθε frame που παρουσιάζεται."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Γρήγορη εκκίνηση",
+            "blocks": [
+              {
+                "p": "Διάλεξε τα ονόματά σου μία φορά. Και οι δύο πλευρές πρέπει να χρησιμοποιούν τις ίδιες τιμές:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Η πλευρά της εφαρμογής, σε Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Η πλευρά του παιχνιδιού, στο ξεχωριστό crate `cdylib`:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Μην καλέσεις ποτέ το `export_layer!` στο binary της εφαρμογής σου: εξάγει το `glXSwapBuffers` και τα συναφή, που θα αντικαθιστούσαν τις δικές σου συναρτήσεις GL."
+              },
+              {
+                "p": "Το repository έχει ένα πλήρες ζεύγος για εκτέλεση, `demo_app` και `demo_layer`: ένα μετρητή επιπέδου που ανεβαίνει και κατεβαίνει στην πάνω δεξιά γωνία."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Εγκατάσταση του Vulkan layer",
+            "blocks": [
+              {
+                "p": "Ο Vulkan loader βρίσκει implicit layers μέσω manifests JSON. Για έναν χρήστη, γράψε το manifest στο `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (από προεπιλογή `~/.local/share/vulkan/implicit_layer.d/`)· ένα πακέτο συστήματος μπορεί να χρησιμοποιεί το `/usr/share/vulkan/implicit_layer.d/`. Κάθε πρόγραμμα Vulkan που ξεκινά μετά φορτώνει το layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "Το `name` είναι δικό σου. Πρέπει να αρχίζει με `VK_LAYER_` και να είναι μοναδικό στο σύστημα.",
+                  "Το `library_path` πρέπει να είναι απόλυτο. Δείξε σε ένα αντίγραφο της βιβλιοθήκης που μένει στη θέση του, γιατί τα παιχνίδια που τρέχουν κρατούν τη βιβλιοθήκη mapped: η ενημέρωση ή η αφαίρεση της εφαρμογής σου δεν πρέπει ποτέ να τους τραβήξει το αρχείο.",
+                  "Το `functions.vkNegotiateLoaderLayerInterfaceVersion` πρέπει να είναι ακριβώς `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "Το `disable_environment` αφήνει τον χρήστη να απενεργοποιήσει το overlay για ένα παιχνίδι, για παράδειγμα ως Steam launch option: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Αφαίρεσε το manifest όταν ο χρήστης απενεργοποιεί εντελώς το overlay. Τότε κανένα παιχνίδι δεν φορτώνει καθόλου το layer.",
+                  "Για να ελέγξεις ότι ένα παιχνίδι το πήρε, το `VK_LOADER_DEBUG=layer` εμφανίζει τα φορτωμένα layers και το `MYAPP_OVERLAY_DEBUG=1` τυπώνει τα δικά διαγνωστικά του layer στο stderr του παιχνιδιού. Περιέχουν μεγέθη και πλήθη, ποτέ το περιεχόμενό σου."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Παιχνίδια OpenGL",
+            "blocks": [
+              {
+                "p": "Τα παιχνίδια OpenGL δεν φορτώνουν Vulkan layers. Ξεκίνα τα με προφορτωμένη τη βιβλιοθήκη, για παράδειγμα ως Steam launch option: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Προγράμματα που ψάχνουν τη συνάρτηση swap με `dlsym` στο δικό τους handle βιβλιοθήκης δεν προσεγγίζονται. Μόνο μία βιβλιοθήκη χτισμένη πάνω σε αυτό το crate μπορεί να κάνει hook στο OpenGL σε μια διεργασία, κερδίζει η πρώτη που προφορτώνεται. Τα Vulkan layers πολλών εφαρμογών δουλεύουν δίπλα-δίπλα."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Συμπεριφορά στην οποία μπορείς να βασιστείς",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Διέλευση εισόδου",
+                    "Το layer μόνο ζωγραφίζει. Δεν διαβάζει, δεν αρπάζει, δεν φιλτράρει και δεν καθυστερεί ποτέ είσοδο από πληκτρολόγιο, ποντίκι ή χειριστήριο και δεν αλλάζει ποτέ το παράθυρο ή τον δρομέα του παιχνιδιού."
+                  ],
+                  [
+                    "Ασφαλής εφεδρεία σε crash",
+                    "Αν η εφαρμογή σου δεν τρέχει, τερματίσει, κρασάρει ή κολλήσει, η πλευρά του παιχνιδιού δεν ζωγραφίζει τίποτα: μια κλειστή σύνδεση τελειώνει αμέσως τη συνεδρία, ένα heartbeat που λείπει μετά από 3 δευτερόλεπτα. Ξαναδοκιμάζει κάθε 2 δευτερόλεπτα."
+                  ],
+                  [
+                    "Τα panics μένουν μέσα",
+                    "Κάθε σημείο εισόδου πιάνει panics, ο renderer σου τρέχει μέσα σε `catch_unwind`, και η δική του κλήση present ή swap του παιχνιδιού περνάει πάντα, ακόμα και όταν αποτυγχάνει το ζωγράφισμα."
+                  ],
+                  [
+                    "Δεν μπλοκάρει ποτέ το παιχνίδι",
+                    "Το render thread παίρνει την ολοκληρωμένη εικόνα με `try_lock` και κρατάει την προηγούμενη αν είναι απασχολημένη."
+                  ],
+                  [
+                    "Μόνο ο ίδιος χρήστης",
+                    "Το endpoint είναι ένα abstract Unix socket (`@<id>-<uid>`), προσβάσιμο από το Steam Linux Runtime και το Flatpak. Και οι δύο πλευρές ελέγχουν το uid του άλλου με `SO_PEERCRED` και αρνούνται άλλους χρήστες."
+                  ],
+                  [
+                    "Περιορισμένη είσοδος",
+                    "Κάθε frame είναι το πολύ 64 KiB. Κάθε μήκος ελέγχεται και οτιδήποτε malformed κλείνει τη σύνδεση."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Διάβασε το `ANTI-CHEAT.md` στο repository πριν κυκλοφορήσεις. Το layer είναι κώδικας μέσα στη διεργασία του παιχνιδιού, η ίδια τεχνική με το overlay του Steam ή το MangoHud, και ορισμένα συστήματα anti-cheat την αρνούνται ή την τιμωρούν. Κράτα το overlay απενεργοποιημένο από προεπιλογή για παιχνίδια που είναι γνωστό ότι αντιδρούν, και πες το καθαρά στους χρήστες."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Πλατφόρμες",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Πλατφόρμα",
+                    "Τι δουλεύει"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Τα πάντα: server, client και layer"
+                    ],
+                    [
+                      "Windows",
+                      "Το πρωτόκολλο, ο client και το endpoint με named pipe κάνουν build, για ένα μελλοντικό graphics hook. Χωρίς server, χωρίς layer."
+                    ],
+                    [
+                      "macOS και άλλα",
+                      "Το πρωτόκολλο κάνει build· ο client αναφέρει `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Το πρωτόκολλο Mumble για Rust",
+        "description": "Το mumble-client-protocol είναι η πλευρά client του πρωτοκόλλου Mumble για Rust: TLS control channel, κατάσταση του server, κρυπτογραφημένη φωνή μέσω UDP και ερωτήματα προς server.",
+        "lead": "Η πλευρά client του πρωτοκόλλου Mumble για Rust. Καλύπτει το TLS control channel, κάθε μήνυμα protobuf, την κατάσταση του server και τη κρυπτογραφημένη μεταφορά φωνής μέσω UDP. Όλη η σύνδεση του Mumcord με τον server τρέχει πάνω του, και μπορείς να φτιάξεις με αυτό δικούς σου clients και bots.",
+        "status": "Έκδοση 0.3. Το interface μπορεί ακόμα να αλλάξει πριν από το 1.0, και οι αλλαγές αναφέρονται στο changelog.",
+        "highlights": [
+          {
+            "title": "Control channel",
+            "body": "TLS με προαιρετικό πιστοποιητικό client, login και κάθε μήνυμα protobuf. Οι εντολές περνούν από ένα `Handle`, ό,τι έρχεται από τον server φτάνει ως `Event`. Το αν εμπιστεύεσαι ένα πιστοποιητικό είναι δική σου απόφαση. Από το 0.5.0 η σύνδεση χρησιμοποιεί την post-quantum ανταλλαγή κλειδιών X25519MLKEM768 όταν ο server την υποστηρίζει (OpenSSL 3.5 ή νεότερο)."
+          },
+          {
+            "title": "Κατάσταση server",
+            "body": "Το δέντρο καναλιών, οι χρήστες και οι ρυθμίσεις του server μένουν ενημερωμένα μόνα τους."
+          },
+          {
+            "title": "Εντολές",
+            "body": "Μηνύματα κειμένου, είσοδος και διαχείριση καναλιών, whisper και shout, channel listening, ACLs, kick και ban, η λίστα ban, εγγεγραμμένοι χρήστες, δικαιώματα και plugin data."
+          },
+          {
+            "title": "Φωνή μέσω UDP",
+            "body": "Κρυπτογραφημένη με OCB2-AES128, στη legacy και στη protobuf μορφή πακέτων. Όταν το UDP είναι μπλοκαρισμένο, η φωνή περνά από το TCP tunnel και επιστρέφει μόλις το UDP δουλέψει ξανά."
+          },
+          {
+            "title": "Ερώτημα server",
+            "body": "Έκδοση, αριθμός χρηστών και όριο με UDP ping, χωρίς σύνδεση. Δεν κάνει δικό της networking, το datagram το στέλνεις εσύ."
+          },
+          {
+            "title": "Ενσωματωμένα όρια ρυθμού",
+            "body": "Τα μηνύματα που περιορίζει ο server φεύγουν σε burst και μετά από ουρά. Το `Handle::disconnect` στέλνει πρώτα τα πάντα."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Εγκατάσταση",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Η βιβλιοθήκη χρειάζεται tokio. Το TLS τρέχει σε rustls με aws-lc-rs, χωρίς OpenSSL. Από το 0.5.0 αυτό απαιτεί C compiler για το build, και CMake σε ορισμένους στόχους. Τα αρχεία protobuf κάνουν build χωρίς εγκατεστημένο protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Γρήγορη εκκίνηση",
+            "blocks": [
+              {
+                "p": "Σύνδεση και ανάγνωση μηνυμάτων κειμένου:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Το παράδειγμα `text_bot` απαντά στο `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Το κείμενο, τα ονόματα και τα σχόλια από τον server δεν είναι αξιόπιστα. Κάνε sanitize πριν τα δείξεις ως HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Συμβατότητα",
+            "blocks": [
+              {
+                "p": "Η βιβλιοθήκη μιλάει με τυπικούς, αμετάβλητους servers Mumble και δοκιμάζεται ζωντανά σε Mumble 1.5, 1.4 και 1.3. Features που χρειάζονται νεότερο server, όπως το channel listening ή το plugin data, απορρίπτονται με σφάλμα σε παλαιότερους. Από το 0.2 χειρίζεται και ό,τι πρόσθεσε το πρωτόκολλο του Mumble 1.6. Αυτό είναι η απόρριψη από server που δεν δέχεται νέες συνδέσεις, ξεχωριστά πεδία ban για πιστοποιητικό και διεύθυνση, και τα κυλιόμενα στατιστικά πακέτων. Από το 0.3 λαμβάνει τις καταχωρίσεις μενού που ορίζει ένας server (context actions) και τις ενεργοποιεί. Από το 0.4 σημαδεύει τη φωνή ως κίνηση πραγματικού χρόνου (DSCP EF), όπως ο αρχικός client του Mumble, ώστε routers και Wi-Fi να την στέλνουν πριν από μεγάλες λήψεις."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Δεν περιλαμβάνονται",
+            "blocks": [
+              {
+                "list": [
+                  "Καταγραφή και αναπαραγωγή ήχου, ο codec Opus, jitter buffer και mixing: το transport μεταφέρει κωδικοποιημένα frames Opus.",
+                  "Περιβάλλον χρήστη",
+                  "Κώδικας server"
+                ]
+              },
+              {
+                "p": "Το Mumcord τα κάνει μόνο του, πάνω από τη βιβλιοθήκη."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Οι βασικοί τύποι",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Συνδέεται και κάνει login· επιστρέφει ένα `Connection` με `events` και ένα `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, όνομα, κωδικός, access tokens, ταυτότητα, έλεγχος πιστοποιητικού και timeout login"
+                  ],
+                  [
+                    "Handle",
+                    "Εντολές προς τον server, συν `flush`, `disconnect` και `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Ό,τι στέλνει ο server, όπως `TextMessage` ή `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Κανάλια, χρήστες και πληροφορίες server, πάντα ενημερωμένα"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Στέλνει και λαμβάνει φωνή μέσω UDP ή του TCP tunnel, με στατιστικά"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` και `decode_answer` για το ping του server"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Έλεγχος και pinning πιστοποιητικών"
+                  ],
+                  [
+                    "PacketTap",
+                    "Παρακολούθηση πακέτων, για παράδειγμα για έναν packet inspector"
+                  ]
+                ]
+              },
+              {
+                "p": "Η πλήρης αναφορά με κάθε τύπο είναι στο docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Tests απέναντι σε πραγματικούς servers",
+            "blocks": [
+              {
+                "p": "Το repository περιλαμβάνει servers Mumble 1.3, 1.4 και 1.5 σε Docker (`testenv/`). Τρέξε τα live tests έτσι:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Γλώσσες",
+    "title": "Το Mumcord στη γλώσσα σου",
+    "description": "Ποιες χώρες μπορούν να χρησιμοποιήσουν το Mumcord στην κύρια γλώσσα τους. Ένας παγκόσμιος χάρτης και μια λίστα με όλες τις γλώσσες, με την κατάσταση κάθε μετάφρασης.",
+    "intro": "Το Mumcord και αυτός ο ιστότοπος διατίθενται σε πολλές γλώσσες. Ο χάρτης δείχνει πού η κύρια γλώσσα μιας χώρας υπάρχει ήδη και πόσο προσεκτικά έχει ελεγχθεί η μετάφρασή της.",
+    "status": {
+      "reviewed": "Ελεγμένη",
+      "machine": "Μεταφρασμένη με AI",
+      "missing": "Λείπει"
+    },
+    "statusLong": {
+      "reviewed": "Ελεγμένη από ανθρώπους",
+      "machine": "Μεταφρασμένη με AI, δεν έχει ελεγχθεί ακόμα",
+      "missing": "Δεν έχει μεταφραστεί ακόμα"
+    },
+    "mapTitle": "Χώρες ανά κύρια γλώσσα",
+    "mapNote": "Κάθε χώρα μετράει με την επίσημη γλώσσα που μιλούν οι περισσότεροι εκεί. Αν έχει αρκετές μεγάλες, όπως το Βέλγιο, η Ελβετία ή ο Καναδάς, αυτή είναι μόνο μία από αυτές. Οι μικρές χώρες εμφανίζονται ως κουκκίδα.",
+    "summary": "{reviewed} χώρες ελεγμένες, {machine} μεταφρασμένες με AI, {missing} λείπουν ακόμα.",
+    "tableTitle": "Όλες οι γλώσσες",
+    "head": {
+      "language": "Γλώσσα",
+      "code": "Code",
+      "status": "Κατάσταση",
+      "countries": "Χώρες"
+    },
+    "siteOnly": "μόνο ο ιστότοπος προς το παρόν",
+    "noCountry": "καμία χώρα, για πλάκα",
+    "mainLanguage": "Κύρια γλώσσα",
+    "notOffered": "Η κύρια γλώσσα δεν έχει μεταφραστεί ακόμα",
+    "helpTitle": "Βοήθησε στον έλεγχο",
+    "helpBody": "Είναι κάποια από τις κίτρινες γλώσσες η μητρική σου; Διάβασε τα κείμενα και πες μας πού ακούγονται περίεργα. Ακόμα και λίγες διορθώσεις βοηθούν. Αν η γλώσσα σου λείπει εντελώς, ζήτησέ την σε ένα issue.",
+    "helpLink": "Άνοιξε ένα issue"
   }
 }

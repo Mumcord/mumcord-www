@@ -115,6 +115,27 @@
       "share": {
         "title": "Aqsam Mumcord",
         "desc": "Links, testi u immaġini għal sħabek"
+      },
+      "libs": "Libreriji",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Kodifikar AV1 u VP9, mingħajr FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Il-protokoll Mumble għal Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Sfondi tal-kamera f'ħin reali"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "L-overlay tiegħek ġewwa logħob tal-Linux"
+      },
+      "languages": {
+        "title": "Lingwi",
+        "desc": "Fejn Mumcord jitkellem bil-lingwa tiegħek"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Is-server tagħna",
     "welcome": "Merħba! Ibgħat sellum fiċ-chat."
+  },
+  "libs": {
+    "label": "Librerija",
+    "contents": "F'din il-paġna",
+    "release": "L-aħħar verżjoni",
+    "noRelease": "Għad m'hemm l-ebda rilaxx",
+    "license": "Liċenzja",
+    "copy": "Ikkopja",
+    "copied": "Ikkupjat",
+    "source": "Kodiċi tas-sors",
+    "docsRs": "Referenza tal-API fuq docs.rs",
+    "crates": "crates.io",
+    "issues": "Ideat u bugs",
+    "changelog": "Changelog",
+    "alsoTitle": "Ukoll minn Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Kodifikar AV1 u VP9, mingħajr FFmpeg",
+        "description": "hwcodec hi librerija tar-Rust għall-vidjo AV1 u VP9 f'ħin reali: NVENC, Quick Sync, AMF u VA-API fil-hardware, SVT-AV1, libvpx u dav1d fis-software.",
+        "lead": "Vidjo AV1 u VP9 f'ħin reali għar-Rust, bla bżonn ta' FFmpeg. Kodifikaturi tal-hardware (NVENC, Quick Sync, AMF, VA-API) u kodecs tas-software (SVT-AV1, libvpx, dav1d) joqogħdu wara interface waħda. Mumcord juża hwcodec għall-qsim tal-iskrin u għall-kamera.",
+        "status": "Verżjoni 0.1, aħjar li nagħmlu. Ittestjajna biss parti mill-hardware aħna stess.",
+        "highlights": [
+          {
+            "title": "Interface waħda",
+            "body": "Kodifikatur huwa `VideoEncoder`, kemm jekk jaħdem fuq il-GPU kif ukoll fuq is-CPU. `open_best_encoder` jagħżel l-aħjar wieħed li verament jaħdem fuq din il-magna."
+          },
+          {
+            "title": "Mingħajr FFmpeg",
+            "body": "hwcodec jgħabbi biss il-libreriji tad-drajvers tal-GPU waqt it-tħaddim. Għalhekk il-programm tiegħek xorta jibda fuq magna mingħajr GPU xierqa u jaqleb għas-software."
+          },
+          {
+            "title": "Magħmul għal vidjo ħaj",
+            "body": "Latenza baxxa, sa 120 fps, u tista' tbiddel ir-riżoluzzjoni u l-bitrate waqt it-tħaddim. AV1 u VP9 ġejjin b'tliet temporal layers, hekk li min jibgħat jista' jwaqqa' layers għal spettaturi individwali mingħajr ma jikkodifika mill-ġdid."
+          },
+          {
+            "title": "Jgħid xi jaħdem u għaliex le",
+            "body": "`detect_encoders` jiċċekkja kull kodifikatur u jsemmi l-apparat, il-verżjoni tad-drajver jew ir-raġuni għaliex ma jaħdimx hawn."
+          },
+          {
+            "title": "Biss dak li għandek bżonn",
+            "body": "Kull kodec huwa Cargo feature. Mingħajr features il-bini ma jeħtieġx kompajler tas-C, libclang jew pkg-config."
+          },
+          {
+            "title": "Kwiet",
+            "body": "Il-librerija ma żżomm xejn u ma tistampa xejn fil-console. Id-dijanjostika tgħaddi mill-crate `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installazzjoni",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Il-kodecs kollha huma mixgħula b'mod awtomatiku. Għandek bżonn biss xi wħud? Itfi l-features awtomatiċi u agħżel tiegħek:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "L-ewwel bini jieħu ftit minuti għax jikkompila s-sorsi tal-kodecs inklużi."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Bidu malajr",
+            "blocks": [
+              {
+                "p": "Liema kodifikaturi AV1 jaħdmu fuq din il-magna?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Iftaħ l-aħjar kodifikatur, l-ewwel il-hardware, bis-software bħala fallback. Tista' tgħaddi l-ordni tiegħek b'`Some(&[EncoderKind::Software])`, u `default_order(codec)` jagħtik dik awtomatika."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "L-eżempji fir-repożitorju jaħdmu kif inhuma. `encode_decode` jikkodifika u jiddekodifika fis-software u ma jeħtieġx GPU:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kodifikaturi u pjattaformi",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kodifikatur",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Kodecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Fil-0.1 id-dekodifikar isir fis-software, b'dav1d għal AV1 u libvpx għal VP9. macOS għadu b'software biss, VideoToolbox hu ppjanat. FreeBSD hu best effort u mhux ittestjat, u Android u iOS huma biss ikkontrollati għall-kompilazzjoni."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Xi jixgħel"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync permezz ta' oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Kodifikatur AV1 fis-software (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Kodifikatur u dekodifikatur VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Dekodifikatur AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Il-features tal-hardware ma jikkompilaw għal xejn fuq pjattaformi oħra. Meta kodec ikun itfi, it-tip tiegħu ma jeżistix, u `open_best_encoder` jew `open_software_decoder` jirritornaw `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Bini",
+            "blocks": [
+              {
+                "list": [
+                  "Kompajler tas-C u tas-C++, make, perl, cmake, meson, ninja u libclang",
+                  "nasm fuq x86",
+                  "Windows x86_64 (MSVC): libreriji statiċi lesti, jeħtieġ biss libclang. `HWCODEC_NO_DOWNLOAD=1` jipprojbixxi t-tniżżil.",
+                  "Il-libreriji tiegħek stess: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` jew `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "It-tipi ewlenin",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` jew `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Wisa', għoli, fps u bitrate, flimkien ma' temporal layers, threads u d-daqs massimu"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Jikkodifika frames u jbiddel ir-riżoluzzjoni u l-bitrate waqt it-tħaddim"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Jiddekodifika AV1 jew VP9 f'`I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Jiftaħ l-ewwel kodifikatur li jaħdem minn ordni"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Jiċċekkja l-kodifikaturi kollha tal-hardware u jirritorna `EncoderReport` għal kull wieħed"
+                  ],
+                  [
+                    "convert",
+                    "Konverżjoni tal-kuluri, bħal `bgra_to_i420` għal qbid tal-iskrin"
+                  ],
+                  [
+                    "selftest",
+                    "Ikejjel jekk l-AV1 tas-software jaħdimx f'ħin reali fuq dan is-CPU"
+                  ]
+                ]
+              },
+              {
+                "p": "Ir-referenza sħiħa b'kull tip qiegħda fuq docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Hardware ittestjat",
+            "blocks": [
+              {
+                "p": "S'issa ttestjajna VA-API b'AV1 fuq AMD Radeon RX 9070 XT taħt Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync u VA-API b'Intel jew VP9 għadhom mhux ittestjati. Jekk għandek dak il-hardware, mexxi `cargo run --example detect` u ppubblika r-riżultat f'issue."
+              },
+              {
+                "p": "Ippjanat għall-0.2: dekodifikar bil-hardware u preset tal-kwalità."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Sfondi tal-kamera f'ħin reali",
+        "description": "bgmatte hi librerija tar-Rust għall-isfumar tas-sfond u għal immaġnijiet tas-sfond fix-xbieha tal-kamera: segmentazzjoni tal-persuna b'ONNX Runtime, truf nodfa, bla flicker.",
+        "lead": "Isfumar u sostituzzjoni tas-sfond f'ħin reali għax-xbieha tal-kamera, fir-Rust. Mudell ta' segmentazzjoni inkluż isib il-persuna permezz ta' ONNX Runtime fuq is-CPU, u t-truf u t-tranżizzjonijiet jibqgħu nodfa. Mumcord juża bgmatte għas-sfondi tal-kamera tiegħu.",
+        "status": "Verżjoni 0.4, aħjar li nagħmlu. Imkejjla biss fuq ftit magni s'issa, għalhekk ir-rapporti huma milqugħa.",
+        "highlights": [
+          {
+            "title": "Segmentazzjoni tal-persuna",
+            "body": "MediaPipe Selfie Segmenter jaħdem permezz ta' ONNX Runtime fuq is-CPU. Iż-żewġ mudelli huma inklużi; xejn ma jitniżżel waqt il-bini jew it-tħaddim."
+          },
+          {
+            "title": "Truf nodfa",
+            "body": "Guided filter iwaħħal il-maskra mal-xagħar u l-ispallejn b'riżoluzzjoni sħiħa, u t-tindif temporali jneħħi l-flicker mingħajr ghosting."
+          },
+          {
+            "title": "Isfumar jew immaġni",
+            "body": "Isfuma s-sfond b'saħħa li tista' tirranġa jew ibdlu b'ritratt, b'light wrap li jħalli l-kulur tas-sfond imiss it-tarf tal-persuna."
+          },
+          {
+            "title": "Jadatta waħdu",
+            "body": "Kwalità Auto, Best jew Light. Auto ikejjel x'tista' tagħmel il-magna u jinżel meta jibqa' lura jew jaħdem bil-batterija."
+          },
+          {
+            "title": "Frame dieħel, frame ħiereġ",
+            "body": "NV12 fil-post, RGB jew RGBA. Ladarba jisħon, l-ipproċessar ta' frame ma jalloka xejn."
+          },
+          {
+            "title": "Veloċi",
+            "body": "Madwar 8 ms għal frame 720p fil-livell sħiħ u inqas minn 5 ms fil-livell ħafif, fuq core wieħed tas-CPU."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installazzjoni",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte għadu mhux fuq crates.io. Sa dak iż-żmien il-kodiċi tas-sors qiegħed fuq GitHub."
+              },
+              {
+                "p": "bgmatte ma jpoġġix ONNX Runtime miegħu u qatt ma jniżżlu. L-applikazzjoni tiegħek tipprovdi l-librerija (verżjoni 1.23 jew aktar ġdida, ittestjata b'1.23.2), u bgmatte jgħabbiha waqt it-tħaddim. Jekk ma tkunx hemm, il-programm tiegħek xorta jibda. L-effetti allura jirrapportaw `Error::Unavailable` bir-raġuni, u l-frames jgħaddu mhux mibdula."
+              },
+              {
+                "p": "Mill-0.3.0 il-Cargo feature `onnx` hi mixgħula b'mod awtomatiku. B'`default-features = false` il-bindings ta' ONNX u l-mudelli inklużi jitħallew barra mill-bini: `Pipeline`, `Effects::with_segmenters`, `Segmenter` tiegħek stess, l-immaġnijiet tas-sfond u l-kontroll tal-kwalità jibqgħu jaħdmu, filwaqt li `OnnxSegmenter`, `Effects::new`, `init_runtime` u `availability` jeħtieġu l-feature."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Bidu malajr",
+            "blocks": [
+              {
+                "p": "Isfuma s-sfond ta' kull frame tal-kamera:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Minflok, ibdel is-sfond b'ritratt:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` u `set_on_battery` ibiddlu l-effett waqt li l-frames ikomplu jaslu. L-eżempji fir-repożitorju juru programmi sħaħ:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Insib ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` bil-path tal-librerija, pereżempju ħdejn l-eżekutabbli tiegħek. Sejjaħha qabel l-ewwel frame.",
+                  "Il-varjabbli tal-ambjent `ORT_DYLIB_PATH`.",
+                  "L-isem tal-librerija tal-pjattaforma (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) fil-path tat-tfittxija tal-libreriji tas-sistema."
+                ]
+              },
+              {
+                "p": "Il-bini uffiċjali tas-CPU huma fir-rilaxxi ta' ONNX Runtime ta' Microsoft. `bgmatte::availability()` jgħidlek jekk it-tagħbija ħadmitx u għaliex le."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Format",
+                    "Layout",
+                    "Kif jiġi pproċessat"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Pjan Y, imbagħad U/V interleaved f'nofs ir-riżoluzzjoni; BT.601 limited range, jew BT.709 u full range b'`Pipeline::with_encoding`",
+                      "Fil-post"
+                    ],
+                    [
+                      "RGB",
+                      "3 bytes għal kull pixel",
+                      "Jinbidel f'NV12, jiġi pproċessat, il-pixels mibdula jinbidlu lura"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bytes għal kull pixel",
+                      "Bħal RGB; l-alpha titħalla mhix mimsusa"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mill-0.3.0, `Pipeline::with_encoding` ma' `YuvEncoding` jimmaniġġja frames NV12 f'BT.601 jew BT.709, kull wieħed f'limited jew full range, mingħajr ma jikkonvertihom. `Pipeline::new` jibqa' BT.601 limited range. Mill-0.4.0 l-istess jaħdem ma' `Effects`: `Effects::set_encoding` jistabbilixxi l-encoding malli jkun magħruf il-format tal-kamera, u `Effects::reset_history` imsaħ it-tindif wara qabża bħall-bidla ta' kamera."
+              },
+              {
+                "p": "Ir-ringieli jridu jkunu mimlija sewwa, iż-żewġ naħat ta' mill-inqas 64 pixel u diviżibbli b'8. Il-pixels tal-persuna jżommu l-valuri eżatti tagħhom f'kull format. Ipprovdi l-frames ta' kamera waħda f'ordni, bil-timestamps tal-qbid tagħhom, għax it-tindif iżomm l-istorja."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Livelli tal-kwalità",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Setting",
+                    "Imġieba"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Dejjem il-livell sħiħ: mudell kwadru fuq kull frame, truf b'guided filter, light wrap għall-immaġnijiet, isfumar irqaq."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Dejjem il-livell ħafif: mudell landscape b'15 fps, truf aktar sempliċi, isfumar oħxon. Madwar nofs ix-xogħol."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Ikejjel il-livell sħiħ fl-ewwel frames u jżommu jekk jidħol f'60 % tal-intervall tal-frame. Jinżel wara 3 s fuq il-baġit jew bil-batterija, u jerġa' jitla' wara 30 s taħt il-baġit fuq l-enerġija tad-dar."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Prestazzjoni",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Każ",
+                    "Medjan",
+                    "Sehem tal-mudell"
+                  ],
+                  "rows": [
+                    [
+                      "Livell sħiħ, isfumar",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Livell sħiħ, immaġni",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Livell ħafif, isfumar",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Livell ħafif, immaġni",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Livell sħiħ, isfumar, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Medjan għal kull frame 1280×720 minn `cargo run --release --example bench` fuq AMD Ryzen 7 5800X3D (core wieħed għall-mudell), b'ONNX Runtime 1.23.2 fuq Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "It-tipi ewlenin",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "L-effett għal kamera waħda: sfond, kwalità, modalità tal-batterija u statistika"
+                  ],
+                  [
+                    "Config",
+                    "Il-frame rate u s-sfond li tibda bihom"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` jew `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Stampa waħda bħala NV12, RGB jew RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Ix-xogħol fuq frame wieħed, wieħed għal kull daqs ta' frame"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Jagħmel il-maskra; tajba wkoll l-implimentazzjoni tiegħek stess, pereżempju fit-testijiet"
+                  ],
+                  [
+                    "LevelController",
+                    "Jibdel il-ħinijiet imkejla tal-frames f'livell"
+                  ]
+                ]
+              },
+              {
+                "p": "Ir-referenza sħiħa qiegħda fid-dokumentazzjoni tal-API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Limiti u mudelli",
+            "blocks": [
+              {
+                "list": [
+                  "Biss CPU: 0.4 ma jużax l-execution providers tal-GPU ta' ONNX Runtime.",
+                  "Magħmul għal sejħiet bil-vidjo: persuna jew tnejn ħdejn il-kamera. Bosta persuni 'l bogħod, jew ħadd, jagħtu maskri dgħajfa.",
+                  "Naħat tal-frame diviżibbli b'8, ringieli mingħajr padding.",
+                  "Frames RGB u RGBA jieħdu madwar id-doppju tal-ħin ta' NV12."
+                ]
+              },
+              {
+                "p": "Iż-żewġ mudelli huma l-MediaPipe Selfie Segmenter ta' Google (256×256 u 256×144) fil-konverżjonijiet tal-ONNX Community, taħt Apache-2.0. L-applikazzjonijiet li jqassmu bgmatte għandhom iqassmu wkoll il-fajl NOTICE."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "L-overlay tiegħek ġewwa logħob tal-Linux",
+        "description": "ingame-overlay hi librerija tar-Rust għal overlay ġewwa logħob tal-Linux: Vulkan layer, OpenGL hook u l-kanal lokali li jitma' lit-tnejn.",
+        "lead": "Overlay ġewwa l-logħba għal logħob tal-Linux, fir-Rust. Vulkan layer u OpenGL LD_PRELOAD hook jpinġu l-overlay tal-applikazzjoni tiegħek ġewwa l-logħob, u kanal lokali jitmagħhom. Mumcord juża dan biex juri min qed jitkellem waqt li tilgħab.",
+        "status": "Verżjoni 0.1. Estratta minn Mumcord, fejn ilha tur min qed jitkellem ġewwa l-logħob għal diversi rilaxxi.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, għalhekk kull logħba tal-Vulkan tgħabbih, inklużi l-logħob DXVK u VKD3D taħt Wine jew Proton. Jaqbad il-logħob ġewwa l-kontenitur tas-Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "L-istess librerija, mgħabbija b'`LD_PRELOAD`, tpinġi f'`glXSwapBuffers` u `eglSwapBuffers`."
+          },
+          {
+            "title": "Il-kontenut tiegħek, ir-renderer tiegħek",
+            "body": "Il-kanal iġorr bytes opaki. L-applikazzjoni tiegħek tiddeċiedi x'jifhmu, u l-librerija tal-layer tiegħek tibdilhom f'immaġni kull meta jinbidlu, qatt għal kull frame."
+          },
+          {
+            "title": "Qatt ma jfixkel",
+            "body": "L-overlay biss jpinġi. Qatt ma jieħu input, u kull falliment ifisser li ma jpinġi xejn waqt li l-logħba tibqa' għaddejja."
+          },
+          {
+            "title": "Qatt ma jbloċċa l-logħba",
+            "body": "Il-kanal u r-rendering jaħdmu fuq thread tal-isfond. It-thread tar-rendering biss jieħu l-immaġni lesta."
+          },
+          {
+            "title": "L-istess utent biss",
+            "body": "L-endpoint huwa abstract Unix socket. Iż-żewġ naħat jivverifikaw l-utent tan-naħa l-oħra u jirrifjutaw lil kulħadd ieħor."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installazzjoni",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "In-naħa tal-applikazzjoni ma teħtieġ xejn aktar. In-naħa tal-logħba hi crate għaliha b'`crate-type = [\"cdylib\"]` li tiddependi fuq `ingame-overlay` bil-feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Kif jingħaqad kollox",
+            "blocks": [
+              {
+                "list": [
+                  "Il-logħba tgħabbi l-librerija tal-layer tiegħek, permezz tal-manifest ta' Vulkan jew `LD_PRELOAD`. Fl-ewwel frame tagħha l-layer tibda thread tal-isfond li jgħaqqad mal-applikazzjoni tiegħek u jgħid liema logħba hi (`Hello`: API grafika, pid, Steam app id, isem tal-eżekutabbli).",
+                  "Is-`server::Provider` tal-applikazzjoni tiegħek jiddeċiedi għal kull logħba x'juri u jirritornah bħala bytes. Is-server jibgħat il-bidliet, ippollati kull 100 ms, u heartbeat kull sekonda.",
+                  "In-naħa tal-logħba, il-funzjoni `render` tiegħek tibdel dawk il-bytes f'`Image` RGBA premultiplied flimkien ma' rokna u marġni. It-thread tar-rendering jgħabbiha darba u jpinġiha fuq kull frame ippreżentat."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Bidu malajr",
+            "blocks": [
+              {
+                "p": "Agħżel ismijietek darba. Iż-żewġ naħat iridu jużaw l-istess valuri:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "In-naħa tal-applikazzjoni, fuq Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "In-naħa tal-logħba, fil-crate `cdylib` separat:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Qatt tsejjaħ `export_layer!` fil-binarju tal-applikazzjoni tiegħek: jesporta `glXSwapBuffers` u oħrajn, li jissostitwixxu l-funzjonijiet GL tiegħek stess."
+              },
+              {
+                "p": "Ir-repożitorju fih par sħiħ biex tmexxi, `demo_app` u `demo_layer`: miter tal-livell li jitla' u jinżel fir-rokna ta' fuq tal-lemin."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Installazzjoni tal-Vulkan layer",
+            "blocks": [
+              {
+                "p": "Il-loader ta' Vulkan isib implicit layers permezz ta' manifesti JSON. Għal utent wieħed, ikteb il-manifest f'`$XDG_DATA_HOME/vulkan/implicit_layer.d/` (awtomatikament `~/.local/share/vulkan/implicit_layer.d/`); pakkett tas-sistema jista' juża `/usr/share/vulkan/implicit_layer.d/`. Kull programm Vulkan li jinbeda wara jgħabbi l-layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` huwa tiegħek. Irid jibda b'`VK_LAYER_` u jkun uniku fuq is-sistema.",
+                  "`library_path` irid ikun assolut. Immira lejn kopja tal-librerija li tibqa' fil-post, għax il-logħob li jaħdem iżomm il-librerija mmappjata: aġġornament jew tneħħija tal-applikazzjoni tiegħek qatt m'għandhom ineħħu l-fajl minn taħthom.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` irid ikun eżattament `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` iħalli lill-utent jitfi l-overlay għal logħba waħda, pereżempju bħala għażla tat-tnedija ta' Steam: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Neħħi l-manifest meta l-utent jitfi l-overlay għal kollox. Allura l-ebda logħba ma tgħabbi l-layer xejn.",
+                  "Biex tivverifika li logħba qabditu, `VK_LOADER_DEBUG=layer` jelenka l-layers imgħabbija u `MYAPP_OVERLAY_DEBUG=1` jistampa d-dijanjostika tal-layer stess fuq stderr tal-logħba. Fihom daqsijiet u għadd, qatt il-kontenut tiegħek."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Logħob OpenGL",
+            "blocks": [
+              {
+                "p": "Il-logħob OpenGL ma jgħabbux Vulkan layers. Ibdihom bil-librerija preloaded, pereżempju bħala għażla tat-tnedija ta' Steam: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programmi li jfittxu l-funzjoni swap b'`dlsym` fuq il-handle tal-librerija tagħhom stess ma jintlaħqux. Librerija waħda biss mibnija fuq dan il-crate tista' tagħmel hook ta' OpenGL f'process, l-ewwel waħda preloaded tirbaħ. Vulkan layers ta' diversi applikazzjonijiet jaħdmu flimkien."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Imġieba li tista' tistrieħ fuqha",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Input passthrough",
+                    "Il-layer biss tpinġi. Qatt ma taqra, tiħtaf, tiffiltra jew tdewwem input tat-tastiera, tal-maws jew tal-kontrollur, u qatt ma tbiddel it-tieqa jew il-kursur tal-logħba."
+                  ],
+                  [
+                    "Fallback sigur mill-crashes",
+                    "Jekk l-applikazzjoni tiegħek ma tkunx taħdem, tagħlaq, tikkraxxja jew tinġebed, in-naħa tal-logħba ma tpinġi xejn: konnessjoni magħluqa tagħlaq is-sessjoni minnufih, heartbeat nieqes wara 3 sekondi. Terġa' tipprova kull 2 sekondi."
+                  ],
+                  [
+                    "Il-panics jibqgħu ġewwa",
+                    "Kull entry point jaqbad il-panics, ir-renderer tiegħek jaħdem ġewwa `catch_unwind`, u s-sejħa present jew swap tal-logħba stess dejjem tgħaddi, anke meta t-tpinġija tfalli."
+                  ],
+                  [
+                    "Qatt ma jbloċċa l-logħba",
+                    "It-thread tar-rendering jieħu l-immaġni lesta b'`try_lock` u jżomm dik ta' qabel jekk ikun mimli."
+                  ],
+                  [
+                    "L-istess utent biss",
+                    "L-endpoint huwa abstract Unix socket (`@<id>-<uid>`), li jintlaħaq mis-Steam Linux Runtime u Flatpak. Iż-żewġ naħat jivverifikaw l-uid tal-peer b'`SO_PEERCRED` u jirrifjutaw utenti oħra."
+                  ],
+                  [
+                    "Input limitat",
+                    "Kull frame hu l-aktar 64 KiB. Kull tul jiġi kkontrollat, u kull ħaġa malformata tagħlaq il-konnessjoni."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Aqra `ANTI-CHEAT.md` fir-repożitorju qabel ma tqassam. Il-layer hi kodiċi ġewwa l-proċess tal-logħba, l-istess tekniċa bħall-overlay ta' Steam jew MangoHud, u xi sistemi anti-cheat jirrifjutawha jew jipponuha. Żomm l-overlay mitfi awtomatikament għal-logħob magħruf li joġġezzjona, u għid lill-utenti b'mod ċar."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Pjattaformi",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Pjattaforma",
+                    "X'jaħdem"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Kollox: server, client u layer"
+                    ],
+                    [
+                      "Windows",
+                      "Il-protokoll, il-client u l-endpoint named-pipe jinbnew, għal hook grafiku futur. L-ebda server, l-ebda layer."
+                    ],
+                    [
+                      "macOS u oħrajn",
+                      "Il-protokoll jinbena; il-client jirrapporta `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Il-protokoll Mumble għal Rust",
+        "description": "mumble-client-protocol hi n-naħa tal-client tal-protokoll Mumble għar-Rust: kanal ta' kontroll TLS, stat tas-server, vuċi kriptata fuq UDP u mistoqsijiet lis-server.",
+        "lead": "In-naħa tal-client tal-protokoll Mumble għar-Rust. Ikopri l-kanal ta' kontroll TLS, kull messaġġ protobuf, l-istat tas-server u t-trasport kriptat tal-vuċi fuq UDP. Il-konnessjoni kollha ta' Mumcord mas-server taħdem fuqha, u inti tista' tibni wkoll clients u bots tiegħek magħha.",
+        "status": "Verżjoni 0.3. L-interface jista' xorta jinbidel qabel 1.0, u l-bidliet huma elenkati fil-changelog.",
+        "highlights": [
+          {
+            "title": "Kanal ta' kontroll",
+            "body": "TLS b'ċertifikat tal-client fakultattiv, login u kull messaġġ protobuf. Il-kmandi jgħaddu minn `Handle`, kollox mis-server jasal bħala `Event`. Jekk temminx ċertifikat huwa f'idejk. Mill-0.5.0 il-konnessjoni tuża l-iskambju tal-ċwievet post-quantum X25519MLKEM768 meta s-server jappoġġjah (OpenSSL 3.5 jew aktar ġdid)."
+          },
+          {
+            "title": "Stat tas-server",
+            "body": "Is-siġra tal-kanali, l-utenti u s-settings tas-server jibqgħu aġġornati waħedhom."
+          },
+          {
+            "title": "Kmandi",
+            "body": "Messaġġi tat-test, dħul f'kanali u ġestjoni tagħhom, whisper u shout, smigħ tal-kanal, ACLs, kick u ban, il-lista tal-bans, utenti rreġistrati, permessi u data tal-plugins."
+          },
+          {
+            "title": "Vuċi fuq UDP",
+            "body": "Kriptata b'OCB2-AES128, fil-format legacy u f'dak tal-pakketti protobuf. Meta UDP jkun imblukkat, il-vuċi tgħaddi mit-tunnel TCP u terġa' lura malli UDP jerġa' jaħdem."
+          },
+          {
+            "title": "Mistoqsija lis-server",
+            "body": "Verżjoni, għadd ta' utenti u limitu b'UDP ping, mingħajr ma tgħaqqad. Ma tagħmel l-ebda networking waħedha, int tibgħat id-datagram."
+          },
+          {
+            "title": "Rate limits inkorporati",
+            "body": "Il-messaġġi li s-server jillimita joħorġu f'burst, imbagħad minn kju. `Handle::disconnect` l-ewwel jibgħat kollox."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installazzjoni",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Il-librerija teħtieġ tokio. It-TLS jaħdem fuq rustls b'aws-lc-rs, mingħajr OpenSSL. Mill-0.5.0 dan jeħtieġ kompajler tas-C biex jinbena, u CMake fuq xi targets. Il-fajls protobuf jinbnew mingħajr protoc installat."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Bidu malajr",
+            "blocks": [
+              {
+                "p": "Qabbad u aqra messaġġi tat-test:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "L-eżempju `text_bot` iwieġeb `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "It-test, l-ismijiet u l-kummenti mis-server mhumiex affidabbli. Sanitizzahom qabel turihom bħala HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Kompatibilità",
+            "blocks": [
+              {
+                "p": "Il-librerija titkellem ma' servers standard, mhux modifikati ta' Mumble u ġiet ittestjata ħajja kontra Mumble 1.5, 1.4 u 1.3. Features li jeħtieġu server aktar ġdid, bħas-smigħ tal-kanal jew id-data tal-plugins, jiġu rrifjutati b'żball fuq dawk eqdem. Mill-0.2 timmaniġġja wkoll dak li żied il-protokoll ta' Mumble 1.6. Dak huwa r-rifjut minn server li mhux qed jilqa' konnessjonijiet ġodda, oqsma tal-ban separati għaċ-ċertifikat u l-indirizz, u l-istatistika rolling tal-pakketti. Mill-0.3 tirċievi l-vuċijiet tal-menu li server jiddefinixxi (context actions) u tattivahom. Mill-0.4 timmarka l-vuċi bħala traffiku f'ħin reali (DSCP EF), bħall-client oriġinali ta' Mumble, hekk li r-routers u l-Wi-Fi jibagħtuha qabel it-tniżżil kbir."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Mhux inkluż",
+            "blocks": [
+              {
+                "list": [
+                  "Qbid u riproduzzjoni tal-awdjo, il-kodec Opus, jitter buffer u mixing: it-trasport iġorr frames Opus kodifikati.",
+                  "Interface tal-utent",
+                  "Kodiċi tas-server"
+                ]
+              },
+              {
+                "p": "Mumcord jagħmel dawn waħdu, fuq il-librerija."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "It-tipi ewlenin",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Jgħaqqad u jagħmel login; jirritorna `Connection` b'`events` u `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, isem, password, access tokens, identità, kontroll taċ-ċertifikat u timeout tal-login"
+                  ],
+                  [
+                    "Handle",
+                    "Kmandi lis-server, flimkien ma' `flush`, `disconnect` u `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Kull ma jibgħat is-server, bħal `TextMessage` jew `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanali, utenti u info tas-server, dejjem aġġornati"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Jibgħat u jirċievi vuċi fuq UDP jew it-tunnel TCP, bi statistika"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` u `decode_answer` għall-ping tas-server"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Jiċċekkja u jgħaqqad iċ-ċertifikati"
+                  ],
+                  [
+                    "PacketTap",
+                    "Josserva l-pakketti, pereżempju għal packet inspector"
+                  ]
+                ]
+              },
+              {
+                "p": "Ir-referenza sħiħa b'kull tip qiegħda fuq docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Testijiet kontra servers reali",
+            "blocks": [
+              {
+                "p": "Ir-repożitorju jġib servers Mumble 1.3, 1.4 u 1.5 f'Docker (`testenv/`). Mexxi t-testijiet ħajjin hekk:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Lingwi",
+    "title": "Mumcord bil-lingwa tiegħek",
+    "description": "Liema pajjiżi jistgħu jużaw Mumcord bil-lingwa prinċipali tagħhom. Mappa tad-dinja u lista tal-lingwi kollha bl-istat ta' kull traduzzjoni.",
+    "intro": "Mumcord u dan is-sit jiġu b'ħafna lingwi. Il-mappa turi fejn il-lingwa prinċipali ta' pajjiż diġà hi disponibbli, u kemm it-traduzzjoni tagħha ġiet ikkontrollata bir-reqqa.",
+    "status": {
+      "reviewed": "Rivedut",
+      "machine": "Tradott bl-AI",
+      "missing": "Nieqes"
+    },
+    "statusLong": {
+      "reviewed": "Rivedut minn nies",
+      "machine": "Tradott bl-AI, għadu mhux rivedut",
+      "missing": "Għadu mhux tradott"
+    },
+    "mapTitle": "Pajjiżi skont il-lingwa prinċipali",
+    "mapNote": "Kull pajjiż jingħadd bil-lingwa uffiċjali li jitkellmu l-aktar nies hemm. Jekk pajjiż għandu ħafna lingwi kbar, bħall-Belġju, l-Iżvizzera jew il-Kanada, tidher waħda biss minnhom. Pajjiżi żgħar jidhru bħala punt.",
+    "summary": "{reviewed} pajjiżi rivedut, {machine} tradott bl-AI, {missing} għadhom neqsin.",
+    "tableTitle": "Il-lingwi kollha",
+    "head": {
+      "language": "Lingwa",
+      "code": "Code",
+      "status": "Stat",
+      "countries": "Pajjiżi"
+    },
+    "siteOnly": "s'issa biss is-sit",
+    "noCountry": "ebda pajjiż, għall-gost",
+    "mainLanguage": "Lingwa prinċipali",
+    "notOffered": "Il-lingwa prinċipali għadha mhix tradotta",
+    "helpTitle": "Għin tirrevedi",
+    "helpBody": "Waħda mil-lingwi safra hi l-lingwa nattiva tiegħek? Aqra t-testi u għidilna fejn jinstemgħu stramb. Anke ftit korrezzjonijiet jgħinu. Jekk il-lingwa tiegħek hi nieqsa għal kollox, itlobha f'issue.",
+    "helpLink": "Iftaħ issue"
   }
 }

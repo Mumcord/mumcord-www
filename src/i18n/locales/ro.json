@@ -115,6 +115,27 @@
       "share": {
         "title": "Distribuie Mumcord",
         "desc": "Linkuri, texte și imagini pentru prietenii tăi"
+      },
+      "libs": "Biblioteci",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Codare AV1 și VP9, fără FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Protocolul Mumble pentru Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Fundaluri de cameră în timp real"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Overlay-ul tău în jocurile Linux"
+      },
+      "languages": {
+        "title": "Limbi",
+        "desc": "Unde vorbește Mumcord limba ta"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Serverul nostru",
     "welcome": "Bun venit! Salută-ne în chat."
+  },
+  "libs": {
+    "label": "Bibliotecă",
+    "contents": "Pe această pagină",
+    "release": "Ultima versiune",
+    "noRelease": "Încă nicio versiune publicată",
+    "license": "Licență",
+    "copy": "Copiază",
+    "copied": "Copiat",
+    "source": "Cod sursă",
+    "docsRs": "Referință API pe docs.rs",
+    "crates": "crates.io",
+    "issues": "Idei și bug-uri",
+    "changelog": "Jurnal de modificări",
+    "alsoTitle": "Tot de la Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Codare AV1 și VP9, fără FFmpeg",
+        "description": "hwcodec este o bibliotecă Rust pentru video AV1 și VP9 în timp real: NVENC, Quick Sync, AMF și VA-API în hardware, SVT-AV1, libvpx și dav1d în software.",
+        "lead": "Video AV1 și VP9 în timp real pentru Rust, fără să ai nevoie de FFmpeg. Encodere hardware (NVENC, Quick Sync, AMF, VA-API) și codecuri software (SVT-AV1, libvpx, dav1d) stau în spatele unei singure interfețe. Mumcord folosește hwcodec pentru partajarea ecranului și pentru cameră.",
+        "status": "Versiunea 0.1, best effort. Am testat noi înșine doar o parte din hardware.",
+        "highlights": [
+          {
+            "title": "O singură interfață",
+            "body": "Un encoder este un `VideoEncoder`, fie că rulează pe GPU, fie pe CPU. `open_best_encoder` îl alege pe cel mai bun care chiar funcționează pe această mașină."
+          },
+          {
+            "title": "Fără FFmpeg",
+            "body": "hwcodec încarcă bibliotecile de driver ale GPU-ului abia la rulare. Așa că programul tău pornește și pe o mașină fără GPU potrivit și trece pur și simplu pe software."
+          },
+          {
+            "title": "Făcut pentru video live",
+            "body": "Latență mică, până la 120 fps, iar rezoluția și bitrate-ul se pot schimba din mers. AV1 și VP9 vin cu trei straturi temporale, așa că cine trimite poate renunța la straturi pentru anumiți spectatori fără să recodeze."
+          },
+          {
+            "title": "Spune ce merge și de ce nu",
+            "body": "`detect_encoders` verifică fiecare encoder și numește dispozitivul, versiunea driverului sau motivul pentru care nu rulează aici."
+          },
+          {
+            "title": "Doar ce ai nevoie",
+            "body": "Fiecare codec este un feature Cargo. Fără features, build-ul nu are nevoie de compilator C, de libclang sau de pkg-config."
+          },
+          {
+            "title": "Discretă",
+            "body": "Biblioteca nu salvează nimic și nu scrie nimic în consolă. Diagnosticele trec prin crate-ul `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalare",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Toate codecurile sunt active implicit. Ai nevoie doar de unele? Dezactivează features implicite și alege-le pe ale tale:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Primul build durează câteva minute, pentru că ține de compilarea surselor de codec incluse."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Start rapid",
+            "blocks": [
+              {
+                "p": "Ce encodere AV1 funcționează pe această mașină?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Deschide cel mai bun encoder, mai întâi hardware, cu software ca rezervă. Poți da propria ordine cu `Some(&[EncoderKind::Software])`, iar `default_order(codec)` îți dă ordinea implicită."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Exemplele din repository rulează ca atare. `encode_decode` codează și decodează în software și nu are nevoie de GPU:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Encodere și platforme",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Encoder",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codecuri"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "În 0.1 decodarea se face în software, cu dav1d pentru AV1 și libvpx pentru VP9. macOS are deocamdată doar software, VideoToolbox este planificat. FreeBSD este best effort și netestat, iar Android și iOS sunt verificate doar la compilare."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Features Cargo",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Activează"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync prin oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Encoder AV1 în software (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Encoder și decoder VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Decoder AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Features hardware se compilează în nimic pe alte platforme. Când un codec e dezactivat, tipul lui nu există, iar `open_best_encoder` sau `open_software_decoder` returnează `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Compilare",
+            "blocks": [
+              {
+                "list": [
+                  "Compilator C și C++, make, perl, cmake, meson, ninja și libclang",
+                  "nasm pe x86",
+                  "Windows x86_64 (MSVC): biblioteci statice precompilate, e nevoie doar de libclang. `HWCODEC_NO_DOWNLOAD=1` interzice descărcarea.",
+                  "Propriile biblioteci: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` sau `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Tipurile principale",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` sau `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Lățime, înălțime, fps și bitrate, plus straturi temporale, thread-uri și dimensiune maximă"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Codează frame-uri și schimbă rezoluția și bitrate-ul din mers"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Decodează AV1 sau VP9 într-un `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Deschide primul encoder funcțional dintr-o ordine"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Verifică toate encoderele hardware și returnează câte un `EncoderReport` pentru fiecare"
+                  ],
+                  [
+                    "convert",
+                    "Conversie de culoare, de exemplu `bgra_to_i420` pentru capturi de ecran"
+                  ],
+                  [
+                    "selftest",
+                    "Măsoară dacă AV1 în software rulează în timp real pe acest CPU"
+                  ]
+                ]
+              },
+              {
+                "p": "Referința completă cu toate tipurile e pe docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Hardware testat",
+            "blocks": [
+              {
+                "p": "Până acum am testat VA-API cu AV1 pe un AMD Radeon RX 9070 XT sub Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync și VA-API cu Intel sau VP9 sunt încă netestate. Dacă ai acel hardware, rulează `cargo run --example detect` și postează rezultatul într-un issue."
+              },
+              {
+                "p": "Planificat pentru 0.2: decodare hardware și un preset de calitate."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Fundaluri de cameră în timp real",
+        "description": "bgmatte este o bibliotecă Rust pentru estomparea fundalului și imagini de fundal în imaginile camerei: segmentarea persoanei cu ONNX Runtime, margini curate, fără pâlpâire.",
+        "lead": "Estompare și înlocuire a fundalului în timp real pentru imaginile camerei, în Rust. Un model de segmentare inclus găsește persoana prin ONNX Runtime pe CPU, iar marginile și tranzițiile rămân curate. Mumcord folosește bgmatte pentru fundalurile camerei.",
+        "status": "Versiunea 0.4, best effort. Măsurată până acum pe puține mașini, așa că rapoartele sunt binevenite.",
+        "highlights": [
+          {
+            "title": "Segmentarea persoanei",
+            "body": "MediaPipe Selfie Segmenter rulează prin ONNX Runtime pe CPU. Ambele modele sunt incluse; nimic nu se descarcă la build sau la rulare."
+          },
+          {
+            "title": "Margini curate",
+            "body": "Un guided filter lipește masca de păr și de umeri la rezoluție completă, iar netezirea temporală elimină pâlpâirea fără fantome."
+          },
+          {
+            "title": "Estompare sau imagine",
+            "body": "Estompează fundalul cu intensitate reglabilă sau înlocuiește-l cu o imagine, cu un light wrap care lasă culoarea fundalului să atingă marginea persoanei."
+          },
+          {
+            "title": "Se adaptează singură",
+            "body": "Calitate Auto, Best sau Light. Auto măsoară ce poate mașina și coboară un nivel când rămâne în urmă sau rulează pe baterie."
+          },
+          {
+            "title": "Frame la intrare, frame la ieșire",
+            "body": "NV12 pe loc, RGB sau RGBA. După încălzire, procesarea unui frame nu alocă nimic."
+          },
+          {
+            "title": "Rapidă",
+            "body": "Aproximativ 8 ms per frame 720p la nivelul complet și sub 5 ms la nivelul ușor, pe un singur nucleu de CPU."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalare",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte nu e încă pe crates.io. Până atunci, codul sursă e pe GitHub."
+              },
+              {
+                "p": "bgmatte nu livrează ONNX Runtime și nu îl descarcă niciodată. Aplicația ta furnizează biblioteca (versiunea 1.23 sau mai nouă, testată cu 1.23.2), iar bgmatte o încarcă la rulare. Dacă lipsește, programul tău pornește oricum. Efectele raportează atunci `Error::Unavailable` cu motivul, iar frame-urile trec nemodificate."
+              },
+              {
+                "p": "Din 0.3.0 feature-ul Cargo `onnx` este activ implicit. Cu `default-features = false`, binding-urile ONNX și modelele incluse rămân în afara build-ului: `Pipeline`, `Effects::with_segmenters`, propriul tău `Segmenter`, imaginile de fundal și controlul calității continuă să funcționeze, în timp ce `OnnxSegmenter`, `Effects::new`, `init_runtime` și `availability` au nevoie de feature."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Start rapid",
+            "blocks": [
+              {
+                "p": "Estompează fundalul în fiecare frame al camerei:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Înlocuiește fundalul cu o imagine:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` și `set_on_battery` schimbă efectul în timp ce frame-urile continuă să vină. Exemplele din repository arată programe complete:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Găsirea ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` cu calea bibliotecii, de exemplu lângă executabilul tău. Apeleaz-o înainte de primul frame.",
+                  "Variabila de mediu `ORT_DYLIB_PATH`.",
+                  "Numele bibliotecii specific platformei (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) pe calea de căutare a bibliotecilor din sistem."
+                ]
+              },
+              {
+                "p": "Build-urile oficiale pentru CPU sunt în versiunile ONNX Runtime de la Microsoft. `bgmatte::availability()` îți spune dacă încărcarea a mers și, dacă nu, de ce."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame-uri",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Format",
+                    "Structură",
+                    "Cum e procesat"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Plan Y, apoi U/V întrețesute la jumătate de rezoluție; BT.601 limited range, sau BT.709 și full range cu `Pipeline::with_encoding`",
+                      "Pe loc"
+                    ],
+                    [
+                      "RGB",
+                      "3 octeți per pixel",
+                      "Convertit în NV12, procesat, pixelii modificați sunt convertiți înapoi"
+                    ],
+                    [
+                      "RGBA",
+                      "4 octeți per pixel",
+                      "Ca RGB; alfa rămâne neatins"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Din 0.3.0, `Pipeline::with_encoding` cu `YuvEncoding` gestionează frame-uri NV12 în BT.601 sau BT.709, fiecare în limited sau full range, fără să le convertească. `Pipeline::new` rămâne la BT.601 limited range. Din 0.4.0 același lucru merge cu `Effects`: `Effects::set_encoding` setează codarea odată ce formatul camerei e cunoscut, iar `Effects::reset_history` șterge netezirea după un salt, cum ar fi o schimbare de cameră."
+              },
+              {
+                "p": "Rândurile trebuie să fie strâns împachetate, ambele laturi de cel puțin 64 de pixeli și divizibile cu 8. Pixelii persoanei își păstrează valorile exacte în orice format. Dă frame-urile unei singure camere în ordine, cu timestamp-urile lor de captură, pentru că netezirea ține un istoric."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Niveluri de calitate",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Setare",
+                    "Comportament"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Mereu nivelul complet: model pătrat pe fiecare frame, margini cu guided filter, light wrap pentru imagini, estompare mai fină."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Mereu nivelul ușor: model landscape la 15 fps, margini mai simple, estompare mai grosieră. Cam jumătate din muncă."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Măsoară nivelul complet pe primele frame-uri și îl păstrează dacă încape în 60 % din intervalul dintre frame-uri. Coboară după 3 s peste buget sau pe baterie și urcă la loc după 30 s sub buget la rețea."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Performanță",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Caz",
+                    "Mediană",
+                    "Partea modelului"
+                  ],
+                  "rows": [
+                    [
+                      "Nivel complet, estompare",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Nivel complet, imagine",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Nivel ușor, estompare",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Nivel ușor, imagine",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Nivel complet, estompare, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediană per frame de 1280×720 din `cargo run --release --example bench` pe un AMD Ryzen 7 5800X3D (un nucleu pentru model), cu ONNX Runtime 1.23.2 pe Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Tipurile principale",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Efectul pentru o cameră: fundal, calitate, mod baterie și statistici"
+                  ],
+                  [
+                    "Config",
+                    "Rata de frame-uri și fundalul cu care pornești"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` sau `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "O imagine ca NV12, RGB sau RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Munca pe un frame, unul pentru fiecare dimensiune de frame"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Produce masca; merge și o implementare proprie, de exemplu în teste"
+                  ],
+                  [
+                    "LevelController",
+                    "Transformă timpii măsurați ai frame-urilor într-un nivel"
+                  ]
+                ]
+              },
+              {
+                "p": "Referința completă e în documentația API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Limite și modele",
+            "blocks": [
+              {
+                "list": [
+                  "Doar CPU: 0.4 nu folosește execution providers de GPU ai ONNX Runtime.",
+                  "Făcută pentru apeluri video: una sau două persoane lângă cameră. Mai multe persoane departe, sau nimeni, dau măști slabe.",
+                  "Laturile frame-ului divizibile cu 8, rânduri fără padding.",
+                  "Frame-urile RGB și RGBA durează cam dublu față de NV12."
+                ]
+              },
+              {
+                "p": "Cele două modele sunt MediaPipe Selfie Segmenter de la Google (256×256 și 256×144) în conversiile ONNX Community, sub Apache-2.0. Aplicațiile care livrează bgmatte ar trebui să livreze și fișierul NOTICE."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Overlay-ul tău în jocurile Linux",
+        "description": "ingame-overlay este o bibliotecă Rust pentru un overlay în jocurile Linux: un layer Vulkan, un hook OpenGL și canalul local care le alimentează.",
+        "lead": "Un overlay în joc pentru jocurile Linux, în Rust. Un layer Vulkan și un hook OpenGL prin LD_PRELOAD desenează overlay-ul aplicației tale în jocuri, iar un canal local le alimentează. Mumcord îl folosește ca să arate cine vorbește cât joci.",
+        "status": "Versiunea 0.1. Extrasă din Mumcord, unde arată de mai multe versiuni cine vorbește în jocuri.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Un layer implicit, deci îl încarcă orice joc Vulkan, inclusiv jocurile DXVK și VKD3D sub Wine sau Proton. Ajunge la jocurile din containerul Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Aceeași bibliotecă, încărcată cu `LD_PRELOAD`, desenează în `glXSwapBuffers` și `eglSwapBuffers`."
+          },
+          {
+            "title": "Conținutul tău, renderer-ul tău",
+            "body": "Canalul transportă octeți opaci. Aplicația ta decide ce înseamnă, iar biblioteca ta de layer îi transformă într-o imagine de fiecare dată când se schimbă, niciodată per frame."
+          },
+          {
+            "title": "Niciodată în cale",
+            "body": "Overlay-ul doar desenează. Nu preia niciodată input, iar orice eroare înseamnă că nu desenează nimic, în timp ce jocul rulează mai departe."
+          },
+          {
+            "title": "Nu blochează niciodată jocul",
+            "body": "Canalul și randarea rulează pe un thread în fundal. Thread-ul de randare preia doar imaginea gata."
+          },
+          {
+            "title": "Doar același utilizator",
+            "body": "Punctul de conectare este un socket Unix abstract. Ambele părți verifică utilizatorul celeilalte și refuză pe oricine altcineva."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalare",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Partea aplicației nu are nevoie de nimic altceva. Partea jocului este un crate separat cu `crate-type = [\"cdylib\"]` care depinde de `ingame-overlay` cu feature-ul `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Cum se leagă totul",
+            "blocks": [
+              {
+                "list": [
+                  "Jocul încarcă biblioteca ta de layer, prin manifestul Vulkan sau prin `LD_PRELOAD`. La primul frame, layer-ul pornește un thread în fundal care se conectează la aplicația ta și spune despre ce joc e vorba (`Hello`: API grafic, pid, id-ul aplicației Steam, numele executabilului).",
+                  "`server::Provider` al aplicației tale decide pentru fiecare joc ce se arată și returnează asta ca octeți. Serverul trimite modificările, verificate la fiecare 100 ms, și un heartbeat în fiecare secundă.",
+                  "Pe partea jocului, funcția ta `render` transformă acești octeți într-un `Image` RGBA premultiplied plus un colț și o margine. Thread-ul de randare îl încarcă o dată și îl desenează peste fiecare frame prezentat."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Start rapid",
+            "blocks": [
+              {
+                "p": "Alege-ți numele o singură dată. Ambele părți trebuie să folosească aceleași valori:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Partea aplicației, pe Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Partea jocului, în crate-ul separat `cdylib`:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Nu apela niciodată `export_layer!` în binarul aplicației tale: exportă `glXSwapBuffers` și celelalte, care ți-ar înlocui propriile funcții GL."
+              },
+              {
+                "p": "Repository-ul are o pereche completă de rulat, `demo_app` și `demo_layer`: un indicator de nivel care urcă și coboară în colțul din dreapta sus."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Instalarea layer-ului Vulkan",
+            "blocks": [
+              {
+                "p": "Loader-ul Vulkan găsește layere implicite prin manifeste JSON. Pentru un singur utilizator, scrie manifestul în `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (implicit `~/.local/share/vulkan/implicit_layer.d/`); un pachet de sistem poate folosi `/usr/share/vulkan/implicit_layer.d/`. Orice program Vulkan pornit după aceea încarcă layer-ul."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` e la alegerea ta. Trebuie să înceapă cu `VK_LAYER_` și să fie unic în sistem.",
+                  "`library_path` trebuie să fie absolută. Indic-o spre o copie a bibliotecii care rămâne pe loc, pentru că jocurile care rulează țin biblioteca mapată: actualizarea sau ștergerea aplicației tale nu trebuie să le tragă niciodată fișierul de sub picioare.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` trebuie să fie exact `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` îi lasă utilizatorului posibilitatea să oprească overlay-ul pentru un singur joc, de exemplu ca opțiune de lansare Steam: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Șterge manifestul când utilizatorul oprește overlay-ul cu totul. Atunci niciun joc nu mai încarcă layer-ul.",
+                  "Ca să verifici dacă un joc l-a preluat, `VK_LOADER_DEBUG=layer` listează layerele încărcate, iar `MYAPP_OVERLAY_DEBUG=1` tipărește diagnosticele proprii ale layer-ului pe stderr-ul jocului. Conțin dimensiuni și numere, niciodată conținutul tău."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Jocuri OpenGL",
+            "blocks": [
+              {
+                "p": "Jocurile OpenGL nu încarcă layere Vulkan. Pornește-le cu biblioteca preîncărcată, de exemplu ca opțiune de lansare Steam: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programele care caută funcția de swap cu `dlsym` pe propriul handle de bibliotecă nu sunt atinse. Doar o bibliotecă construită pe acest crate poate face hook pe OpenGL într-un proces, câștigă prima preîncărcată. Layerele Vulkan ale mai multor aplicații funcționează unul lângă altul."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Comportament pe care te poți baza",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Input-ul trece neatins",
+                    "Layer-ul doar desenează. Nu citește, nu captează, nu filtrează și nu întârzie niciodată input-ul de la tastatură, mouse sau controller și nu schimbă niciodată fereastra sau cursorul jocului."
+                  ],
+                  [
+                    "Rezervă sigură la crash",
+                    "Dacă aplicația ta nu rulează, se închide, se blochează sau se oprește, partea jocului nu desenează nimic: o conexiune închisă încheie sesiunea imediat, un heartbeat lipsă după 3 secunde. Reîncearcă la fiecare 2 secunde."
+                  ],
+                  [
+                    "Panicile rămân înăuntru",
+                    "Fiecare punct de intrare prinde panicile, renderer-ul tău rulează în `catch_unwind`, iar apelul propriu de present sau swap al jocului trece mereu, chiar și când desenarea eșuează."
+                  ],
+                  [
+                    "Nu blochează niciodată jocul",
+                    "Thread-ul de randare preia imaginea gata cu `try_lock` și o păstrează pe cea anterioară dacă e ocupat."
+                  ],
+                  [
+                    "Doar același utilizator",
+                    "Punctul de conectare este un socket Unix abstract (`@<id>-<uid>`), accesibil din Steam Linux Runtime și Flatpak. Ambele părți verifică uid-ul celeilalte cu `SO_PEERCRED` și refuză alți utilizatori."
+                  ],
+                  [
+                    "Input limitat",
+                    "Fiecare frame are cel mult 64 KiB. Fiecare lungime e verificată, iar orice e malformat închide conexiunea."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Citește `ANTI-CHEAT.md` din repository înainte să livrezi. Layer-ul e cod în interiorul procesului jocului, aceeași tehnică precum overlay-ul Steam sau MangoHud, iar unele sisteme anti-cheat o refuză sau o penalizează. Ține overlay-ul oprit implicit pentru jocurile cunoscute că se opun și spune-le utilizatorilor pe față."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platforme",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platformă",
+                    "Ce funcționează"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Totul: server, client și layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protocolul, clientul și endpoint-ul named pipe se compilează, pentru un viitor hook grafic. Fără server, fără layer."
+                    ],
+                    [
+                      "macOS și altele",
+                      "Protocolul se compilează; clientul raportează `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Protocolul Mumble pentru Rust",
+        "description": "mumble-client-protocol este partea de client a protocolului Mumble pentru Rust: canal de control TLS, starea serverului, voce criptată prin UDP și interogări de server.",
+        "lead": "Partea de client a protocolului Mumble pentru Rust. Acoperă canalul de control TLS, fiecare mesaj protobuf, starea serverului și transportul criptat al vocii prin UDP. Întreaga conexiune a Mumcord la server rulează pe ea, iar cu ea poți construi și propriii clienți și boți.",
+        "status": "Versiunea 0.3. Interfața se poate schimba până la 1.0, iar modificările sunt listate în jurnalul de modificări.",
+        "highlights": [
+          {
+            "title": "Canal de control",
+            "body": "TLS cu certificat de client opțional, autentificare și fiecare mesaj protobuf. Comenzile trec printr-un `Handle`, tot ce vine de la server ajunge ca un `Event`. Dacă ai încredere într-un certificat, decizi tu. Din 0.5.0 conexiunea folosește schimbul de chei post-cuantic X25519MLKEM768 când serverul îl suportă (OpenSSL 3.5 sau mai nou)."
+          },
+          {
+            "title": "Starea serverului",
+            "body": "Arborele de canale, utilizatorii și setările serverului se mențin actualizate singure."
+          },
+          {
+            "title": "Comenzi",
+            "body": "Mesaje text, intrarea în canale și administrarea lor, whisper și shout, ascultarea canalelor, ACL-uri, kick și ban, lista de ban-uri, utilizatori înregistrați, permisiuni și date de plugin."
+          },
+          {
+            "title": "Voce prin UDP",
+            "body": "Criptată cu OCB2-AES128, în formatul de pachete vechi și în cel protobuf. Când UDP e blocat, vocea trece prin tunelul TCP și revine imediat ce UDP funcționează din nou."
+          },
+          {
+            "title": "Interogare de server",
+            "body": "Versiune, număr de utilizatori și limită prin ping UDP, fără să te conectezi. Nu face rețea pe cont propriu, datagrama o trimiți tu."
+          },
+          {
+            "title": "Rate limits integrate",
+            "body": "Mesajele pe care serverul le limitează pleacă într-o rafală, apoi dintr-o coadă. `Handle::disconnect` trimite mai întâi totul."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalare",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Biblioteca are nevoie de tokio. TLS rulează pe rustls cu aws-lc-rs, fără OpenSSL. Din 0.5.0 asta cere un compilator C la build și CMake pe unele target-uri. Fișierele protobuf se compilează fără protoc instalat."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Start rapid",
+            "blocks": [
+              {
+                "p": "Conectează-te și citește mesaje text:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Exemplul `text_bot` răspunde la `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Textul, numele și comentariile de la server nu sunt de încredere. Sanitizează-le înainte să le afișezi ca HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Compatibilitate",
+            "blocks": [
+              {
+                "p": "Biblioteca vorbește cu servere Mumble standard, nemodificate, și e testată live cu Mumble 1.5, 1.4 și 1.3. Funcțiile care cer un server mai nou, cum sunt ascultarea canalelor sau datele de plugin, sunt refuzate cu o eroare pe cele mai vechi. Din 0.2 gestionează și ce a adăugat protocolul Mumble 1.6. Adică refuzul de la un server care nu mai primește conexiuni noi, câmpuri de ban separate pentru certificat și adresă și statisticile continue ale pachetelor. Din 0.3 primește intrările de meniu pe care le definește un server (context actions) și le declanșează. Din 0.4 marchează vocea ca trafic în timp real (DSCP EF), ca și clientul Mumble original, ca routerele și Wi-Fi-ul s-o trimită înaintea descărcărilor mari."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Neincluse",
+            "blocks": [
+              {
+                "list": [
+                  "Captură și redare audio, codecul Opus, jitter buffer și mixaj: transportul duce frame-uri Opus codate.",
+                  "Interfața cu utilizatorul",
+                  "Cod de server"
+                ]
+              },
+              {
+                "p": "Mumcord le face singur, peste bibliotecă."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Tipurile principale",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Se conectează și autentifică; returnează o `Connection` cu `events` și un `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, nume, parolă, token-uri de acces, identitate, verificarea certificatului și timeout de autentificare"
+                  ],
+                  [
+                    "Handle",
+                    "Comenzi către server, plus `flush`, `disconnect` și `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Tot ce trimite serverul, cum ar fi `TextMessage` sau `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Canale, utilizatori și informații despre server, mereu la zi"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Trimite și primește voce prin UDP sau prin tunelul TCP, cu statistici"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` și `decode_answer` pentru ping-ul de server"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Verifică și fixează certificate"
+                  ],
+                  [
+                    "PacketTap",
+                    "Urmărește pachetele, de exemplu pentru un inspector de pachete"
+                  ]
+                ]
+              },
+              {
+                "p": "Referința completă cu toate tipurile e pe docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Teste pe servere reale",
+            "blocks": [
+              {
+                "p": "Repository-ul livrează servere Mumble 1.3, 1.4 și 1.5 în Docker (`testenv/`). Rulează testele live așa:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Limbi",
+    "title": "Mumcord în limba ta",
+    "description": "În ce țări se poate folosi Mumcord în limba lor principală. O hartă a lumii și o listă cu toate limbile, cu starea fiecărei traduceri.",
+    "intro": "Mumcord și acest site există în multe limbi. Harta arată unde limba principală a unei țări e deja disponibilă și cât de atent a fost verificată traducerea.",
+    "status": {
+      "reviewed": "Verificat",
+      "machine": "Tradus cu AI",
+      "missing": "Lipsește"
+    },
+    "statusLong": {
+      "reviewed": "Verificat de oameni",
+      "machine": "Tradus cu AI, încă neverificat",
+      "missing": "Încă netradus"
+    },
+    "mapTitle": "Țări după limba principală",
+    "mapNote": "Fiecare țară contează cu limba oficială pe care o vorbesc cei mai mulți oameni de acolo. Dacă o țară are mai multe limbi mari, ca Belgia, Elveția sau Canada, e doar una dintre ele. Țările mici apar ca un punct.",
+    "summary": "{reviewed} țări verificate, {machine} traduse cu AI, {missing} încă lipsesc.",
+    "tableTitle": "Toate limbile",
+    "head": {
+      "language": "Limbă",
+      "code": "Code",
+      "status": "Stare",
+      "countries": "Țări"
+    },
+    "siteOnly": "deocamdată doar site-ul",
+    "noCountry": "fără țară, de distracție",
+    "mainLanguage": "Limba principală",
+    "notOffered": "Limba principală încă netradusă",
+    "helpTitle": "Ajută la verificare",
+    "helpBody": "E vreuna dintre limbile galbene limba ta maternă? Citește textele și spune-ne unde sună ciudat. Ajută chiar și câteva corecturi. Dacă limba ta lipsește cu totul, cere-o într-un issue.",
+    "helpLink": "Deschide un issue"
   }
 }

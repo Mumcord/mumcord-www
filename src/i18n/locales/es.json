@@ -115,6 +115,27 @@
       "share": {
         "title": "Comparte Mumcord",
         "desc": "Enlaces, textos e imágenes para tus amigos"
+      },
+      "libs": "Bibliotecas",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Codificación AV1 y VP9, sin FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "El protocolo de Mumble para Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Fondos de cámara en tiempo real"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Tu overlay dentro de los juegos de Linux"
+      },
+      "languages": {
+        "title": "Idiomas",
+        "desc": "Dónde Mumcord habla tu idioma"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Nuestro servidor",
     "welcome": "¡Bienvenido! Saluda en el chat."
+  },
+  "libs": {
+    "label": "Biblioteca",
+    "contents": "En esta página",
+    "release": "Última versión",
+    "noRelease": "Aún no hay release",
+    "license": "Licencia",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "source": "Código fuente",
+    "docsRs": "Referencia de la API en docs.rs",
+    "crates": "crates.io",
+    "issues": "Ideas y errores",
+    "changelog": "Registro de cambios",
+    "alsoTitle": "También de Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Codificación AV1 y VP9, sin FFmpeg",
+        "description": "hwcodec es una biblioteca de Rust para vídeo AV1 y VP9 en tiempo real: NVENC, Quick Sync, AMF y VA-API por hardware, SVT-AV1, libvpx y dav1d por software.",
+        "lead": "Vídeo AV1 y VP9 en tiempo real para Rust, sin necesidad de FFmpeg. Los codificadores por hardware (NVENC, Quick Sync, AMF, VA-API) y los códecs por software (SVT-AV1, libvpx, dav1d) están detrás de una única interfaz. Mumcord usa hwcodec para compartir pantalla y para la cámara.",
+        "status": "Versión 0.1, mejor esfuerzo. Nosotros solo hemos probado una parte del hardware.",
+        "highlights": [
+          {
+            "title": "Una sola interfaz",
+            "body": "Un codificador es un `VideoEncoder`, ya corra en la GPU o en la CPU. `open_best_encoder` elige el mejor que realmente funciona en esta máquina."
+          },
+          {
+            "title": "Sin FFmpeg",
+            "body": "hwcodec solo carga las bibliotecas del driver de la GPU en tiempo de ejecución. Así tu programa sigue arrancando en una máquina sin una GPU compatible y simplemente recurre al software."
+          },
+          {
+            "title": "Hecho para vídeo en directo",
+            "body": "Baja latencia, hasta 120 fps, y puedes cambiar la resolución y el bitrate sobre la marcha. AV1 y VP9 vienen con tres temporal layers, así que un emisor puede descartar layers para espectadores concretos sin recodificar."
+          },
+          {
+            "title": "Dice qué funciona y por qué no",
+            "body": "`detect_encoders` comprueba cada codificador y nombra el dispositivo, la versión del driver o el motivo por el que no funciona aquí."
+          },
+          {
+            "title": "Solo lo que necesitas",
+            "body": "Cada códec es un feature de Cargo. Sin features, la compilación no necesita compilador de C, ni libclang, ni pkg-config."
+          },
+          {
+            "title": "Discreta",
+            "body": "La biblioteca no guarda nada y no imprime nada en la consola. Los diagnósticos pasan por el crate `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalación",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Todos los códecs están activados por defecto. ¿Solo necesitas algunos? Desactiva los features por defecto y elige los tuyos:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "La primera compilación tarda unos minutos porque compila las fuentes de códecs incluidas."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Inicio rápido",
+            "blocks": [
+              {
+                "p": "¿Qué codificadores AV1 funcionan en esta máquina?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Abre el mejor codificador, primero el de hardware y con el software como alternativa. Puedes pasar tu propio orden con `Some(&[EncoderKind::Software])`, y `default_order(codec)` te da el orden por defecto."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Los ejemplos del repositorio se ejecutan tal cual. `encode_decode` codifica y decodifica por software y no necesita GPU:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Codificadores y plataformas",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Codificador",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Códecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "En 0.1 la decodificación se hace por software, con dav1d para AV1 y libvpx para VP9. macOS solo tiene software por ahora, VideoToolbox está previsto. FreeBSD es de mejor esfuerzo y no se ha probado, y Android e iOS solo se comprueban al compilar."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Features de Cargo",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Activa"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync mediante oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Codificador AV1 por software (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Codificador y decodificador VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Decodificador AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Los features de hardware no compilan nada en otras plataformas. Cuando un códec está desactivado, su tipo no existe, y `open_best_encoder` u `open_software_decoder` devuelven `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Compilación",
+            "blocks": [
+              {
+                "list": [
+                  "Compilador de C y C++, make, perl, cmake, meson, ninja y libclang",
+                  "nasm en x86",
+                  "Windows x86_64 (MSVC): bibliotecas estáticas precompiladas, solo hace falta libclang. `HWCODEC_NO_DOWNLOAD=1` prohíbe la descarga.",
+                  "Tus propias bibliotecas: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` o `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Los tipos principales",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` o `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Ancho, alto, fps y bitrate, además de temporal layers, threads y tamaño máximo"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Codifica frames y cambia la resolución y el bitrate sobre la marcha"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Decodifica AV1 o VP9 a un `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Abre el primer codificador que funcione de un orden"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Comprueba todos los codificadores por hardware y devuelve un `EncoderReport` para cada uno"
+                  ],
+                  [
+                    "convert",
+                    "Conversión de color, como `bgra_to_i420` para capturas de pantalla"
+                  ],
+                  [
+                    "selftest",
+                    "Mide si el AV1 por software corre en tiempo real en esta CPU"
+                  ]
+                ]
+              },
+              {
+                "p": "La referencia completa con todos los tipos está en docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Hardware probado",
+            "blocks": [
+              {
+                "p": "Hasta ahora hemos probado VA-API con AV1 en una AMD Radeon RX 9070 XT bajo Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync y VA-API con Intel o con VP9 siguen sin probarse. Si tienes ese hardware, ejecuta `cargo run --example detect` y publica la salida en un issue."
+              },
+              {
+                "p": "Previsto para 0.2: decodificación por hardware y un preset de calidad."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Fondos de cámara en tiempo real",
+        "description": "bgmatte es una biblioteca de Rust para desenfoque e imágenes de fondo en la imagen de la cámara: segmentación de personas con ONNX Runtime, bordes limpios, sin parpadeo.",
+        "lead": "Desenfoque y sustitución de fondo en tiempo real para imágenes de cámara, en Rust. Un modelo de segmentación incluido encuentra a la persona mediante ONNX Runtime en la CPU, y los bordes y las transiciones quedan limpios. Mumcord usa bgmatte para sus fondos de cámara.",
+        "status": "Versión 0.4, mejor esfuerzo. Por ahora solo se ha medido en unas pocas máquinas, así que se agradecen los informes.",
+        "highlights": [
+          {
+            "title": "Segmentación de personas",
+            "body": "El MediaPipe Selfie Segmenter corre mediante ONNX Runtime en la CPU. Ambos modelos van incluidos; no se descarga nada al compilar ni al ejecutar."
+          },
+          {
+            "title": "Bordes limpios",
+            "body": "Un guided filter ajusta la máscara al pelo y a los hombros a resolución completa, y el suavizado temporal elimina el parpadeo sin efecto fantasma."
+          },
+          {
+            "title": "Desenfoque o imagen",
+            "body": "Desenfoca el fondo con intensidad ajustable o sustitúyelo por una imagen, con un light wrap que deja que el color del fondo toque el borde de la persona."
+          },
+          {
+            "title": "Se adapta solo",
+            "body": "Calidad Auto, Best o Light. Auto mide lo que puede hacer la máquina y baja de nivel cuando se queda atrás o funciona con batería."
+          },
+          {
+            "title": "Frame dentro, frame fuera",
+            "body": "NV12 en el sitio, RGB o RGBA. Una vez calentado, procesar un frame no reserva memoria."
+          },
+          {
+            "title": "Rápida",
+            "body": "Unos 8 ms por frame de 720p en el nivel completo y menos de 5 ms en el nivel light, en un solo núcleo de CPU."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalación",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte aún no está en crates.io. Hasta entonces, el código fuente está en GitHub."
+              },
+              {
+                "p": "bgmatte no incluye ONNX Runtime y nunca lo descarga. Tu aplicación aporta la biblioteca (versión 1.23 o posterior, probado con 1.23.2), y bgmatte la carga en tiempo de ejecución. Si falta, tu programa sigue arrancando. Los efectos entonces informan `Error::Unavailable` con el motivo, y los frames pasan sin cambios."
+              },
+              {
+                "p": "Desde 0.3.0 el feature de Cargo `onnx` está activado por defecto. Con `default-features = false` los bindings de ONNX y los modelos incluidos quedan fuera de la compilación: `Pipeline`, `Effects::with_segmenters`, tu propio `Segmenter`, las imágenes de fondo y el control de calidad siguen funcionando, mientras que `OnnxSegmenter`, `Effects::new`, `init_runtime` y `availability` necesitan el feature."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Inicio rápido",
+            "blocks": [
+              {
+                "p": "Desenfoca el fondo de cada frame de la cámara:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Sustituye el fondo por una imagen:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` y `set_on_battery` cambian el efecto mientras siguen llegando frames. Los ejemplos del repositorio muestran programas completos:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "Encontrar ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` con la ruta de la biblioteca, por ejemplo junto a tu ejecutable. Llámalo antes del primer frame.",
+                  "La variable de entorno `ORT_DYLIB_PATH`.",
+                  "El nombre de biblioteca de la plataforma (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) en la ruta de búsqueda de bibliotecas del sistema."
+                ]
+              },
+              {
+                "p": "Las builds oficiales para CPU están en los releases de ONNX Runtime de Microsoft. `bgmatte::availability()` te dice si la carga funcionó y por qué no."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formato",
+                    "Disposición",
+                    "Cómo se procesa"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Plano Y, luego U/V entrelazados a mitad de resolución; BT.601 de rango limitado, o BT.709 y rango completo con `Pipeline::with_encoding`",
+                      "En el sitio"
+                    ],
+                    [
+                      "RGB",
+                      "3 bytes por píxel",
+                      "Se convierte a NV12, se procesa y los píxeles cambiados se convierten de vuelta"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bytes por píxel",
+                      "Como RGB; el alfa no se toca"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Desde 0.3.0, `Pipeline::with_encoding` con `YuvEncoding` maneja frames NV12 en BT.601 o BT.709, cada uno en rango limitado o completo, sin convertirlos. `Pipeline::new` sigue en BT.601 de rango limitado. Desde 0.4.0 lo mismo funciona con `Effects`: `Effects::set_encoding` fija la codificación cuando se conoce el formato de la cámara, y `Effects::reset_history` borra el suavizado tras un salto como un cambio de cámara."
+              },
+              {
+                "p": "Las filas deben estar estrictamente empaquetadas, con ambos lados de al menos 64 píxeles y divisibles por 8. Los píxeles de la persona conservan sus valores exactos en todos los formatos. Alimenta los frames de una cámara en orden, con sus marcas de tiempo de captura, porque el suavizado guarda historial."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Niveles de calidad",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Ajuste",
+                    "Comportamiento"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Siempre el nivel completo: modelo cuadrado en cada frame, bordes con guided filter, light wrap para imágenes, desenfoque más fino."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Siempre el nivel light: modelo apaisado a 15 fps, bordes más simples, desenfoque más grueso. Aproximadamente la mitad del trabajo."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Mide el nivel completo en los primeros frames y lo mantiene si cabe en el 60 % del intervalo del frame. Baja tras 3 s por encima del presupuesto o con batería, y vuelve a subir tras 30 s por debajo del presupuesto con corriente de red."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Rendimiento",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Caso",
+                    "Mediana",
+                    "Parte del modelo"
+                  ],
+                  "rows": [
+                    [
+                      "Nivel completo, desenfoque",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Nivel completo, imagen",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Nivel light, desenfoque",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Nivel light, imagen",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Nivel completo, desenfoque, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediana por frame de 1280×720 de `cargo run --release --example bench` en un AMD Ryzen 7 5800X3D (un núcleo para el modelo), con ONNX Runtime 1.23.2 en Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Los tipos principales",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "El efecto de una cámara: fondo, calidad, modo batería y estadísticas"
+                  ],
+                  [
+                    "Config",
+                    "Frecuencia de frames y fondo con los que empezar"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` o `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Una imagen como NV12, RGB o RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "El trabajo sobre un frame, uno por tamaño de frame"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Genera la máscara; tu propia implementación también sirve, por ejemplo en tests"
+                  ],
+                  [
+                    "LevelController",
+                    "Convierte los tiempos de frame medidos en un nivel"
+                  ]
+                ]
+              },
+              {
+                "p": "La referencia completa está en la documentación de la API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Límites y modelos",
+            "blocks": [
+              {
+                "list": [
+                  "Solo CPU: 0.4 no usa los execution providers de GPU de ONNX Runtime.",
+                  "Pensada para videollamadas: una o dos personas cerca de la cámara. Varias personas lejos, o nadie, dan máscaras débiles.",
+                  "Lados del frame divisibles por 8, filas sin padding.",
+                  "Los frames RGB y RGBA tardan aproximadamente el doble que NV12."
+                ]
+              },
+              {
+                "p": "Los dos modelos son el MediaPipe Selfie Segmenter de Google (256×256 y 256×144) en las conversiones de la ONNX Community, bajo Apache-2.0. Las aplicaciones que distribuyen bgmatte deberían distribuir también el archivo NOTICE."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Tu overlay dentro de los juegos de Linux",
+        "description": "ingame-overlay es una biblioteca de Rust para un overlay dentro de los juegos de Linux: un layer de Vulkan, un hook de OpenGL y el canal local que los alimenta.",
+        "lead": "Un overlay en el juego para juegos de Linux, en Rust. Un layer de Vulkan y un hook de OpenGL con LD_PRELOAD dibujan el overlay de tu aplicación dentro de los juegos, y un canal local los alimenta. Mumcord lo usa para mostrar quién está hablando mientras juegas.",
+        "status": "Versión 0.1. Extraída de Mumcord, donde lleva varias versiones mostrando quién habla dentro de los juegos.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Un implicit layer, así que todo juego de Vulkan lo carga, incluidos los juegos DXVK y VKD3D bajo Wine o Proton. Llega a los juegos dentro del contenedor Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "La misma biblioteca, cargada con `LD_PRELOAD`, dibuja en `glXSwapBuffers` y `eglSwapBuffers`."
+          },
+          {
+            "title": "Tu contenido, tu renderer",
+            "body": "El canal transporta bytes opacos. Tu aplicación decide qué significan, y la biblioteca de tu layer los convierte en una imagen cada vez que cambian, nunca por frame."
+          },
+          {
+            "title": "Nunca estorba",
+            "body": "El overlay solo dibuja. Nunca toma la entrada, y cualquier fallo significa que no dibuja nada mientras el juego sigue funcionando."
+          },
+          {
+            "title": "Nunca bloquea el juego",
+            "body": "El canal y el renderizado corren en un thread en segundo plano. El render thread solo recoge la imagen terminada."
+          },
+          {
+            "title": "Solo el mismo usuario",
+            "body": "El endpoint es un socket Unix abstracto. Ambos lados comprueban el usuario del otro y rechazan a cualquier otro."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalación",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "El lado de la aplicación no necesita nada más. El lado del juego es un crate propio con `crate-type = [\"cdylib\"]` que depende de `ingame-overlay` con el feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Cómo encaja todo",
+            "blocks": [
+              {
+                "list": [
+                  "El juego carga la biblioteca de tu layer, mediante el manifiesto de Vulkan o `LD_PRELOAD`. En su primer frame el layer inicia un thread en segundo plano que se conecta a tu aplicación y le dice de qué juego se trata (`Hello`: API gráfica, pid, Steam app id, nombre del ejecutable).",
+                  "El `server::Provider` de tu aplicación decide por juego qué mostrar y lo devuelve como bytes. El servidor envía los cambios, consultados cada 100 ms, y un heartbeat cada segundo.",
+                  "En el lado del juego tu función `render` convierte esos bytes en una `Image` RGBA premultiplicada más una esquina y un margen. El render thread la sube una vez y la dibuja encima de cada frame presentado."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Inicio rápido",
+            "blocks": [
+              {
+                "p": "Elige tus nombres una sola vez. Ambos lados deben usar los mismos valores:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "El lado de la aplicación, en Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "El lado del juego, en el crate `cdylib` aparte:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Nunca llames a `export_layer!` en el binario de tu aplicación: exporta `glXSwapBuffers` y compañía, que sustituirían tus propias funciones de GL."
+              },
+              {
+                "p": "El repositorio tiene una pareja completa para ejecutar, `demo_app` y `demo_layer`: un medidor de nivel que sube y baja en la esquina superior derecha."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Instalar el layer de Vulkan",
+            "blocks": [
+              {
+                "p": "El loader de Vulkan encuentra los implicit layers mediante manifiestos JSON. Para un usuario, escribe el manifiesto en `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (por defecto `~/.local/share/vulkan/implicit_layer.d/`); un paquete del sistema puede usar `/usr/share/vulkan/implicit_layer.d/`. Todo programa de Vulkan que se inicie después carga el layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` es tuyo. Debe empezar por `VK_LAYER_` y ser único en el sistema.",
+                  "`library_path` debe ser absoluta. Apúntala a una copia de la biblioteca que se quede en su sitio, porque los juegos en ejecución mantienen la biblioteca mapeada: actualizar o eliminar tu aplicación nunca debe quitarles el archivo.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` debe ser exactamente `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "`disable_environment` permite a un usuario desactivar el overlay para un juego, por ejemplo como opción de lanzamiento de Steam: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Elimina el manifiesto cuando el usuario desactive el overlay por completo. Entonces ningún juego carga el layer.",
+                  "Para comprobar que un juego lo ha recogido, `VK_LOADER_DEBUG=layer` lista los layers cargados y `MYAPP_OVERLAY_DEBUG=1` imprime los diagnósticos del propio layer en el stderr del juego. Contienen tamaños y recuentos, nunca tu contenido."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Juegos de OpenGL",
+            "blocks": [
+              {
+                "p": "Los juegos de OpenGL no cargan layers de Vulkan. Inícialos con la biblioteca precargada, por ejemplo como opción de lanzamiento de Steam: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Los programas que buscan la función de swap con `dlsym` sobre su propio handle de biblioteca no se alcanzan. Solo una biblioteca construida sobre este crate puede hacer hook de OpenGL en un proceso, gana la primera precargada. Los layers de Vulkan de varias aplicaciones funcionan juntos."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Comportamiento en el que puedes confiar",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Paso de la entrada",
+                    "El layer solo dibuja. Nunca lee, captura, filtra ni retrasa la entrada de teclado, ratón o mando, y nunca cambia la ventana o el cursor del juego."
+                  ],
+                  [
+                    "Alternativa a prueba de fallos",
+                    "Si tu aplicación no está en marcha, se cierra, falla o se cuelga, el lado del juego no dibuja nada: una conexión cerrada termina la sesión al instante, un heartbeat que falta tras 3 segundos. Reintenta cada 2 segundos."
+                  ],
+                  [
+                    "Los panics se quedan dentro",
+                    "Cada punto de entrada captura los panics, tu renderer corre dentro de `catch_unwind`, y la llamada de present o swap del propio juego siempre sigue adelante, también cuando falla el dibujo."
+                  ],
+                  [
+                    "Nunca bloquea el juego",
+                    "El render thread toma la imagen terminada con `try_lock` y conserva la anterior si está ocupada."
+                  ],
+                  [
+                    "Solo el mismo usuario",
+                    "El endpoint es un socket Unix abstracto (`@<id>-<uid>`), alcanzable desde Steam Linux Runtime y Flatpak. Ambos lados comprueban el uid del otro extremo con `SO_PEERCRED` y rechazan a otros usuarios."
+                  ],
+                  [
+                    "Entrada acotada",
+                    "Cada frame mide como máximo 64 KiB. Se comprueba cada longitud, y cualquier cosa malformada cierra la conexión."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Lee `ANTI-CHEAT.md` en el repositorio antes de publicar. El layer es código dentro del proceso del juego, la misma técnica que el overlay de Steam o MangoHud, y algunos sistemas anti-cheat lo rechazan o lo castigan. Mantén el overlay desactivado por defecto en los juegos que se sabe que se oponen, y díselo claramente a los usuarios."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Plataformas",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Plataforma",
+                    "Qué funciona"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Todo: servidor, cliente y layer"
+                    ],
+                    [
+                      "Windows",
+                      "El protocolo, el cliente y el endpoint de named pipe compilan, para un futuro hook gráfico. Sin servidor, sin layer."
+                    ],
+                    [
+                      "macOS y otros",
+                      "El protocolo compila; el cliente informa `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "El protocolo de Mumble para Rust",
+        "description": "mumble-client-protocol es el lado cliente del protocolo de Mumble para Rust: canal de control TLS, estado del servidor, voz UDP cifrada y consultas al servidor.",
+        "lead": "El lado cliente del protocolo de Mumble para Rust. Cubre el canal de control TLS, todos los mensajes protobuf, el estado del servidor y el transporte de voz cifrado sobre UDP. Toda la conexión de Mumcord con el servidor funciona sobre ella, y tú también puedes construir tus propios clientes y bots con ella.",
+        "status": "Versión 0.3. La interfaz aún puede cambiar antes de 1.0, y los cambios se listan en el registro de cambios.",
+        "highlights": [
+          {
+            "title": "Canal de control",
+            "body": "TLS con certificado de cliente opcional, login y todos los mensajes protobuf. Los comandos pasan por un `Handle`, todo lo que llega del servidor llega como un `Event`. Si confías en un certificado lo decides tú. Desde 0.5.0 la conexión usa el intercambio de claves poscuántico X25519MLKEM768 cuando el servidor lo admite (OpenSSL 3.5 o posterior)."
+          },
+          {
+            "title": "Estado del servidor",
+            "body": "El árbol de canales, los usuarios y los ajustes del servidor se mantienen actualizados por sí solos."
+          },
+          {
+            "title": "Comandos",
+            "body": "Mensajes de texto, unirse a canales y gestionarlos, whisper y shout, escucha de canales, ACLs, kick y ban, la lista de baneos, usuarios registrados, permisos y datos de plugins."
+          },
+          {
+            "title": "Voz sobre UDP",
+            "body": "Cifrada con OCB2-AES128, en el formato de paquete legacy y en el de protobuf. Cuando UDP está bloqueado, la voz va por el túnel TCP y vuelve en cuanto UDP funciona de nuevo."
+          },
+          {
+            "title": "Consulta al servidor",
+            "body": "Versión, número de usuarios y límite por ping UDP, sin conectarse. No hace ninguna red por sí misma, el datagrama lo envías tú."
+          },
+          {
+            "title": "Límites de tasa incluidos",
+            "body": "Los mensajes que el servidor limita salen en una ráfaga y luego desde una cola. `Handle::disconnect` lo envía todo primero."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Instalación",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "La biblioteca necesita tokio. TLS corre sobre rustls con aws-lc-rs, sin OpenSSL. Desde 0.5.0 eso requiere un compilador de C para compilar, y CMake en algunos targets. Los archivos protobuf se compilan sin tener protoc instalado."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Inicio rápido",
+            "blocks": [
+              {
+                "p": "Conéctate y lee mensajes de texto:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "El ejemplo `text_bot` responde a `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "El texto, los nombres y los comentarios del servidor no son de fiar. Sanitízalos antes de mostrarlos como HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Compatibilidad",
+            "blocks": [
+              {
+                "p": "La biblioteca habla con servidores Mumble estándar sin modificar y se prueba en vivo contra Mumble 1.5, 1.4 y 1.3. Las funciones que necesitan un servidor más nuevo, como la escucha de canales o los datos de plugins, se rechazan con un error en los más antiguos. Desde 0.2 también maneja lo que añadió el protocolo de Mumble 1.6. Eso es el rechazo de un servidor que no acepta conexiones nuevas, campos de baneo separados para certificado y dirección, y las estadísticas de paquetes continuas. Desde 0.3 recibe las entradas de menú que define un servidor (context actions) y las activa. Desde 0.4 marca la voz como tráfico en tiempo real (DSCP EF), como hace el cliente original de Mumble, para que routers y Wi-Fi la envíen antes que las descargas grandes."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "No incluido",
+            "blocks": [
+              {
+                "list": [
+                  "Captura y reproducción de audio, el códec Opus, jitter buffer y mezcla: el transporte lleva frames Opus ya codificados.",
+                  "Interfaz de usuario",
+                  "Código de servidor"
+                ]
+              },
+              {
+                "p": "Mumcord hace todo eso por su cuenta, encima de la biblioteca."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Los tipos principales",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Conecta e inicia sesión; devuelve una `Connection` con `events` y un `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, puerto, nombre, contraseña, access tokens, identidad, comprobación de certificado y timeout de login"
+                  ],
+                  [
+                    "Handle",
+                    "Comandos al servidor, además de `flush`, `disconnect` y `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Todo lo que envía el servidor, como `TextMessage` o `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Canales, usuarios e información del servidor, siempre al día"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Envía y recibe voz por UDP o por el túnel TCP, con estadísticas"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` y `decode_answer` para el ping al servidor"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Comprueban y fijan certificados"
+                  ],
+                  [
+                    "PacketTap",
+                    "Observa paquetes, por ejemplo para un inspector de paquetes"
+                  ]
+                ]
+              },
+              {
+                "p": "La referencia completa con todos los tipos está en docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Tests contra servidores reales",
+            "blocks": [
+              {
+                "p": "El repositorio incluye servidores Mumble 1.3, 1.4 y 1.5 en Docker (`testenv/`). Ejecuta los tests en vivo así:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Idiomas",
+    "title": "Mumcord en tu idioma",
+    "description": "Qué países pueden usar Mumcord en su idioma principal. Un mapamundi y una lista de todos los idiomas, con el estado de cada traducción.",
+    "intro": "Mumcord y este sitio web están disponibles en muchos idiomas. El mapa muestra dónde ya está disponible el idioma principal de un país y con qué cuidado se ha revisado su traducción.",
+    "status": {
+      "reviewed": "Revisado",
+      "machine": "Traducido con IA",
+      "missing": "Falta"
+    },
+    "statusLong": {
+      "reviewed": "Revisado por personas",
+      "machine": "Traducido con IA, aún sin revisar",
+      "missing": "Aún sin traducir"
+    },
+    "mapTitle": "Países por idioma principal",
+    "mapNote": "Cada país cuenta con el idioma oficial que habla la mayoría de su gente. Si un país tiene varios grandes, como Bélgica, Suiza o Canadá, aquí solo aparece uno de ellos. Los países pequeños se muestran como un punto.",
+    "summary": "{reviewed} países revisados, {machine} traducidos con IA, {missing} que aún faltan.",
+    "tableTitle": "Todos los idiomas",
+    "head": {
+      "language": "Idioma",
+      "code": "Code",
+      "status": "Estado",
+      "countries": "Países"
+    },
+    "siteOnly": "por ahora solo el sitio web",
+    "noCountry": "sin país, por diversión",
+    "mainLanguage": "Idioma principal",
+    "notOffered": "Idioma principal aún sin traducir",
+    "helpTitle": "Ayuda a revisar",
+    "helpBody": "¿Es uno de los idiomas amarillos tu lengua materna? Lee los textos y dinos dónde suenan raros. Incluso unas pocas correcciones ayudan. Si tu idioma no está en absoluto, pídelo en un issue.",
+    "helpLink": "Abrir un issue"
   }
 }

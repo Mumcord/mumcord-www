@@ -115,6 +115,27 @@
       "share": {
         "title": "Mumcord 공유하기",
         "desc": "친구들에게 보낼 링크, 글, 이미지"
+      },
+      "libs": "라이브러리",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1과 VP9 인코딩, FFmpeg 없이"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Rust용 Mumble 프로토콜"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "카메라 배경을 실시간으로"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Linux 게임 안의 오버레이"
+      },
+      "languages": {
+        "title": "언어",
+        "desc": "Mumcord가 내 언어로 말하는 곳"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "우리 서버",
     "welcome": "어서 와요! 채팅에서 인사해 주세요."
+  },
+  "libs": {
+    "label": "라이브러리",
+    "contents": "이 페이지의 내용",
+    "release": "최신 버전",
+    "noRelease": "아직 릴리스 없음",
+    "license": "라이선스",
+    "copy": "복사",
+    "copied": "복사했어요",
+    "source": "소스 코드",
+    "docsRs": "docs.rs의 API 레퍼런스",
+    "crates": "crates.io",
+    "issues": "아이디어와 버그",
+    "changelog": "변경 내역",
+    "alsoTitle": "Mumcord의 다른 라이브러리",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1과 VP9 인코딩, FFmpeg 없이",
+        "description": "hwcodec는 실시간 AV1과 VP9 영상을 위한 Rust 라이브러리예요. 하드웨어로는 NVENC, Quick Sync, AMF, VA-API, 소프트웨어로는 SVT-AV1, libvpx, dav1d를 지원해요.",
+        "lead": "Rust용 실시간 AV1과 VP9 영상이에요. FFmpeg가 필요 없어요. 하드웨어 인코더(NVENC, Quick Sync, AMF, VA-API)와 소프트웨어 코덱(SVT-AV1, libvpx, dav1d)이 하나의 인터페이스 뒤에 있어요. Mumcord는 화면 공유와 카메라에 hwcodec을 써요.",
+        "status": "버전 0.1, 최선을 다하는 단계예요. 하드웨어는 일부만 직접 테스트해 봤어요.",
+        "highlights": [
+          {
+            "title": "하나의 인터페이스",
+            "body": "GPU에서 돌든 CPU에서 돌든 인코더는 `VideoEncoder`예요. `open_best_encoder`가 이 기기에서 실제로 되는 것 중 가장 좋은 걸 골라요."
+          },
+          {
+            "title": "FFmpeg 없음",
+            "body": "hwcodec은 GPU 드라이버 라이브러리를 실행할 때만 불러와요. 그래서 맞는 GPU가 없는 기기에서도 프로그램은 그대로 시작하고, 소프트웨어로 넘어가기만 해요."
+          },
+          {
+            "title": "라이브 영상에 맞게",
+            "body": "지연이 짧고 최대 120 fps까지 되고, 해상도와 비트레이트를 실행 중에 바꿀 수 있어요. AV1과 VP9에는 temporal layer가 세 개 있어서, 보내는 쪽이 다시 인코딩하지 않고도 특정 시청자에게만 layer를 덜어낼 수 있어요."
+          },
+          {
+            "title": "되는 것과 안 되는 이유를 알려줘요",
+            "body": "`detect_encoders`가 모든 인코더를 확인하고, 기기 이름, 드라이버 버전, 또는 여기서 안 돌아가는 이유를 알려줘요."
+          },
+          {
+            "title": "필요한 것만",
+            "body": "모든 코덱은 Cargo feature예요. feature 없이는 빌드에 C 컴파일러도 libclang도 pkg-config도 필요 없어요."
+          },
+          {
+            "title": "조용해요",
+            "body": "라이브러리는 아무것도 저장하지 않고 콘솔에도 아무것도 출력하지 않아요. 진단 정보는 `log` crate로 나가요."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "설치",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "코덱은 기본으로 모두 켜져 있어요. 일부만 필요하다면 기본 feature를 끄고 직접 골라 주세요."
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "처음 빌드할 때는 포함된 코덱 소스를 컴파일해서 몇 분 걸려요."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "빠른 시작",
+            "blocks": [
+              {
+                "p": "이 기기에서 어떤 AV1 인코더가 되나요?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "가장 좋은 인코더를 열어요. 하드웨어가 먼저고, 안 되면 소프트웨어로 넘어가요. `Some(&[EncoderKind::Software])`로 순서를 직접 줄 수 있고, `default_order(codec)`로 기본 순서를 얻을 수 있어요."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "저장소의 예제는 그대로 실행돼요. `encode_decode`는 소프트웨어로 인코딩과 디코딩을 하니까 GPU가 필요 없어요."
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "인코더와 플랫폼",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "인코더",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "코덱"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.1에서 디코딩은 소프트웨어로 해요. AV1은 dav1d, VP9는 libvpx를 써요. macOS는 아직 소프트웨어만 되고 VideoToolbox는 계획 중이에요. FreeBSD는 최선을 다하는 단계라 테스트하지 않았고, Android와 iOS는 컴파일만 확인했어요."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo feature",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "켜지는 것"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "oneVPL을 통한 Intel Quick Sync (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "소프트웨어 AV1 인코더 (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 인코더와 디코더"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 디코더"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "하드웨어 feature는 다른 플랫폼에서는 아무것도 컴파일하지 않아요. 코덱이 꺼져 있으면 그 타입이 없고, `open_best_encoder`나 `open_software_decoder`는 `Error::NotBuilt`를 돌려줘요."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "빌드",
+            "blocks": [
+              {
+                "list": [
+                  "C와 C++ 컴파일러, make, perl, cmake, meson, ninja, libclang",
+                  "x86에서는 nasm",
+                  "Windows x86_64 (MSVC): 미리 빌드된 정적 라이브러리가 있어서 libclang만 있으면 돼요. `HWCODEC_NO_DOWNLOAD=1`로 다운로드를 막을 수 있어요.",
+                  "직접 만든 라이브러리: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` 또는 `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "주요 타입",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` 또는 `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "너비, 높이, fps, 비트레이트, 그리고 temporal layer, thread 수, 최대 크기"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "프레임을 인코딩하고 해상도와 비트레이트를 실행 중에 바꿔요"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "AV1 또는 VP9를 `I420Frame`으로 디코딩해요"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "순서 중에서 처음으로 동작하는 인코더를 열어요"
+                  ],
+                  [
+                    "detect_encoders",
+                    "모든 하드웨어 인코더를 확인하고 각각에 대해 `EncoderReport`를 돌려줘요"
+                  ],
+                  [
+                    "convert",
+                    "색 변환이에요. 예를 들어 화면 캡처용 `bgra_to_i420`이 있어요"
+                  ],
+                  [
+                    "selftest",
+                    "이 CPU에서 소프트웨어 AV1이 실시간으로 도는지 측정해요"
+                  ]
+                ]
+              },
+              {
+                "p": "모든 타입이 담긴 전체 레퍼런스는 docs.rs에 있어요."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "테스트한 하드웨어",
+            "blocks": [
+              {
+                "p": "지금까지 Linux의 AMD Radeon RX 9070 XT(Mesa 26.2.5)에서 VA-API로 AV1을 테스트했어요. NVENC, AMF, Quick Sync, 그리고 Intel이나 VP9의 VA-API는 아직 테스트하지 않았어요. 그 하드웨어가 있다면 `cargo run --example detect`를 실행하고 출력을 이슈에 올려 주세요."
+              },
+              {
+                "p": "0.2에서 계획: 하드웨어 디코딩과 품질 프리셋."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "카메라 배경을 실시간으로",
+        "description": "bgmatte는 카메라 화면의 배경 흐림과 배경 이미지를 위한 Rust 라이브러리예요. ONNX Runtime으로 사람을 분할하고, 가장자리는 깔끔하고 깜빡임도 없어요.",
+        "lead": "카메라 화면을 위한 실시간 배경 흐림과 배경 바꾸기를 Rust로 만들었어요. 함께 들어 있는 분할 모델이 ONNX Runtime으로 CPU에서 사람을 찾고, 가장자리와 전환이 깔끔하게 유지돼요. Mumcord는 카메라 배경에 bgmatte를 써요.",
+        "status": "버전 0.4, 최선을 다하는 단계예요. 아직 몇 대의 기기에서만 측정했으니 제보를 환영해요.",
+        "highlights": [
+          {
+            "title": "사람 분할",
+            "body": "MediaPipe Selfie Segmenter가 ONNX Runtime으로 CPU에서 돌아가요. 두 모델 모두 함께 들어 있고, 빌드할 때도 실행할 때도 아무것도 내려받지 않아요."
+          },
+          {
+            "title": "깔끔한 가장자리",
+            "body": "guided filter가 마스크를 머리카락과 어깨에 원본 해상도로 맞춰 주고, 시간 축 스무딩이 잔상 없이 깜빡임을 없애요."
+          },
+          {
+            "title": "흐림 또는 이미지",
+            "body": "강도를 조절할 수 있는 흐림으로 배경을 가리거나 사진으로 바꿔요. 사진일 때는 light wrap으로 배경 색이 사람의 가장자리에 살짝 번져요."
+          },
+          {
+            "title": "알아서 맞춰요",
+            "body": "품질은 Auto, Best, Light예요. Auto는 기기가 할 수 있는 만큼을 측정하고, 뒤처지거나 배터리로 돌 때는 단계를 낮춰요."
+          },
+          {
+            "title": "프레임이 들어가고, 프레임이 나와요",
+            "body": "NV12는 그 자리에서 처리하고, RGB와 RGBA도 돼요. 워밍업이 끝나면 프레임을 처리할 때 메모리를 할당하지 않아요."
+          },
+          {
+            "title": "빨라요",
+            "body": "CPU 코어 하나에서 720p 프레임당 최고 단계로 약 8 ms, 가벼운 단계로 5 ms 미만이에요."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "설치",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte는 아직 crates.io에 없어요. 그때까지는 소스 코드가 GitHub에 있어요."
+              },
+              {
+                "p": "bgmatte는 ONNX Runtime을 포함하지 않고 내려받지도 않아요. 라이브러리(버전 1.23 이상, 1.23.2로 테스트)는 애플리케이션이 제공하고, bgmatte가 실행할 때 불러와요. 없어도 프로그램은 시작해요. 그러면 효과는 이유와 함께 `Error::Unavailable`을 알려주고, 프레임은 그대로 지나가요."
+              },
+              {
+                "p": "0.3.0부터 Cargo feature `onnx`가 기본으로 켜져 있어요. `default-features = false`로 하면 ONNX 바인딩과 함께 들어 있는 모델이 빌드에서 빠져요. `Pipeline`, `Effects::with_segmenters`, 직접 만든 `Segmenter`, 배경 이미지, 품질 제어는 계속 동작하지만, `OnnxSegmenter`, `Effects::new`, `init_runtime`, `availability`에는 이 feature가 필요해요."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "빠른 시작",
+            "blocks": [
+              {
+                "p": "모든 카메라 프레임의 배경을 흐리게 해요."
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "대신 배경을 사진으로 바꿔요."
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality`, `set_on_battery`는 프레임이 계속 들어오는 동안 효과를 바꿔요. 저장소의 예제에 완성된 프로그램이 있어요."
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime 찾기",
+            "blocks": [
+              {
+                "list": [
+                  "라이브러리 경로를 넘기는 `bgmatte::init_runtime(path)`. 예를 들어 실행 파일 옆이에요. 첫 프레임 전에 호출해 주세요.",
+                  "환경 변수 `ORT_DYLIB_PATH`.",
+                  "시스템의 라이브러리 검색 경로에 있는 플랫폼별 라이브러리 이름(`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`)."
+                ]
+              },
+              {
+                "p": "공식 CPU 빌드는 Microsoft의 ONNX Runtime 릴리스에 있어요. `bgmatte::availability()`가 불러오기가 됐는지, 안 됐다면 왜인지 알려줘요."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "프레임",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "형식",
+                    "레이아웃",
+                    "처리 방식"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y 플레인 다음에 절반 해상도로 U/V가 번갈아 들어가요. BT.601 제한 범위, 또는 `Pipeline::with_encoding`으로 BT.709와 전체 범위",
+                      "그 자리에서"
+                    ],
+                    [
+                      "RGB",
+                      "픽셀당 3바이트",
+                      "NV12로 변환해 처리하고, 바뀐 픽셀만 다시 변환해요"
+                    ],
+                    [
+                      "RGBA",
+                      "픽셀당 4바이트",
+                      "RGB와 같아요. 알파는 건드리지 않아요"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.3.0부터 `Pipeline::with_encoding`과 `YuvEncoding`으로 BT.601 또는 BT.709의 NV12 프레임을 각각 제한 범위나 전체 범위로, 변환 없이 다룰 수 있어요. `Pipeline::new`는 계속 BT.601 제한 범위예요. 0.4.0부터는 `Effects`에서도 똑같이 돼요. `Effects::set_encoding`으로 카메라 형식을 알게 된 뒤 인코딩을 정하고, `Effects::reset_history`로 카메라 전환 같은 점프 뒤에 스무딩을 지워요."
+              },
+              {
+                "p": "행은 빈틈없이 채워져야 하고, 양쪽 변이 64픽셀 이상이며 8로 나누어떨어져야 해요. 사람의 픽셀은 어떤 형식에서도 값이 그대로 유지돼요. 스무딩이 기록을 쓰니까 한 카메라의 프레임을 캡처 타임스탬프와 함께 순서대로 넣어 주세요."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "품질 단계",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "설정",
+                    "동작"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "항상 최고 단계: 모든 프레임에 정사각형 모델, guided filter 가장자리, 이미지용 light wrap, 더 고운 흐림."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "항상 가벼운 단계: 15 fps의 가로형 모델, 더 단순한 가장자리, 더 거친 흐림. 작업량은 약 절반이에요."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "처음 프레임들에서 최고 단계를 측정하고, 프레임 간격의 60 %에 들어오면 유지해요. 3초 동안 예산을 넘기거나 배터리로 돌면 단계를 낮추고, 전원이 연결된 상태에서 30초 동안 예산 안이면 다시 올려요."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "성능",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "경우",
+                    "중앙값",
+                    "모델 비중"
+                  ],
+                  "rows": [
+                    [
+                      "최고 단계, 흐림",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "최고 단계, 이미지",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "가벼운 단계, 흐림",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "가벼운 단계, 이미지",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "최고 단계, 흐림, RGBA 프레임",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Linux에서 ONNX Runtime 1.23.2로 AMD Ryzen 7 5800X3D(모델은 코어 하나)에서 `cargo run --release --example bench`를 돌렸을 때 1280×720 프레임당 중앙값이에요."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "주요 타입",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "카메라 하나를 위한 효과: 배경, 품질, 배터리 모드, 통계"
+                  ],
+                  [
+                    "Config",
+                    "시작할 때의 프레임 속도와 배경"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` 또는 `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "NV12, RGB 또는 RGBA로 된 사진 한 장"
+                  ],
+                  [
+                    "Pipeline",
+                    "프레임 하나에 대한 작업이에요. 프레임 크기마다 하나씩 있어요"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "마스크를 만들어요. 예를 들어 테스트에서는 직접 만든 구현도 쓸 수 있어요"
+                  ],
+                  [
+                    "LevelController",
+                    "측정한 프레임 시간을 단계로 바꿔요"
+                  ]
+                ]
+              },
+              {
+                "p": "모든 타입이 담긴 전체 레퍼런스는 API 문서(`cargo doc --open`)에 있어요."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "제한과 모델",
+            "blocks": [
+              {
+                "list": [
+                  "CPU만: 0.4는 ONNX Runtime의 GPU execution provider를 쓰지 않아요.",
+                  "화상 통화용: 카메라 가까이에 한두 명. 멀리 여러 명이 있거나 아무도 없으면 마스크가 약해져요.",
+                  "프레임의 변은 8로 나누어떨어져야 하고, 행에 패딩이 없어야 해요.",
+                  "RGB와 RGBA 프레임은 NV12보다 시간이 약 두 배 걸려요."
+                ]
+              },
+              {
+                "p": "두 모델은 Google의 MediaPipe Selfie Segmenter(256×256과 256×144)를 ONNX Community가 변환한 것이고, 라이선스는 Apache-2.0이에요. bgmatte를 포함해 배포하는 애플리케이션은 NOTICE 파일도 함께 배포해 주세요."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Linux 게임 안의 오버레이",
+        "description": "ingame-overlay는 Linux 게임 안의 오버레이를 위한 Rust 라이브러리예요. Vulkan layer, OpenGL hook, 그리고 이들에게 내용을 전달하는 로컬 채널로 이루어져 있어요.",
+        "lead": "Linux 게임을 위한 인게임 오버레이를 Rust로 만들었어요. Vulkan layer와 OpenGL LD_PRELOAD hook이 애플리케이션의 오버레이를 게임 안에 그리고, 로컬 채널이 거기에 내용을 전달해요. Mumcord는 게임하는 동안 누가 말하고 있는지 보여주는 데 써요.",
+        "status": "버전 0.1. Mumcord에서 분리해 낸 것으로, Mumcord에서는 이미 여러 릴리스 동안 게임 안에서 누가 말하는지 보여줬어요.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "implicit layer라서 Wine이나 Proton에서 도는 DXVK와 VKD3D 게임을 포함해 모든 Vulkan 게임이 불러와요. Steam Linux Runtime 컨테이너 안의 게임에도 닿아요."
+          },
+          {
+            "title": "OpenGL",
+            "body": "같은 라이브러리를 `LD_PRELOAD`로 불러와서 `glXSwapBuffers`와 `eglSwapBuffers` 안에서 그려요."
+          },
+          {
+            "title": "내 콘텐츠, 내 렌더러",
+            "body": "채널이 나르는 건 내용을 모르는 바이트예요. 그게 무슨 뜻인지는 애플리케이션이 정하고, layer 라이브러리가 내용이 바뀔 때마다, 프레임마다가 아니라, 그걸 이미지로 만들어요."
+          },
+          {
+            "title": "방해하지 않아요",
+            "body": "오버레이는 그리기만 해요. 입력은 절대 받지 않고, 뭔가 실패하면 아무것도 그리지 않을 뿐 게임은 계속 돌아가요."
+          },
+          {
+            "title": "게임을 막지 않아요",
+            "body": "채널과 렌더링은 백그라운드 thread에서 돌아가요. 렌더 thread는 완성된 이미지만 가져가요."
+          },
+          {
+            "title": "같은 사용자만",
+            "body": "엔드포인트는 abstract Unix socket이에요. 양쪽이 상대의 사용자를 확인하고, 다른 사용자는 거부해요."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "설치",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "애플리케이션 쪽에는 더 필요한 게 없어요. 게임 쪽은 `crate-type = [\"cdylib\"]`를 가진 별도의 crate이고, feature `layer`와 함께 `ingame-overlay`에 의존해요."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "어떻게 맞물리나",
+            "blocks": [
+              {
+                "list": [
+                  "게임은 Vulkan 매니페스트나 `LD_PRELOAD`를 통해 내 layer 라이브러리를 불러와요. 첫 프레임에 layer가 백그라운드 thread를 시작해서 애플리케이션에 연결하고, 어떤 게임인지 알려줘요(`Hello`: 그래픽 API, pid, Steam app id, 실행 파일 이름).",
+                  "애플리케이션의 `server::Provider`가 게임마다 무엇을 보여줄지 정하고 바이트로 돌려줘요. 서버는 변경 사항을 100 ms마다 폴링해서 보내고, heartbeat를 매초 보내요.",
+                  "게임 쪽에서는 내 `render` 함수가 그 바이트를 premultiplied RGBA `Image`와 모서리, 여백으로 바꿔요. 렌더 thread는 그걸 한 번 업로드하고 표시되는 모든 프레임 위에 그려요."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "빠른 시작",
+            "blocks": [
+              {
+                "p": "이름은 한 번만 정하세요. 양쪽이 같은 값을 써야 해요."
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "애플리케이션 쪽, Linux에서:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "게임 쪽, 별도의 `cdylib` crate에서:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "애플리케이션 바이너리에서는 `export_layer!`를 절대 호출하지 마세요. `glXSwapBuffers` 같은 함수를 export해서 내 GL 함수를 대체해 버려요."
+              },
+              {
+                "p": "저장소에는 바로 실행해 볼 수 있는 완성된 한 쌍, `demo_app`과 `demo_layer`가 있어요. 오른쪽 위 모서리에서 오르내리는 레벨 미터예요."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Vulkan layer 설치하기",
+            "blocks": [
+              {
+                "p": "Vulkan 로더는 JSON 매니페스트로 implicit layer를 찾아요. 한 사용자용이라면 매니페스트를 `$XDG_DATA_HOME/vulkan/implicit_layer.d/`(기본은 `~/.local/share/vulkan/implicit_layer.d/`)에 쓰고, 시스템 패키지는 `/usr/share/vulkan/implicit_layer.d/`를 쓸 수 있어요. 그 뒤에 시작하는 모든 Vulkan 프로그램이 이 layer를 불러와요."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name`은 마음대로 정해요. `VK_LAYER_`로 시작해야 하고 시스템에서 유일해야 해요.",
+                  "`library_path`는 절대 경로여야 해요. 제자리에 남아 있는 라이브러리 복사본을 가리키게 하세요. 실행 중인 게임이 라이브러리를 매핑한 채로 있으니까, 애플리케이션을 업데이트하거나 지울 때 파일을 빼앗으면 안 돼요.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion`은 정확히 `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`이어야 해요.",
+                  "`disable_environment`로 사용자가 게임 하나에서 오버레이를 끌 수 있어요. 예를 들어 Steam 실행 옵션으로: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "사용자가 오버레이를 아예 끄면 매니페스트를 지우세요. 그러면 어떤 게임도 layer를 전혀 불러오지 않아요.",
+                  "게임이 layer를 불러왔는지 확인하려면 `VK_LOADER_DEBUG=layer`로 불러온 layer 목록을 볼 수 있고, `MYAPP_OVERLAY_DEBUG=1`이면 layer 자체의 진단 정보를 게임의 stderr로 출력해요. 크기와 개수만 들어 있고 내 콘텐츠는 들어 있지 않아요."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL 게임",
+            "blocks": [
+              {
+                "p": "OpenGL 게임은 Vulkan layer를 불러오지 않아요. 라이브러리를 preload해서 시작하세요. 예를 들어 Steam 실행 옵션으로: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "swap 함수를 자기 라이브러리 핸들에 대한 `dlsym`으로 찾는 프로그램에는 닿지 않아요. 프로세스 하나에서 OpenGL을 hook할 수 있는 건 이 crate로 만든 라이브러리 하나뿐이고, 가장 먼저 preload된 것이 이겨요. 여러 애플리케이션의 Vulkan layer는 나란히 동작해요."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "믿고 쓸 수 있는 동작",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "입력 통과",
+                    "layer는 그리기만 해요. 키보드, 마우스, 컨트롤러 입력을 읽거나, 가로채거나, 거르거나, 늦추지 않고, 게임의 창이나 커서도 바꾸지 않아요."
+                  ],
+                  [
+                    "크래시에도 안전한 대체 동작",
+                    "애플리케이션이 실행 중이 아니거나, 종료하거나, 크래시하거나, 멈추면 게임 쪽은 아무것도 그리지 않아요. 연결이 닫히면 세션이 바로 끝나고, heartbeat가 없으면 3초 뒤에 끝나요. 2초마다 다시 시도해요."
+                  ],
+                  [
+                    "panic은 안에서 멈춰요",
+                    "모든 진입점이 panic을 잡고, 내 렌더러는 `catch_unwind` 안에서 돌고, 그리기가 실패해도 게임 자체의 present나 swap 호출은 항상 통과해요."
+                  ],
+                  [
+                    "게임을 막지 않아요",
+                    "렌더 thread는 완성된 이미지를 `try_lock`으로 가져가고, 락이 잡혀 있으면 이전 이미지를 그대로 써요."
+                  ],
+                  [
+                    "같은 사용자만",
+                    "엔드포인트는 abstract Unix socket(`@<id>-<uid>`)이고 Steam Linux Runtime과 Flatpak에서도 닿아요. 양쪽이 `SO_PEERCRED`로 상대의 uid를 확인하고 다른 사용자는 거부해요."
+                  ],
+                  [
+                    "제한된 입력",
+                    "프레임은 최대 64 KiB예요. 모든 길이를 검사하고, 형식이 잘못된 건 연결을 닫아요."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "안티 치트",
+            "blocks": [
+              {
+                "p": "배포하기 전에 저장소의 `ANTI-CHEAT.md`를 읽어 주세요. layer는 게임 프로세스 안에서 도는 코드이고 Steam 오버레이나 MangoHud와 같은 기법이라서, 일부 안티 치트 시스템은 이걸 거부하거나 제재해요. 반대하는 것으로 알려진 게임에서는 오버레이를 기본으로 꺼 두고, 사용자에게 분명하게 알려 주세요."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "플랫폼",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "플랫폼",
+                    "되는 것"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "전부: 서버, 클라이언트, layer"
+                    ],
+                    [
+                      "Windows",
+                      "프로토콜, 클라이언트, named pipe 엔드포인트는 빌드돼요. 앞으로 나올 그래픽 hook을 위해서예요. 서버도 layer도 없어요."
+                    ],
+                    [
+                      "macOS와 그 외",
+                      "프로토콜은 빌드돼요. 클라이언트는 `Unsupported`를 알려요."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Rust용 Mumble 프로토콜",
+        "description": "mumble-client-protocol은 Rust용 Mumble 프로토콜의 클라이언트 쪽이에요. TLS 컨트롤 채널, 서버 상태, 암호화된 UDP 음성, 서버 쿼리를 담당해요.",
+        "lead": "Rust용 Mumble 프로토콜의 클라이언트 쪽이에요. TLS 컨트롤 채널, 모든 protobuf 메시지, 서버 상태, UDP 위의 암호화된 음성 전송을 다뤄요. Mumcord가 서버에 연결하는 모든 과정이 이걸로 돌아가고, 내 클라이언트나 봇도 만들 수 있어요.",
+        "status": "버전 0.3. 1.0 전에 인터페이스가 바뀔 수 있고, 변경 사항은 변경 내역에 적혀 있어요.",
+        "highlights": [
+          {
+            "title": "컨트롤 채널",
+            "body": "선택적인 클라이언트 인증서가 있는 TLS, 로그인, 모든 protobuf 메시지. 명령은 `Handle`로 보내고, 서버에서 오는 모든 건 `Event`로 도착해요. 인증서를 믿을지는 내가 정해요. 0.5.0부터는 서버가 지원하면(OpenSSL 3.5 이상) 양자 내성 키 교환 X25519MLKEM768로 연결해요."
+          },
+          {
+            "title": "서버 상태",
+            "body": "채널 트리, 사용자, 서버 설정이 알아서 최신으로 유지돼요."
+          },
+          {
+            "title": "명령",
+            "body": "텍스트 메시지, 채널 입장과 관리, 귓속말과 외치기, 채널 듣기, ACL, 강퇴와 차단, 차단 목록, 등록된 사용자, 권한, 플러그인 데이터."
+          },
+          {
+            "title": "UDP 음성",
+            "body": "OCB2-AES128로 암호화하고, 레거시와 protobuf 패킷 형식을 모두 지원해요. UDP가 막혀 있으면 음성이 TCP 터널로 가고, UDP가 다시 되면 바로 돌아와요."
+          },
+          {
+            "title": "서버 쿼리",
+            "body": "연결하지 않고도 UDP ping으로 버전, 사용자 수, 한도를 알아내요. 네트워크 처리는 직접 하지 않으니, datagram은 직접 보내세요."
+          },
+          {
+            "title": "속도 제한 내장",
+            "body": "서버가 제한하는 메시지는 한꺼번에 나가고 그다음부터는 대기열에서 나가요. `Handle::disconnect`는 먼저 모든 걸 보내요."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "설치",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "라이브러리에는 tokio가 필요해요. TLS는 aws-lc-rs를 쓰는 rustls로 돌아가고 OpenSSL은 필요 없어요. 0.5.0부터 빌드에 C 컴파일러가 필요하고, 일부 타깃에서는 CMake도 필요해요. protobuf 파일은 protoc를 설치하지 않아도 빌드돼요."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "빠른 시작",
+            "blocks": [
+              {
+                "p": "연결해서 텍스트 메시지를 읽어요."
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "`text_bot` 예제는 `!ping`에 답해요."
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "서버에서 오는 텍스트, 이름, 코멘트는 믿을 수 없어요. HTML로 보여주기 전에 정리해 주세요."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "호환성",
+            "blocks": [
+              {
+                "p": "이 라이브러리는 수정하지 않은 표준 Mumble 서버와 통신하고, Mumble 1.5, 1.4, 1.3에 대해 실제로 테스트해요. 채널 듣기나 플러그인 데이터처럼 더 새로운 서버가 필요한 기능은 오래된 서버에서는 오류로 거부돼요. 0.2부터는 Mumble 1.6 프로토콜에서 추가된 것도 다뤄요. 새 연결을 받지 않는 서버의 거부, 인증서와 주소에 대해 따로 나뉜 차단 필드, 그리고 롤링 패킷 통계예요. 0.3부터는 서버가 정의한 메뉴 항목(컨텍스트 액션)을 받아서 실행해요. 0.4부터는 원래 Mumble 클라이언트처럼 음성을 실시간 트래픽(DSCP EF)으로 표시해서, 라우터와 Wi-Fi가 큰 다운로드보다 먼저 보내요."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "포함되지 않은 것",
+            "blocks": [
+              {
+                "list": [
+                  "오디오 캡처와 재생, Opus 코덱, 지터 버퍼, 믹싱: 전송 계층은 인코딩된 Opus 프레임을 나를 뿐이에요.",
+                  "사용자 인터페이스",
+                  "서버 코드"
+                ]
+              },
+              {
+                "p": "이건 Mumcord가 라이브러리 위에서 직접 해요."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "주요 타입",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "연결하고 로그인해요. `events`와 `Handle`이 있는 `Connection`을 돌려줘요"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "호스트, 포트, 이름, 비밀번호, 액세스 토큰, 아이덴티티, 인증서 확인, 로그인 타임아웃"
+                  ],
+                  [
+                    "Handle",
+                    "서버로 보내는 명령, 그리고 `flush`, `disconnect`, `closed`"
+                  ],
+                  [
+                    "Event",
+                    "서버가 보내는 모든 것. 예를 들어 `TextMessage`나 `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "채널, 사용자, 서버 정보. 항상 최신이에요"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "UDP나 TCP 터널로 음성을 보내고 받으며, 통계도 있어요"
+                  ],
+                  [
+                    "query",
+                    "서버 ping을 위한 `encode_query`와 `decode_answer`"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "인증서를 확인하고 고정해요"
+                  ],
+                  [
+                    "PacketTap",
+                    "패킷을 지켜봐요. 예를 들어 패킷 인스펙터용이에요"
+                  ]
+                ]
+              },
+              {
+                "p": "모든 타입이 담긴 전체 레퍼런스는 docs.rs에 있어요."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "실제 서버를 상대로 한 테스트",
+            "blocks": [
+              {
+                "p": "저장소에는 Mumble 서버 1.3, 1.4, 1.5가 Docker로 들어 있어요(`testenv/`). 실서버 테스트는 이렇게 실행해요."
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "언어",
+    "title": "내 언어로 만나는 Mumcord",
+    "description": "어느 나라가 주 언어로 Mumcord를 쓸 수 있는지 보여줘요. 세계 지도와 모든 언어의 목록, 그리고 각 번역의 상태를 담았어요.",
+    "intro": "Mumcord와 이 웹사이트는 많은 언어로 나와 있어요. 지도에서는 한 나라의 주 언어가 이미 들어 있는지, 그 번역이 얼마나 꼼꼼히 검토됐는지 볼 수 있어요.",
+    "status": {
+      "reviewed": "검토됨",
+      "machine": "AI 번역",
+      "missing": "없음"
+    },
+    "statusLong": {
+      "reviewed": "사람이 검토함",
+      "machine": "AI로 번역, 아직 검토 전",
+      "missing": "아직 번역 안 됨"
+    },
+    "mapTitle": "주 언어별 나라",
+    "mapNote": "각 나라는 그곳에서 가장 많은 사람이 쓰는 공용어로 집계해요. 벨기에, 스위스, 캐나다처럼 큰 언어가 여럿인 나라는 그중 하나만 반영돼요. 작은 나라는 점으로 표시돼요.",
+    "summary": "{reviewed}개국 검토됨, {machine}개국 AI 번역, {missing}개국은 아직 없어요.",
+    "tableTitle": "모든 언어",
+    "head": {
+      "language": "언어",
+      "code": "Code",
+      "status": "상태",
+      "countries": "국가"
+    },
+    "siteOnly": "지금은 웹사이트만",
+    "noCountry": "국가 없음, 재미로",
+    "mainLanguage": "주 언어",
+    "notOffered": "주 언어가 아직 번역되지 않았어요",
+    "helpTitle": "검토 도와주기",
+    "helpBody": "노란색 언어 중에 모국어가 있나요? 글을 읽어 보고 어색한 곳을 알려 주세요. 몇 군데만 고쳐 줘도 큰 도움이 돼요. 내 언어가 아예 없다면 이슈로 요청해 주세요.",
+    "helpLink": "이슈 열기"
   }
 }

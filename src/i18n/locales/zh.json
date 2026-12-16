@@ -115,6 +115,27 @@
       "share": {
         "title": "分享 Mumcord",
         "desc": "给朋友的链接、文案和图片"
+      },
+      "libs": "库",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "不用 FFmpeg 的 AV1 和 VP9 编码"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "给 Rust 用的 Mumble 协议"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "实时的摄像头背景"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Linux 游戏里的你的悬浮窗"
+      },
+      "languages": {
+        "title": "语言",
+        "desc": "Mumcord 在哪些地方说你的语言"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "我们的服务器",
     "welcome": "欢迎！来聊天里打个招呼。"
+  },
+  "libs": {
+    "label": "库",
+    "contents": "本页内容",
+    "release": "最新版本",
+    "noRelease": "还没有发布",
+    "license": "许可证",
+    "copy": "复制",
+    "copied": "已复制",
+    "source": "源代码",
+    "docsRs": "docs.rs 上的 API 参考",
+    "crates": "crates.io",
+    "issues": "想法和 bug",
+    "changelog": "更新日志",
+    "alsoTitle": "Mumcord 的其他项目",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "不用 FFmpeg 的 AV1 和 VP9 编码",
+        "description": "hwcodec 是一个 Rust 库，用于实时 AV1 和 VP9 视频：硬件上用 NVENC、Quick Sync、AMF 和 VA-API，软件上用 SVT-AV1、libvpx 和 dav1d。",
+        "lead": "给 Rust 用的实时 AV1 和 VP9 视频，不需要 FFmpeg。硬件编码器（NVENC、Quick Sync、AMF、VA-API）和软件编解码器（SVT-AV1、libvpx、dav1d）都在同一个接口后面。Mumcord 的屏幕共享和摄像头用的就是 hwcodec。",
+        "status": "版本 0.1，尽力而为。我们自己只测试了一部分硬件。",
+        "highlights": [
+          {
+            "title": "一个接口",
+            "body": "不管跑在 GPU 还是 CPU 上，编码器都是一个 `VideoEncoder`。`open_best_encoder` 会挑出在这台机器上真正能用的最好的那个。"
+          },
+          {
+            "title": "没有 FFmpeg",
+            "body": "hwcodec 只在运行时加载 GPU 驱动库。所以在没有对应 GPU 的机器上，你的程序照样能启动，直接退回到软件编码。"
+          },
+          {
+            "title": "为直播视频而生",
+            "body": "低延迟，最高 120 fps，分辨率和码率可以随时调整。AV1 和 VP9 带三个时间层，所以发送端可以为个别观看者丢掉某些层，不用重新编码。"
+          },
+          {
+            "title": "告诉你什么能用，什么不能用，为什么",
+            "body": "`detect_encoders` 会检查每个编码器，并说出设备、驱动版本，或者它在这里跑不起来的原因。"
+          },
+          {
+            "title": "只要你需要的",
+            "body": "每个编解码器都是一个 Cargo feature。不开任何 feature 的话，构建不需要 C 编译器、libclang 和 pkg-config。"
+          },
+          {
+            "title": "安静",
+            "body": "这个库不存任何东西，也不往控制台打印任何东西。诊断信息走 `log` crate。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安装",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "默认所有编解码器都是开着的。只需要其中几个？关掉默认 feature，自己挑："
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "第一次构建要几分钟，因为要编译自带的编解码器源码。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "这台机器上哪些 AV1 编码器能用？"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "打开最好的编码器，硬件优先，软件作为后备。你可以用 `Some(&[EncoderKind::Software])` 传入自己的顺序，`default_order(codec)` 会给你默认的顺序。"
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "仓库里的示例可以直接运行。`encode_decode` 用软件编码再解码，不需要 GPU："
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "编码器和平台",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "编码器",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "编解码器"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "软件 (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.1 里解码用软件完成，AV1 用 dav1d，VP9 用 libvpx。macOS 目前只有软件编码，VideoToolbox 在计划中。FreeBSD 是尽力支持，没有测试过，Android 和 iOS 只做了编译检查。"
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "启用的内容"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC（Windows、Linux）"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF（Windows）"
+                    ],
+                    [
+                      "`qsv`",
+                      "通过 oneVPL 使用 Intel Quick Sync（Windows）"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API（Linux）"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "软件 AV1 编码器（SVT-AV1）"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 编码器和解码器"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 解码器"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "硬件 feature 在其他平台上会编译成空。某个编解码器关掉时，它的类型就不存在，`open_best_encoder` 或 `open_software_decoder` 会返回 `Error::NotBuilt`。"
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "构建",
+            "blocks": [
+              {
+                "list": [
+                  "C 和 C++ 编译器、make、perl、cmake、meson、ninja 和 libclang",
+                  "x86 上需要 nasm",
+                  "Windows x86_64 (MSVC)：预编译的静态库，只需要 libclang。`HWCODEC_NO_DOWNLOAD=1` 禁止下载。",
+                  "用你自己的库：`LIBVPX_STATIC_DIR`、`SVTAV1_STATIC_DIR`、`DAV1D_STATIC_DIR`、`HWENC_SDK_DIR` 或 `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主要类型",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` 或 `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "宽、高、fps 和码率，另外还有时间层、线程和最大尺寸"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "编码 frame，并且可以随时调整分辨率和码率"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "把 AV1 或 VP9 解码成 `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "按给定顺序打开第一个能用的编码器"
+                  ],
+                  [
+                    "detect_encoders",
+                    "检查所有硬件编码器，并为每个返回一个 `EncoderReport`"
+                  ],
+                  [
+                    "convert",
+                    "颜色转换，比如给屏幕捕获用的 `bgra_to_i420`"
+                  ],
+                  [
+                    "selftest",
+                    "测量软件 AV1 在这块 CPU 上能不能实时运行"
+                  ]
+                ]
+              },
+              {
+                "p": "包含所有类型的完整参考在 docs.rs 上。"
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "测试过的硬件",
+            "blocks": [
+              {
+                "p": "到目前为止，我们在 Linux（Mesa 26.2.5）下的 AMD Radeon RX 9070 XT 上测试过 VA-API 的 AV1。NVENC、AMF、Quick Sync，以及搭配 Intel 的 VA-API 或 VP9，还没有测试过。如果你有这类硬件，请运行 `cargo run --example detect`，把输出贴到 issue 里。"
+              },
+              {
+                "p": "0.2 的计划：硬件解码和一个质量预设。"
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "实时的摄像头背景",
+        "description": "bgmatte 是一个 Rust 库，用于给摄像头画面做背景模糊和背景图片：用 ONNX Runtime 做人像分割，边缘干净，不闪烁。",
+        "lead": "给摄像头画面做实时的背景模糊和背景替换，用 Rust 写成。自带的分割模型通过 ONNX Runtime 在 CPU 上找出人，边缘和过渡都保持干净。Mumcord 的摄像头背景用的就是 bgmatte。",
+        "status": "版本 0.4，尽力而为。目前只在少数几台机器上测过，欢迎反馈。",
+        "highlights": [
+          {
+            "title": "人像分割",
+            "body": "MediaPipe Selfie Segmenter 通过 ONNX Runtime 在 CPU 上运行。两个模型都已内置，构建时和运行时都不会下载任何东西。"
+          },
+          {
+            "title": "干净的边缘",
+            "body": "引导滤波以完整分辨率把遮罩贴合到头发和肩膀上，时间平滑去掉闪烁，而且不会有残影。"
+          },
+          {
+            "title": "模糊或图片",
+            "body": "可以用可调的强度模糊背景，也可以换成一张图片，并带有光线包裹，让背景的颜色落到人的边缘上。"
+          },
+          {
+            "title": "自己适应",
+            "body": "质量有 Auto、Best 或 Light。Auto 会测量机器的能力，跟不上或者用电池时就自动降一档。"
+          },
+          {
+            "title": "frame 进，frame 出",
+            "body": "NV12 原地处理，也支持 RGB 或 RGBA。预热之后，处理一个 frame 不会分配任何内存。"
+          },
+          {
+            "title": "快",
+            "body": "在单个 CPU 核心上，完整级别下每个 720p frame 大约 8 ms，轻量级别下不到 5 ms。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安装",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte 还不在 crates.io 上。在那之前，源代码放在 GitHub 上。"
+              },
+              {
+                "p": "bgmatte 不自带 ONNX Runtime，也从不下载它。库由你的应用提供（1.23 或更新的版本，用 1.23.2 测试过），bgmatte 在运行时加载。如果找不到，你的程序照样能启动。这时效果会返回 `Error::Unavailable` 和原因，frame 原样通过。"
+              },
+              {
+                "p": "从 0.3.0 开始，Cargo feature `onnx` 默认是开着的。用 `default-features = false` 的话，ONNX 绑定和内置模型就不会进入构建：`Pipeline`、`Effects::with_segmenters`、你自己的 `Segmenter`、背景图片和质量控制照常可用，而 `OnnxSegmenter`、`Effects::new`、`init_runtime` 和 `availability` 需要这个 feature。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "给每个摄像头 frame 模糊背景："
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "改成用图片替换背景："
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`、`set_quality` 和 `set_on_battery` 可以在 frame 不断进来的同时改变效果。仓库里的示例展示了完整的程序："
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "找到 ONNX Runtime",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)`，传入库的路径，比如放在可执行文件旁边。请在第一个 frame 之前调用。",
+                  "环境变量 `ORT_DYLIB_PATH`。",
+                  "系统库搜索路径上的平台库名（`onnxruntime.dll`、`libonnxruntime.so`、`libonnxruntime.dylib`）。"
+                ]
+              },
+              {
+                "p": "官方的 CPU 版本在微软的 ONNX Runtime 发布页里。`bgmatte::availability()` 会告诉你加载有没有成功，没成功的话是为什么。"
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "格式",
+                    "布局",
+                    "处理方式"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y 平面，然后是半分辨率的交错 U/V；BT.601 有限范围，或者用 `Pipeline::with_encoding` 选 BT.709 和全范围",
+                      "原地"
+                    ],
+                    [
+                      "RGB",
+                      "每像素 3 字节",
+                      "转换成 NV12，处理后，把改变的像素转换回去"
+                    ],
+                    [
+                      "RGBA",
+                      "每像素 4 字节",
+                      "和 RGB 一样；alpha 保持不变"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "从 0.3.0 开始，`Pipeline::with_encoding` 配合 `YuvEncoding` 可以直接处理 BT.601 或 BT.709 的 NV12 frame，有限范围和全范围都行，不用转换。`Pipeline::new` 仍然是 BT.601 有限范围。从 0.4.0 开始，`Effects` 也一样：知道摄像头格式之后，用 `Effects::set_encoding` 设置一次编码，切换摄像头之类的跳变之后，用 `Effects::reset_history` 清掉平滑历史。"
+              },
+              {
+                "p": "行必须紧密排列，两边都至少 64 像素，并且能被 8 整除。人的像素在每种格式里都保持精确的值。请按顺序送入同一个摄像头的 frame，并带上它们的采集时间戳，因为平滑会保留历史。"
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "质量级别",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "设置",
+                    "行为"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "始终是完整级别：每个 frame 都用方形模型，引导滤波边缘，图片用光线包裹，模糊更细腻。"
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "始终是轻量级别：横向模型，15 fps，边缘更简单，模糊更粗。工作量大约减半。"
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "在最初几个 frame 上测量完整级别，如果它能控制在 frame 间隔的 60 % 以内就保持。超出预算 3 秒或使用电池时降一档，接通电源且低于预算 30 秒后升回去。"
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "性能",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "情况",
+                    "中位数",
+                    "模型占比"
+                  ],
+                  "rows": [
+                    [
+                      "完整级别，模糊",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "完整级别，图片",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "轻量级别，模糊",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "轻量级别，图片",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "完整级别，模糊，RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "每个 1280×720 frame 的中位数，来自在 AMD Ryzen 7 5800X3D（模型用一个核心）上运行的 `cargo run --release --example bench`，在 Linux 上用 ONNX Runtime 1.23.2。"
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主要类型",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "一个摄像头的效果：背景、质量、电池模式和统计"
+                  ],
+                  [
+                    "Config",
+                    "起始的帧率和背景"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` 或 `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "一张 NV12、RGB 或 RGBA 的图片"
+                  ],
+                  [
+                    "Pipeline",
+                    "对一个 frame 的处理，每种 frame 尺寸一个"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "生成遮罩；你自己的实现也可以，比如在测试里"
+                  ],
+                  [
+                    "LevelController",
+                    "把测得的 frame 时间转换成一个级别"
+                  ]
+                ]
+              },
+              {
+                "p": "完整参考在 API 文档里（`cargo doc --open`）。"
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "限制和模型",
+            "blocks": [
+              {
+                "list": [
+                  "只支持 CPU：0.4 不使用 ONNX Runtime 的 GPU 执行提供程序。",
+                  "为视频通话设计：摄像头前有一两个人。远处有好几个人，或者没有人，得到的遮罩会很弱。",
+                  "Frame 的边长能被 8 整除，行没有填充。",
+                  "RGB 和 RGBA frame 花的时间大约是 NV12 的两倍。"
+                ]
+              },
+              {
+                "p": "这两个模型是 Google 的 MediaPipe Selfie Segmenter（256×256 和 256×144），用的是 ONNX Community 的转换版本，许可证是 Apache-2.0。分发 bgmatte 的应用也应该一起附上 NOTICE 文件。"
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Linux 游戏里的你的悬浮窗",
+        "description": "ingame-overlay 是一个 Rust 库，用于 Linux 游戏里的悬浮窗：一个 Vulkan layer、一个 OpenGL hook，以及给它们供数据的本地通道。",
+        "lead": "给 Linux 游戏用的游戏内悬浮窗，用 Rust 写成。一个 Vulkan layer 和一个 OpenGL 的 LD_PRELOAD hook 把你应用的悬浮窗画到游戏里，一个本地通道给它们供数据。Mumcord 用它在你玩游戏时显示谁在说话。",
+        "status": "版本 0.1。从 Mumcord 中提取出来，它在 Mumcord 里已经好几个版本都在游戏中显示谁在说话。",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "一个隐式 layer，所以每个 Vulkan 游戏都会加载它，包括 Wine 或 Proton 下的 DXVK 和 VKD3D 游戏。它也能进入 Steam Linux Runtime 容器里的游戏。"
+          },
+          {
+            "title": "OpenGL",
+            "body": "同一个库，通过 `LD_PRELOAD` 加载，在 `glXSwapBuffers` 和 `eglSwapBuffers` 里绘制。"
+          },
+          {
+            "title": "你的内容，你的渲染器",
+            "body": "通道传输的是不透明的字节。这些字节是什么意思由你的应用决定，而你的 layer 库会在它们变化的时候把它们变成图像，从不按 frame 来做。"
+          },
+          {
+            "title": "从不碍事",
+            "body": "悬浮窗只负责绘制。它从不接收输入，任何故障都意味着它什么也不画，而游戏继续运行。"
+          },
+          {
+            "title": "从不阻塞游戏",
+            "body": "通道和渲染都在后台 thread 里运行。渲染 thread 只取走画好的图像。"
+          },
+          {
+            "title": "只限同一个用户",
+            "body": "端点是一个抽象的 Unix socket。双方都会检查对方的用户，并拒绝其他任何人。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安装",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "应用这一侧不需要别的东西。游戏这一侧是一个单独的 crate，带有 `crate-type = [\"cdylib\"]`，依赖 `ingame-overlay` 并启用 feature `layer`。"
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "它们是怎么配合的",
+            "blocks": [
+              {
+                "list": [
+                  "游戏通过 Vulkan manifest 或 `LD_PRELOAD` 加载你的 layer 库。在第一个 frame 上，layer 会启动一个后台 thread，连到你的应用，并说明这是哪个游戏（`Hello`：图形 API、pid、Steam app id、可执行文件名）。",
+                  "你应用的 `server::Provider` 按游戏决定要显示什么，并以字节的形式返回。服务端发送变化（每 100 ms 轮询一次），并且每秒发一次 heartbeat。",
+                  "在游戏这一侧，你的 `render` 函数把这些字节变成预乘的 RGBA `Image`，外加一个角落和一个边距。渲染 thread 只上传一次，然后把它画在每个呈现的 frame 之上。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "名字只选一次。双方必须使用相同的值："
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "应用这一侧，在 Linux 上："
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "游戏这一侧，在单独的 `cdylib` crate 里："
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "千万不要在你的应用二进制里调用 `export_layer!`：它会导出 `glXSwapBuffers` 等函数，这会替换掉你自己的 GL 函数。"
+              },
+              {
+                "p": "仓库里有一对完整的可以运行的程序，`demo_app` 和 `demo_layer`：一个在右上角起伏的音量表。"
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "安装 Vulkan layer",
+            "blocks": [
+              {
+                "p": "Vulkan loader 通过 JSON manifest 找到隐式 layer。对单个用户，把 manifest 写到 `$XDG_DATA_HOME/vulkan/implicit_layer.d/`（默认是 `~/.local/share/vulkan/implicit_layer.d/`）；系统软件包可以用 `/usr/share/vulkan/implicit_layer.d/`。之后启动的每个 Vulkan 程序都会加载这个 layer。"
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` 由你定。它必须以 `VK_LAYER_` 开头，并且在系统上唯一。",
+                  "`library_path` 必须是绝对路径。让它指向一份不会移动的库的副本，因为正在运行的游戏会一直映射着这个库：更新或删除你的应用，绝不能把文件从它们脚下抽走。",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` 必须正好是 `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`。",
+                  "`disable_environment` 让用户可以为单个游戏关掉悬浮窗，比如作为 Steam 启动选项：`MYAPP_OVERLAY_DISABLE=1 %command%`。",
+                  "用户彻底关掉悬浮窗时，删掉 manifest。这样就没有游戏会加载这个 layer 了。",
+                  "要检查游戏有没有用上它，`VK_LOADER_DEBUG=layer` 会列出加载的 layer，`MYAPP_OVERLAY_DEBUG=1` 会把 layer 自己的诊断信息打印到游戏的 stderr。里面只有大小和数量，从不包含你的内容。"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL 游戏",
+            "blocks": [
+              {
+                "p": "OpenGL 游戏不会加载 Vulkan layer。启动它们时预加载这个库，比如作为 Steam 启动选项：`LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`。"
+              },
+              {
+                "p": "用 `dlsym` 在自己的库句柄上查找 swap 函数的程序，不会被覆盖到。一个进程里只有一个基于这个 crate 构建的库能 hook OpenGL，先预加载的那个获胜。多个应用的 Vulkan layer 可以并排工作。"
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "你可以放心依赖的行为",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "输入直通",
+                    "layer 只负责绘制。它从不读取、抓取、过滤或延迟键盘、鼠标或手柄的输入，也从不改动游戏的窗口或光标。"
+                  ],
+                  [
+                    "崩溃安全的后备",
+                    "如果你的应用没有运行、退出、崩溃或卡住，游戏这一侧什么也不画：连接关闭会立刻结束会话，heartbeat 缺失则在 3 秒后结束。它每 2 秒重试一次。"
+                  ],
+                  [
+                    "panic 不会外泄",
+                    "每个入口点都会捕获 panic，你的渲染器运行在 `catch_unwind` 里，游戏自己的 present 或 swap 调用总是会通过，绘制失败时也一样。"
+                  ],
+                  [
+                    "从不阻塞游戏",
+                    "渲染 thread 用 `try_lock` 取走画好的图像，如果它正忙，就保留上一张。"
+                  ],
+                  [
+                    "只限同一个用户",
+                    "端点是一个抽象的 Unix socket（`@<id>-<uid>`），Steam Linux Runtime 和 Flatpak 里都能访问。双方都用 `SO_PEERCRED` 检查对端的 uid，并拒绝其他用户。"
+                  ],
+                  [
+                    "有界的输入",
+                    "每个 frame 最多 64 KiB。每个长度都会检查，任何格式不对的内容都会关闭连接。"
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "反作弊",
+            "blocks": [
+              {
+                "p": "发布之前，请先读仓库里的 `ANTI-CHEAT.md`。这个 layer 是游戏进程里的代码，和 Steam 悬浮窗或 MangoHud 是同一种技术，有些反作弊系统会拒绝或惩罚这种做法。对已知会反对的游戏，请默认关闭悬浮窗，并且明确告诉用户。"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "平台",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "平台",
+                    "能用什么"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "全部：server、client 和 layer"
+                    ],
+                    [
+                      "Windows",
+                      "协议、client 和命名管道端点都能构建，为将来的图形 hook 准备。没有 server，没有 layer。"
+                    ],
+                    [
+                      "macOS 和其他",
+                      "协议能构建；client 会报告 `Unsupported`。"
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "给 Rust 用的 Mumble 协议",
+        "description": "mumble-client-protocol 是给 Rust 用的 Mumble 协议的客户端部分：TLS 控制通道、服务器状态、加密的 UDP 语音和服务器查询。",
+        "lead": "给 Rust 用的 Mumble 协议的客户端部分。它涵盖 TLS 控制通道、每一种 protobuf 消息、服务器状态，以及基于 UDP 的加密语音传输。Mumcord 和服务器之间的全部连接都跑在它上面，你也可以用它构建自己的客户端和机器人。",
+        "status": "版本 0.3。在 1.0 之前接口可能还会变，变化会列在更新日志里。",
+        "highlights": [
+          {
+            "title": "控制通道",
+            "body": "TLS，可选的客户端证书，登录，以及每一种 protobuf 消息。命令通过 `Handle` 发出，服务器发来的一切都以 `Event` 的形式到达。是否信任某个证书由你决定。从 0.5.0 开始，如果服务器支持（OpenSSL 3.5 或更新），连接会使用后量子密钥交换 X25519MLKEM768。"
+          },
+          {
+            "title": "服务器状态",
+            "body": "频道树、用户和服务器设置会自己保持最新。"
+          },
+          {
+            "title": "命令",
+            "body": "文字消息、加入和管理频道、悄悄话和喊话、频道监听、ACL、踢人和封禁、封禁列表、已注册用户、权限和插件数据。"
+          },
+          {
+            "title": "基于 UDP 的语音",
+            "body": "用 OCB2-AES128 加密，支持旧版和 protobuf 两种包格式。UDP 被阻断时，语音走 TCP 隧道，UDP 一恢复就立刻切回来。"
+          },
+          {
+            "title": "服务器查询",
+            "body": "通过 UDP ping 获取版本、用户数和上限，不用连接。它自己不做任何网络操作，数据报由你自己发送。"
+          },
+          {
+            "title": "内置的速率限制",
+            "body": "服务器限速的消息先成批发出，然后从队列里发。`Handle::disconnect` 会先把所有消息发完。"
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "安装",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "这个库需要 tokio。TLS 跑在带 aws-lc-rs 的 rustls 上，不用 OpenSSL。从 0.5.0 开始，构建需要 C 编译器，某些目标上还需要 CMake。protobuf 文件不需要安装 protoc 就能构建。"
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "快速上手",
+            "blocks": [
+              {
+                "p": "连接并读取文字消息："
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "`text_bot` 示例会回应 `!ping`："
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "来自服务器的文字、名字和备注都不可信。在把它们当作 HTML 显示之前，请先做清理。"
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "兼容性",
+            "blocks": [
+              {
+                "p": "这个库和标准的、未经修改的 Mumble 服务器通信，并且在线上针对 Mumble 1.5、1.4 和 1.3 做过测试。需要更新服务器的功能，比如频道监听或插件数据，在旧服务器上会被拒绝并返回错误。从 0.2 开始，它也能处理 Mumble 1.6 协议新增的内容：不接受新连接的服务器发来的拒绝、证书和地址分开的封禁字段，以及滚动的包统计。从 0.3 开始，它能接收服务器定义的菜单项（context actions）并触发它们。从 0.4 开始，它像原版 Mumble 客户端一样把语音标记为实时流量（DSCP EF），这样路由器和 Wi-Fi 会让它排在大文件下载前面。"
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "不包含",
+            "blocks": [
+              {
+                "list": [
+                  "音频采集和播放、Opus 编解码器、jitter buffer 和混音：传输层承载的是已编码的 Opus frame。",
+                  "用户界面",
+                  "服务器代码"
+                ]
+              },
+              {
+                "p": "这些 Mumcord 自己在库之上完成。"
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "主要类型",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "连接并登录；返回带有 `events` 和一个 `Handle` 的 `Connection`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "主机、端口、名字、密码、访问令牌、身份、证书检查和登录超时"
+                  ],
+                  [
+                    "Handle",
+                    "发给服务器的命令，外加 `flush`、`disconnect` 和 `closed`"
+                  ],
+                  [
+                    "Event",
+                    "服务器发来的一切，比如 `TextMessage` 或 `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "频道、用户和服务器信息，始终是最新的"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "通过 UDP 或 TCP 隧道收发语音，附带统计"
+                  ],
+                  [
+                    "query",
+                    "用于服务器 ping 的 `encode_query` 和 `decode_answer`"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "检查并固定证书"
+                  ],
+                  [
+                    "PacketTap",
+                    "查看数据包，比如用于数据包检查器"
+                  ]
+                ]
+              },
+              {
+                "p": "包含所有类型的完整参考在 docs.rs 上。"
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "针对真实服务器的测试",
+            "blocks": [
+              {
+                "p": "仓库在 Docker 里附带了 Mumble 服务器 1.3、1.4 和 1.5（`testenv/`）。像这样运行在线测试："
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "语言",
+    "title": "你的语言里的 Mumcord",
+    "description": "哪些国家可以用主要语言使用 Mumcord。一张世界地图，加上每种语言的列表和翻译状态。",
+    "intro": "Mumcord 和这个网站有很多种语言。地图显示一个国家的主要语言是否已经有了，以及它的翻译核对得有多仔细。",
+    "status": {
+      "reviewed": "已校对",
+      "machine": "AI 翻译",
+      "missing": "缺失"
+    },
+    "statusLong": {
+      "reviewed": "已由真人校对",
+      "machine": "用 AI 翻译，还没有校对",
+      "missing": "还没有翻译"
+    },
+    "mapTitle": "按主要语言划分的国家",
+    "mapNote": "每个国家按当地大多数人说的官方语言计算。如果一个国家有好几种大语言，比如比利时、瑞士或加拿大，这里只算其中一种。小国家显示为一个点。",
+    "summary": "{reviewed} 个国家已校对，{machine} 个是 AI 翻译，还缺 {missing} 个。",
+    "tableTitle": "所有语言",
+    "head": {
+      "language": "语言",
+      "code": "Code",
+      "status": "状态",
+      "countries": "国家"
+    },
+    "siteOnly": "目前只有网站",
+    "noCountry": "没有国家，纯属好玩",
+    "mainLanguage": "主要语言",
+    "notOffered": "主要语言还没有翻译",
+    "helpTitle": "帮忙校对",
+    "helpBody": "黄色的语言里有你的母语吗？读一读文字，告诉我们哪里读着不对劲。哪怕只改几处也有帮助。如果完全没有你的语言，可以在 issue 里提出来。",
+    "helpLink": "提交 issue"
   }
 }

@@ -115,6 +115,27 @@
       "share": {
         "title": "Mumcord delen",
         "desc": "Links, teksten en afbeeldingen voor je vrienden"
+      },
+      "libs": "Bibliotheken",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "AV1- en VP9-encoding, zonder FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Het Mumble-protocol voor Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Camera-achtergronden in realtime"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Je overlay in Linux-games"
+      },
+      "languages": {
+        "title": "Talen",
+        "desc": "Waar Mumcord jouw taal spreekt"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Onze server",
     "welcome": "Welkom! Zeg hoi in de chat."
+  },
+  "libs": {
+    "label": "Bibliotheek",
+    "contents": "Op deze pagina",
+    "release": "Nieuwste versie",
+    "noRelease": "Nog geen release",
+    "license": "Licentie",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "source": "Broncode",
+    "docsRs": "API-referentie op docs.rs",
+    "crates": "crates.io",
+    "issues": "Ideeën en bugs",
+    "changelog": "Changelog",
+    "alsoTitle": "Ook van Mumcord",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "AV1- en VP9-encoding, zonder FFmpeg",
+        "description": "hwcodec is een Rust-bibliotheek voor AV1- en VP9-video in realtime: NVENC, Quick Sync, AMF en VA-API in hardware, SVT-AV1, libvpx en dav1d in software.",
+        "lead": "AV1- en VP9-video in realtime voor Rust, zonder dat je FFmpeg nodig hebt. Hardware-encoders (NVENC, Quick Sync, AMF, VA-API) en softwarecodecs (SVT-AV1, libvpx, dav1d) zitten achter één interface. Mumcord gebruikt hwcodec voor schermdelen en de camera.",
+        "status": "Versie 0.1, best effort. We hebben maar een deel van de hardware zelf getest.",
+        "highlights": [
+          {
+            "title": "Eén interface",
+            "body": "Een encoder is een `VideoEncoder`, of hij nu op de GPU of de CPU draait. `open_best_encoder` kiest de beste die op deze machine echt werkt."
+          },
+          {
+            "title": "Zonder FFmpeg",
+            "body": "hwcodec laadt de GPU-driverbibliotheken pas tijdens het draaien. Je programma start dus ook op een machine zonder passende GPU en valt gewoon terug op software."
+          },
+          {
+            "title": "Gemaakt voor live video",
+            "body": "Lage latency, tot 120 fps, en je kunt resolutie en bitrate onderweg aanpassen. AV1 en VP9 komen met drie temporele lagen, zodat een zender lagen kan laten vallen voor losse kijkers zonder opnieuw te encoden."
+          },
+          {
+            "title": "Zegt wat werkt en waarom niet",
+            "body": "`detect_encoders` controleert elke encoder en noemt het apparaat, de driverversie of de reden waarom hij hier niet draait."
+          },
+          {
+            "title": "Alleen wat je nodig hebt",
+            "body": "Elke codec is een Cargo-feature. Zonder features heeft de build geen C-compiler, geen libclang en geen pkg-config nodig."
+          },
+          {
+            "title": "Stil",
+            "body": "De bibliotheek slaat niets op en schrijft niets naar de console. Diagnostiek loopt via de `log`-crate."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installatie",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Alle codecs staan standaard aan. Heb je er maar een paar nodig? Zet de standaardfeatures uit en kies je eigen:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "De eerste build duurt een paar minuten omdat hij de meegeleverde codec-bronnen compileert."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snel aan de slag",
+            "blocks": [
+              {
+                "p": "Welke AV1-encoders werken op deze machine?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Open de beste encoder, eerst hardware en software als terugval. Je kunt je eigen volgorde meegeven met `Some(&[EncoderKind::Software])`, en `default_order(codec)` geeft je de standaardvolgorde."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "De voorbeelden in de repository draaien zoals ze zijn. `encode_decode` encodeert en decodeert in software en heeft geen GPU nodig:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Encoders en platforms",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Encoder",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codecs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Software (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "In 0.1 gebeurt het decoderen in software, met dav1d voor AV1 en libvpx voor VP9. macOS heeft voorlopig alleen software, VideoToolbox staat gepland. FreeBSD is best effort en niet getest, en Android en iOS zijn alleen op compileren gecontroleerd."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo-features",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Zet aan"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync via oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "AV1-encoder in software (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9-encoder en -decoder"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1-decoder"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Hardwarefeatures compileren op andere platforms tot niets. Als een codec uit staat, bestaat zijn type niet, en `open_best_encoder` of `open_software_decoder` geven `Error::NotBuilt` terug."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Bouwen",
+            "blocks": [
+              {
+                "list": [
+                  "C- en C++-compiler, make, perl, cmake, meson, ninja en libclang",
+                  "nasm op x86",
+                  "Windows x86_64 (MSVC): vooraf gebouwde statische bibliotheken, alleen libclang is nodig. `HWCODEC_NO_DOWNLOAD=1` verbiedt de download.",
+                  "Je eigen bibliotheken: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` of `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "De belangrijkste types",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` of `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Breedte, hoogte, fps en bitrate, plus temporele lagen, threads en maximale grootte"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Encodeert frames en past resolutie en bitrate onderweg aan"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Decodeert AV1 of VP9 naar een `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Opent de eerste werkende encoder van een volgorde"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Controleert alle hardware-encoders en geeft voor elk een `EncoderReport` terug"
+                  ],
+                  [
+                    "convert",
+                    "Kleurconversie, zoals `bgra_to_i420` voor schermopnames"
+                  ],
+                  [
+                    "selftest",
+                    "Meet of software-AV1 op deze CPU in realtime draait"
+                  ]
+                ]
+              },
+              {
+                "p": "De volledige referentie met alle types staat op docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Geteste hardware",
+            "blocks": [
+              {
+                "p": "Tot nu toe hebben we VA-API met AV1 getest op een AMD Radeon RX 9070 XT onder Linux (Mesa 26.2.5). NVENC, AMF, Quick Sync en VA-API met Intel of VP9 zijn nog ongetest. Heb je die hardware, draai dan `cargo run --example detect` en plaats de uitvoer in een issue."
+              },
+              {
+                "p": "Gepland voor 0.2: hardwaredecoding en een kwaliteitspreset."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Camera-achtergronden in realtime",
+        "description": "bgmatte is een Rust-bibliotheek voor achtergrondonscherpte en achtergrondafbeeldingen in camerabeelden: persoonssegmentatie met ONNX Runtime, nette randen, geen geflikker.",
+        "lead": "Achtergrond vervagen en vervangen in realtime voor camerabeelden, in Rust. Een meegeleverd segmentatiemodel vindt de persoon via ONNX Runtime op de CPU, en randen en overgangen blijven netjes. Mumcord gebruikt bgmatte voor zijn camera-achtergronden.",
+        "status": "Versie 0.4, best effort. Tot nu toe op maar een paar machines gemeten, dus meldingen zijn welkom.",
+        "highlights": [
+          {
+            "title": "Persoonssegmentatie",
+            "body": "De MediaPipe Selfie Segmenter draait via ONNX Runtime op de CPU. Beide modellen zijn meegeleverd; er wordt niets gedownload bij het bouwen of draaien."
+          },
+          {
+            "title": "Nette randen",
+            "body": "Een guided filter laat het masker op volle resolutie aansluiten op haar en schouders, en temporele smoothing haalt geflikker weg zonder spookbeelden."
+          },
+          {
+            "title": "Vervagen of afbeelding",
+            "body": "Vervaag de achtergrond met instelbare sterkte of vervang hem door een plaatje, met een light wrap die de kleur van de achtergrond tot aan de rand van de persoon laat doorlopen."
+          },
+          {
+            "title": "Past zich zelf aan",
+            "body": "Kwaliteit Auto, Best of Light. Auto meet wat de machine aankan en schakelt terug als hij achterblijft of op de accu draait."
+          },
+          {
+            "title": "Frame erin, frame eruit",
+            "body": "NV12 ter plekke, RGB of RGBA. Na het opwarmen alloceert het verwerken van een frame niets."
+          },
+          {
+            "title": "Snel",
+            "body": "Ongeveer 8 ms per 720p-frame op het volle niveau en minder dan 5 ms op het lichte niveau, op één CPU-kern."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installatie",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte staat nog niet op crates.io. Tot dan staat de broncode op GitHub."
+              },
+              {
+                "p": "bgmatte levert ONNX Runtime niet mee en downloadt het nooit. Je applicatie levert de bibliotheek (versie 1.23 of nieuwer, getest met 1.23.2), en bgmatte laadt hem tijdens het draaien. Ontbreekt hij, dan start je programma toch. De effecten melden dan `Error::Unavailable` met de reden, en frames gaan ongewijzigd door."
+              },
+              {
+                "p": "Sinds 0.3.0 staat de Cargo-feature `onnx` standaard aan. Met `default-features = false` blijven de ONNX-bindings en de meegeleverde modellen buiten de build: `Pipeline`, `Effects::with_segmenters`, je eigen `Segmenter`, achtergrondafbeeldingen en de kwaliteitsregeling blijven werken, terwijl `OnnxSegmenter`, `Effects::new`, `init_runtime` en `availability` de feature nodig hebben."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snel aan de slag",
+            "blocks": [
+              {
+                "p": "Vervaag de achtergrond van elk cameraframe:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Vervang de achtergrond liever door een afbeelding:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` en `set_on_battery` veranderen het effect terwijl de frames blijven binnenkomen. De voorbeelden in de repository laten complete programma's zien:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime vinden",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` met het pad van de bibliotheek, bijvoorbeeld naast je executable. Roep het aan voor het eerste frame.",
+                  "De omgevingsvariabele `ORT_DYLIB_PATH`.",
+                  "De bibliotheeknaam van het platform (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) op het zoekpad voor bibliotheken van het systeem."
+                ]
+              },
+              {
+                "p": "De officiële CPU-builds staan in de ONNX Runtime-releases van Microsoft. `bgmatte::availability()` vertelt je of het laden gelukt is en waarom niet."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formaat",
+                    "Indeling",
+                    "Hoe het verwerkt wordt"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y-vlak, dan geïnterleavede U/V op halve resolutie; BT.601 limited range, of BT.709 en full range met `Pipeline::with_encoding`",
+                      "Ter plekke"
+                    ],
+                    [
+                      "RGB",
+                      "3 bytes per pixel",
+                      "Omgezet naar NV12, verwerkt, gewijzigde pixels teruggezet"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bytes per pixel",
+                      "Zoals RGB; alfa blijft onaangeroerd"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Sinds 0.3.0 verwerkt `Pipeline::with_encoding` met `YuvEncoding` NV12-frames in BT.601 of BT.709, elk in limited of full range, zonder ze om te zetten. `Pipeline::new` blijft BT.601 limited range. Sinds 0.4.0 werkt hetzelfde met `Effects`: `Effects::set_encoding` stelt de encoding in zodra het cameraformaat bekend is, en `Effects::reset_history` wist de smoothing na een sprong, zoals een camerawissel."
+              },
+              {
+                "p": "Rijen moeten strak gepakt zijn, beide zijden minstens 64 pixels en deelbaar door 8. De pixels van de persoon behouden in elk formaat hun exacte waarden. Voer de frames van één camera in volgorde in, met hun opnametijdstempels, want de smoothing houdt een geschiedenis bij."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Kwaliteitsniveaus",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Instelling",
+                    "Gedrag"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Altijd het volle niveau: vierkant model op elk frame, randen met guided filter, light wrap voor afbeeldingen, fijnere vervaging."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Altijd het lichte niveau: landschapsmodel op 15 fps, eenvoudiger randen, grovere vervaging. Ongeveer de helft van het werk."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Meet het volle niveau op de eerste frames en houdt het als het binnen 60 % van het frame-interval past. Schakelt terug na 3 s boven budget of op de accu, en weer omhoog na 30 s onder budget op netstroom."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Prestaties",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Geval",
+                    "Mediaan",
+                    "Aandeel model"
+                  ],
+                  "rows": [
+                    [
+                      "Vol niveau, vervagen",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Vol niveau, afbeelding",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Licht niveau, vervagen",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Licht niveau, afbeelding",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Vol niveau, vervagen, RGBA-frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Mediaan per 1280×720-frame van `cargo run --release --example bench` op een AMD Ryzen 7 5800X3D (één kern voor het model), met ONNX Runtime 1.23.2 op Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "De belangrijkste types",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Het effect voor één camera: achtergrond, kwaliteit, accumodus en statistieken"
+                  ],
+                  [
+                    "Config",
+                    "Framerate en achtergrond om mee te starten"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` of `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Eén beeld als NV12, RGB of RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "Het werk op één frame, één per framegrootte"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Maakt het masker; een eigen implementatie werkt ook, bijvoorbeeld in tests"
+                  ],
+                  [
+                    "LevelController",
+                    "Zet gemeten frametijden om in een niveau"
+                  ]
+                ]
+              },
+              {
+                "p": "De volledige referentie staat in de API-documentatie (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Grenzen en modellen",
+            "blocks": [
+              {
+                "list": [
+                  "Alleen CPU: 0.4 gebruikt de GPU-execution providers van ONNX Runtime niet.",
+                  "Gemaakt voor videogesprekken: een of twee mensen dicht bij de camera. Meerdere mensen ver weg, of niemand, geven zwakke maskers.",
+                  "Framezijden deelbaar door 8, rijen zonder padding.",
+                  "RGB- en RGBA-frames kosten ongeveer twee keer zoveel tijd als NV12."
+                ]
+              },
+              {
+                "p": "De twee modellen zijn de MediaPipe Selfie Segmenter van Google (256×256 en 256×144) in de conversies van de ONNX Community, onder Apache-2.0. Applicaties die bgmatte meeleveren, horen ook het NOTICE-bestand mee te leveren."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Je overlay in Linux-games",
+        "description": "ingame-overlay is een Rust-bibliotheek voor een overlay in Linux-games: een Vulkan-layer, een OpenGL-hook en het lokale kanaal dat ze voedt.",
+        "lead": "Een ingame-overlay voor Linux-games, in Rust. Een Vulkan-layer en een OpenGL-LD_PRELOAD-hook tekenen de overlay van je applicatie in games, en een lokaal kanaal voedt ze. Mumcord gebruikt het om te laten zien wie er praat terwijl je speelt.",
+        "status": "Versie 0.1. Losgemaakt uit Mumcord, waar het al meerdere releases laat zien wie er in games praat.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Een impliciete layer, dus elke Vulkan-game laadt hem, ook DXVK- en VKD3D-games onder Wine of Proton. Hij bereikt games in de Steam Linux Runtime-container."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Dezelfde bibliotheek, geladen met `LD_PRELOAD`, tekent in `glXSwapBuffers` en `eglSwapBuffers`."
+          },
+          {
+            "title": "Jouw inhoud, jouw renderer",
+            "body": "Het kanaal draagt ondoorzichtige bytes. Je applicatie bepaalt wat ze betekenen, en je layer-bibliotheek zet ze om in een beeld zodra ze veranderen, nooit per frame."
+          },
+          {
+            "title": "Nooit in de weg",
+            "body": "De overlay tekent alleen. Hij neemt nooit invoer aan, en elke fout betekent dat hij niets tekent terwijl de game gewoon doorloopt."
+          },
+          {
+            "title": "Blokkeert de game nooit",
+            "body": "Het kanaal en het renderen draaien op een achtergrondthread. De render-thread pakt alleen het afgemaakte beeld op."
+          },
+          {
+            "title": "Alleen dezelfde gebruiker",
+            "body": "Het eindpunt is een abstracte Unix-socket. Beide kanten controleren de gebruiker van de andere kant en weigeren iedereen anders."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installatie",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Aan de applicatiekant heb je verder niets nodig. De gamekant is een eigen crate met `crate-type = [\"cdylib\"]` die van `ingame-overlay` afhangt met de feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Hoe het in elkaar zit",
+            "blocks": [
+              {
+                "list": [
+                  "De game laadt je layer-bibliotheek, via het Vulkan-manifest of `LD_PRELOAD`. Bij het eerste frame start de layer een achtergrondthread die verbinding maakt met je applicatie en zegt om welke game het gaat (`Hello`: grafische API, pid, Steam-app-id, naam van het executable).",
+                  "De `server::Provider` van je applicatie bepaalt per game wat er getoond wordt en geeft het terug als bytes. De server stuurt wijzigingen, elke 100 ms gepolld, en elke seconde een heartbeat.",
+                  "Aan de gamekant zet je `render`-functie die bytes om in een premultiplied RGBA-`Image` plus een hoek en een marge. De render-thread uploadt het één keer en tekent het bovenop elk gepresenteerd frame."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snel aan de slag",
+            "blocks": [
+              {
+                "p": "Kies je namen één keer. Beide kanten moeten dezelfde waarden gebruiken:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "De applicatiekant, op Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "De gamekant, in de aparte `cdylib`-crate:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Roep `export_layer!` nooit aan in de binary van je applicatie: hij exporteert `glXSwapBuffers` en vrienden, en die zouden je eigen GL-functies vervangen."
+              },
+              {
+                "p": "De repository heeft een compleet paar om te draaien, `demo_app` en `demo_layer`: een niveaumeter die rechtsboven stijgt en daalt."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "De Vulkan-layer installeren",
+            "blocks": [
+              {
+                "p": "De Vulkan-loader vindt impliciete layers via JSON-manifesten. Voor één gebruiker schrijf je het manifest naar `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (standaard `~/.local/share/vulkan/implicit_layer.d/`); een systeempakket kan `/usr/share/vulkan/implicit_layer.d/` gebruiken. Elk Vulkan-programma dat daarna start, laadt de layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` is aan jou. Het moet met `VK_LAYER_` beginnen en uniek zijn op het systeem.",
+                  "`library_path` moet absoluut zijn. Wijs naar een kopie van de bibliotheek die blijft staan, want draaiende games houden de bibliotheek gemapt: een update of verwijdering van je applicatie mag het bestand nooit onder hun voeten wegtrekken.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` moet precies `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion` zijn.",
+                  "`disable_environment` laat een gebruiker de overlay voor één game uitzetten, bijvoorbeeld als Steam-startoptie: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Verwijder het manifest als de gebruiker de overlay helemaal uitzet. Dan laadt geen enkele game de layer nog.",
+                  "Om te controleren of een game hem heeft opgepikt, toont `VK_LOADER_DEBUG=layer` de geladen layers en print `MYAPP_OVERLAY_DEBUG=1` de eigen diagnostiek van de layer naar de stderr van de game. Daarin staan groottes en aantallen, nooit je inhoud."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL-games",
+            "blocks": [
+              {
+                "p": "OpenGL-games laden geen Vulkan-layers. Start ze met de bibliotheek vooraf geladen, bijvoorbeeld als Steam-startoptie: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Programma's die de swap-functie opzoeken met `dlsym` op hun eigen bibliotheekhandle worden niet bereikt. Slechts één bibliotheek gebouwd op deze crate kan OpenGL in een proces hooken, de eerste die vooraf geladen wordt wint. Vulkan-layers van meerdere applicaties werken naast elkaar."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Gedrag waarop je kunt rekenen",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Invoer gaat ongemoeid door",
+                    "De layer tekent alleen. Hij leest, grijpt, filtert of vertraagt nooit toetsenbord-, muis- of controllerinvoer en verandert nooit het venster of de cursor van de game."
+                  ],
+                  [
+                    "Crashveilige terugval",
+                    "Als je applicatie niet draait, stopt, crasht of hangt, tekent de gamekant niets: een gesloten verbinding beëindigt de sessie meteen, een ontbrekende heartbeat na 3 seconden. Hij probeert het elke 2 seconden opnieuw."
+                  ],
+                  [
+                    "Panics blijven binnen",
+                    "Elk ingangspunt vangt panics af, je renderer draait binnen `catch_unwind`, en de eigen present- of swap-aanroep van de game gaat altijd door, ook als het tekenen mislukt."
+                  ],
+                  [
+                    "Blokkeert de game nooit",
+                    "De render-thread pakt het afgemaakte beeld met `try_lock` en houdt het vorige als het bezet is."
+                  ],
+                  [
+                    "Alleen dezelfde gebruiker",
+                    "Het eindpunt is een abstracte Unix-socket (`@<id>-<uid>`), bereikbaar vanuit de Steam Linux Runtime en Flatpak. Beide kanten controleren de uid van de peer met `SO_PEERCRED` en weigeren andere gebruikers."
+                  ],
+                  [
+                    "Begrensde invoer",
+                    "Elk frame is hoogstens 64 KiB. Elke lengte wordt gecontroleerd, en alles wat niet klopt sluit de verbinding."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Lees `ANTI-CHEAT.md` in de repository voordat je uitbrengt. De layer is code in het gameproces, dezelfde techniek als de Steam-overlay of MangoHud, en sommige anti-cheatsystemen weigeren of straffen dat. Laat de overlay standaard uit voor games waarvan bekend is dat ze bezwaar maken, en zeg het gebruikers duidelijk."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platforms",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platform",
+                    "Wat werkt"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Alles: server, client en layer"
+                    ],
+                    [
+                      "Windows",
+                      "Het protocol, de client en het named-pipe-eindpunt bouwen, voor een toekomstige grafische hook. Geen server, geen layer."
+                    ],
+                    [
+                      "macOS en andere",
+                      "Het protocol bouwt; de client meldt `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Het Mumble-protocol voor Rust",
+        "description": "mumble-client-protocol is de clientkant van het Mumble-protocol voor Rust: TLS-controlekanaal, serverstatus, versleutelde UDP-spraak en serverqueries.",
+        "lead": "De clientkant van het Mumble-protocol voor Rust. Het dekt het TLS-controlekanaal, elk protobuf-bericht, de serverstatus en het versleutelde spraaktransport over UDP. Mumcords hele verbinding met de server draait erop, en je kunt er ook je eigen clients en bots mee bouwen.",
+        "status": "Versie 0.3. De interface kan nog veranderen voor 1.0, en wijzigingen staan in de changelog.",
+        "highlights": [
+          {
+            "title": "Controlekanaal",
+            "body": "TLS met een optioneel clientcertificaat, inloggen en elk protobuf-bericht. Commando's gaan via een `Handle`, alles van de server komt binnen als een `Event`. Of je een certificaat vertrouwt, bepaal je zelf. Sinds 0.5.0 gebruikt de verbinding de post-quantum sleuteluitwisseling X25519MLKEM768 als de server dat ondersteunt (OpenSSL 3.5 of nieuwer)."
+          },
+          {
+            "title": "Serverstatus",
+            "body": "Kanaalboom, gebruikers en serverinstellingen blijven vanzelf actueel."
+          },
+          {
+            "title": "Commando's",
+            "body": "Tekstberichten, kanalen betreden en beheren, whisper en shout, kanalen beluisteren, ACL's, kick en ban, de banlijst, geregistreerde gebruikers, rechten en plugin-data."
+          },
+          {
+            "title": "Spraak over UDP",
+            "body": "Versleuteld met OCB2-AES128, in het oude en het protobuf-pakketformaat. Als UDP geblokkeerd is, gaat spraak door de TCP-tunnel en komt terug zodra UDP weer werkt."
+          },
+          {
+            "title": "Serverquery",
+            "body": "Versie, aantal gebruikers en limiet via een UDP-ping, zonder te verbinden. Het doet zelf niets met het netwerk, je verstuurt het datagram zelf."
+          },
+          {
+            "title": "Rate limits ingebouwd",
+            "body": "Berichten die de server beperkt, gaan eerst in een burst eruit en daarna vanuit een wachtrij. `Handle::disconnect` verstuurt eerst alles."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Installatie",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "De bibliotheek heeft tokio nodig. TLS draait op rustls met aws-lc-rs, geen OpenSSL. Sinds 0.5.0 heb je daarvoor een C-compiler nodig om te bouwen, en op sommige targets CMake. De protobuf-bestanden bouwen zonder geïnstalleerde protoc."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Snel aan de slag",
+            "blocks": [
+              {
+                "p": "Verbind en lees tekstberichten:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Het voorbeeld `text_bot` antwoordt op `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Tekst, namen en commentaar van de server zijn niet betrouwbaar. Saniteer ze voordat je ze als HTML toont."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Compatibiliteit",
+            "blocks": [
+              {
+                "p": "De bibliotheek praat met standaard, ongewijzigde Mumble-servers en is live getest tegen Mumble 1.5, 1.4 en 1.3. Functies die een nieuwere server nodig hebben, zoals kanalen beluisteren of plugin-data, worden op oudere met een fout geweigerd. Sinds 0.2 verwerkt hij ook wat het Mumble 1.6-protocol heeft toegevoegd. Dat is de weigering van een server die geen nieuwe verbindingen aanneemt, aparte banvelden voor certificaat en adres, en de doorlopende pakketstatistieken. Sinds 0.3 ontvangt hij de menu-items die een server definieert (context actions) en activeert ze. Sinds 0.4 markeert hij spraak als realtimeverkeer (DSCP EF), zoals de originele Mumble-client doet, zodat routers en wifi het voor grote downloads sturen."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Niet inbegrepen",
+            "blocks": [
+              {
+                "list": [
+                  "Audio opnemen en afspelen, de Opus-codec, jitter buffer en mixen: het transport draagt geëncodeerde Opus-frames.",
+                  "Gebruikersinterface",
+                  "Servercode"
+                ]
+              },
+              {
+                "p": "Mumcord doet die zelf, bovenop de bibliotheek."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "De belangrijkste types",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Verbindt en logt in; geeft een `Connection` terug met `events` en een `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, poort, naam, wachtwoord, toegangstokens, identiteit, certificaatcontrole en login-timeout"
+                  ],
+                  [
+                    "Handle",
+                    "Commando's naar de server, plus `flush`, `disconnect` en `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Alles wat de server stuurt, zoals `TextMessage` of `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanalen, gebruikers en serverinfo, altijd actueel"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Verstuurt en ontvangt spraak over UDP of de TCP-tunnel, met statistieken"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` en `decode_answer` voor de serverping"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Certificaten controleren en vastpinnen"
+                  ],
+                  [
+                    "PacketTap",
+                    "Pakketten bekijken, bijvoorbeeld voor een pakketinspecteur"
+                  ]
+                ]
+              },
+              {
+                "p": "De volledige referentie met alle types staat op docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Tests tegen echte servers",
+            "blocks": [
+              {
+                "p": "De repository levert Mumble-servers 1.3, 1.4 en 1.5 in Docker mee (`testenv/`). Draai de livetests zo:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Talen",
+    "title": "Mumcord in jouw taal",
+    "description": "Welke landen Mumcord in hun hoofdtaal kunnen gebruiken. Een wereldkaart en een lijst van alle talen, met de status van elke vertaling.",
+    "intro": "Mumcord en deze website zijn er in heel veel talen. De kaart laat zien waar de hoofdtaal van een land er al bij zit en hoe zorgvuldig de vertaling is nagelopen.",
+    "status": {
+      "reviewed": "Nagekeken",
+      "machine": "Door AI vertaald",
+      "missing": "Ontbreekt"
+    },
+    "statusLong": {
+      "reviewed": "Nagekeken door mensen",
+      "machine": "Met AI vertaald, nog niet nagekeken",
+      "missing": "Nog niet vertaald"
+    },
+    "mapTitle": "Landen per hoofdtaal",
+    "mapNote": "Elk land telt mee met de officiële taal die de meeste mensen daar spreken. Heeft een land er meerdere grote, zoals België, Zwitserland of Canada, dan is dat er maar een van. Kleine landen verschijnen als stip.",
+    "summary": "{reviewed} landen nagekeken, {machine} door AI vertaald, {missing} nog niet gedaan.",
+    "tableTitle": "Alle talen",
+    "head": {
+      "language": "Taal",
+      "code": "Code",
+      "status": "Status",
+      "countries": "Landen"
+    },
+    "siteOnly": "voorlopig alleen de website",
+    "noCountry": "geen land, voor de lol",
+    "mainLanguage": "Hoofdtaal",
+    "notOffered": "Hoofdtaal nog niet vertaald",
+    "helpTitle": "Help met nakijken",
+    "helpBody": "Is een van de gele talen jouw moedertaal? Lees de teksten door en laat ons weten waar het raar klinkt. Zelfs een paar verbeteringen helpen. Ontbreekt jouw taal helemaal, vraag er dan om in een issue.",
+    "helpLink": "Open een issue"
   }
 }

@@ -115,6 +115,27 @@
       "share": {
         "title": "Comhroinn Mumcord",
         "desc": "Naisc, téacsanna agus íomhánna do do chairde"
+      },
+      "libs": "Leabharlanna",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "Códú AV1 agus VP9, gan FFmpeg"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Prótacal Mumble do Rust"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Cúlraí ceamara i bhfíor-am"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Do overlay laistigh de chluichí Linux"
+      },
+      "languages": {
+        "title": "Teangacha",
+        "desc": "Cá labhraíonn Mumcord do theanga"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Ár bhfreastalaí",
     "welcome": "Fáilte! Abair haigh sa chomhrá."
+  },
+  "libs": {
+    "label": "Leabharlann",
+    "contents": "Ar an leathanach seo",
+    "release": "An leagan is déanaí",
+    "noRelease": "Níl aon release ann fós",
+    "license": "Ceadúnas",
+    "copy": "Cóipeáil",
+    "copied": "Cóipeáilte",
+    "source": "Cód foinse",
+    "docsRs": "Tagairt API ar docs.rs",
+    "crates": "crates.io",
+    "issues": "Smaointe agus fabhtanna",
+    "changelog": "Loga athruithe",
+    "alsoTitle": "Ó Mumcord freisin",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "Códú AV1 agus VP9, gan FFmpeg",
+        "description": "Is leabharlann Rust é hwcodec le haghaidh físe AV1 agus VP9 i bhfíor-am: NVENC, Quick Sync, AMF agus VA-API i crua-earraí, SVT-AV1, libvpx agus dav1d i bogearraí.",
+        "lead": "Físeán AV1 agus VP9 i bhfíor-am do Rust, gan FFmpeg a bheith ag teastáil. Tá códóirí crua-earraí (NVENC, Quick Sync, AMF, VA-API) agus códeacs bogearraí (SVT-AV1, libvpx, dav1d) taobh thiar d'aon chomhéadan amháin. Úsáideann Mumcord hwcodec le haghaidh comhroinnt scáileáin agus don cheamara.",
+        "status": "Leagan 0.1, ar a dhícheall. Níor thástáil muid féin ach cuid de na crua-earraí.",
+        "highlights": [
+          {
+            "title": "Aon chomhéadan amháin",
+            "body": "Is `VideoEncoder` é códóir, bíodh sé ag rith ar an GPU nó ar an CPU. Roghnaíonn `open_best_encoder` an ceann is fearr a oibríonn i ndáiríre ar an meaisín seo."
+          },
+          {
+            "title": "Gan FFmpeg",
+            "body": "Ní luchtaíonn hwcodec leabharlanna tiománaí an GPU ach ag am rite. Mar sin tosaíonn do chlár fós ar mheaisín gan GPU oiriúnach agus titeann sé ar ais ar bhogearraí."
+          },
+          {
+            "title": "Déanta le haghaidh físe beo",
+            "body": "Moill íseal, suas le 120 fps, agus is féidir leat an taifeach agus an bitrate a athrú ar an toirt. Tagann AV1 agus VP9 le trí temporal layer, mar sin is féidir le seoltóir layers a scaoileadh do bhreathnóirí aonair gan athchódú."
+          },
+          {
+            "title": "Insíonn sé cad a oibríonn agus cén fáth nach n-oibríonn",
+            "body": "Seiceálann `detect_encoders` gach códóir agus ainmníonn sé an gléas, leagan an tiománaí nó an chúis nach n-oibríonn sé anseo."
+          },
+          {
+            "title": "Ach an méid atá uait",
+            "body": "Is feature Cargo é gach códeac. Gan features, níl aon ghlacadóir C, libclang ná pkg-config ag teastáil don bhuild."
+          },
+          {
+            "title": "Ciúin",
+            "body": "Ní stórálann an leabharlann tada agus ní chlóbhuaileann sí tada chuig an consól. Téann diagnóisic tríd an crate `log`."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Suiteáil",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Tá na códeacs go léir ar siúl de réir réamhshocraithe. Ar mhaith leat cuid acu amháin? Cuir na default features as agus roghnaigh do chuid féin:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "Glacann an chéad bhuild cúpla nóiméad toisc go gcumasc sé foinsí códeacs na leabharlainne."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Tosú tapa",
+            "blocks": [
+              {
+                "p": "Cé na códóirí AV1 a oibríonn ar an meaisín seo?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "Oscail an códóir is fearr, crua-earraí ar dtús, agus bogearraí mar chúltaca. Is féidir leat d'ord féin a chur ar aghaidh le `Some(&[EncoderKind::Software])`, agus tugann `default_order(codec)` an t-ord réamhshocraithe duit."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Ritheann na samplaí sa stór mar atá siad. Códaíonn agus díchódaíonn `encode_decode` i mbogearraí agus níl GPU ag teastáil:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Códóirí agus ardáin",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Códóir",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Códeacs"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Bogearraí (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "In 0.1 tarlaíonn an díchódú i mbogearraí, le dav1d do AV1 agus libvpx do VP9. Níl ach bogearraí ag macOS go dtí seo, tá VideoToolbox pleanáilte. Tá FreeBSD ar a dhícheall agus gan tástáil, agus ní sheiceáiltear Android ná iOS ach le linn tiomsaithe."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Features Cargo",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Cumasaíonn"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "Intel Quick Sync trí oneVPL (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Códóir AV1 i mbogearraí (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "Códóir agus díchódóir VP9"
+                    ],
+                    [
+                      "`dav1d`",
+                      "Díchódóir AV1"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Ní thiomsaíonn features crua-earraí rud ar bith ar ardáin eile. Nuair a bhíonn códeac as, níl a chineál ann, agus filleann `open_best_encoder` nó `open_software_decoder` `Error::NotBuilt`."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Tógáil",
+            "blocks": [
+              {
+                "list": [
+                  "Tiomsaitheoir C agus C++, make, perl, cmake, meson, ninja agus libclang",
+                  "nasm ar x86",
+                  "Windows x86_64 (MSVC): leabharlanna statacha réamhthógtha, níl ach libclang ag teastáil. Cuireann `HWCODEC_NO_DOWNLOAD=1` cosc ar an íoslódáil.",
+                  "Do leabharlanna féin: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` nó `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Na príomhchineálacha",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` nó `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Leithead, airde, fps agus bitrate, móide temporal layers, threads agus uasmhéid"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Códaíonn sé frames agus athraíonn sé an taifeach agus an bitrate ar an toirt"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "Díchódaíonn sé AV1 nó VP9 go `I420Frame`"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Osclaíonn sé an chéad chódóir oibre in ord"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Seiceálann sé gach códóir crua-earraí agus tugann sé `EncoderReport` ar ais do gach ceann"
+                  ],
+                  [
+                    "convert",
+                    "Comhshó datha, mar `bgra_to_i420` do ghabhálacha scáileáin"
+                  ],
+                  [
+                    "selftest",
+                    "Tomhaiseann sé an rithfidh AV1 bogearraí i bhfíor-am ar an CPU seo"
+                  ]
+                ]
+              },
+              {
+                "p": "Tá an tagairt iomlán le gach cineál ar docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Crua-earraí tástáilte",
+            "blocks": [
+              {
+                "p": "Go dtí seo thástáil muid VA-API le AV1 ar AMD Radeon RX 9070 XT faoi Linux (Mesa 26.2.5). Níl NVENC, AMF, Quick Sync ná VA-API le Intel nó le VP9 tástáilte fós. Má tá na crua-earraí sin agat, rith `cargo run --example detect` agus postáil an t-aschur in issue."
+              },
+              {
+                "p": "Pleanáilte do 0.2: díchódú crua-earraí agus preset cáilíochta."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Cúlraí ceamara i bhfíor-am",
+        "description": "Is leabharlann Rust é bgmatte do chlaochlú cúlra agus do íomhánna cúlra i bpictiúir ceamara: deighilt daoine le ONNX Runtime, imill ghlana, gan splancadh.",
+        "lead": "Doiléiriú cúlra agus ionadú cúlra i bhfíor-am do phictiúir ceamara, i Rust. Aimsíonn múnla deighilte atá ionchuimsithe an duine trí ONNX Runtime ar an CPU, agus fanann na himill agus na aistrithe glan. Úsáideann Mumcord bgmatte do chúlraí a cheamara.",
+        "status": "Leagan 0.4, ar a dhícheall. Níor tomhaiseadh ach ar chúpla meaisín go dtí seo, mar sin tá fáilte roimh thuarascálacha.",
+        "highlights": [
+          {
+            "title": "Deighilt daoine",
+            "body": "Ritheann MediaPipe Selfie Segmenter trí ONNX Runtime ar an CPU. Tá an dá mhúnla ionchuimsithe; ní íoslódáiltear aon rud le linn build ná ag am rite."
+          },
+          {
+            "title": "Imill ghlana",
+            "body": "Cuireann guided filter an mhasc in oiriúint do ghruaig agus do ghuaillí ar an taifeach iomlán, agus baineann réiteach ama an splancadh gan taibhse."
+          },
+          {
+            "title": "Doiléiriú nó íomhá",
+            "body": "Doiléirigh an cúlra le neart inchoigeartaithe nó cuir íomhá ina ionad, le light wrap a ligeann do dhath an chúlra teagmháil a dhéanamh le himeall an duine."
+          },
+          {
+            "title": "Oiriúnaíonn sé é féin",
+            "body": "Cáilíocht Auto, Best nó Light. Tomhaiseann Auto cad is féidir leis an meaisín a dhéanamh agus téann sé síos céim nuair a thit sé ar gcúl nó nuair a ritheann sé ar ceallraí."
+          },
+          {
+            "title": "Frame isteach, frame amach",
+            "body": "NV12 in áit, RGB nó RGBA. Tar éis téamh suas, ní leithdháileann próiseáil frame aon rud."
+          },
+          {
+            "title": "Tapa",
+            "body": "Timpeall 8 ms in aghaidh frame 720p ar an leibhéal iomlán agus faoi bhun 5 ms ar an leibhéal éadrom, ar chroílár CPU amháin."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Suiteáil",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "Níl bgmatte ar crates.io go fóill. Go dtí sin tá an cód foinse ar GitHub."
+              },
+              {
+                "p": "Ní sheolann bgmatte ONNX Runtime agus ní íoslódálann sé go deo é. Soláthraíonn d'iarratas an leabharlann (leagan 1.23 nó níos nuaí, tástáilte le 1.23.2), agus luchtaíonn bgmatte í ag am rite. Má tá sí ar iarraidh, tosaíonn do chlár fós. Tuairiscíonn na héifeachtaí `Error::Unavailable` ansin leis an gcúis, agus téann frames tríd gan athrú."
+              },
+              {
+                "p": "Ó 0.3.0 i leith tá an feature Cargo `onnx` ar siúl de réir réamhshocraithe. Le `default-features = false` fágtar bindings ONNX agus na múnlaí ionchuimsithe amach as an mbuild: leanann `Pipeline`, `Effects::with_segmenters`, do `Segmenter` féin, íomhánna cúlra agus an rialú cáilíochta ag obair, agus teastaíonn an feature ó `OnnxSegmenter`, `Effects::new`, `init_runtime` agus `availability`."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Tosú tapa",
+            "blocks": [
+              {
+                "p": "Doiléirigh cúlra gach frame ceamara:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Cuir íomhá in ionad an chúlra ina ionad sin:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "Athraíonn `Effects::set_background`, `set_quality` agus `set_on_battery` an éifeacht agus frames ag teacht i gcónaí. Taispeánann na samplaí sa stór cláir iomlána:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime a aimsiú",
+            "blocks": [
+              {
+                "list": [
+                  "`bgmatte::init_runtime(path)` le cosán na leabharlainne, mar shampla in aice le do chomhad inrite. Glaoigh air roimh an gcéad frame.",
+                  "An athróg timpeallachta `ORT_DYLIB_PATH`.",
+                  "Ainm leabharlainne an ardáin (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) ar chosán cuardaigh leabharlainne an chórais."
+                ]
+              },
+              {
+                "p": "Tá na buildanna CPU oifigiúla i releases ONNX Runtime de chuid Microsoft. Insíonn `bgmatte::availability()` duit ar oibrigh an luchtú agus cén fáth nár oibrigh."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frames",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Formáid",
+                    "Leagan amach",
+                    "Conas a phróiseáiltear é"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Plána Y, ansin U/V idirfhighte ar leath-taifeach; BT.601 raon teoranta, nó BT.709 agus raon iomlán le `Pipeline::with_encoding`",
+                      "In áit"
+                    ],
+                    [
+                      "RGB",
+                      "3 bheart in aghaidh an picteilín",
+                      "Athraítear go NV12, próiseáiltear, athraítear picteilíní athraithe ar ais"
+                    ],
+                    [
+                      "RGBA",
+                      "4 bheart in aghaidh an picteilín",
+                      "Cosúil le RGB; ní bhaintear leis an alfa"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Ó 0.3.0 i leith láimhseálann `Pipeline::with_encoding` le `YuvEncoding` frames NV12 i BT.601 nó BT.709, gach ceann i raon teoranta nó iomlán, gan iad a athrú. Fanann `Pipeline::new` ar BT.601 raon teoranta. Ó 0.4.0 i leith oibríonn an rud céanna le `Effects`: socraíonn `Effects::set_encoding` an códú nuair a bhíonn formáid na ceamara ar eolas, agus glanann `Effects::reset_history` an réiteach tar éis léim mar athrú ceamara."
+              },
+              {
+                "p": "Caithfidh na sraitheanna a bheith pacáilte go dlúth, an dá thaobh ar a laghad 64 picteilín agus inroinnte ar 8. Coinníonn picteilíní an duine a luachanna cruinne i ngach formáid. Beathaigh frames ceamara amháin in ord, lena stampaí ama gabhála, mar coinníonn an réiteach stair."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Leibhéil cáilíochta",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Socrú",
+                    "Iompar"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "An leibhéal iomlán i gcónaí: múnla cearnach ar gach frame, imill guided filter, light wrap d'íomhánna, doiléiriú níos míne."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "An leibhéal éadrom i gcónaí: múnla tírdhreacha ag 15 fps, imill níos simplí, doiléiriú níos garbh. Thart ar leath den obair."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "Tomhaiseann sé an leibhéal iomlán ar na chéad frames agus coinníonn sé é má luíonn sé laistigh de 60 % d'eatramh an frame. Téann sé síos tar éis 3 s thar bhuiséad nó ar ceallraí, agus suas arís tar éis 30 s faoi bhuiséad ar chumhacht an phríomhsholáthair."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Feidhmíocht",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Cás",
+                    "Airmheán",
+                    "Cuid an mhúnla"
+                  ],
+                  "rows": [
+                    [
+                      "Leibhéal iomlán, doiléiriú",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Leibhéal iomlán, íomhá",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Leibhéal éadrom, doiléiriú",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Leibhéal éadrom, íomhá",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Leibhéal iomlán, doiléiriú, frame RGBA",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Airmheán in aghaidh frame 1280×720 ó `cargo run --release --example bench` ar AMD Ryzen 7 5800X3D (croílár amháin don mhúnla), le ONNX Runtime 1.23.2 ar Linux."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Na príomhchineálacha",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "An éifeacht do cheamara amháin: cúlra, cáilíocht, mód ceallraí agus staitisticí"
+                  ],
+                  [
+                    "Config",
+                    "Ráta frames agus cúlra le tosú leo"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` nó `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "Pictiúr amháin mar NV12, RGB nó RGBA"
+                  ],
+                  [
+                    "Pipeline",
+                    "An obair ar frame amháin, ceann amháin in aghaidh méid frame"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Déanann sé an masc; oibríonn do chur i bhfeidhm féin freisin, mar shampla i dtástálacha"
+                  ],
+                  [
+                    "LevelController",
+                    "Casann sé amanna frame tomhaiste ina leibhéal"
+                  ]
+                ]
+              },
+              {
+                "p": "Tá an tagairt iomlán sa doiciméadú API (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Teorainneacha agus múnlaí",
+            "blocks": [
+              {
+                "list": [
+                  "CPU amháin: ní úsáideann 0.4 execution providers GPU de chuid ONNX Runtime.",
+                  "Déanta le haghaidh físghlaonna: duine nó beirt in aice leis an gceamara. Tugann roinnt daoine i bhfad uait, nó duine ar bith, maisc lag.",
+                  "Taobhanna frame inroinnte ar 8, sraitheanna gan padding.",
+                  "Glacann frames RGB agus RGBA thart ar dhá oiread an ama a ghlacann NV12."
+                ]
+              },
+              {
+                "p": "Is iad an dá mhúnla ná MediaPipe Selfie Segmenter Google (256×256 agus 256×144) i gcomhshóite an ONNX Community, faoi Apache-2.0. Ba chóir d'iarratais a sheolann bgmatte an comhad NOTICE a sheoladh freisin."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Do overlay laistigh de chluichí Linux",
+        "description": "Is leabharlann Rust é ingame-overlay d'overlay laistigh de chluichí Linux: layer Vulkan, hook OpenGL agus an cainéal áitiúil a bheathaíonn iad.",
+        "lead": "Overlay in-chluiche do chluichí Linux, i Rust. Tarraingíonn layer Vulkan agus hook OpenGL LD_PRELOAD overlay d'iarratais laistigh de chluichí, agus beathaíonn cainéal áitiúil iad. Úsáideann Mumcord é chun a thaispeáint cé atá ag labhairt agus tú ag imirt.",
+        "status": "Leagan 0.1. Bainte as Mumcord, áit a bhfuil sé ag taispeáint cé atá ag labhairt laistigh de chluichí le roinnt releases.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Implicit layer, mar sin luchtaíonn gach cluiche Vulkan é, lena n-áirítear cluichí DXVK agus VKD3D faoi Wine nó Proton. Sroicheann sé cluichí laistigh de choimeádán Steam Linux Runtime."
+          },
+          {
+            "title": "OpenGL",
+            "body": "An leabharlann chéanna, luchtaithe le `LD_PRELOAD`, tarraingíonn sí i `glXSwapBuffers` agus `eglSwapBuffers`."
+          },
+          {
+            "title": "Do bhunábhar, do renderer",
+            "body": "Iompraíonn an cainéal bearta teimhneacha. Cinneann d'iarratas cad is brí leo, agus casann leabharlann do layer iad ina n-íomhá aon uair a athraíonn siad, riamh in aghaidh frame."
+          },
+          {
+            "title": "Ní bhíonn sé sa bhealach riamh",
+            "body": "Ní dhéanann an overlay ach tarraingt. Ní ghlacann sé ionchur riamh, agus ciallaíonn aon teip nach dtarraingíonn sé aon rud agus an cluiche ag leanúint ar aghaidh."
+          },
+          {
+            "title": "Ní chuireann sé bac ar an gcluiche riamh",
+            "body": "Ritheann an cainéal agus an rindreáil ar thread cúlra. Ní thógann an render thread ach an íomhá chríochnaithe."
+          },
+          {
+            "title": "An t-úsáideoir céanna amháin",
+            "body": "Is socket Unix teibí é an endpoint. Seiceálann an dá thaobh úsáideoir an taobh eile agus diúltaíonn siad d'aon duine eile."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Suiteáil",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Ní theastaíonn aon rud eile ó thaobh an iarratais. Is crate ar leith é taobh an chluiche le `crate-type = [\"cdylib\"]` a mhúchann ar `ingame-overlay` leis an feature `layer`."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Conas a luíonn sé le chéile",
+            "blocks": [
+              {
+                "list": [
+                  "Luchtaíonn an cluiche leabharlann do layer, tríd an manifest Vulkan nó `LD_PRELOAD`. Ar a chéad frame tosaíonn an layer thread cúlra a nascann le d'iarratas agus a insíonn cén cluiche é (`Hello`: API grafaicí, pid, Steam app id, ainm an chomhaid inrite).",
+                  "Cinneann `server::Provider` d'iarratais in aghaidh an chluiche cad atá le taispeáint agus filleann sé mar bhearta é. Seolann an freastalaí athruithe, pollta gach 100 ms, agus heartbeat gach soicind.",
+                  "Ar thaobh an chluiche casann do fheidhm `render` na bearta sin ina `Image` RGBA premultiplied móide cúinne agus imeall. Uaslódálann an render thread é uair amháin agus tarraingíonn sé ar bharr gach frame curtha i láthair é."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Tosú tapa",
+            "blocks": [
+              {
+                "p": "Roghnaigh d'ainmneacha uair amháin. Caithfidh an dá thaobh na luachanna céanna a úsáid:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Taobh an iarratais, ar Linux:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Taobh an chluiche, sa chrate `cdylib` ar leith:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "Ná glaoigh `export_layer!` riamh i mbinárach d'iarratais: onnmhairíonn sé `glXSwapBuffers` agus a chairde, a chuirfeadh ionad do fheidhmeanna GL féin."
+              },
+              {
+                "p": "Tá péire iomlán le rith sa stór, `demo_app` agus `demo_layer`: méadar leibhéil a ardaíonn agus a íslíonn sa chúinne uachtarach ar dheis."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "An layer Vulkan a shuiteáil",
+            "blocks": [
+              {
+                "p": "Aimsíonn an loader Vulkan implicit layers trí manifests JSON. D'úsáideoir amháin, scríobh an manifest chuig `$XDG_DATA_HOME/vulkan/implicit_layer.d/` (de réir réamhshocraithe `~/.local/share/vulkan/implicit_layer.d/`); is féidir le pacáiste córais `/usr/share/vulkan/implicit_layer.d/` a úsáid. Luchtaíonn gach clár Vulkan a thosaítear ina dhiaidh sin an layer."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "Is leatsa `name`. Caithfidh sé tosú le `VK_LAYER_` agus a bheith uathúil ar an gcóras.",
+                  "Caithfidh `library_path` a bheith absalóideach. Díriú é ar chóip den leabharlann a fhanann i dtólamh, mar coinníonn cluichí atá ag rith an leabharlann mapáilte: ní mór d'iarratas a nuashonrú nó a bhaint an comhad a tharraingt uathu riamh.",
+                  "Caithfidh `functions.vkNegotiateLoaderLayerInterfaceVersion` a bheith go díreach `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion`.",
+                  "Ligeann `disable_environment` d'úsáideoir an overlay a mhúchadh do chluiche amháin, mar shampla mar rogha seolta Steam: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Bain an manifest nuair a mhúchann an t-úsáideoir an overlay go hiomlán. Ansin ní luchtaíonn aon chluiche an layer ar chor ar bith.",
+                  "Chun seiceáil gur thóg cluiche é, liostálann `VK_LOADER_DEBUG=layer` na layers luchtaithe agus clóbhuaileann `MYAPP_OVERLAY_DEBUG=1` diagnóisic an layer féin chuig stderr an chluiche. Tá méideanna agus áirimh iontu, riamh do bhunábhar."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "Cluichí OpenGL",
+            "blocks": [
+              {
+                "p": "Ní luchtaíonn cluichí OpenGL layers Vulkan. Tosaigh iad leis an leabharlann réamhluchtaithe, mar shampla mar rogha seolta Steam: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Ní shroichtear cláir a lorgaíonn an fheidhm swap le `dlsym` ar a handle leabharlainne féin. Ní féidir ach le leabharlann amháin a tógadh ar an crate seo OpenGL a hookáil i bpróiseas, buaileann an chéad cheann réamhluchtaithe. Oibríonn layers Vulkan roinnt iarratas taobh le taobh."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Iompar ar féidir leat brath air",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Ionchur ag dul tríd",
+                    "Ní dhéanann an layer ach tarraingt. Ní léann, ní ghabhann, ní scagann ná ní mhoilleanann sé ionchur méarchlár, luiche ná rialtóra riamh agus ní athraíonn sé fuinneog ná cúrsóir an chluiche."
+                  ],
+                  [
+                    "Cúltaca slán ó thitim",
+                    "Mura bhfuil d'iarratas ag rith, má scoirtear de, má thiteann sé nó má chrochann sé, ní tharraingíonn taobh an chluiche aon rud: cuireann nasc dúnta deireadh leis an seisiún láithreach, heartbeat ar iarraidh tar éis 3 soicind. Déanann sé iarracht arís gach 2 soicind."
+                  ],
+                  [
+                    "Fanann panics istigh",
+                    "Gabhann gach pointe iontrála panics, ritheann do renderer laistigh de `catch_unwind`, agus téann glao present nó swap an chluiche féin tríd i gcónaí, fiú nuair a theipeann ar an tarraingt."
+                  ],
+                  [
+                    "Ní chuireann sé bac ar an gcluiche riamh",
+                    "Glacann an render thread an íomhá chríochnaithe le `try_lock` agus coinníonn sé an ceann roimhe sin má tá sé gnóthach."
+                  ],
+                  [
+                    "An t-úsáideoir céanna amháin",
+                    "Is socket Unix teibí é an endpoint (`@<id>-<uid>`), inrochtana ó Steam Linux Runtime agus Flatpak. Seiceálann an dá thaobh uid an chomhghleacaí le `SO_PEERCRED` agus diúltaíonn siad d'úsáideoirí eile."
+                  ],
+                  [
+                    "Ionchur teoranta",
+                    "Is é 64 KiB uasmhéid gach frame. Seiceáiltear gach fad, agus dúnann aon rud mífhoirmithe an nasc."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Léigh `ANTI-CHEAT.md` sa stór sula seolann tú. Is cód laistigh de phróiseas an chluiche é an layer, an teicníc chéanna le overlay Steam nó MangoHud, agus diúltaíonn nó pionósaíonn roinnt córas anti-cheat é. Coinnigh an overlay as de réir réamhshocraithe do chluichí a bhfuil a fhios go bhfuil siad ina choinne, agus inis d'úsáideoirí go soiléir."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Ardáin",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Ardán",
+                    "Cad a oibríonn"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Gach rud: freastalaí, cliant agus layer"
+                    ],
+                    [
+                      "Windows",
+                      "Tógtar an prótacal, an cliant agus an endpoint named pipe, do hook grafaicí amach anseo. Gan freastalaí, gan layer."
+                    ],
+                    [
+                      "macOS agus eile",
+                      "Tógtar an prótacal; tuairiscíonn an cliant `Unsupported`."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Prótacal Mumble do Rust",
+        "description": "Is é mumble-client-protocol taobh an chliaint de phrótacal Mumble do Rust: cainéal rialaithe TLS, staid an fhreastalaí, guth UDP criptithe agus fiosrúcháin freastalaí.",
+        "lead": "Taobh an chliaint de phrótacal Mumble do Rust. Clúdaíonn sé an cainéal rialaithe TLS, gach teachtaireacht protobuf, staid an fhreastalaí agus iompar guth criptithe thar UDP. Ritheann nasc iomlán Mumcord leis an bhfreastalaí air, agus is féidir leat do chliaint agus do bhotaí féin a thógáil leis freisin.",
+        "status": "Leagan 0.3. Is féidir leis an gcomhéadan athrú fós roimh 1.0, agus liostaítear na hathruithe sa loga athruithe.",
+        "highlights": [
+          {
+            "title": "Cainéal rialaithe",
+            "body": "TLS le teastas cliaint roghnach, login agus gach teachtaireacht protobuf. Téann orduithe trí `Handle`, tagann gach rud ón bhfreastalaí mar `Event`. Is leatsa an cinneadh an gcuireann tú muinín i dteastas. Ó 0.5.0 i leith úsáideann an nasc malartú eochrach iar-chandamach X25519MLKEM768 nuair a thacaíonn an freastalaí leis (OpenSSL 3.5 nó níos nuaí)."
+          },
+          {
+            "title": "Staid an fhreastalaí",
+            "body": "Fanann crann cainéal, úsáideoirí agus socruithe an fhreastalaí cothrom le dáta astu féin."
+          },
+          {
+            "title": "Orduithe",
+            "body": "Teachtaireachtaí téacs, páirt a ghlacadh i gcainéil agus iad a bhainistiú, whisper agus shout, éisteacht cainéil, ACLanna, kick agus ban, an liosta cosc, úsáideoirí cláraithe, ceadanna agus sonraí breiseán."
+          },
+          {
+            "title": "Guth thar UDP",
+            "body": "Criptithe le OCB2-AES128, i bhformáid pacáiste legacy agus protobuf. Nuair a bhíonn UDP blocáilte, téann an guth tríd an tollán TCP agus filleann sé a luaithe a oibríonn UDP arís."
+          },
+          {
+            "title": "Fiosrúchán freastalaí",
+            "body": "Leagan, líon úsáideoirí agus teorainn trí ping UDP, gan nascadh. Ní dhéanann sé aon líonrú dá chuid féin, seolann tú an datagram tú féin."
+          },
+          {
+            "title": "Teorainneacha ráta ionsuite",
+            "body": "Téann teachtaireachtaí a theorannaíonn an freastalaí amach i mbrúchtadh, agus ansin ó scuaine. Seolann `Handle::disconnect` gach rud ar dtús."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Suiteáil",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Teastaíonn tokio ón leabharlann. Ritheann TLS ar rustls le aws-lc-rs, gan OpenSSL. Ó 0.5.0 i leith teastaíonn tiomsaitheoir C chun é a thógáil, agus CMake ar roinnt targets. Tógtar na comhaid protobuf gan protoc suiteáilte."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Tosú tapa",
+            "blocks": [
+              {
+                "p": "Nasc agus léigh teachtaireachtaí téacs:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "Freagraíonn an sampla `text_bot` do `!ping`:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Níl téacs, ainmneacha agus tráchtanna ón bhfreastalaí iontaofa. Sláintigh iad sula dtaispeánann tú iad mar HTML."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Comhoiriúnacht",
+            "blocks": [
+              {
+                "p": "Labhraíonn an leabharlann le freastalaithe Mumble caighdeánacha gan mhodhnú agus tástáiltear go beo í in aghaidh Mumble 1.5, 1.4 agus 1.3. Diúltaítear le earráid ar fhreastalaithe níos sine do ghnéithe a theastaíonn freastalaí níos nuaí uathu, mar éisteacht cainéil nó sonraí breiseán. Ó 0.2 i leith láimhseálann sí freisin an méid a chuir prótacal Mumble 1.6 leis. Sin diúltú ó fhreastalaí nach nglacann le naisc nua, réimsí cosc ar leith don teastas agus don seoladh, agus na staitisticí pacáistí rollta. Ó 0.3 i leith faigheann sí na hiontrálacha roghchláir a shainmhíníonn freastalaí (context actions) agus spreagann sí iad. Ó 0.4 i leith marcálann sí guth mar thrácht fíor-ama (DSCP EF), mar a dhéanann an cliant Mumble bunaidh, ionas go seolann ródairí agus Wi-Fi é roimh íoslódálacha móra."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Gan a bheith san áireamh",
+            "blocks": [
+              {
+                "list": [
+                  "Gabháil agus athsheinm fuaime, an códeac Opus, jitter buffer agus measctha: iompraíonn an t-iompar frames Opus códaithe.",
+                  "Comhéadan úsáideora",
+                  "Cód freastalaí"
+                ]
+              },
+              {
+                "p": "Déanann Mumcord iad sin ar a chonlán féin, ar bharr na leabharlainne."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Na príomhchineálacha",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Nascann agus logálann isteach; tugann `Connection` ar ais le `events` agus `Handle`"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Óstríomhaire, port, ainm, pasfhocal, access tokens, céannacht, seiceáil teastais agus timeout login"
+                  ],
+                  [
+                    "Handle",
+                    "Orduithe chuig an bhfreastalaí, móide `flush`, `disconnect` agus `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Gach rud a sheolann an freastalaí, mar `TextMessage` nó `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Cainéil, úsáideoirí agus eolas freastalaí, cothrom le dáta i gcónaí"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "Seolann agus faigheann guth thar UDP nó an tollán TCP, le staitisticí"
+                  ],
+                  [
+                    "query",
+                    "`encode_query` agus `decode_answer` do ping an fhreastalaí"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Seiceálann agus bioráin teastais"
+                  ],
+                  [
+                    "PacketTap",
+                    "Breathnaíonn ar phacáistí, mar shampla d'iniúchóir pacáistí"
+                  ]
+                ]
+              },
+              {
+                "p": "Tá an tagairt iomlán le gach cineál ar docs.rs."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Tástálacha i gcoinne fíorfhreastalaithe",
+            "blocks": [
+              {
+                "p": "Seolann an stór freastalaithe Mumble 1.3, 1.4 agus 1.5 i Docker (`testenv/`). Rith na tástálacha beo mar seo:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Teangacha",
+    "title": "Mumcord i do theanga féin",
+    "description": "Cé na tíortha atá in ann Mumcord a úsáid ina bpríomhtheanga. Léarscáil dhomhanda agus liosta de gach teanga, le staid gach aistriúcháin.",
+    "intro": "Tá Mumcord agus an suíomh gréasáin seo ar fáil i go leor teangacha. Taispeánann an léarscáil cá bhfuil príomhtheanga tíre ar fáil cheana agus cé chomh cúramach is a seiceáladh a haistriúchán.",
+    "status": {
+      "reviewed": "Athbhreithnithe",
+      "machine": "Aistrithe le AI",
+      "missing": "Ar iarraidh"
+    },
+    "statusLong": {
+      "reviewed": "Athbhreithnithe ag daoine",
+      "machine": "Aistrithe le AI, gan athbhreithniú fós",
+      "missing": "Gan aistriú fós"
+    },
+    "mapTitle": "Tíortha de réir príomhtheanga",
+    "mapNote": "Áirítear gach tír leis an teanga oifigiúil a labhraíonn an chuid is mó dá muintir. Má tá roinnt mór-theangacha i dtír, cosúil leis an mBeilg, an Eilvéis nó Ceanada, ní thaispeántar anseo ach ceann amháin díobh. Taispeántar tíortha beaga mar phoncán.",
+    "summary": "{reviewed} tír athbhreithnithe, {machine} aistrithe le AI, {missing} ar iarraidh fós.",
+    "tableTitle": "Gach teanga",
+    "head": {
+      "language": "Teanga",
+      "code": "Code",
+      "status": "Staid",
+      "countries": "Tíortha"
+    },
+    "siteOnly": "an suíomh gréasáin amháin go dtí seo",
+    "noCountry": "gan tír, ar spraoi",
+    "mainLanguage": "Príomhtheanga",
+    "notOffered": "Príomhtheanga gan aistriú fós",
+    "helpTitle": "Cabhraigh le hathbhreithniú",
+    "helpBody": "An í ceann de na teangacha buí do theanga dhúchais? Léigh na téacsanna agus inis dúinn cá bhfuil fuaim cham orthu. Cuidíonn fiú cúpla ceartúchán. Má tá do theanga ar iarraidh go hiomlán, iarr í in issue.",
+    "helpLink": "Oscail issue"
   }
 }

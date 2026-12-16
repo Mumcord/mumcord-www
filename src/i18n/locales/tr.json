@@ -115,6 +115,27 @@
       "share": {
         "title": "Mumcord'u paylaş",
         "desc": "Arkadaşların için bağlantılar, metinler ve görseller"
+      },
+      "libs": "Kütüphaneler",
+      "libCodec": {
+        "title": "hwcodec",
+        "desc": "FFmpeg olmadan AV1 ve VP9 kodlama"
+      },
+      "libProtocol": {
+        "title": "mumble-client-protocol",
+        "desc": "Rust için Mumble protokolü"
+      },
+      "libBgmatte": {
+        "title": "bgmatte",
+        "desc": "Gerçek zamanlı kamera arka planları"
+      },
+      "libOverlay": {
+        "title": "ingame-overlay",
+        "desc": "Linux oyunlarının içinde kendi overlay'in"
+      },
+      "languages": {
+        "title": "Diller",
+        "desc": "Mumcord'un senin dilini konuştuğu yer"
       }
     },
     "hero": {
@@ -5569,5 +5590,915 @@
   "serverDefaults": {
     "name": "Sunucumuz",
     "welcome": "Hoş geldin! Sohbette bir selam ver."
+  },
+  "libs": {
+    "label": "Kütüphane",
+    "contents": "Bu sayfada",
+    "release": "Son sürüm",
+    "noRelease": "Henüz sürüm yok",
+    "license": "Lisans",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "source": "Kaynak kodu",
+    "docsRs": "docs.rs üzerinde API referansı",
+    "crates": "crates.io",
+    "issues": "Fikirler ve hatalar",
+    "changelog": "Değişiklik günlüğü",
+    "alsoTitle": "Mumcord'dan daha fazlası",
+    "pages": {
+      "hwcodec": {
+        "title": "hwcodec",
+        "menu": "FFmpeg olmadan AV1 ve VP9 kodlama",
+        "description": "hwcodec, gerçek zamanlı AV1 ve VP9 video için bir Rust kütüphanesidir: donanımda NVENC, Quick Sync, AMF ve VA-API, yazılımda SVT-AV1, libvpx ve dav1d.",
+        "lead": "Rust için gerçek zamanlı AV1 ve VP9 video, FFmpeg gerekmez. Donanım kodlayıcılar (NVENC, Quick Sync, AMF, VA-API) ve yazılım codec'leri (SVT-AV1, libvpx, dav1d) tek bir arayüzün arkasında durur. Mumcord, ekran paylaşımı ve kamera için hwcodec kullanır.",
+        "status": "Sürüm 0.1, best effort. Donanımın yalnızca bir kısmını kendimiz test ettik.",
+        "highlights": [
+          {
+            "title": "Tek arayüz",
+            "body": "Bir kodlayıcı, GPU'da da CPU'da da çalışsa bir `VideoEncoder`'dır. `open_best_encoder`, bu makinede gerçekten çalışan en iyisini seçer."
+          },
+          {
+            "title": "FFmpeg yok",
+            "body": "hwcodec yalnızca GPU sürücü kütüphanelerini çalışma anında yükler. Böylece programın uygun GPU'su olmayan bir makinede de başlar ve yazılıma geri döner."
+          },
+          {
+            "title": "Canlı video için yapıldı",
+            "body": "Düşük gecikme, 120 fps'ye kadar, çözünürlüğü ve bitrate'i anında değiştirebilirsin. AV1 ve VP9 üç zamansal katmanla (temporal layers) gelir, böylece gönderen, yeniden kodlamadan tek tek izleyiciler için katman atabilir."
+          },
+          {
+            "title": "Neyin çalıştığını ve neden çalışmadığını söyler",
+            "body": "`detect_encoders` her kodlayıcıyı kontrol eder ve cihazı, sürücü sürümünü ya da burada neden çalışmadığını söyler."
+          },
+          {
+            "title": "Yalnızca ihtiyacın olan",
+            "body": "Her codec bir Cargo feature'ıdır. Feature olmadan build için C derleyicisi, libclang ve pkg-config gerekmez."
+          },
+          {
+            "title": "Sessiz",
+            "body": "Kütüphane hiçbir şey saklamaz ve konsola hiçbir şey yazdırmaz. Tanılama `log` crate'i üzerinden gider."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Kurulum",
+            "blocks": [
+              {
+                "code": "hwcodecInstall"
+              },
+              {
+                "p": "Tüm codec'ler varsayılan olarak açıktır. Yalnızca bazıları mı lazım? Varsayılan feature'ları kapat ve kendi seçimini yap:"
+              },
+              {
+                "code": "hwcodecSubset",
+                "note": "İlk build birkaç dakika sürer, çünkü birlikte gelen codec kaynaklarını derler."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hızlı başlangıç",
+            "blocks": [
+              {
+                "p": "Bu makinede hangi AV1 kodlayıcıları çalışıyor?"
+              },
+              {
+                "code": "hwcodecDetect"
+              },
+              {
+                "p": "En iyi kodlayıcıyı aç, önce donanım, yedek olarak yazılım. `Some(&[EncoderKind::Software])` ile kendi sıranı verebilirsin, `default_order(codec)` de varsayılan sırayı verir."
+              },
+              {
+                "code": "hwcodecBest"
+              },
+              {
+                "p": "Depodaki örnekler olduğu gibi çalışır. `encode_decode` yazılımda kodlar ve çözer, GPU gerektirmez:"
+              },
+              {
+                "code": "hwcodecRun"
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Kodlayıcılar ve platformlar",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Kodlayıcı",
+                    "Windows",
+                    "Linux",
+                    "macOS",
+                    "Codec'ler"
+                  ],
+                  "rows": [
+                    [
+                      "NVIDIA NVENC",
+                      "✓",
+                      "✓",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "VA-API (Mesa AMD, Intel media driver)",
+                      "–",
+                      "✓",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "AMD AMF",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1"
+                    ],
+                    [
+                      "Intel Quick Sync (oneVPL)",
+                      "✓",
+                      "–",
+                      "–",
+                      "AV1, VP9"
+                    ],
+                    [
+                      "Yazılım (SVT-AV1, libvpx)",
+                      "✓",
+                      "✓",
+                      "✓",
+                      "AV1, VP9"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.1'de çözme yazılımda yapılır, AV1 için dav1d ve VP9 için libvpx ile. macOS'ta şimdilik yalnızca yazılım var, VideoToolbox planlandı. FreeBSD best effort ve test edilmedi, Android ve iOS yalnızca derleme açısından kontrol edildi."
+              }
+            ]
+          },
+          {
+            "id": "features",
+            "title": "Cargo feature'ları",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Feature",
+                    "Ne açar"
+                  ],
+                  "rows": [
+                    [
+                      "`nvenc`",
+                      "NVIDIA NVENC (Windows, Linux)"
+                    ],
+                    [
+                      "`amf`",
+                      "AMD AMF (Windows)"
+                    ],
+                    [
+                      "`qsv`",
+                      "oneVPL üzerinden Intel Quick Sync (Windows)"
+                    ],
+                    [
+                      "`vaapi`",
+                      "VA-API (Linux)"
+                    ],
+                    [
+                      "`svt-av1`",
+                      "Yazılımda AV1 kodlayıcı (SVT-AV1)"
+                    ],
+                    [
+                      "`libvpx`",
+                      "VP9 kodlayıcı ve çözücü"
+                    ],
+                    [
+                      "`dav1d`",
+                      "AV1 çözücü"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Donanım feature'ları diğer platformlarda hiçbir şeye derlenmez. Bir codec kapalıyken türü yoktur ve `open_best_encoder` ya da `open_software_decoder` `Error::NotBuilt` döndürür."
+              }
+            ]
+          },
+          {
+            "id": "building",
+            "title": "Derleme",
+            "blocks": [
+              {
+                "list": [
+                  "C ve C++ derleyicisi, make, perl, cmake, meson, ninja ve libclang",
+                  "x86'da nasm",
+                  "Windows x86_64 (MSVC): önceden derlenmiş statik kütüphaneler, yalnızca libclang gerekir. `HWCODEC_NO_DOWNLOAD=1` indirmeyi yasaklar.",
+                  "Kendi kütüphanelerin: `LIBVPX_STATIC_DIR`, `SVTAV1_STATIC_DIR`, `DAV1D_STATIC_DIR`, `HWENC_SDK_DIR` ya da `HWCODEC_USE_SYSTEM_LIBS=1`"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Ana türler",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Codec",
+                    "`Vp9` ya da `Av1`"
+                  ],
+                  [
+                    "EncoderConfig",
+                    "Genişlik, yükseklik, fps ve bitrate, ayrıca temporal layers, thread'ler ve en büyük boyut"
+                  ],
+                  [
+                    "VideoEncoder",
+                    "Frame'leri kodlar, çözünürlüğü ve bitrate'i anında değiştirir"
+                  ],
+                  [
+                    "VideoDecoder",
+                    "AV1 ya da VP9'u bir `I420Frame`'e çözer"
+                  ],
+                  [
+                    "open_best_encoder",
+                    "Bir sıradaki ilk çalışan kodlayıcıyı açar"
+                  ],
+                  [
+                    "detect_encoders",
+                    "Tüm donanım kodlayıcılarını kontrol eder ve her biri için bir `EncoderReport` döndürür"
+                  ],
+                  [
+                    "convert",
+                    "Renk dönüşümü, örneğin ekran yakalamaları için `bgra_to_i420`"
+                  ],
+                  [
+                    "selftest",
+                    "Yazılım AV1'in bu CPU'da gerçek zamanlı çalışıp çalışmadığını ölçer"
+                  ]
+                ]
+              },
+              {
+                "p": "Tüm türleri içeren tam referans docs.rs'te."
+              }
+            ]
+          },
+          {
+            "id": "tested",
+            "title": "Test edilen donanım",
+            "blocks": [
+              {
+                "p": "Şimdiye kadar Linux altında bir AMD Radeon RX 9070 XT üzerinde AV1 ile VA-API'yi test ettik (Mesa 26.2.5). NVENC, AMF, Quick Sync ve Intel ya da VP9 ile VA-API hâlâ test edilmedi. Bu donanıma sahipsen `cargo run --example detect` çalıştır ve çıktıyı bir issue'ya yaz."
+              },
+              {
+                "p": "0.2 için planlanan: donanımla çözme ve bir kalite ön ayarı."
+              }
+            ]
+          }
+        ]
+      },
+      "bgmatte": {
+        "title": "bgmatte",
+        "menu": "Gerçek zamanlı kamera arka planları",
+        "description": "bgmatte, kamera görüntülerinde arka plan bulanıklığı ve arka plan resimleri için bir Rust kütüphanesidir: ONNX Runtime ile kişi segmentasyonu, temiz kenarlar, titreme yok.",
+        "lead": "Kamera görüntüleri için gerçek zamanlı arka plan bulanıklığı ve arka plan değiştirme, Rust'ta. Birlikte gelen bir segmentasyon modeli, ONNX Runtime üzerinden CPU'da kişiyi bulur, kenarlar ve geçişler temiz kalır. Mumcord, kamera arka planları için bgmatte kullanır.",
+        "status": "Sürüm 0.4, best effort. Şimdilik yalnızca birkaç makinede ölçüldü, bu yüzden raporlar memnuniyetle karşılanır.",
+        "highlights": [
+          {
+            "title": "Kişi segmentasyonu",
+            "body": "MediaPipe Selfie Segmenter, ONNX Runtime üzerinden CPU'da çalışır. İki model de birlikte gelir, build ya da çalışma sırasında hiçbir şey indirilmez."
+          },
+          {
+            "title": "Temiz kenarlar",
+            "body": "Bir guided filter maskeyi tam çözünürlükte saça ve omuzlara oturtur, zamansal yumuşatma da hayalet etkisi olmadan titremeyi giderir."
+          },
+          {
+            "title": "Bulanıklık ya da resim",
+            "body": "Arka planı ayarlanabilir güçte bulanıklaştır ya da bir resimle değiştir, arka plan renginin kişinin kenarına değmesini sağlayan light wrap ile."
+          },
+          {
+            "title": "Kendini uyarlar",
+            "body": "Kalite Auto, Best ya da Light. Auto makinenin neyi kaldırdığını ölçer, geride kaldığında ya da pilde çalıştığında bir seviye düşer."
+          },
+          {
+            "title": "Frame girer, frame çıkar",
+            "body": "NV12 yerinde, RGB ya da RGBA. Isındıktan sonra bir frame'i işlemek hiçbir şey ayırmaz."
+          },
+          {
+            "title": "Hızlı",
+            "body": "Tek bir CPU çekirdeğinde tam seviyede 720p frame başına yaklaşık 8 ms, hafif seviyede 5 ms'nin altı."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Kurulum",
+            "blocks": [
+              {
+                "code": "bgmatteInstall",
+                "beforeRelease": "bgmatte henüz crates.io'da değil. O zamana kadar kaynak kodu GitHub'da."
+              },
+              {
+                "p": "bgmatte, ONNX Runtime'ı birlikte getirmez ve asla indirmez. Kütüphaneyi uygulaman sağlar (sürüm 1.23 ya da daha yenisi, 1.23.2 ile test edildi) ve bgmatte onu çalışma anında yükler. Yoksa programın yine de başlar. Efektler o zaman nedeniyle birlikte `Error::Unavailable` bildirir ve frame'ler değişmeden geçer."
+              },
+              {
+                "p": "0.3.0'dan beri `onnx` Cargo feature'ı varsayılan olarak açık. `default-features = false` ile ONNX bağlamaları ve birlikte gelen modeller build'in dışında kalır: `Pipeline`, `Effects::with_segmenters`, kendi `Segmenter`'ın, arka plan resimleri ve kalite kontrolü çalışmaya devam eder, `OnnxSegmenter`, `Effects::new`, `init_runtime` ve `availability` ise feature'a ihtiyaç duyar."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hızlı başlangıç",
+            "blocks": [
+              {
+                "p": "Her kamera frame'inin arka planını bulanıklaştır:"
+              },
+              {
+                "code": "bgmatteBlur"
+              },
+              {
+                "p": "Bunun yerine arka planı bir resimle değiştir:"
+              },
+              {
+                "code": "bgmatteImage"
+              },
+              {
+                "p": "`Effects::set_background`, `set_quality` ve `set_on_battery`, frame'ler gelmeye devam ederken efekti değiştirir. Depodaki örnekler eksiksiz programları gösterir:"
+              },
+              {
+                "code": "bgmatteRun"
+              }
+            ]
+          },
+          {
+            "id": "onnx-runtime",
+            "title": "ONNX Runtime'ı bulma",
+            "blocks": [
+              {
+                "list": [
+                  "Kütüphanenin yoluyla `bgmatte::init_runtime(path)`, örneğin çalıştırılabilir dosyanın yanında. İlk frame'den önce çağır.",
+                  "`ORT_DYLIB_PATH` ortam değişkeni.",
+                  "Platformun kütüphane adı (`onnxruntime.dll`, `libonnxruntime.so`, `libonnxruntime.dylib`) sistemin kütüphane arama yolunda."
+                ]
+              },
+              {
+                "p": "Resmî CPU build'leri Microsoft'un ONNX Runtime sürümlerinde. `bgmatte::availability()` yüklemenin işe yarayıp yaramadığını ve neden yaramadığını söyler."
+              }
+            ]
+          },
+          {
+            "id": "frames",
+            "title": "Frame'ler",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Biçim",
+                    "Düzen",
+                    "Nasıl işlenir"
+                  ],
+                  "rows": [
+                    [
+                      "NV12",
+                      "Y düzlemi, ardından yarım çözünürlükte iç içe U/V; BT.601 limited range ya da `Pipeline::with_encoding` ile BT.709 ve full range",
+                      "Yerinde"
+                    ],
+                    [
+                      "RGB",
+                      "Piksel başına 3 bayt",
+                      "NV12'ye dönüştürülür, işlenir, değişen pikseller geri dönüştürülür"
+                    ],
+                    [
+                      "RGBA",
+                      "Piksel başına 4 bayt",
+                      "RGB gibi; alfa dokunulmadan kalır"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "0.3.0'dan beri `YuvEncoding` ile `Pipeline::with_encoding`, NV12 frame'lerini BT.601 ya da BT.709'da, her biri limited ya da full range, dönüştürmeden işler. `Pipeline::new` BT.601 limited range olarak kalır. 0.4.0'dan beri aynısı `Effects` ile de çalışır: `Effects::set_encoding`, kamera biçimi bilinince kodlamayı ayarlar, `Effects::reset_history` ise kamera değiştirme gibi bir sıçramadan sonra yumuşatmayı temizler."
+              },
+              {
+                "p": "Satırlar sıkı paketlenmiş olmalı, iki kenar da en az 64 piksel ve 8'e bölünebilir. Kişinin pikselleri her biçimde tam değerlerini korur. Bir kameranın frame'lerini yakalama zaman damgalarıyla sırayla ver, çünkü yumuşatma geçmişi tutar."
+              }
+            ]
+          },
+          {
+            "id": "quality",
+            "title": "Kalite seviyeleri",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Ayar",
+                    "Davranış"
+                  ],
+                  "rows": [
+                    [
+                      "`Quality::Best`",
+                      "Her zaman tam seviye: her frame'de kare model, guided filter kenarlar, resimler için light wrap, daha ince bulanıklık."
+                    ],
+                    [
+                      "`Quality::Light`",
+                      "Her zaman hafif seviye: 15 fps'te yatay model, daha basit kenarlar, daha kaba bulanıklık. Yaklaşık yarı iş."
+                    ],
+                    [
+                      "`Quality::Auto`",
+                      "İlk frame'lerde tam seviyeyi ölçer ve frame aralığının %60'ına sığıyorsa korur. Bütçeyi 3 sn aşınca ya da pilde bir seviye düşer, şebeke gücünde bütçenin altında 30 sn geçince geri çıkar."
+                    ]
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "performance",
+            "title": "Performans",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Durum",
+                    "Medyan",
+                    "Modelin payı"
+                  ],
+                  "rows": [
+                    [
+                      "Tam seviye, bulanıklık",
+                      "8.3 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Tam seviye, resim",
+                      "6.5 ms",
+                      "3.5 ms"
+                    ],
+                    [
+                      "Hafif seviye, bulanıklık",
+                      "4.7 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Hafif seviye, resim",
+                      "2.9 ms",
+                      "0.8 ms"
+                    ],
+                    [
+                      "Tam seviye, bulanıklık, RGBA frame",
+                      "16.3 ms",
+                      "3.5 ms"
+                    ]
+                  ]
+                }
+              },
+              {
+                "p": "Bir AMD Ryzen 7 5800X3D üzerinde (model için bir çekirdek), Linux'ta ONNX Runtime 1.23.2 ile `cargo run --release --example bench` çıktısından 1280×720 frame başına medyan."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Ana türler",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Effects",
+                    "Bir kamera için efekt: arka plan, kalite, pil modu ve istatistikler"
+                  ],
+                  [
+                    "Config",
+                    "Başlangıç için kare hızı ve arka plan"
+                  ],
+                  [
+                    "Background",
+                    "`Blur { strength }` ya da `Image(Arc<BackgroundImage>)`"
+                  ],
+                  [
+                    "Frame",
+                    "NV12, RGB ya da RGBA olarak bir görüntü"
+                  ],
+                  [
+                    "Pipeline",
+                    "Bir frame üzerindeki iş, frame boyutu başına bir tane"
+                  ],
+                  [
+                    "Segmenter, OnnxSegmenter",
+                    "Maskeyi üretir; kendi implementasyonun da çalışır, örneğin testlerde"
+                  ],
+                  [
+                    "LevelController",
+                    "Ölçülen frame sürelerini bir seviyeye çevirir"
+                  ]
+                ]
+              },
+              {
+                "p": "Tam referans API dokümantasyonunda (`cargo doc --open`)."
+              }
+            ]
+          },
+          {
+            "id": "limits",
+            "title": "Sınırlar ve modeller",
+            "blocks": [
+              {
+                "list": [
+                  "Yalnızca CPU: 0.4, ONNX Runtime'ın GPU execution provider'larını kullanmaz.",
+                  "Görüntülü görüşmeler için yapıldı: kameraya yakın bir ya da iki kişi. Uzakta birden fazla kişi ya da hiç kimse zayıf maskeler verir.",
+                  "Frame kenarları 8'e bölünebilir, satırlarda padding yok.",
+                  "RGB ve RGBA frame'leri NV12'nin yaklaşık iki katı zaman alır."
+                ]
+              },
+              {
+                "p": "İki model, Google'ın MediaPipe Selfie Segmenter'ı (256×256 ve 256×144), ONNX Community'nin dönüşümleriyle, Apache-2.0 altında. bgmatte'i dağıtan uygulamalar NOTICE dosyasını da dağıtmalı."
+              }
+            ]
+          }
+        ]
+      },
+      "overlay": {
+        "title": "ingame-overlay",
+        "menu": "Linux oyunlarının içinde kendi overlay'in",
+        "description": "ingame-overlay, Linux oyunlarının içinde bir overlay için Rust kütüphanesidir: bir Vulkan layer, bir OpenGL hook'u ve onları besleyen yerel kanal.",
+        "lead": "Linux oyunları için oyun içi bir overlay, Rust'ta. Bir Vulkan layer ve LD_PRELOAD ile bir OpenGL hook'u uygulamanın overlay'ini oyunların içine çizer, yerel bir kanal da onları besler. Mumcord bunu, sen oynarken kimin konuştuğunu göstermek için kullanır.",
+        "status": "Sürüm 0.1. Mumcord'dan ayrıldı, orada birkaç sürümdür oyunların içinde kimin konuştuğunu gösteriyor.",
+        "highlights": [
+          {
+            "title": "Vulkan",
+            "body": "Örtük bir layer, bu yüzden her Vulkan oyunu onu yükler, Wine ya da Proton altındaki DXVK ve VKD3D oyunları dahil. Steam Linux Runtime konteyneri içindeki oyunlara da ulaşır."
+          },
+          {
+            "title": "OpenGL",
+            "body": "Aynı kütüphane, `LD_PRELOAD` ile yüklenir ve `glXSwapBuffers` ile `eglSwapBuffers` içinde çizer."
+          },
+          {
+            "title": "Senin içeriğin, senin renderer'ın",
+            "body": "Kanal opak baytlar taşır. Ne anlama geldiklerine uygulaman karar verir, layer kütüphanen de onları değiştikleri her seferde bir görüntüye çevirir, asla frame başına değil."
+          },
+          {
+            "title": "Asla yolda değil",
+            "body": "Overlay yalnızca çizer. Asla girdi almaz ve herhangi bir hata, oyun çalışmaya devam ederken hiçbir şey çizmemesi demektir."
+          },
+          {
+            "title": "Oyunu asla bloklamaz",
+            "body": "Kanal ve render işlemi bir arka plan thread'inde çalışır. Render thread yalnızca bitmiş görüntüyü alır."
+          },
+          {
+            "title": "Yalnızca aynı kullanıcı",
+            "body": "Endpoint soyut bir Unix socket'tir. İki taraf da karşı tarafın kullanıcısını kontrol eder ve başkasını reddeder."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Kurulum",
+            "blocks": [
+              {
+                "code": "overlayInstall"
+              },
+              {
+                "p": "Uygulama tarafı başka bir şeye ihtiyaç duymaz. Oyun tarafı, `crate-type = [\"cdylib\"]` olan ve `layer` feature'ıyla `ingame-overlay`'e bağlı kendi crate'idir."
+              }
+            ]
+          },
+          {
+            "id": "how-it-works",
+            "title": "Nasıl bir araya gelir",
+            "blocks": [
+              {
+                "list": [
+                  "Oyun layer kütüphaneni Vulkan manifesti ya da `LD_PRELOAD` ile yükler. İlk frame'inde layer, uygulamana bağlanan bir arka plan thread'i başlatır ve hangi oyun olduğunu söyler (`Hello`: grafik API'si, pid, Steam app id, çalıştırılabilir dosya adı).",
+                  "Uygulamanın `server::Provider`'ı her oyun için neyin gösterileceğine karar verir ve bunu bayt olarak döndürür. Sunucu değişiklikleri, 100 ms'de bir yoklanarak, ve her saniye bir heartbeat gönderir.",
+                  "Oyun tarafında `render` fonksiyonun bu baytları önceden çarpılmış alfalı RGBA bir `Image`'e, ayrıca bir köşeye ve bir kenar boşluğuna çevirir. Render thread onu bir kez yükler ve sunulan her frame'in üstüne çizer."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hızlı başlangıç",
+            "blocks": [
+              {
+                "p": "İsimlerini bir kez seç. İki taraf da aynı değerleri kullanmalı:"
+              },
+              {
+                "code": "overlayApp"
+              },
+              {
+                "p": "Uygulama tarafı, Linux'ta:"
+              },
+              {
+                "code": "overlayServer"
+              },
+              {
+                "p": "Oyun tarafı, ayrı `cdylib` crate'inde:"
+              },
+              {
+                "code": "overlayLayer"
+              },
+              {
+                "p": "`export_layer!`'i asla uygulamanın binary'sinde çağırma: `glXSwapBuffers` ve benzerlerini dışa aktarır, bu da kendi GL fonksiyonlarının yerini alır."
+              },
+              {
+                "p": "Depoda çalıştırmak için eksiksiz bir çift var, `demo_app` ve `demo_layer`: sağ üst köşede inip çıkan bir seviye göstergesi."
+              },
+              {
+                "code": "overlayDemo"
+              }
+            ]
+          },
+          {
+            "id": "vulkan-layer",
+            "title": "Vulkan layer'ını kurma",
+            "blocks": [
+              {
+                "p": "Vulkan loader örtük layer'ları JSON manifestleriyle bulur. Tek kullanıcı için manifesti `$XDG_DATA_HOME/vulkan/implicit_layer.d/` altına yaz (varsayılan olarak `~/.local/share/vulkan/implicit_layer.d/`); bir sistem paketi `/usr/share/vulkan/implicit_layer.d/` kullanabilir. Bundan sonra başlatılan her Vulkan programı layer'ı yükler."
+              },
+              {
+                "code": "overlayManifest"
+              },
+              {
+                "list": [
+                  "`name` senin. `VK_LAYER_` ile başlamalı ve sistemde benzersiz olmalı.",
+                  "`library_path` mutlak olmalı. Yerinde duracak bir kütüphane kopyasına yönelt, çünkü çalışan oyunlar kütüphaneyi map'lenmiş tutar: uygulamanı güncellemek ya da kaldırmak dosyayı asla altlarından çekmemeli.",
+                  "`functions.vkNegotiateLoaderLayerInterfaceVersion` tam olarak `ingame_overlay_vkNegotiateLoaderLayerInterfaceVersion` olmalı.",
+                  "`disable_environment`, bir kullanıcının overlay'i tek bir oyun için kapatmasını sağlar, örneğin Steam başlatma seçeneği olarak: `MYAPP_OVERLAY_DISABLE=1 %command%`.",
+                  "Kullanıcı overlay'i tamamen kapatınca manifesti kaldır. O zaman hiçbir oyun layer'ı hiç yüklemez.",
+                  "Bir oyunun onu aldığını kontrol etmek için `VK_LOADER_DEBUG=layer` yüklü layer'ları listeler, `MYAPP_OVERLAY_DEBUG=1` ise layer'ın kendi tanılamasını oyunun stderr'ine yazar. Bunlar boyutları ve sayıları içerir, asla senin içeriğini."
+                ]
+              }
+            ]
+          },
+          {
+            "id": "opengl",
+            "title": "OpenGL oyunları",
+            "blocks": [
+              {
+                "p": "OpenGL oyunları Vulkan layer'larını yüklemez. Onları kütüphane önceden yüklenmiş olarak başlat, örneğin Steam başlatma seçeneği olarak: `LD_PRELOAD=\"$LD_PRELOAD:/usr/lib/myapp/libmyapp_overlay_layer.so\" %command%`."
+              },
+              {
+                "p": "Swap fonksiyonunu kendi kütüphane handle'ı üzerinde `dlsym` ile arayan programlara ulaşılamaz. Bir süreçte OpenGL'i yalnızca bu crate üzerine kurulu tek bir kütüphane hook'layabilir, önce yüklenen kazanır. Birkaç uygulamanın Vulkan layer'ları yan yana çalışır."
+              }
+            ]
+          },
+          {
+            "id": "behaviour",
+            "title": "Güvenebileceğin davranış",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "Girdi geçişi",
+                    "Layer yalnızca çizer. Klavye, fare ya da oyun kolu girdisini asla okumaz, yakalamaz, filtrelemez ya da geciktirmez ve oyunun penceresini veya imlecini asla değiştirmez."
+                  ],
+                  [
+                    "Çökmeye dayanıklı geri dönüş",
+                    "Uygulaman çalışmıyorsa, kapanırsa, çökerse ya da takılırsa oyun tarafı hiçbir şey çizmez: kapanan bağlantı oturumu hemen bitirir, eksik heartbeat 3 saniye sonra. Her 2 saniyede bir yeniden dener."
+                  ],
+                  [
+                    "Panic'ler içeride kalır",
+                    "Her giriş noktası panic'leri yakalar, renderer'ın `catch_unwind` içinde çalışır ve oyunun kendi present ya da swap çağrısı, çizim başarısız olduğunda da her zaman geçer."
+                  ],
+                  [
+                    "Oyunu asla bloklamaz",
+                    "Render thread bitmiş görüntüyü `try_lock` ile alır ve meşgulse öncekini tutar."
+                  ],
+                  [
+                    "Yalnızca aynı kullanıcı",
+                    "Endpoint soyut bir Unix socket'tir (`@<id>-<uid>`), Steam Linux Runtime ve Flatpak'ten erişilebilir. İki taraf da karşı tarafın uid'sini `SO_PEERCRED` ile kontrol eder ve diğer kullanıcıları reddeder."
+                  ],
+                  [
+                    "Sınırlı girdi",
+                    "Her frame en fazla 64 KiB'dir. Her uzunluk kontrol edilir ve bozuk olan her şey bağlantıyı kapatır."
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "id": "anti-cheat",
+            "title": "Anti-cheat",
+            "blocks": [
+              {
+                "p": "Yayınlamadan önce depodaki `ANTI-CHEAT.md` dosyasını oku. Layer oyun sürecinin içinde çalışan koddur, Steam overlay'i ya da MangoHud ile aynı teknik, ve bazı anti-cheat sistemleri bunu reddeder ya da cezalandırır. İtiraz ettiği bilinen oyunlarda overlay'i varsayılan olarak kapalı tut ve kullanıcılara açıkça söyle."
+              }
+            ]
+          },
+          {
+            "id": "platforms",
+            "title": "Platformlar",
+            "blocks": [
+              {
+                "table": {
+                  "head": [
+                    "Platform",
+                    "Ne çalışır"
+                  ],
+                  "rows": [
+                    [
+                      "Linux",
+                      "Her şey: sunucu, istemci ve layer"
+                    ],
+                    [
+                      "Windows",
+                      "Protokol, istemci ve named pipe endpoint'i derlenir, ileride bir grafik hook'u için. Sunucu yok, layer yok."
+                    ],
+                    [
+                      "macOS ve diğerleri",
+                      "Protokol derlenir; istemci `Unsupported` bildirir."
+                    ]
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "protocol": {
+        "title": "mumble-client-protocol",
+        "menu": "Rust için Mumble protokolü",
+        "description": "mumble-client-protocol, Rust için Mumble protokolünün istemci tarafıdır: TLS kontrol kanalı, sunucu durumu, UDP üzerinden şifreli ses ve sunucu sorguları.",
+        "lead": "Rust için Mumble protokolünün istemci tarafı. TLS kontrol kanalını, her protobuf mesajını, sunucu durumunu ve UDP üzerinden şifreli ses taşımayı kapsar. Mumcord'un sunucuyla tüm bağlantısı bunun üzerinde çalışır, sen de onunla kendi istemcilerini ve botlarını yazabilirsin.",
+        "status": "Sürüm 0.3. Arayüz 1.0'dan önce hâlâ değişebilir ve değişiklikler değişiklik günlüğünde listelenir.",
+        "highlights": [
+          {
+            "title": "Kontrol kanalı",
+            "body": "İsteğe bağlı istemci sertifikasıyla TLS, giriş ve her protobuf mesajı. Komutlar bir `Handle` üzerinden gider, sunucudan gelen her şey bir `Event` olarak gelir. Bir sertifikaya güvenip güvenmemek senin kararın. 0.5.0'dan beri bağlantı, sunucu destekliyorsa kuantum sonrası X25519MLKEM768 anahtar değişimini kullanır (OpenSSL 3.5 ya da daha yenisi)."
+          },
+          {
+            "title": "Sunucu durumu",
+            "body": "Kanal ağacı, kullanıcılar ve sunucu ayarları kendiliğinden güncel kalır."
+          },
+          {
+            "title": "Komutlar",
+            "body": "Metin mesajları, kanallara katılma ve yönetme, whisper ve shout, kanal dinleme, ACL'ler, kick ve ban, ban listesi, kayıtlı kullanıcılar, izinler ve eklenti verileri."
+          },
+          {
+            "title": "UDP üzerinden ses",
+            "body": "OCB2-AES128 ile şifreli, hem legacy hem protobuf paket biçiminde. UDP engellendiğinde ses TCP tüneli üzerinden gider ve UDP yeniden çalışır çalışmaz geri döner."
+          },
+          {
+            "title": "Sunucu sorgusu",
+            "body": "UDP ping ile sürüm, kullanıcı sayısı ve sınır, bağlanmadan. Kendi başına ağ işi yapmaz, datagramı sen gönderirsin."
+          },
+          {
+            "title": "Yerleşik hız sınırları",
+            "body": "Sunucunun sınırladığı mesajlar bir seri halinde, sonra bir kuyruktan gider. `Handle::disconnect` önce her şeyi gönderir."
+          }
+        ],
+        "sections": [
+          {
+            "id": "installation",
+            "title": "Kurulum",
+            "blocks": [
+              {
+                "code": "protocolInstall",
+                "note": "Kütüphane tokio gerektirir. TLS, aws-lc-rs ile rustls üzerinde çalışır, OpenSSL yok. 0.5.0'dan beri bu build için bir C derleyicisi ve bazı hedeflerde CMake gerektirir. Protobuf dosyaları kurulu bir protoc olmadan derlenir."
+              }
+            ]
+          },
+          {
+            "id": "quick-start",
+            "title": "Hızlı başlangıç",
+            "blocks": [
+              {
+                "p": "Bağlan ve metin mesajlarını oku:"
+              },
+              {
+                "code": "protocolConnect"
+              },
+              {
+                "p": "`text_bot` örneği `!ping`'e cevap verir:"
+              },
+              {
+                "code": "protocolBot"
+              },
+              {
+                "p": "Sunucudan gelen metin, isimler ve yorumlara güvenilmez. HTML olarak göstermeden önce temizle."
+              }
+            ]
+          },
+          {
+            "id": "compatibility",
+            "title": "Uyumluluk",
+            "blocks": [
+              {
+                "p": "Kütüphane standart, değiştirilmemiş Mumble sunucularıyla konuşur ve Mumble 1.5, 1.4 ve 1.3'e karşı canlı test edilir. Kanal dinleme ya da eklenti verileri gibi daha yeni bir sunucu gerektiren özellikler eskilerde bir hatayla reddedilir. 0.2'den beri Mumble 1.6 protokolünün eklediklerini de işler. Bunlar, yeni bağlantı almayan bir sunucunun reddi, sertifika ve adres için ayrı ban alanları ve akan paket istatistikleridir. 0.3'ten beri bir sunucunun tanımladığı menü girdilerini (context actions) alır ve tetikler. 0.4'ten beri sesi, özgün Mumble istemcisi gibi gerçek zamanlı trafik olarak işaretler (DSCP EF), böylece yönlendiriciler ve Wi-Fi onu büyük indirmelerin önüne alır."
+              }
+            ]
+          },
+          {
+            "id": "not-included",
+            "title": "Dahil değil",
+            "blocks": [
+              {
+                "list": [
+                  "Ses yakalama ve oynatma, Opus codec'i, jitter buffer ve miksleme: taşıma katmanı kodlanmış Opus frame'lerini taşır.",
+                  "Kullanıcı arayüzü",
+                  "Sunucu kodu"
+                ]
+              },
+              {
+                "p": "Bunları Mumcord kütüphanenin üstünde kendisi yapar."
+              }
+            ]
+          },
+          {
+            "id": "api",
+            "title": "Ana türler",
+            "blocks": [
+              {
+                "terms": [
+                  [
+                    "connect",
+                    "Bağlanır ve giriş yapar; `events` ve bir `Handle` içeren bir `Connection` döndürür"
+                  ],
+                  [
+                    "ConnectConfig",
+                    "Host, port, isim, parola, erişim token'ları, kimlik, sertifika kontrolü ve giriş zaman aşımı"
+                  ],
+                  [
+                    "Handle",
+                    "Sunucuya komutlar, ayrıca `flush`, `disconnect` ve `closed`"
+                  ],
+                  [
+                    "Event",
+                    "Sunucunun gönderdiği her şey, örneğin `TextMessage` ya da `Disconnected`"
+                  ],
+                  [
+                    "ServerState",
+                    "Kanallar, kullanıcılar ve sunucu bilgisi, her zaman güncel"
+                  ],
+                  [
+                    "voice::VoiceTransport",
+                    "UDP ya da TCP tüneli üzerinden ses gönderir ve alır, istatistiklerle"
+                  ],
+                  [
+                    "query",
+                    "Sunucu ping'i için `encode_query` ve `decode_answer`"
+                  ],
+                  [
+                    "CertVerifier, cert_hash",
+                    "Sertifikaları kontrol et ve sabitle"
+                  ],
+                  [
+                    "PacketTap",
+                    "Paketleri izle, örneğin bir paket denetleyicisi için"
+                  ]
+                ]
+              },
+              {
+                "p": "Tüm türleri içeren tam referans docs.rs'te."
+              }
+            ]
+          },
+          {
+            "id": "tests",
+            "title": "Gerçek sunuculara karşı testler",
+            "blocks": [
+              {
+                "p": "Depo Docker'da Mumble 1.3, 1.4 ve 1.5 sunucularıyla gelir (`testenv/`). Canlı testleri şöyle çalıştır:"
+              },
+              {
+                "code": "protocolTests"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "languages": {
+    "label": "Diller",
+    "title": "Kendi dilinde Mumcord",
+    "description": "Hangi ülkeler Mumcord'u ana dilinde kullanabilir. Bir dünya haritası ve her çevirinin durumuyla birlikte tüm dillerin listesi.",
+    "intro": "Mumcord ve bu web sitesi birçok dilde var. Harita, bir ülkenin ana dilinin nerede hazır olduğunu ve çevirisinin ne kadar özenle kontrol edildiğini gösterir.",
+    "status": {
+      "reviewed": "İncelendi",
+      "machine": "Yapay zekayla çevrildi",
+      "missing": "Eksik"
+    },
+    "statusLong": {
+      "reviewed": "İnsanlar tarafından incelendi",
+      "machine": "Yapay zekayla çevrildi, henüz incelenmedi",
+      "missing": "Henüz çevrilmedi"
+    },
+    "mapTitle": "Ana dile göre ülkeler",
+    "mapNote": "Her ülke, orada en çok kişinin konuştuğu resmî dille sayılır. Bir ülkede Belçika, İsviçre veya Kanada gibi birkaç büyük dil varsa, bu yalnızca onlardan biridir. Küçük ülkeler nokta olarak görünür.",
+    "summary": "{reviewed} ülke incelendi, {machine} ülke yapay zekayla çevrildi, {missing} ülke hâlâ eksik.",
+    "tableTitle": "Tüm diller",
+    "head": {
+      "language": "Dil",
+      "code": "Code",
+      "status": "Durum",
+      "countries": "Ülkeler"
+    },
+    "siteOnly": "şimdilik yalnızca web sitesi",
+    "noCountry": "ülkesi yok, sırf eğlence için",
+    "mainLanguage": "Ana dil",
+    "notOffered": "Ana dil henüz çevrilmedi",
+    "helpTitle": "İncelemeye yardım et",
+    "helpBody": "Sarı dillerden biri senin ana dilin mi? Metinleri oku ve kulağa nerede tuhaf geldiğini söyle. Birkaç düzeltme bile işe yarar. Dilin hiç yoksa bir issue açıp iste.",
+    "helpLink": "Issue aç"
   }
 }
