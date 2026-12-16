@@ -40,6 +40,8 @@ export interface Config {
   githubWebhookSecret: string;
   /** Organisation for the daily statistics; empty turns them off. */
   githubOrg: string;
+  /** Extra logins that count as core team in the GitHub overview (GITHUB_CORE_TEAM, comma separated). */
+  githubCoreTeam: string[];
   /** Daily statistics on (default) unless GITHUB_STATS=0. */
   githubStats: boolean;
   /** Local time of the daily statistics, `HH:MM` in `githubStatsTz`. */
@@ -90,6 +92,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     mumbotGithubChannel: secret(env.MUMBOT_GITHUB_CHANNEL?.trim()) || secret(env.MUMBOT_CHANNEL?.trim()),
     githubWebhookSecret: secret(env.GITHUB_WEBHOOK_SECRET?.trim()),
     githubOrg: (env.GITHUB_ORG ?? 'Mumcord').trim(),
+    githubCoreTeam: (env.GITHUB_CORE_TEAM ?? '').split(',').map((s) => s.trim()).filter(Boolean),
     githubStats: env.GITHUB_STATS !== '0',
     githubStatsTime: env.GITHUB_STATS_TIME?.trim() || '22:00',
     githubStatsTz: env.GITHUB_STATS_TZ?.trim() || 'Europe/Berlin',

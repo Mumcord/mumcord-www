@@ -104,7 +104,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
   },
   protocolBot: { file: "Terminal", code: `cargo run --example text_bot -- localhost 64738 text-bot` },
   protocolTests: { file: "Terminal", code: `MUMBLE_LIVE=1 cargo test --tests -- --ignored --test-threads=1` },
-  bgmatteInstall: { file: "Cargo.toml", code: `[dependencies]\nbgmatte = "0.1"` },
+  bgmatteInstall: { file: "Cargo.toml", code: `[dependencies]\nbgmatte = "0.3"` },
   bgmatteBlur: {
     file: "src/main.rs",
     code: `use std::time::Duration;
@@ -317,7 +317,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Kamera-Hintergründe in Echtzeit",
         description: "bgmatte ist eine Rust-Bibliothek für Hintergrund-Unschärfe und Hintergrundbilder bei Kamerabildern: Personen-Segmentierung mit ONNX Runtime, saubere Kanten, ohne Flackern.",
         lead: "Hintergrund-Unschärfe und Hintergrundbilder für Kamerabilder in Echtzeit, in Rust. Die Person erkennt ein mitgeliefertes Segmentierungsmodell über ONNX Runtime auf der CPU, Kanten und Übergänge bleiben sauber. Mumcord nutzt bgmatte für die Kamera-Hintergründe.",
-        status: "Version 0.1, best effort. Bisher auf wenigen Rechnern gemessen, Berichte sind also willkommen.",
+        status: "Version 0.3, best effort. Bisher auf wenigen Rechnern gemessen, Berichte sind also willkommen.",
         highlights: [
           { title: "Personen-Segmentierung", body: "Der MediaPipe Selfie Segmenter läuft über ONNX Runtime auf der CPU. Beide Modelle sind dabei, nichts wird beim Bauen oder zur Laufzeit heruntergeladen." },
           { title: "Saubere Kanten", body: "Ein Guided Filter legt die Maske in voller Auflösung an Haare und Schultern, und eine zeitliche Glättung nimmt das Flackern, ohne Geisterbilder." },
@@ -330,6 +330,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
           { id: "installation", title: "Installation", blocks: [
             { code: "bgmatteInstall", beforeRelease: "bgmatte ist noch nicht auf crates.io. Bis dahin steht der Quellcode auf GitHub." },
             { p: "bgmatte bringt ONNX Runtime nicht mit und lädt es auch nie herunter. Deine Anwendung liefert die Bibliothek (Version 1.23 oder neuer, getestet mit 1.23.2), und bgmatte lädt sie zur Laufzeit. Fehlt sie, startet dein Programm trotzdem. Die Effekte melden dann `Error::Unavailable` mit dem Grund, und die Bilder bleiben unverändert." },
+            { p: "Seit 0.3.0 ist das Cargo-Feature `onnx` standardmäßig an. Mit `default-features = false` bleiben die ONNX-Anbindung und die mitgelieferten Modelle aus dem Build: `Pipeline`, `Effects::with_segmenters`, eigene `Segmenter`, Hintergrundbilder und die Qualitätssteuerung funktionieren weiter, `OnnxSegmenter`, `Effects::new`, `init_runtime` und `availability` brauchen das Feature." },
           ] },
           { id: "schnellstart", title: "Schnellstart", blocks: [
             { p: "Den Hintergrund jedes Kamerabilds unscharf machen:" },
@@ -344,7 +345,8 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             { p: "Die offiziellen CPU-Builds gibt es in den ONNX-Runtime-Releases von Microsoft. `bgmatte::availability()` sagt, ob das Laden geklappt hat und warum nicht." },
           ] },
           { id: "bilder", title: "Bildformate", blocks: [
-            { table: { head: ["Format", "Aufbau", "Verarbeitung"], rows: [["NV12", "Y-Ebene, dann U/V verschränkt in halber Auflösung, BT.601 limited range", "An Ort und Stelle"], ["RGB", "3 Byte pro Pixel", "Nach NV12 umgerechnet, verarbeitet, geänderte Pixel zurück"], ["RGBA", "4 Byte pro Pixel", "Wie RGB; Alpha bleibt unberührt"]] } },
+            { table: { head: ["Format", "Aufbau", "Verarbeitung"], rows: [["NV12", "Y-Ebene, dann U/V verschränkt in halber Auflösung; BT.601 limited range, mit `Pipeline::with_encoding` auch BT.709 oder full range", "An Ort und Stelle"], ["RGB", "3 Byte pro Pixel", "Nach NV12 umgerechnet, verarbeitet, geänderte Pixel zurück"], ["RGBA", "4 Byte pro Pixel", "Wie RGB; Alpha bleibt unberührt"]] } },
+            { p: "Seit 0.3.0 verarbeitet `Pipeline::with_encoding` mit `YuvEncoding` NV12-Bilder in BT.601 oder BT.709, jeweils limited oder full range, ohne sie umzurechnen. `Pipeline::new` bleibt bei BT.601 limited range." },
             { p: "Zeilen müssen lückenlos liegen, beide Seiten mindestens 64 Pixel und durch 8 teilbar. Pixel der Person behalten in jedem Format exakt ihre Werte. Übergib die Bilder einer Kamera der Reihe nach mit ihrem Aufnahmezeitpunkt, denn die Glättung merkt sich den Verlauf." },
           ] },
           { id: "qualitaet", title: "Qualitätsstufen", blocks: [
@@ -359,7 +361,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             { p: "Die vollständige Referenz steht in der API-Dokumentation (`cargo doc --open`)." },
           ] },
           { id: "grenzen", title: "Grenzen und Modelle", blocks: [
-            { list: ["Nur CPU: GPU-Execution-Provider von ONNX Runtime nutzt 0.1 nicht.", "Gemacht für Videocalls: ein oder zwei Leute nah an der Kamera. Viele Leute weit weg oder gar niemand geben schwache Masken.", "Bildseiten durch 8 teilbar, Zeilen ohne Auffüllung.", "RGB- und RGBA-Bilder brauchen etwa doppelt so lange wie NV12."] },
+            { list: ["Nur CPU: GPU-Execution-Provider von ONNX Runtime nutzt 0.3 nicht.", "Gemacht für Videocalls: ein oder zwei Leute nah an der Kamera. Viele Leute weit weg oder gar niemand geben schwache Masken.", "Bildseiten durch 8 teilbar, Zeilen ohne Auffüllung.", "RGB- und RGBA-Bilder brauchen etwa doppelt so lange wie NV12."] },
             { p: "Die beiden Modelle sind der MediaPipe Selfie Segmenter von Google (256×256 und 256×144) in den ONNX-Fassungen der ONNX Community, unter Apache-2.0. Wer bgmatte ausliefert, sollte die NOTICE-Datei mitliefern." },
           ] },
         ],
@@ -576,7 +578,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         menu: "Camera backgrounds in real time",
         description: "bgmatte is a Rust library for background blur and background images in camera pictures: person segmentation with ONNX Runtime, clean edges, no flicker.",
         lead: "Realtime background blur and background replacement for camera pictures, in Rust. A bundled segmentation model finds the person through ONNX Runtime on the CPU, and edges and transitions stay clean. Mumcord uses bgmatte for its camera backgrounds.",
-        status: "Version 0.1, best effort. Measured on only a few machines so far, so reports are welcome.",
+        status: "Version 0.3, best effort. Measured on only a few machines so far, so reports are welcome.",
         highlights: [
           { title: "Person segmentation", body: "The MediaPipe Selfie Segmenter runs through ONNX Runtime on the CPU. Both models are bundled; nothing is downloaded at build or run time." },
           { title: "Clean edges", body: "A guided filter snaps the mask to hair and shoulders at full resolution, and temporal smoothing removes flicker without ghosting." },
@@ -589,6 +591,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
           { id: "installation", title: "Installation", blocks: [
             { code: "bgmatteInstall", beforeRelease: "bgmatte is not on crates.io yet. Until then the source code is on GitHub." },
             { p: "bgmatte doesn't ship ONNX Runtime and never downloads it. Your application provides the library (version 1.23 or newer, tested with 1.23.2), and bgmatte loads it at run time. If it's missing, your program still starts. The effects then report `Error::Unavailable` with the reason, and frames pass through unchanged." },
+            { p: "Since 0.3.0 the Cargo feature `onnx` is on by default. With `default-features = false` the ONNX bindings and the bundled models are left out of the build: `Pipeline`, `Effects::with_segmenters`, your own `Segmenter`, background images and the quality control keep working, while `OnnxSegmenter`, `Effects::new`, `init_runtime` and `availability` need the feature." },
           ] },
           { id: "quick-start", title: "Quick start", blocks: [
             { p: "Blur the background of every camera frame:" },
@@ -603,7 +606,8 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             { p: "The official CPU builds are in Microsoft's ONNX Runtime releases. `bgmatte::availability()` tells you whether loading worked and why not." },
           ] },
           { id: "frames", title: "Frames", blocks: [
-            { table: { head: ["Format", "Layout", "How it is processed"], rows: [["NV12", "Y plane, then interleaved U/V at half resolution, BT.601 limited range", "In place"], ["RGB", "3 bytes per pixel", "Converted to NV12, processed, changed pixels converted back"], ["RGBA", "4 bytes per pixel", "Like RGB; alpha is left untouched"]] } },
+            { table: { head: ["Format", "Layout", "How it is processed"], rows: [["NV12", "Y plane, then interleaved U/V at half resolution; BT.601 limited range, or BT.709 and full range with `Pipeline::with_encoding`", "In place"], ["RGB", "3 bytes per pixel", "Converted to NV12, processed, changed pixels converted back"], ["RGBA", "4 bytes per pixel", "Like RGB; alpha is left untouched"]] } },
+            { p: "Since 0.3.0, `Pipeline::with_encoding` with `YuvEncoding` handles NV12 frames in BT.601 or BT.709, each in limited or full range, without converting them. `Pipeline::new` stays BT.601 limited range." },
             { p: "Rows must be tightly packed, both sides at least 64 pixels and divisible by 8. The person's pixels keep their exact values in every format. Feed one camera's frames in order, with their capture timestamps, because the smoothing keeps history." },
           ] },
           { id: "quality", title: "Quality levels", blocks: [
@@ -618,7 +622,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
             { p: "The full reference is in the API documentation (`cargo doc --open`)." },
           ] },
           { id: "limits", title: "Limits and models", blocks: [
-            { list: ["CPU only: 0.1 does not use ONNX Runtime's GPU execution providers.", "Made for video calls: one or two people near the camera. Several people far away, or nobody, give weak masks.", "Frame sides divisible by 8, rows without padding.", "RGB and RGBA frames take about twice the time of NV12."] },
+            { list: ["CPU only: 0.3 does not use ONNX Runtime's GPU execution providers.", "Made for video calls: one or two people near the camera. Several people far away, or nobody, give weak masks.", "Frame sides divisible by 8, rows without padding.", "RGB and RGBA frames take about twice the time of NV12."] },
             { p: "The two models are Google's MediaPipe Selfie Segmenter (256×256 and 256×144) in the ONNX Community's conversions, under Apache-2.0. Applications that ship bgmatte should ship the NOTICE file too." },
           ] },
         ],

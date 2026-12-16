@@ -31,6 +31,7 @@ import { buildIssue, createIssue } from './github.ts';
 import { analyzeCrash, describeAiError, type AnthropicLike } from './ai.ts';
 import { SourceFetcher, gatherSnippets } from './source.ts';
 import { AI_WAIT_MS, MumbotNotifier } from './mumbot.ts';
+import { GithubOverview } from './githuboverview.ts';
 import { GITHUB_WEBHOOK_MAX_BODY, decide, verifySignature, type GhPayload } from './githubhook.ts';
 import { handleMcpRequest } from './mcp.ts';
 import { clientSetups, helpPage, mcpUrl } from './mcphelp.ts';
@@ -124,6 +125,7 @@ export function createApp(deps: AppDeps) {
     webauthn: staticFile('../node_modules/@simplewebauthn/browser/dist/bundle/index.umd.min.js'),
     help: staticFile('../public/help.js'),
     insights: staticFile('../public/insights.js'),
+    github: staticFile('../public/github.js'),
     mcpHelp: helpPage(config.origin),
     apiHelp: apiHelpPage(config.origin),
   };
@@ -636,6 +638,22 @@ export function createApp(deps: AppDeps) {
       : c.json({ error: 'not found or already revoked' }, 404);
   });
 
+  // ---- GitHub overview: open issues and pull requests of the organisation ----
+  const githubOverview = new GithubOverview({
+    api: { fetchFn, token: config.githubToken },
+    org: config.githubOrg,
+    coreTeam: config.githubCoreTeam,
+    now,
+  });
+  admin.get('/github/overview', async (c) => {
+    if (!config.githubOrg) return c.json({ error: 'GITHUB_ORG is not set' }, 404);
+    try {
+      return c.json(await githubOverview.get(c.req.query('refresh') === '1'));
+    } catch (e) {
+      return c.json({ error: e instanceof Error ? e.message : 'GitHub request failed' }, 502);
+    }
+  });
+
   app.route('/api/admin', admin);
 
   // ---- UI ----
@@ -652,6 +670,7 @@ export function createApp(deps: AppDeps) {
   app.get('/static/app.js', asset(files.js, 'text/javascript; charset=utf-8'));
   app.get('/static/style.css', asset(files.css, 'text/css; charset=utf-8'));
   app.get('/static/insights.js', asset(files.insights, 'text/javascript; charset=utf-8'));
+  app.get('/static/github.js', asset(files.github, 'text/javascript; charset=utf-8'));
   for (const name of FONTS) {
     const font = readFileSync(new URL(`../public/fonts/${name}`, import.meta.url));
     app.get(`/static/fonts/${name}`, (c) =>
