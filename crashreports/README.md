@@ -387,6 +387,13 @@ There are no write tools: no status changes, issues or deletes. The same instruc
   only with `include_raw`, the last log lines and the user note only with `include_logs`.
 - `crash_stats(days=30)`: counts per day, top groups, per version, per OS and per component (from
   the stored reports, so within the 90-day retention and 50 reports per group).
+- `insights_summary(days=30, by?, name?)`: what the Insights tab shows: installs and updates, app
+  versions, systems, hardware, voice quality and shares over 7, 30 or 90 days; with `by` and `name`
+  only the reports of that one group.
+- `insights_groups(kind, by, days=30, query?)`: compares groups, `kind` `voice` or `shares`, by
+  the same fields as `GET /api/admin/telemetry/groups`.
+- `insights_raw(table="metrics", days=30, query?, offset=0)`: the stored reports of `metrics`,
+  `shares` or `installs`, 100 per page.
 
 **API tokens.** Signed in, open "People & sign-in" > "API tokens", enter a name (e.g.
 "Laptop – Claude Code") and an expiry (30 days, 90 days by default, 1 year or never). The token

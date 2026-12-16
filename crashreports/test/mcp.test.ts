@@ -200,7 +200,7 @@ test('MCP round-trip with the SDK client: tools/list and every tool', async () =
   const client = await t.connect(token);
   try {
     const { tools } = await client.listTools();
-    assert.deepEqual(tools.map((x) => x.name).sort(), ['crash_stats', 'get_crash_group', 'get_crash_report', 'list_crash_groups']);
+    assert.deepEqual(tools.map((x) => x.name).sort(), ['crash_stats', 'get_crash_group', 'get_crash_report', 'insights_groups', 'insights_raw', 'insights_summary', 'list_crash_groups']);
     assert.ok(tools.every((x) => x.description && x.annotations?.readOnlyHint === true));
 
     const list = text(await client.callTool({ name: 'list_crash_groups', arguments: {} }));
@@ -237,6 +237,25 @@ test('MCP round-trip with the SDK client: tools/list and every tool', async () =
     assert.ok(!('raw' in text(await client.callTool({ name: 'get_crash_report', arguments: { id: sigReport } }))));
     const raw = text(await client.callTool({ name: 'get_crash_report', arguments: { id: sigReport, include_raw: true } }));
     assert.match(raw.raw, /^Mumcord crash report/);
+
+    // Insights: one install report, read back through the three tools.
+    const install = await t.app.request('/api/v1/telemetry/install', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ v: 1, kind: 'install', app_version: '0.14.0', os: 'linux', arch: 'x86_64' }),
+    });
+    assert.ok(install.status < 300, `install report answered ${install.status}`);
+    const summary = text(await client.callTool({ name: 'insights_summary', arguments: { days: 7 } }));
+    assert.equal(summary.days, 7);
+    const rows = text(await client.callTool({ name: 'insights_raw', arguments: { table: 'installs' } }));
+    assert.equal(rows.total, 1);
+    assert.ok(rows.columns.includes('app_version'));
+    const groups = text(await client.callTool({ name: 'insights_groups', arguments: { kind: 'voice', by: 'os' } }));
+    assert.ok(Array.isArray(groups.groups));
+    const wrongBy = await client.callTool({ name: 'insights_groups', arguments: { kind: 'voice', by: 'codec' } });
+    assert.equal(wrongBy.isError, true);
+    const half = await client.callTool({ name: 'insights_summary', arguments: { by: 'os' } });
+    assert.equal(half.isError, true);
 
     const stats = text(await client.callTool({ name: 'crash_stats', arguments: {} }));
     assert.equal(stats.days, 30);

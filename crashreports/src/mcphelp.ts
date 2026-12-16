@@ -127,7 +127,7 @@ export function helpPage(origin: string): string {
   <main class="help">
     <h2>MCP server</h2>
     <p>The service is a read-only <a href="https://modelcontextprotocol.io" rel="noopener noreferrer">MCP</a> server at
-      <code>${esc(mcpUrl(origin))}</code>. An AI client (Claude Code, Claude Desktop, pi, …) can search and read the crash data
+      <code>${esc(mcpUrl(origin))}</code>. An AI client (Claude Code, Claude Desktop, pi, …) can search and read the crash data and the Insights
       with your personal API token. Nothing can be changed through it: no status changes, no issues, no deletes.</p>
     <h3>Tools</h3>
     <ul>
@@ -135,6 +135,9 @@ export function helpPage(origin: string): string {
       <li><code>get_crash_group</code>: details, the AI analysis and the latest 10 reports (metadata only).</li>
       <li><code>get_crash_report</code>: one parsed report; raw text with <code>include_raw</code>, log lines and user note with <code>include_logs</code> (both off by default).</li>
       <li><code>crash_stats</code>: counts per day, top groups, per version, per OS and per component.</li>
+      <li><code>insights_summary</code>: totals of the data donation over 7, 30 or 90 days (installs, versions, systems, hardware, voice quality, shares); with <code>by</code> and <code>name</code> for one group only.</li>
+      <li><code>insights_groups</code>: compares voice quality or shares by processor, graphics card, memory, system, version, codec and more.</li>
+      <li><code>insights_raw</code>: the single stored reports (<code>metrics</code>, <code>shares</code>, <code>installs</code>), 100 per page.</li>
     </ul>
     <h3>Create a token</h3>
     <p>Signed in, open <a href="/">People &amp; sign-in</a> &gt; API tokens, give the token a name (e.g. "Laptop – Claude Code")
