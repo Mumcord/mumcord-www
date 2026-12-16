@@ -437,7 +437,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         title: "ingame-overlay",
         menu: "Dein Overlay in Linux-Spielen",
         description: "ingame-overlay ist eine Rust-Bibliothek für ein Overlay in Linux-Spielen: ein Vulkan-Layer, ein OpenGL-Hook und der lokale Kanal, der beide versorgt.",
-        lead: "Ein In-Game-Overlay für Linux-Spiele, in Rust. Ein Vulkan-Layer und ein OpenGL-Hook per `LD_PRELOAD` zeichnen das Overlay deiner Anwendung im Spiel, ein lokaler Kanal versorgt sie. Mumcord zeigt damit beim Spielen, wer gerade spricht.",
+        lead: "Ein In-Game-Overlay für Linux-Spiele, in Rust. Ein Vulkan-Layer und ein OpenGL-Hook per LD_PRELOAD zeichnen das Overlay deiner Anwendung im Spiel, ein lokaler Kanal versorgt sie. Mumcord zeigt damit beim Spielen, wer gerade spricht.",
         status: "Version 0.1. Aus Mumcord herausgelöst, wo es seit mehreren Versionen im Spiel zeigt, wer spricht.",
         highlights: [
           {"title": "Vulkan", "body": "Ein impliziter Layer, den jedes Vulkan-Spiel lädt, auch DXVK- und VKD3D-Spiele unter Wine oder Proton. Er erreicht Spiele im Container der Steam Linux Runtime."},
@@ -751,7 +751,7 @@ export const libsPage: Record<"de" | "en", LibsPage> = {
         title: "ingame-overlay",
         menu: "Your overlay inside Linux games",
         description: "ingame-overlay is a Rust library for an overlay inside Linux games: a Vulkan layer, an OpenGL hook and the local channel that feeds them.",
-        lead: "An in-game overlay for Linux games, in Rust. A Vulkan layer and an OpenGL `LD_PRELOAD` hook draw your application's overlay inside games, and a local channel feeds them. Mumcord uses it to show who is talking while you play.",
+        lead: "An in-game overlay for Linux games, in Rust. A Vulkan layer and an OpenGL LD_PRELOAD hook draw your application's overlay inside games, and a local channel feeds them. Mumcord uses it to show who is talking while you play.",
         status: "Version 0.1. Extracted from Mumcord, where it has shown who is talking inside games for several releases.",
         highlights: [
           {"title": "Vulkan", "body": "An implicit layer, so every Vulkan game loads it, including DXVK and VKD3D games under Wine or Proton. It reaches games inside the Steam Linux Runtime container."},
