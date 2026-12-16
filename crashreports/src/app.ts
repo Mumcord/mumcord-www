@@ -375,7 +375,7 @@ export function createApp(deps: AppDeps) {
         return c.json({ error: 'rate limited' }, 429);
       }
       store.touchApiToken(token.id, new Date(now()));
-      return handleMcpRequest(c.req.raw, { store, origin: config.origin, version, now });
+      return handleMcpRequest(c.req.raw, { store, origin: config.origin, version, now, telemetry, telemetryRetention });
     },
   );
 

@@ -490,6 +490,8 @@ function tally(values: (string | number | null | undefined)[], limit = 8): Count
 }
 
 /** How each grouping reads its value from a row; undefined when the table has no such column. */
+/** Every field a summary can be narrowed by. */
+export const FILTER_DIMENSIONS = [...new Set<string>([...VOICE_DIMENSIONS, ...SHARE_DIMENSIONS])];
 const GROUP_KEYS: Record<string, (r: Row) => string | number | null | undefined> = {
   cpu: (r) => r.cpu,
   cpu_model: (r) => r.cpu_model,

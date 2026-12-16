@@ -4,9 +4,10 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { STATUSES, type GroupRow, type ReportRow, type Store } from './db.ts';
 import { redactHome } from './fingerprint.ts';
+import { FILTER_DIMENSIONS, RAW_TABLES, SHARE_DIMENSIONS, SUMMARY_RANGES, VOICE_DIMENSIONS, type Telemetry } from './telemetry.ts';
 
 /**
- * Read-only MCP server over the crash data. Stateless Streamable HTTP: every POST gets its own
+ * Read-only MCP server over the crash data and the data donation (Insights). Stateless Streamable HTTP: every POST gets its own
  * server and transport, so nothing is kept between requests. There are no write tools.
  */
 
@@ -16,6 +17,10 @@ export interface McpOptions {
   origin: string;
   version: string;
   now?: () => number;
+  /** Data donation store; without it the insights tools are left out. */
+  telemetry?: Telemetry;
+  /** Retention of the data donation in days, reported with the summary. */
+  telemetryRetention?: { installDays: number; metricsDays: number };
 }
 
 const json = (data: unknown): CallToolResult => ({ content: [{ type: 'text', text: JSON.stringify(data) }] });
@@ -65,7 +70,9 @@ export function buildMcpServer(opts: McpOptions): McpServer {
       instructions:
         'Read-only access to Mumcord crash reports. Crashes are grouped by fingerprint; start with list_crash_groups or crash_stats, ' +
         'then get_crash_group for details and get_crash_report for one report. Reports are kept 90 days and at most 50 per group, ' +
-        'so counts from reports can be lower than the group total.',
+        'so counts from reports can be lower than the group total. The insights_* tools read the anonymous data donation of the app ' +
+        '(installs, voice quality, screen and camera shares): insights_summary for totals, insights_groups to compare hardware, ' +
+        'systems, codecs or versions, insights_raw for single reports. Groups with fewer than 5 reports carry no averages.',
     },
   );
 
@@ -179,6 +186,77 @@ export function buildMcpServer(opts: McpOptions): McpServer {
     },
     async ({ days }) => json(store.crashStats(days, new Date(now()))),
   );
+
+  const telemetry = opts.telemetry;
+  if (telemetry) {
+    const retention = opts.telemetryRetention ?? { installDays: 365, metricsDays: 90 };
+    const days = z
+      .union(SUMMARY_RANGES.map((d) => z.literal(d)) as [z.ZodLiteral<number>, z.ZodLiteral<number>, ...z.ZodLiteral<number>[]])
+      .default(30)
+      .describe(`Window in days: ${SUMMARY_RANGES.join(', ')} (default 30)`);
+
+    server.registerTool(
+      'insights_summary',
+      {
+        title: 'Insights summary',
+        description:
+          'Totals of the anonymous data donation over the last 7, 30 or 90 days: installs and updates, app versions, systems, ' +
+          'hardware, voice quality (ping, loss, jitter, latency, audio health), connections and screen/camera shares, with the ' +
+          'numbers per day. With by and name the summary covers only reports of that one group, e.g. by="gpu", name="NVIDIA RTX 40".',
+        inputSchema: {
+          days,
+          by: z.enum(FILTER_DIMENSIONS as [string, ...string[]]).optional().describe('Field to narrow by; needs name'),
+          name: z.string().min(1).max(80).optional().describe('Value of that field, as insights_groups returns it'),
+        },
+        annotations: { title: 'Insights summary', ...READ_ONLY },
+      },
+      async (a) => {
+        if (!!a.by !== !!a.name) return fail('by and name go together: give both or neither');
+        return json(telemetry.summary(a.days, new Date(now()), retention, a.by && a.name ? { by: a.by, name: a.name } : null));
+      },
+    );
+
+    server.registerTool(
+      'insights_groups',
+      {
+        title: 'Insights groups',
+        description:
+          'Compares groups of reports: kind "voice" (connection reports: ping, total latency, loss, jitter, audio health) by ' +
+          `${VOICE_DIMENSIONS.join(', ')}; kind "shares" (screen and camera shares: dropped frames, length, hardware encoding) by ` +
+          `${SHARE_DIMENSIONS.join(', ')}. query keeps only groups whose name contains the text.`,
+        inputSchema: {
+          kind: z.enum(['voice', 'shares']).describe('"voice" for connection reports, "shares" for screen and camera shares'),
+          by: z.string().max(40).describe('Field to group by; the allowed fields depend on kind'),
+          days,
+          query: z.string().max(64).optional().describe('Text the group name must contain, e.g. "Ryzen 7"'),
+        },
+        annotations: { title: 'Insights groups', ...READ_ONLY },
+      },
+      async (a) => {
+        const dims: readonly string[] = a.kind === 'voice' ? VOICE_DIMENSIONS : SHARE_DIMENSIONS;
+        if (!dims.includes(a.by)) return fail(`by must be one of ${dims.join(', ')} for kind ${a.kind}`);
+        return json(telemetry.groups(a.kind, a.by, a.days, new Date(now()), a.query ?? ''));
+      },
+    );
+
+    server.registerTool(
+      'insights_raw',
+      {
+        title: 'Insights raw rows',
+        description:
+          'Single stored reports of the data donation, newest first, 100 per page: table "metrics" (connection reports), "shares" ' +
+          'or "installs". The rows hold no names, servers, addresses or IDs; only the day a report arrived is stored.',
+        inputSchema: {
+          table: z.enum(Object.keys(RAW_TABLES) as [keyof typeof RAW_TABLES, ...(keyof typeof RAW_TABLES)[]]).default('metrics').describe('metrics, shares or installs'),
+          days,
+          query: z.string().max(64).optional().describe('Text search over the row'),
+          offset: z.number().int().min(0).default(0).describe('Rows to skip, for the next page'),
+        },
+        annotations: { title: 'Insights raw rows', ...READ_ONLY },
+      },
+      async (a) => json(telemetry.raw(a.table, a.days, new Date(now()), a.query ?? '', a.offset)),
+    );
+  }
 
   return server;
 }
