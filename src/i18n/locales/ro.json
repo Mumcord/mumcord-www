@@ -1544,7 +1544,7 @@
           {
             "id": "notifications-per-kind",
             "title": "Notificări pe tipuri",
-            "body": "Pentru mesaje noi și pentru fiecare tip de activitate alegi separat Oprit, În aplicație, Sistem sau Ambele. Poți face asta în Setări sau deja la configurare."
+            "body": "Pentru fiecare eveniment alegi Oprit, Notificare, Sunet sau Ambele, și dacă sistemul te notifică și cât timp Mumcord e în fundal. Din 0.14.0 toate acestea se află pe o pagină proprie Notificări, cu un volum separat pentru sunetele de notificare."
           }
         ]
       },
@@ -1651,7 +1651,7 @@
           {
             "id": "recording",
             "title": "Înregistrează apeluri",
-            "body": "Înregistrezi canalul în care ești, doar pe calculatorul tău. Fie ca un singur fișier (Opus sau WAV), fie, pentru un podcast, câte un fișier pentru fiecare om. Butonul de înregistrare stă în bara de voce și în meniul de voce, sau îl pui pe o tastă rapidă.",
+            "body": "Înregistrează canalul în care te afli, doar pe propriul calculator. Fie ca un singur fișier (Opus sau WAV), fie, pentru un podcast, câte un fișier pe persoană. Din 0.14.0 o pornești din meniul Aplicații din chatul canalului tău vocal sau o pui pe o scurtătură de tastatură.",
             "alt": "Dialogul „Înregistrează acest apel” cu mod, format și folder"
           },
           {
@@ -1894,6 +1894,11 @@
             "alt": "Lista de pluginuri Mumble cu avertisment și comutatoare"
           },
           {
+            "id": "mumble-plugin-sandbox",
+            "title": "Sandbox pentru pluginurile Mumble",
+            "body": "Pornește „Rulează într-un sandbox” în detaliile unui plugin și acesta nu mai poate deschide conexiuni de rețea, nu mai poate porni alte programe și nu îți mai poate schimba fișierele. Pe Linux cu Landlock și pe macOS nu îți poate citi nici fișierele. Este oprit până îl pornești."
+          },
+          {
             "id": "poll",
             "title": "Poll",
             "body": "O întrebare, între 2 și 10 opțiuni, iar rezultatele se completează în timp real în cardul din chat și în panou. Un vot de persoană. Cine n-are Mumcord votează cu !poll 1, !poll 2 … în chat.",
@@ -1965,6 +1970,11 @@
             "title": "Linkuri de pluginuri ca și carduri",
             "body": "Un link spre un plugin oficial în chat devine un card cu iconiță, nume și o descriere scurtă. De acolo instalezi pluginul, îl deschizi sau te uiți la detalii.",
             "alt": "Card pentru un link de plugin în chat, cu butonul Instalează"
+          },
+          {
+            "id": "plugin-ui-kit",
+            "title": "Pagini de pluginuri în aspectul Mumcord",
+            "body": "Fiecare pagină de plugin primește tema Mumcord și se schimbă odată cu ea când o schimbi. Autorii de pluginuri pot folosi și kitul UI al Mumcord pentru butoane, comutatoare, câmpuri de text și dialoguri, în loc să reconstruiască designul."
           }
         ]
       },
@@ -1987,7 +1997,12 @@
           {
             "id": "sound-themes",
             "title": "Două teme de sunet",
-            "body": "„Clasic”, cu tonurile scurte cunoscute, e tema implicită. „Bogat” aduce sunete noi, mai pline. Le poți asculta în Setări → Sunete. Există și un sunet pentru schimbarea canalului și un scurt rămas-bun dacă închizi Mumcord cât ești în voce."
+            "body": "„Classic” are tonurile scurte, familiare, „Rich” aduce sunete mai pline. Din 0.14.0 fiecare eveniment are un sunet propriu, iar le asculți în Setări → Notificări. Există și un sunet pentru schimbarea canalului și un scurt rămas-bun dacă închizi Mumcord cât ești în voce."
+          },
+          {
+            "id": "sound-packs",
+            "title": "Pachete de sunete și sunetele tale",
+            "body": "Alege sunetele de notificare sub formă de card: temele integrate Rich și Classic sau pachetele Retro Arcade, Calm, Lo-fi și, din 0.14.1, Heeey. Poți importa mai multe pachete ca fișiere .mcsounds și poți înlocui sunete individuale cu un fișier al tău. Niciun sunet nu devine mai tare decât cele integrate."
           },
           {
             "id": "start-screen",
@@ -2016,6 +2031,16 @@
             "title": "Setări rapide de la rotiță",
             "body": "Dai clic pe rotiță și ai câte un rând pentru fiecare setare, împărțite în Notificări, Partajare, Aspect și Cont. Ce face fiecare stă în spatele unui mic „?”. Funcțiile beta, cum ar fi audio-ul pozițional, au grupul lor, restrâns la început.",
             "alt": "Setări rapide grupate în Notificări, Partajare, Aspect și Cont"
+          },
+          {
+            "id": "data-donation",
+            "title": "Ajută la îmbunătățirea Mumcord",
+            "body": "O donație opțională de date cu două comutatoare, ambele oprite până le pornești. Unul raportează instalările și actualizările, celălalt trimite măsurători când se încheie o conexiune. Numele, adresele serverelor, chatul, audio și detaliile pluginurilor nu se trimit niciodată, iar „Arată ce se trimite” îți arată fiecare valoare."
+          },
+          {
+            "id": "sharing-settings",
+            "title": "O pagină pentru tot ce partajezi",
+            "body": "Pagina Partajare din Setări adună ce partajează Mumcord cu alții și ce încarcă de pe alte site-uri: ce asculți, jocul tău, sincronizarea istoricului, partajarea fișierelor, previzualizările de linkuri și imaginile la dimensiune completă. Setările rapide arată aceleași comutatoare."
           },
           {
             "id": "settings-search",
@@ -3821,7 +3846,7 @@
     "outroBody": "Mumcord și clientul oficial vorbesc același protocol, deci serverul tău rămâne exact cum e. Releul e opțional. Dacă comunitatea ta rulează mumpeer cu botul de releu, primești în plus fișiere, mai mulți spectatori și IP-uri ascunse.",
     "download": "Ia Mumcord",
     "relay": "Instalează mumpeer",
-    "asOf": "Valabil pentru Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 și Mumble 1.5.",
+    "asOf": "Valabil pentru Mumcord 0.14.1, Mumcord Mobile 0.2.0, mumpeer 0.5 și Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4328,23 +4353,54 @@
   },
   "changelog": [
     {
+      "version": "0.14.1",
+      "teaser": "Un pachet de sunete nou, nume în chineză, japoneză și coreeană în overlay-ul din joc și actualizări de securitate.",
+      "summary": "0.14.1 este o versiune mică. Overlay-ul din joc afișează nume în chineză, japoneză și coreeană, există un al patrulea pachet de sunete integrat, iar actualizările de securitate rezolvă mai multe probleme D-Bus pe Linux.",
+      "groups": [
+        {
+          "title": "Nou",
+          "items": [
+            "Un al patrulea pachet de sunete integrat, Heeey: când cineva intră pe canalul tău, un bărbat strigă un „heeey” lung, de fiecare dată una din cinci variante. Toate celelalte sunete vin din tema pe care ai ales-o.",
+            "Pachetele de sunete pot aduce mai multe variante ale unui sunet, până la zece, cum ar fi `user_joined_1.wav` și `user_joined_2.wav`. Mumcord redă una dintre ele la întâmplare, așa că un sunet pe care îl auzi des nu sună mereu la fel."
+          ]
+        },
+        {
+          "title": "Reparat",
+          "items": [
+            "Numele în chineză, japoneză și coreeană apar în overlay-ul din joc în loc de căsuțe goale (#1180). Pentru caracterele pe care fontul propriu nu le are, overlay-ul folosește acum un font care există deja pe calculator. Mulțumim lui @ehchhhhe pentru raport."
+          ]
+        },
+        {
+          "title": "Securitate",
+          "items": [
+            "zbus 5.19.3 și 6.12.0 și zvariant 5.15.3 rezolvă probleme D-Bus (RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741) (#1189). Pe Linux, un alt program din aceeași sesiune ar fi putut întrerupe iconița din tray, notificările sau push-to-talk, sau ar fi putut bloca Mumcord cu o eroare. Nu se putea citi sau modifica nimic în felul acesta.",
+            "ammonia 4.2.9 repară o greșeală la curățarea linkurilor din MathML și o cădere la CSS imbricat foarte adânc (RUSTSEC-2026-0716, RUSTSEC-2026-0756) (#1189). Mumcord nu permite niciunul dintre aceste taguri și nu filtrează proprietăți CSS individuale, așa că utilizatorii nu au fost afectați.",
+            "wasmtime 51.0.2 rezolvă trei probleme din sandbox-ul pluginurilor (RUSTSEC-2026-0691, RUSTSEC-2026-0692, RUSTSEC-2026-0693) (#1189). Mumcord nu folosește părțile afectate, așa că utilizatorii nu au fost afectați.",
+            "minimatch, glob, parse5 și js-yaml sunt actualizate (#1189). Doar uneltele de build și testare ale Mumcord folosesc aceste pachete; ele nu fac parte din aplicație."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.14.0",
-      "teaser": "O sandbox pentru pluginurile Mumble, o donație de date opțională, setări mai ordonate cu o pagină proprie pentru notificări, un sunet propriu pentru fiecare notificare, iar patru funcții nu mai sunt beta.",
-      "summary": "0.14.0 este o actualizare mare. Noutăți: un sandbox pentru pluginurile Mumble de la terți, o donație de date opțională și aspectul Mumcord pentru paginile pluginurilor. Setările sunt puse în ordine, cu pagini proprii pentru notificări, partajare, microfon și audio, iar fiecare notificare primește sunetul ei. Imaginile la dimensiune completă, cea mai puternică reducere a zgomotului, comutatorul care ține sunetul altor aplicații departe de microfonul tău și modul cu latență mică nu mai sunt beta. Pe lângă acestea, multe remedieri în chat, în antetul canalului, în setările rapide și la vizionările împreună. O parte din toate acestea e încă în lucru și apare într-un grup separat mai jos.",
+      "teaser": "Un sandbox pentru pluginurile Mumble, pachete de sunete și un sunet propriu pentru fiecare notificare, o donație opțională de date, setări mai ordonate, iar patru funcții ies din beta.",
+      "summary": "0.14.0 este o actualizare mare. Noutăți: un sandbox pentru pluginurile Mumble ale terților, o donație opțională de date, pachete de sunete cu trei pachete noi integrate și aspectul Mumcord pentru paginile pluginurilor. Setările sunt ordonate, cu pagini proprii pentru notificări, partajare, microfon și audio, iar fiecare notificare primește sunetul ei. Imaginile la dimensiune completă, cea mai puternică suprimare a zgomotului, comutatorul care ține sunetul altor aplicații departe de microfon și modul cu latență mică nu mai sunt beta. Pe deasupra vin multe remedieri în chat, în antetul canalului, la cameră, la actualizator și la vizionările în grup.",
       "groups": [
         {
           "title": "Nou",
           "items": [
             "Pluginurile Mumble pot rula într-un sandbox (#981). Pornește „Rulează într-un sandbox” în detaliile unui plugin și el nu mai poate folosi rețeaua, porni alte programe sau schimba fișierele tale.",
             "„Ajută la îmbunătățirea Mumcord” este o donație opțională de date, cu două comutatoare, ambele oprite la început (#908). Nu trimite niciodată nume, adrese de server, chat, audio sau ceva despre pluginuri.",
-            "Paginile pluginurilor pot arăta ca Mumcord fără să-i copieze designul (#691). Primesc tema Mumcord și pot folosi kitul lui de interfață pentru butoane, comutatoare, câmpuri de text și dialoguri."
+            "Paginile pluginurilor pot arăta ca Mumcord fără să-i copieze designul (#691). Primesc tema Mumcord și pot folosi kitul lui de interfață pentru butoane, comutatoare, câmpuri de text și dialoguri.",
+            "Pachete de sunete și sunetele tale (#1113). Pe lângă „Rich” și „Classic” există trei pachete noi integrate: Retro Arcade, Calm și Lo-fi. Poți importa pachete ca fișiere `.mcsounds` sau poți înlocui sunete individuale cu un fișier al tău. Instalările noi pornesc cu Lo-fi.",
+            "Fiecare notificare are acum un sunet propriu (#1116). Vizionările în grup, partajările de ecran, camerele și persoanele care intră sau pleacă foloseau înainte sunetele pentru intrare, ieșire și închidere."
           ]
         },
         {
           "title": "Îmbunătățit",
           "items": [
             "Imaginile la dimensiune completă nu mai sunt beta (#1068). „Oferă imaginile mele la dimensiune completă” și „Încarcă imagini la dimensiune completă de la alții” au pierdut insigna Beta. Funcționează și sunt setate ca înainte.",
-            "Setările rapide au un grup nou pliabil „Partajare”, deasupra grupului „Beta” (#1068). Conține previzualizările de link-uri, ce asculți, jocul tău și cele două comutatoare pentru imaginile la dimensiune completă.",
+            "Setările rapide au un grup nou „Partajare” deasupra lui „Beta” (#1068). Conține previzualizările de linkuri, ce asculți, jocul tău și cele două comutatoare pentru imaginile la dimensiune completă.",
             "Cea mai puternică reducere a zgomotului, „Avansat (AI)”, și „Elimină și sunetul altor aplicații” nu mai sunt beta (#1069). Ambele funcționează acum fiabil. Dispare doar insigna, valorile implicite și nivelul recomandat rămân la fel.",
             "Stratul Vulkan, hook-ul OpenGL și canalul de joc ale overlay-ului din joc de pe Linux stau acum într-un crate open source, ingame-overlay, pe care îl pot folosi și alte programe (#456). Pentru tine nu se schimbă nimic.",
             "Proiectul are acum o guvernanță scrisă, un cod de conduită, o prezentare a ceea ce protejează Mumcord și un model de amenințări (#1079). Acoperirea cu teste se măsoară la fiecare pull request (#1078).",
@@ -4355,7 +4411,10 @@
             "Pagina de setări “Voice & Audio” este acum împărțită în două pagini, “Microphone” și “Audio” (#1117). Cardurile folosite rar stau într-un rând restrâns “Advanced” la finalul fiecărei pagini.",
             "Și “Chat & Notifications” este acum două pagini (#1115). În “Notifications” alegi pentru fiecare eveniment între oprit, notificare, sunet sau ambele, iar notificările au un volum propriu.",
             "O nouă pagină de setări “Sharing” adună ce partajează Mumcord cu alții și ce încarcă de pe alte site-uri (#1118). Grupul Sharing din setările rapide listează aceleași comutatoare.",
-            "Efectele de fundal ale camerei folosesc acum bgmatte 0.3.0 (#1138). Estomparea arată exact ca înainte. Mulțumim lui @chriexpe pentru contribuțiile la bgmatte."
+            "Efectele de fundal ale camerei folosesc mai puțin CPU și păstrează culori exacte la camerele care trimit BT.709 (#1141). Vine odată cu bgmatte 0.3.0 și 0.4.0 (#1138). Mulțumim lui @chriexpe pentru idee și pentru contribuțiile la bgmatte.",
+            "Decuparea fundalului camerei tale arată mai puține halouri și mai puțină întârziere după o pauză sau după o schimbare a formatului camerei (#1152). Mulțumim lui @chriexpe pentru idee.",
+            "Grupurile „Partajare” și „Beta” din setările rapide se deschid în lateral ca submeniu (#1119). Meniul își păstrează înălțimea și nimic nu sare. De la tastatură, → deschide un grup, iar ← se întoarce.",
+            "Valori implicite mai liniștite pentru notificări (#1144). Acțiunile tale și persoanele care intră și ies încep pe „Sunet” în loc de „Ambele” și nu mai arată un pop-up într-un profil nou. Profilurile din 0.13 și mai vechi își păstrează alegerile."
           ]
         },
         {
@@ -4376,7 +4435,12 @@
             "Cardul de profil care apare când treci cu mouse-ul peste o persoană nu mai depășește marginea ferestrei (#1112).",
             "Indiciile de tastatură destinate doar cititoarelor de ecran nu mai apar pe ecran sub panoul pentru calitatea vocii (#1106).",
             "Partea de sus a panoului pentru calitatea vocii e mai ordonată (#1107): titlul și evaluarea sunt pe un rând, iar serverul și pingul dedesubt.",
-            "Închiderea Mumcord la câteva secunde după prima pornire sau după o actualizare nu mai provoacă o cădere la ieșire (#1125)."
+            "Închiderea Mumcord la câteva secunde după prima pornire sau după o actualizare nu mai provoacă o cădere la ieșire (#1125).",
+            "Verificarea actualizărilor în timp ce se descarcă o actualizare nu mai blochează actualizatorul (#1126). Înainte, nu mai răspundea până reporneai Mumcord.",
+            "Camera ta se oprește imediat ce serverul te dă afară sau te banează ori conexiunea se pierde (#1124). Înainte, rămânea pornită, cu lumina camerei aprinsă, până te conectai din nou.",
+            "Camerele web USB care trimit MJPEG nu mai arată prea mult contrast (#1147). Zonele întunecate deveneau negre, iar cele luminoase albe. Remedierea ajunge și la cei care privesc pe versiuni mai vechi de Mumcord.",
+            "Sunetele de notificare nu mai dispar după ce playerul de sunete al pluginurilor se oprește neașteptat (#1128).",
+            "Un al doilea clic pe „Adaugă reacție” de lângă un mesaj închide din nou rândul de reacții rapide (#1129)."
           ]
         },
         {
@@ -4385,19 +4449,6 @@
             "Aplicația nu mai folosește paste 1.0.15, care nu mai este întreținut (RUSTSEC-2024-0436) (#1075). Nu se știe nicio problemă de securitate și rula doar la construirea Mumcord, așa că nimeni nu a fost afectat.",
             "Overlay-ul din joc nu mai folosește ttf-parser și owned_ttf_parser, care nu mai sunt întreținute (RUSTSEC-2026-0192) (#1076). Acum își citește fontul cu skrifa 0.50, iar textul arată la fel.",
             "semver 6.3.2 remediază analiza lentă a intervalelor de versiuni create special (GHSA-rfgr-cjwv-66j6) (#1135). Pachetul e folosit doar de uneltele de build și de testare ale Mumcord, deci utilizatorii nu au fost afectați."
-          ]
-        },
-        {
-          "title": "Încă în lucru",
-          "items": [
-            "Pachetele tale de sunete: un set întreg de sunete proprii de notificare sau sunete individuale înlocuite (#1113).",
-            "Fiecare notificare ar trebui să primească sunetul ei (#1116). Azi 21 de evenimente împart 14 sunete.",
-            "Grupurile din setările rapide ar trebui să se deschidă lateral ca submeniuri, ca meniul să nu mai crească și nimic să nu sară (#1119).",
-            "Camera ar trebui să se oprească atunci când serverul te dă afară (#1124). Acum continuă să meargă.",
-            "Programul de actualizare ar trebui să nu mai rămână blocat când o verificare de actualizare rulează în timpul unei descărcări (#1126).",
-            "Amestecarea sunetelor unui plugin în vocea ta ar trebui să se încheie curat când partea de sunet a pluginului se oprește (#1128).",
-            "Efectele camerei ar trebui să folosească codificarea de culoare proprie a camerei (BT.709), astfel încât culorile să rămână exacte (#1141).",
-            "Notificările ar trebui să primească valori implicite mai discrete pentru acțiunile tale și pentru persoanele care intră sau pleacă (#1144)."
           ]
         }
       ]

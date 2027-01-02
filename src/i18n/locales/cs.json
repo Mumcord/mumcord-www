@@ -1544,7 +1544,7 @@
           {
             "id": "notifications-per-kind",
             "title": "Upozornění podle druhu",
-            "body": "Pro nové zprávy a pro každý druh aktivity si zvlášť vybereš Vypnuto, V aplikaci, Systém nebo Obojí. Jde to v Nastavení, nebo už při úvodním nastavení."
+            "body": "Pro každou událost vybereš Vypnuto, Oznámení, Zvuk nebo Obojí a také, zda tě systém upozorní i tehdy, když je Mumcord na pozadí. Od 0.14.0 je to všechno na vlastní stránce Oznámení, se samostatnou hlasitostí zvuků oznámení."
           }
         ]
       },
@@ -1651,7 +1651,7 @@
           {
             "id": "recording",
             "title": "Nahrávání hovorů",
-            "body": "Nahraj kanál, ve kterém jsi, jen na svém počítači. Buď jako jeden soubor (Opus nebo WAV), nebo pro podcast jeden soubor na osobu. Tlačítko nahrávání je v hlasové liště a v nabídce hlasu, nebo si ho dáš na klávesovou zkratku.",
+            "body": "Nahrávej kanál, ve kterém jsi, jen na vlastním počítači. Buď jako jeden soubor (Opus nebo WAV), nebo pro podcast jeden soubor na osobu. Od 0.14.0 ho spustíš z nabídky Aplikace v chatu hlasového kanálu nebo ho dáš na klávesovou zkratku.",
             "alt": "Okno „Nahrát tento hovor“ s režimem, formátem a složkou"
           },
           {
@@ -1894,6 +1894,11 @@
             "alt": "Seznam pluginů Mumble s varováním a přepínači"
           },
           {
+            "id": "mumble-plugin-sandbox",
+            "title": "Sandbox pro pluginy Mumble",
+            "body": "Zapni „Spustit v sandboxu“ v detailech pluginu a už nemůže otevírat síťová spojení, spouštět jiné programy ani měnit tvé soubory. Na Linuxu s Landlockem a na macOS nemůže číst ani tvé soubory. Je vypnuto, dokud to nezapneš."
+          },
+          {
             "id": "poll",
             "title": "Hlasování",
             "body": "Jedna otázka, 2 až 10 možností a výsledky přibývají živě v kartě v chatu i v panelu. Jeden hlas na osobu. Kdo Mumcord nemá, hlasuje v chatu přes !poll 1, !poll 2 …",
@@ -1965,6 +1970,11 @@
             "title": "Odkazy na pluginy jako karty",
             "body": "Odkaz na oficiální plugin se v chatu změní v kartu s ikonou, názvem a krátkým popisem. Odtud plugin nainstaluješ, otevřeš nebo se podíváš na podrobnosti.",
             "alt": "Karta odkazu na plugin v chatu s tlačítkem Nainstalovat"
+          },
+          {
+            "id": "plugin-ui-kit",
+            "title": "Stránky pluginů ve vzhledu Mumcordu",
+            "body": "Každá stránka pluginu dostane motiv Mumcordu a při jeho přepnutí se změní s ním. Autoři pluginů mohou také použít UI kit Mumcordu pro tlačítka, přepínače, textová pole a dialogy místo vytváření designu znovu."
           }
         ]
       },
@@ -1987,7 +1997,12 @@
           {
             "id": "sound-themes",
             "title": "Dva zvukové motivy",
-            "body": "Výchozí je „Klasický“ se známými krátkými tóny. „Bohatý“ přináší nové, plnější zvuky. Poslechnout si je můžeš v Nastavení → Zvuky. Je tu i zvuk pro přepnutí kanálu a krátké rozloučení, když Mumcord zavřeš, zatímco jsi v hlasu."
+            "body": "„Classic“ má známé krátké tóny, „Rich“ přináší plnější zvuky. Od 0.14.0 má každá událost vlastní zvuk a poslechneš si je v Nastavení → Oznámení. Je tu také zvuk pro přepnutí kanálu a krátké rozloučení, když ukončíš Mumcord, zatímco jsi v hlasu."
+          },
+          {
+            "id": "sound-packs",
+            "title": "Zvukové balíčky a tvé vlastní zvuky",
+            "body": "Zvuky oznámení vybíráš jako kartu: vestavěná témata Rich a Classic nebo balíčky Retro Arcade, Calm, Lo-fi a od verze 0.14.1 také Heeey. Další balíčky můžeš importovat jako soubory .mcsounds a jednotlivé zvuky nahradit vlastním souborem. Žádný zvuk není hlasitější než ty vestavěné."
           },
           {
             "id": "start-screen",
@@ -2016,6 +2031,16 @@
             "title": "Rychlé nastavení pod ozubeným kolem",
             "body": "Klikneš na ozubené kolo a dostaneš jeden řádek na každé nastavení, rozřazené do skupin Upozornění, Sdílení, Vzhled a Účet. Co které dělá, se skrývá za malým „?“. Funkce v betě, třeba poziční zvuk, mají vlastní skupinu, na začátku sbalenou.",
             "alt": "Rychlé nastavení ve skupinách Upozornění, Sdílení, Vzhled a Účet"
+          },
+          {
+            "id": "data-donation",
+            "title": "Pomoz vylepšit Mumcord",
+            "body": "Dobrovolné darování dat se dvěma přepínači, oba vypnuté, dokud je nezapneš. Jeden hlásí instalace a aktualizace, druhý posílá měření po skončení spojení. Jména, adresy serverů, chat, zvuk ani podrobnosti o pluginech se nikdy neposílají a „Zobrazit, co se posílá“ ti ukáže každou hodnotu."
+          },
+          {
+            "id": "sharing-settings",
+            "title": "Jedna stránka pro vše, co sdílíš",
+            "body": "Stránka Sdílení v Nastavení shromažďuje, co Mumcord sdílí s ostatními a co načítá z jiných webů: co posloucháš, tvou hru, synchronizaci historie, sdílení souborů, náhledy odkazů a obrázky v plné velikosti. Rychlé nastavení ukazuje stejné přepínače."
           },
           {
             "id": "settings-search",
@@ -3821,7 +3846,7 @@
     "outroBody": "Mumcord i oficiální klient mluví stejným protokolem, takže tvůj server zůstane přesně takový, jaký je. Relay je dobrovolný. Když tvoje komunita provozuje mumpeer s relay botem, dostaneš navíc soubory, víc diváků a skryté IP adresy.",
     "download": "Stáhnout Mumcord",
     "relay": "Nastavit mumpeer",
-    "asOf": "Stav k Mumcordu 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
+    "asOf": "Stav k Mumcordu 0.14.1, Mumcord Mobile 0.2.0, mumpeer 0.5 a Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4328,23 +4353,54 @@
   },
   "changelog": [
     {
+      "version": "0.14.1",
+      "teaser": "Nový zvukový balíček, čínská, japonská a korejská jména v herním overlayi a bezpečnostní aktualizace.",
+      "summary": "0.14.1 je malé vydání. Herní overlay zobrazuje čínská, japonská a korejská jména, přibyl čtvrtý vestavěný zvukový balíček a bezpečnostní aktualizace opravují několik problémů s D-Bus na Linuxu.",
+      "groups": [
+        {
+          "title": "Nové",
+          "items": [
+            "Čtvrtý vestavěný zvukový balíček, Heeey: když se někdo připojí do tvého kanálu, mužský hlas zavolá dlouhé „heeey“, pokaždé jednu z pěti nahrávek. Všechny ostatní zvuky pocházejí z tématu, které máš vybrané.",
+            "Zvukové balíčky mohou obsahovat několik verzí jednoho zvuku, až deset, například `user_joined_1.wav` a `user_joined_2.wav`. Mumcord z nich přehraje náhodně jednu, takže zvuk, který slýcháš často, nezní pokaždé stejně."
+          ]
+        },
+        {
+          "title": "Opraveno",
+          "items": [
+            "Čínská, japonská a korejská jména se v herním overlayi zobrazují místo prázdných čtverečků (#1180). Pro znaky, které jeho vlastní písmo nemá, teď overlay používá písmo, které už v počítači je. Díky @ehchhhhe za nahlášení."
+          ]
+        },
+        {
+          "title": "Bezpečnost",
+          "items": [
+            "zbus 5.19.3 a 6.12.0 a zvariant 5.15.3 opravují problémy s D-Bus (RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741) (#1189). Na Linuxu mohl jiný program ve stejné relaci odříznout ikonu v oznamovací oblasti, oznámení nebo push-to-talk, případně shodit Mumcord. Tímto způsobem se nedalo nic přečíst ani změnit.",
+            "ammonia 4.2.9 opravuje chybu při čištění odkazů uvnitř MathML a pád při hluboce vnořeném CSS (RUSTSEC-2026-0716, RUSTSEC-2026-0756) (#1189). Mumcord žádnou z těchto značek nepovoluje a nefiltruje jednotlivé vlastnosti CSS, takže uživatelů se to netýkalo.",
+            "wasmtime 51.0.2 opravuje tři problémy v sandboxu pro pluginy (RUSTSEC-2026-0691, RUSTSEC-2026-0692, RUSTSEC-2026-0693) (#1189). Mumcord dotčené části nepoužívá, takže uživatelů se to netýkalo.",
+            "minimatch, glob, parse5 a js-yaml jsou aktualizované (#1189). Tyto balíčky používají jen nástroje pro sestavení a testování Mumcordu; nejsou součástí aplikace."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.14.0",
-      "teaser": "Sandbox pro pluginy Mumble, dobrovolné darování dat, přehlednější nastavení s vlastní stránkou pro oznámení, vlastní zvuk pro každé oznámení a čtyři funkce opouštějí betu.",
-      "summary": "Verze 0.14.0 je velká aktualizace. Novinkou jsou sandbox pro pluginy třetích stran pro Mumble, dobrovolné darování dat a vzhled Mumcordu pro stránky pluginů. Nastavení se uklízí, s vlastními stránkami pro oznámení, sdílení, mikrofon a zvuk, a každé oznámení dostane vlastní zvuk. Obrázky v plné velikosti, nejsilnější potlačení šumu, přepínač, který drží zvuk jiných aplikací mimo tvůj mikrofon, a režim s nízkou latencí už nejsou beta. K tomu přibývá spousta oprav v chatu, v záhlaví kanálu, v rychlých nastaveních a ve společném sledování. Část z toho je ještě rozpracovaná a je uvedena v samostatné skupině níže.",
+      "teaser": "Sandbox pro pluginy Mumble, zvukové balíčky a vlastní zvuk pro každé oznámení, dobrovolné darování dat, přehlednější nastavení a čtyři funkce opouštějí betu.",
+      "summary": "0.14.0 je velká aktualizace. Nově přibývá sandbox pro pluginy Mumble třetích stran, dobrovolné darování dat, zvukové balíčky se třemi novými vestavěnými a vzhled Mumcordu pro stránky pluginů. Nastavení se uklízí, s vlastními stránkami pro oznámení, sdílení, mikrofon a zvuk, a každé oznámení dostává vlastní zvuk. Obrázky v plné velikosti, nejsilnější potlačení šumu, přepínač, který drží zvuk jiných aplikací mimo tvůj mikrofon, a režim s nízkou latencí už nejsou beta. K tomu přibývá mnoho oprav v chatu, záhlaví kanálu, kameře, aktualizátoru a watch parties.",
       "groups": [
         {
           "title": "Nové",
           "items": [
             "Pluginy pro Mumble mohou běžet v sandboxu (#981). Zapni „Spouštět v sandboxu“ v podrobnostech pluginu a nebude moct používat síť, spouštět jiné programy ani měnit tvoje soubory.",
             "„Pomoz zlepšit Mumcord“ je dobrovolné darování dat se dvěma přepínači, oba jsou zpočátku vypnuté (#908). Nikdy neposílá jména, adresy serverů, chat, zvuk ani nic o pluginech.",
-            "Stránky pluginů mohou vypadat jako Mumcord, aniž by kopírovaly jeho design (#691). Dostanou téma Mumcordu a mohou používat jeho UI sadu pro tlačítka, přepínače, textová pole a dialogy."
+            "Stránky pluginů mohou vypadat jako Mumcord, aniž by kopírovaly jeho design (#691). Dostanou téma Mumcordu a mohou používat jeho UI sadu pro tlačítka, přepínače, textová pole a dialogy.",
+            "Zvukové balíčky a tvé vlastní zvuky (#1113). Vedle „Rich“ a „Classic“ jsou tři nové vestavěné balíčky: Retro Arcade, Calm a Lo-fi. Balíčky můžeš importovat jako soubory `.mcsounds` nebo nahradit jednotlivé zvuky vlastním souborem. Nové instalace začínají s Lo-fi.",
+            "Každé oznámení má nyní vlastní zvuk (#1116). Watch parties, sdílení obrazovky, kamery a lidé, kteří se připojují nebo odcházejí, dříve sdíleli zvuky pro vstup, odchod a zavěšení."
           ]
         },
         {
           "title": "Vylepšeno",
           "items": [
             "Obrázky v plné velikosti už nejsou beta (#1068). „Nabízet moje obrázky v plné velikosti“ a „Načítat obrázky v plné velikosti od ostatních“ přišly o odznak Beta. Fungují a jsou nastavené jako dřív.",
-            "Rychlá nastavení mají novou sbalitelnou skupinu „Sdílení“ nad skupinou „Beta“ (#1068). Najdeš v ní náhledy odkazů, co posloucháš, svou hru a dva přepínače pro obrázky v plné velikosti.",
+            "Rychlé nastavení má novou skupinu „Sdílení“ nad „Beta“ (#1068). Obsahuje náhledy odkazů, co posloucháš, tvou hru a dva přepínače pro obrázky v plné velikosti.",
             "Nejsilnější potlačení šumu, „Pokročilé (AI)“, a „Odstranit i zvuk jiných aplikací“ už nejsou beta (#1069). Obojí teď funguje spolehlivě. Zmizel jen odznak, výchozí hodnoty a doporučená úroveň zůstávají.",
             "Vulkan vrstva, OpenGL hook a herní kanál overlaye v Linuxu jsou teď v open-source cratu ingame-overlay, který mohou používat i jiné programy (#456). Pro tebe se nic nemění.",
             "Projekt má nově sepsané řízení, kodex chování, přehled toho, co Mumcord chrání, a model hrozeb (#1079). Pokrytí testy se měří u každého pull requestu (#1078).",
@@ -4355,7 +4411,10 @@
             "Stránka nastavení „Hlas a zvuk“ jsou nyní dvě stránky, „Mikrofon“ a „Zvuk“ (#1117). Zřídka používané karty čekají ve sbaleném řádku „Pokročilé“ na konci každé stránky.",
             "„Chat a oznámení“ jsou nyní také dvě stránky (#1115). Na stránce „Oznámení“ vybíráš pro každou událost mezi vypnuto, oznámení, zvuk nebo obojí a oznámení mají vlastní hlasitost.",
             "Nová stránka nastavení „Sdílení“ shrnuje, co Mumcord sdílí s ostatními a co načítá z jiných webů (#1118). Skupina „Sdílení“ v rychlém nastavení uvádí stejné přepínače.",
-            "Efekty pozadí kamery nyní používají bgmatte 0.3.0 (#1138). Rozostření vypadá úplně stejně jako dřív. Děkujeme @chriexpe za příspěvky do bgmatte."
+            "Efekty pozadí kamery zatěžují méně CPU a zachovávají přesné barvy u kamer, které posílají BT.709 (#1141). Přichází s bgmatte 0.3.0 a 0.4.0 (#1138). Díky @chriexpe za nápad a příspěvky do bgmatte.",
+            "Vyříznutí pozadí tvé kamery ukazuje méně svatozáří a méně zpoždění po pauze nebo změně formátu kamery (#1152). Díky @chriexpe za nápad.",
+            "Skupiny „Sdílení“ a „Beta“ v rychlém nastavení se otevírají do strany jako podnabídka (#1119). Nabídka si drží výšku a nic neskáče. Na klávesnici → otevře skupinu a ← vrátí zpět.",
+            "Klidnější výchozí hodnoty oznámení (#1144). Tvé vlastní akce a lidé, kteří přicházejí a odcházejí, začínají na „Zvuk“ místo „Obojí“ a v novém profilu už neukazují vyskakovací okno. Profily z 0.13 a starší si své volby ponechají."
           ]
         },
         {
@@ -4376,7 +4435,12 @@
             "Profilová karta, která se zobrazí při najetí myší, už nepřesahuje okraj okna (#1112).",
             "Nápovědy ke klávesám, které jsou jen pro čtečky obrazovky, se už nezobrazují na obrazovce pod panelem kvality hlasu (#1106).",
             "Horní část panelu kvality hlasu je přehlednější (#1107): název a hodnocení jsou v jednom řádku, server a ping pod nimi.",
-            "Ukončení Mumcordu pár sekund po prvním spuštění nebo po aktualizaci už nekončí pádem při zavírání (#1125)."
+            "Ukončení Mumcordu pár sekund po prvním spuštění nebo po aktualizaci už nekončí pádem při zavírání (#1125).",
+            "Kontrola aktualizací během stahování aktualizace už aktualizátor nezasekne (#1126). Dříve přestal reagovat, dokud jsi Mumcord nerestartoval.",
+            "Tvá kamera se vypne hned, jakmile tě server vyhodí nebo zabanuje nebo se ztratí spojení (#1124). Dříve běžela dál, se svítící kontrolkou kamery, dokud ses znovu nepřipojil.",
+            "USB webkamery, které posílají MJPEG, už neukazují příliš velký kontrast (#1147). Tmavé části černaly a světlé bělaly. Oprava se dostane i k lidem, kteří sledují ve starších verzích Mumcordu.",
+            "Zvuky oznámení už nemizí, když se přehrávač zvuků pluginů nečekaně zastaví (#1128).",
+            "Druhé kliknutí na „Přidat reakci“ vedle zprávy opět zavře řadu rychlých reakcí (#1129)."
           ]
         },
         {
@@ -4385,19 +4449,6 @@
             "Aplikace už nepoužívá paste 1.0.15, který se už neudržuje (RUSTSEC-2024-0436) (#1075). Žádný bezpečnostní problém není znám a běželo to jen při sestavování Mumcordu, takže se to nikoho nedotklo.",
             "Herní overlay už nepoužívá ttf-parser a owned_ttf_parser, které se už neudržují (RUSTSEC-2026-0192) (#1076). Písmo teď čte přes skrifa 0.50 a text vypadá stejně.",
             "semver 6.3.2 opravuje pomalé zpracování záměrně vytvořených rozsahů verzí (GHSA-rfgr-cjwv-66j6) (#1135). Tento balíček používají jen nástroje Mumcordu pro sestavení a testy, takže uživatele se to netýkalo."
-          ]
-        },
-        {
-          "title": "Ještě se na tom pracuje",
-          "items": [
-            "Vlastní zvukové balíčky: celá sada tvých vlastních zvuků oznámení nebo jednotlivé nahrazené zvuky (#1113).",
-            "Každé oznámení má dostat vlastní zvuk (#1116). Dnes se o 14 zvuků dělí 21 událostí.",
-            "Skupiny v rychlém nastavení se mají otevírat do strany jako podnabídky, aby nabídka už nerostla a nic neskákalo (#1119).",
-            "Kamera se má vypnout, když tě server vyhodí (#1124). Dnes běží dál.",
-            "Aktualizátor se má přestat zasekávat, když se kontrola aktualizací spustí během stahování (#1126).",
-            "Mixování zvuků pluginů do tvého hlasu má skončit čistě, když se zvuková část pluginu zastaví (#1128).",
-            "Efekty kamery mají používat vlastní kódování barev kamery (BT.709), aby barvy zůstaly věrné (#1141).",
-            "Oznámení mají dostat tišší výchozí hodnoty pro tvé vlastní akce a pro lidi, kteří přicházejí nebo odcházejí (#1144)."
           ]
         }
       ]

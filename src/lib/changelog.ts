@@ -34,9 +34,38 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.14.1",
+      teaser: "Ein neues Soundpaket, chinesische, japanische und koreanische Namen im In-Game-Overlay und Sicherheitsupdates.",
+      summary: "0.14.1 ist ein kleines Update. Das In-Game-Overlay zeigt chinesische, japanische und koreanische Namen, es gibt ein viertes eingebautes Soundpaket, und Sicherheitsupdates beheben unter Linux mehrere Probleme mit D-Bus.",
+      groups: [
+        {
+          title: "Neu",
+          items: [
+            "Ein viertes eingebautes Soundpaket, Heeey: Wenn jemand deinen Kanal betritt, ruft ein Mann ein langes „Heeey“, jedes Mal eine von fünf Aufnahmen. Alle anderen Töne kommen aus dem Thema, das du gewählt hast.",
+            "Soundpakete können mehrere Aufnahmen eines Tons mitbringen, bis zu zehn, etwa `user_joined_1.wav` und `user_joined_2.wav`. Mumcord spielt jedes Mal zufällig eine davon, damit ein häufiger Ton nicht immer gleich klingt.",
+          ],
+        },
+        {
+          title: "Behoben",
+          items: [
+            "Chinesische, japanische und koreanische Namen erscheinen im In-Game-Overlay statt leerer Kästchen (#1180). Für Zeichen, die die eigene Schrift nicht hat, nutzt das Overlay jetzt eine Schrift, die schon auf dem Rechner ist. Danke an @ehchhhhe für die Meldung.",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "zbus 5.19.3 und 6.12.0 sowie zvariant 5.15.3 beheben Probleme mit D-Bus (RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741) (#1189). Unter Linux konnte ein anderes Programm in derselben Sitzung Tray-Symbol, Benachrichtigungen oder Push-to-Talk abschneiden oder Mumcord abstürzen lassen. Lesen oder ändern ließ sich so nichts.",
+            "ammonia 4.2.9 behebt einen Fehler beim Bereinigen von Links in MathML und einen Absturz bei tief verschachteltem CSS (RUSTSEC-2026-0716, RUSTSEC-2026-0756) (#1189). Mumcord erlaubt diese Tags nicht und filtert keine einzelnen CSS-Eigenschaften, Nutzer waren also nicht betroffen.",
+            "wasmtime 51.0.2 behebt drei Probleme in der Plugin-Sandbox (RUSTSEC-2026-0691, RUSTSEC-2026-0692, RUSTSEC-2026-0693) (#1189). Mumcord nutzt die betroffenen Teile nicht, Nutzer waren also nicht betroffen.",
+            "minimatch, glob, parse5 und js-yaml sind aktualisiert (#1189). Nur Mumcords Build- und Testwerkzeuge nutzen diese Pakete, sie sind nicht Teil der App.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.14.0",
-      teaser: "Sandbox für Mumble-Plugins, freiwillige Datenspende, aufgeräumte Einstellungen mit eigener Seite für Benachrichtigungen, ein eigener Ton pro Benachrichtigung, und vier Funktionen sind keine Beta mehr.",
-      summary: "0.14.0 ist ein großes Update. Neu sind eine Sandbox für Mumble-Plugins von Dritten, eine freiwillige Datenspende und Mumcords Aussehen für Plugin-Seiten. Die Einstellungen werden aufgeräumt, mit eigenen Seiten für Benachrichtigungen, Teilen, Mikrofon und Audio, und jede Benachrichtigung bekommt ihren eigenen Ton. Bilder in voller Größe, die stärkste Rauschunterdrückung, der Schalter, der den Ton anderer Programme aus dem Mikrofon hält, und der Modus für niedrige Latenz sind keine Beta mehr. Dazu kommen viele Korrekturen im Chat, in der Kanalkopfzeile, in den Schnelleinstellungen und bei Watch-Partys. Ein Teil davon ist noch in Arbeit und steht unten in einer eigenen Gruppe.",
+      teaser: "Sandbox für Mumble-Plugins, Soundpakete und ein eigener Ton pro Benachrichtigung, freiwillige Datenspende, aufgeräumte Einstellungen, und vier Funktionen sind keine Beta mehr.",
+      summary: "0.14.0 ist ein großes Update. Neu sind eine Sandbox für Mumble-Plugins von Dritten, eine freiwillige Datenspende, Soundpakete mit drei neuen eingebauten Paketen und Mumcords Aussehen für Plugin-Seiten. Die Einstellungen werden aufgeräumt, mit eigenen Seiten für Benachrichtigungen, Teilen, Mikrofon und Audio, und jede Benachrichtigung bekommt ihren eigenen Ton. Bilder in voller Größe, die stärkste Rauschunterdrückung, der Schalter, der den Ton anderer Programme aus dem Mikrofon hält, und der Modus für niedrige Latenz sind keine Beta mehr. Dazu kommen viele Korrekturen im Chat, in der Kanalkopfzeile, bei der Kamera, beim Updater und bei Watch-Partys.",
       groups: [
         {
           title: "Neu",
@@ -44,13 +73,15 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Mumble-Plugins können in einer Sandbox laufen (#981). Schalte in den Details „In einer Sandbox ausführen“ ein, dann kann das Plugin kein Netzwerk nutzen, keine Programme starten und deine Dateien nicht ändern.",
             "„Hilf mit, Mumcord zu verbessern“ ist eine freiwillige Datenspende mit zwei Schaltern, beide anfangs aus (#908). Namen, Serveradressen, Chat, Ton oder Angaben zu Plugins werden nie gesendet.",
             "Plugin-Seiten können aussehen wie Mumcord, ohne dessen Design nachzubauen (#691). Sie bekommen Mumcords Theme und können sein UI-Kit für Knöpfe, Schalter, Textfelder und Dialoge nutzen.",
+            "Soundpakete und eigene Töne (#1113). Neben „Reichhaltig“ und „Klassisch“ gibt es drei neue eingebaute Pakete, Retro Arcade, Calm und Lo-fi. Du kannst Pakete als `.mcsounds`-Datei importieren oder einzelne Töne durch eine eigene Datei ersetzen. Neue Installationen starten mit Lo-fi.",
+            "Jede Benachrichtigung hat jetzt ihren eigenen Ton (#1116). Watch-Partys, Bildschirmfreigaben, Kameras und Leute, die sich verbinden oder gehen, haben sich bisher Töne mit Beitreten, Verlassen und Auflegen geteilt.",
           ],
         },
         {
           title: "Verbessert",
           items: [
             "Bilder in voller Größe sind keine Beta mehr (#1068). „Meine Bilder in Originalgröße anbieten“ und „Bilder anderer in Originalgröße laden“ haben ihre Beta-Markierung verloren, sonst bleibt alles gleich.",
-            "Die Schnelleinstellungen haben eine neue aufklappbare Gruppe „Teilen“ über „Beta“ (#1068). Darin stecken Link-Vorschauen, was du hörst, dein Spiel und die zwei Schalter für Bilder in voller Größe.",
+            "Die Schnelleinstellungen haben eine neue Gruppe „Teilen“ über „Beta“ (#1068). Darin stecken Link-Vorschauen, was du hörst, dein Spiel und die zwei Schalter für Bilder in voller Größe.",
             "Die stärkste Rauschunterdrückung, „Erweitert (KI)“, und „Auch den Ton anderer Apps entfernen“ sind keine Beta mehr (#1069). Beide laufen inzwischen zuverlässig. Weg ist nur die Markierung, die Voreinstellungen und die empfohlene Stufe bleiben gleich.",
             "Vulkan-Layer, OpenGL-Hook und Spielekanal des Linux-In-Game-Overlays liegen jetzt in einem eigenen Open-Source-Crate, ingame-overlay, das auch andere Programme nutzen können (#456). Für dich ändert sich nichts.",
             "Das Projekt hat jetzt aufgeschrieben, wer was entscheidet, einen Verhaltenskodex, eine Übersicht, was Mumcord schützt, und ein Bedrohungsmodell (#1079). Die Testabdeckung wird bei jedem Pull Request gemessen (#1078).",
@@ -61,7 +92,10 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Die Einstellungsseite „Sprache & Audio“ ist jetzt zwei Seiten, „Mikrofon“ und „Audio“ (#1117). Selten gebrauchte Karten warten am Ende jeder Seite in einer eingeklappten Zeile „Erweitert“.",
             "Auch „Chat & Benachrichtigungen“ ist jetzt zwei Seiten (#1115). Unter „Benachrichtigungen“ wählst du für jedes Ereignis Aus, Benachrichtigung, Ton oder beides, und Benachrichtigungen haben eine eigene Lautstärke.",
             "Eine neue Einstellungsseite „Teilen“ sammelt, was Mumcord mit anderen teilt und was es von anderen Seiten lädt (#1118). Die Gruppe „Teilen“ in den Schnelleinstellungen zeigt dieselben Schalter.",
-            "Die Hintergrundeffekte der Kamera nutzen jetzt bgmatte 0.3.0 (#1138). Die Unschärfe sieht genauso aus wie vorher. Danke an @chriexpe für die Beiträge zu bgmatte.",
+            "Die Hintergrundeffekte der Kamera brauchen weniger CPU und zeigen bei Kameras, die BT.709 senden, die richtigen Farben (#1141). Das kommt mit bgmatte 0.3.0 und 0.4.0 (#1138). Danke an @chriexpe für die Idee und die Beiträge zu bgmatte.",
+            "Der Kamera-Hintergrund zeigt nach einer Pause oder einem Formatwechsel der Kamera weniger Säume und zieht weniger nach (#1152). Danke an @chriexpe für die Idee.",
+            "Die Gruppen „Teilen“ und „Beta“ in den Schnelleinstellungen öffnen sich als Untermenü zur Seite (#1119). Das Menü behält seine Höhe und nichts springt. Mit der Tastatur öffnet → eine Gruppe, ← geht zurück.",
+            "Leisere Voreinstellungen für Benachrichtigungen (#1144). Deine eigenen Aktionen und Leute, die kommen oder gehen, starten auf „Ton“ statt „Beides“ und zeigen in einem neuen Profil kein Pop-up mehr. Profile aus 0.13 und älter behalten ihre Auswahl.",
           ],
         },
         {
@@ -83,6 +117,11 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Tastaturhinweise, die nur für Screenreader gedacht sind, stehen nicht mehr sichtbar unter dem Panel zur Sprachqualität (#1106).",
             "Der Kopf des Panels zur Sprachqualität ist aufgeräumter (#1107): Titel und Bewertung stehen in einer Zeile, Server und Ping darunter.",
             "Mumcord stürzt beim Beenden nicht mehr ab, wenn du es wenige Sekunden nach dem ersten Start oder nach einem Update schließt (#1125).",
+            "Eine Update-Prüfung, während ein Update lädt, friert den Updater nicht mehr ein (#1126). Bisher reagierte er nicht mehr, bis du Mumcord neu gestartet hast.",
+            "Deine Kamera geht aus, sobald der Server dich kickt oder bannt oder die Verbindung abbricht (#1124). Bisher lief sie mit leuchtender Kameralampe weiter, bis du dich wieder verbunden hast.",
+            "USB-Webcams, die MJPEG senden, zeigen nicht mehr zu viel Kontrast (#1147). Dunkles wurde schwarz und Helles weiß. Die Korrektur kommt auch bei Zuschauern mit älteren Mumcord-Versionen an.",
+            "Benachrichtigungstöne fehlen nicht mehr, nachdem der Player für Plugin-Sounds unerwartet gestoppt ist (#1128).",
+            "Ein zweiter Klick auf „Reaktion hinzufügen“ neben einer Nachricht schließt die Zeile mit den Schnellreaktionen wieder (#1129).",
           ],
         },
         {
@@ -91,19 +130,6 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Die App nutzt paste 1.0.15 nicht mehr, das nicht mehr gepflegt wird (RUSTSEC-2024-0436) (#1075). Ein Sicherheitsproblem ist nicht bekannt, und es lief nur beim Bauen von Mumcord, betroffen war also niemand.",
             "Das In-Game-Overlay nutzt ttf-parser und owned_ttf_parser nicht mehr, die nicht mehr gepflegt werden (RUSTSEC-2026-0192) (#1076). Es liest seine Schrift jetzt mit skrifa 0.50, der Text sieht gleich aus.",
             "semver 6.3.2 behebt das langsame Auswerten präparierter Versionsbereiche (GHSA-rfgr-cjwv-66j6) (#1135). Nur Mumcords Build- und Testwerkzeuge nutzen das Paket, Nutzer waren nicht betroffen.",
-          ],
-        },
-        {
-          title: "Noch in Arbeit",
-          items: [
-            "Eigene Soundpakete: ein ganzer Satz eigener Benachrichtigungstöne oder einzelne ersetzte Töne (#1113).",
-            "Jede Benachrichtigung soll ihren eigenen Ton bekommen (#1116). Bisher teilen sich 21 Ereignisse 14 Töne.",
-            "Gruppen in den Schnelleinstellungen sollen sich als Untermenü zur Seite öffnen, damit das Menü nicht mehr wächst und nichts springt (#1119).",
-            "Die Kamera soll ausgehen, wenn der Server dich rauswirft (#1124). Heute läuft sie weiter.",
-            "Der Updater soll nicht mehr hängen bleiben, wenn während eines Downloads eine Update-Prüfung läuft (#1126).",
-            "Das Einmischen von Plugin-Sounds in deine Stimme soll sauber enden, wenn der Sound-Teil eines Plugins stoppt (#1128).",
-            "Kameraeffekte sollen die Farbkodierung der Kamera selbst nutzen (BT.709), damit Farben exakt bleiben (#1141).",
-            "Benachrichtigungen sollen leisere Voreinstellungen bekommen für deine eigenen Aktionen und für Leute, die kommen oder gehen (#1144).",
           ],
         },
       ],
@@ -1207,9 +1233,38 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
   ],
   en: [
     {
+      version: "0.14.1",
+      teaser: "A new sound pack, Chinese, Japanese and Korean names in the in-game overlay, and security updates.",
+      summary: "0.14.1 is a small one. The in-game overlay shows Chinese, Japanese and Korean names, there's a fourth built-in sound pack, and security updates fix several D-Bus problems on Linux.",
+      groups: [
+        {
+          title: "New",
+          items: [
+            "A fourth built-in sound pack, Heeey: when someone joins your channel, a man calls out a long “heeey”, one of five takes each time. Every other sound comes from the theme you picked.",
+            "Sound packs can bring several takes of a sound, up to ten, such as `user_joined_1.wav` and `user_joined_2.wav`. Mumcord plays one of them at random, so a sound you hear often doesn't always sound the same.",
+          ],
+        },
+        {
+          title: "Fixed",
+          items: [
+            "Chinese, Japanese and Korean names show in the in-game overlay instead of empty boxes (#1180). For characters its own font doesn't have, the overlay now uses a font that is already on the computer. Thanks to @ehchhhhe for the report.",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "zbus 5.19.3 and 6.12.0 and zvariant 5.15.3 fix D-Bus problems (RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741) (#1189). On Linux, another program in the same session could have cut off the tray icon, notifications or push-to-talk, or crashed Mumcord. Nothing could be read or changed this way.",
+            "ammonia 4.2.9 fixes a mistake in cleaning links inside MathML and a crash on deeply nested CSS (RUSTSEC-2026-0716, RUSTSEC-2026-0756) (#1189). Mumcord allows none of these tags and doesn't filter single CSS properties, so users were not affected.",
+            "wasmtime 51.0.2 fixes three problems in the plugin sandbox (RUSTSEC-2026-0691, RUSTSEC-2026-0692, RUSTSEC-2026-0693) (#1189). Mumcord doesn't use the affected parts, so users were not affected.",
+            "minimatch, glob, parse5 and js-yaml are updated (#1189). Only Mumcord's build and test tools use these packages; they are not part of the app.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.14.0",
-      teaser: "A sandbox for Mumble plugins, an optional data donation, tidier settings with a Notifications page of their own, a sound of its own for every notification, and four features leave beta.",
-      summary: "0.14.0 is a big update. New are a sandbox for third-party Mumble plugins, an optional data donation and Mumcord's look for plugin pages. The settings get tidied up, with pages of their own for notifications, sharing, the microphone and audio, and every notification gets its own sound. Full-size images, the strongest noise suppression, the switch that keeps other apps' sound out of your microphone and low-latency mode are no longer beta. On top come many fixes in the chat, the channel header, the quick settings and watch parties. Part of this is still in the works and listed in a group of its own below.",
+      teaser: "A sandbox for Mumble plugins, sound packs and a sound of its own for every notification, an optional data donation, tidier settings, and four features leave beta.",
+      summary: "0.14.0 is a big update. New are a sandbox for third-party Mumble plugins, an optional data donation, sound packs with three new built-in ones and Mumcord's look for plugin pages. The settings get tidied up, with pages of their own for notifications, sharing, the microphone and audio, and every notification gets its own sound. Full-size images, the strongest noise suppression, the switch that keeps other apps' sound out of your microphone and low-latency mode are no longer beta. On top come many fixes in the chat, the channel header, the camera, the updater and watch parties.",
       groups: [
         {
           title: "New",
@@ -1217,13 +1272,15 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Mumble plugins can run in a sandbox (#981). Switch on “Run in a sandbox” in a plugin's details and it can no longer use the network, start other programs or change your files.",
             "“Help improve Mumcord” is an optional data donation with two switches, both off to start with (#908). It never sends names, server addresses, chat, audio or anything about plugins.",
             "Plugin pages can look like Mumcord without copying its design (#691). They get Mumcord's theme and can use its UI kit for buttons, switches, text fields and dialogs.",
+            "Sound packs and your own sounds (#1113). Besides “Rich” and “Classic” there are three new built-in packs, Retro Arcade, Calm and Lo-fi. You can import packs as `.mcsounds` files or replace single sounds with a file of your own. New installs start with Lo-fi.",
+            "Every notification now has a sound of its own (#1116). Watch parties, screen shares, cameras and people connecting or leaving used to share the sounds for joining, leaving and hanging up.",
           ],
         },
         {
           title: "Improved",
           items: [
             "Full-size images are no longer beta (#1068). “Offer my full-size images” and “Load full-size images from others” lost their Beta badge. They work and are set as before.",
-            "The quick settings have a new collapsible “Sharing” group above “Beta” (#1068). It holds link previews, what you're listening to, your game and the two full-size image switches.",
+            "The quick settings have a new “Sharing” group above “Beta” (#1068). It holds link previews, what you're listening to, your game and the two switches for full-size images.",
             "The strongest noise suppression, “Advanced (AI)”, and “Also remove other apps' sound” are no longer beta (#1069). Both work reliably now. Only the badge is gone, the defaults and the recommended level stay the same.",
             "The Linux in-game overlay's Vulkan layer, OpenGL hook and game channel now live in an open-source crate, ingame-overlay, that other programs can use too (#456). Nothing changes for you.",
             "The project now has a written governance, a code of conduct, an overview of what Mumcord protects and a threat model (#1079). Test coverage is measured on every pull request (#1078).",
@@ -1234,7 +1291,10 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "The “Voice & Audio” settings page is now two pages, “Microphone” and “Audio” (#1117). Rarely used cards wait in a collapsed “Advanced” row at the end of each page.",
             "“Chat & Notifications” is now two pages too (#1115). On “Notifications” you pick Off, Notification, Sound or Both for every event, and notifications have a volume of their own.",
             "A new “Sharing” settings page gathers what Mumcord shares with others and what it loads from other sites (#1118). The Sharing group in the quick settings lists the same switches.",
-            "Camera background effects now use bgmatte 0.3.0 (#1138). Blur looks exactly as before. Thanks to @chriexpe for the contributions to bgmatte.",
+            "Camera background effects take less CPU and keep accurate colours on cameras that send BT.709 (#1141). This comes with bgmatte 0.3.0 and 0.4.0 (#1138). Thanks to @chriexpe for the idea and the contributions to bgmatte.",
+            "The background cut-out of your camera shows fewer halos and less lag after a pause or a camera format change (#1152). Thanks to @chriexpe for the idea.",
+            "The “Sharing” and “Beta” groups in the quick settings open to the side as a submenu (#1119). The menu keeps its height and nothing jumps. With the keyboard, → opens a group and ← goes back.",
+            "Quieter notification defaults (#1144). Your own actions and people coming and going start on “Sound” instead of “Both” and no longer show a pop-up in a new profile. Profiles from 0.13 and older keep their choices.",
           ],
         },
         {
@@ -1256,6 +1316,11 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "Keyboard hints that are only meant for screen readers no longer show on screen under the voice quality panel (#1106).",
             "The top of the voice quality panel is tidier (#1107): title and rating sit in one row, with server and ping below.",
             "Quitting Mumcord within seconds of its first start or of an update no longer crashes on the way out (#1125).",
+            "Checking for updates while an update is downloading no longer freezes the updater (#1126). Before, it stopped responding until you restarted Mumcord.",
+            "Your camera turns off as soon as the server kicks or bans you or the connection is lost (#1124). Before, it kept running, with the camera light on, until you connected again.",
+            "USB webcams that send MJPEG no longer show too much contrast (#1147). Dark parts turned black and bright parts white. The fix also reaches people who watch on older Mumcord versions.",
+            "Notification sounds no longer go missing after the plugin-sound player stops unexpectedly (#1128).",
+            "A second click on “Add reaction” next to a message closes the row of quick reactions again (#1129).",
           ],
         },
         {
@@ -1264,19 +1329,6 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
             "The app no longer uses paste 1.0.15, which is no longer maintained (RUSTSEC-2024-0436) (#1075). No security problem is known, and it only ran while building Mumcord, so nobody was affected.",
             "The in-game overlay no longer uses ttf-parser and owned_ttf_parser, which are no longer maintained (RUSTSEC-2026-0192) (#1076). It reads its font with skrifa 0.50 now, and the text looks the same.",
             "semver 6.3.2 fixes slow parsing of crafted version ranges (GHSA-rfgr-cjwv-66j6) (#1135). Only Mumcord's build and test tools use this package, so users were not affected.",
-          ],
-        },
-        {
-          title: "Still in the works",
-          items: [
-            "Your own sound packs: a whole set of your own notification sounds, or single sounds replaced (#1113).",
-            "Every notification is meant to get its own sound (#1116). Today 21 events share 14 sounds.",
-            "Groups in the quick settings are meant to open to the side as submenus, so the menu no longer grows and nothing jumps (#1119).",
-            "The camera is meant to switch off when the server kicks you (#1124). Today it keeps running.",
-            "The updater is meant to stop hanging when an update check runs during a download (#1126).",
-            "Mixing plugin sounds into your voice is meant to end cleanly when the sound part of a plugin stops (#1128).",
-            "Camera effects are meant to use the camera's own colour encoding (BT.709), so colours stay exact (#1141).",
-            "Notifications are meant to get quieter defaults for your own actions and for people joining or leaving (#1144).",
           ],
         },
       ],

@@ -1544,7 +1544,7 @@
           {
             "id": "notifications-per-kind",
             "title": "Notificações por tipo",
-            "body": "Para mensagens novas e cada tipo de atividade escolhes à parte Desligado, Na app, Sistema ou Ambos. Podes fazê-lo nas Definições, ou logo na configuração."
+            "body": "Para cada evento escolhes Desligado, Notificação, Som ou Ambos, e se o teu sistema também te avisa enquanto o Mumcord está em segundo plano. Desde a 0.14.0 tudo isso fica numa página Notificações própria, com um volume separado para os sons de notificação."
           }
         ]
       },
@@ -1651,7 +1651,7 @@
           {
             "id": "recording",
             "title": "Gravar chamadas",
-            "body": "Grava o canal onde estás, só no teu computador. Num único ficheiro (Opus ou WAV) ou, para um podcast, um ficheiro por pessoa. O botão de gravar fica na barra de voz e no menu de voz, ou pões num atalho.",
+            "body": "Grava o canal em que estás, apenas no teu próprio computador. Ou como um único ficheiro (Opus ou WAV) ou, para um podcast, um ficheiro por pessoa. Desde a 0.14.0 começas a gravação no menu Apps, no chat do teu canal de voz, ou associas a uma tecla de atalho.",
             "alt": "Janela “Gravar esta chamada” com modo, formato e pasta"
           },
           {
@@ -1894,6 +1894,11 @@
             "alt": "Lista de plugins Mumble com aviso e interruptores"
           },
           {
+            "id": "mumble-plugin-sandbox",
+            "title": "Sandbox para plugins do Mumble",
+            "body": "Ativa “Executar numa sandbox” nos detalhes de um plugin e ele deixa de poder abrir ligações de rede, iniciar outros programas ou alterar os teus ficheiros. No Linux com Landlock e no macOS também não consegue ler os teus ficheiros. Fica desligado até o ligares."
+          },
+          {
             "id": "poll",
             "title": "Poll",
             "body": "Uma pergunta, 2 a 10 opções, e os resultados enchem-se em direto no cartão do chat e no painel. Um voto por pessoa. Quem não tem o Mumcord vota com !poll 1, !poll 2 … no chat.",
@@ -1965,6 +1970,11 @@
             "title": "Links de plugins como cartões",
             "body": "Um link para um plugin oficial no chat vira um cartão com ícone, nome e uma descrição curta. Daí podes instalar o plugin, abri-lo ou ver os detalhes.",
             "alt": "Cartão de um link de plugin no chat com o botão Instalar"
+          },
+          {
+            "id": "plugin-ui-kit",
+            "title": "Páginas de plugins no visual do Mumcord",
+            "body": "Cada página de plugin recebe o tema do Mumcord e muda com ele quando o trocas. Os autores de plugins também podem usar o kit de UI do Mumcord para botões, interruptores, campos de texto e diálogos, em vez de reconstruir o design."
           }
         ]
       },
@@ -1987,7 +1997,12 @@
           {
             "id": "sound-themes",
             "title": "Dois temas de som",
-            "body": "“Clássico” com os tons curtos habituais é o predefinido. “Rico” traz sons novos e mais cheios. Podes ouvi-los em Definições → Sons. Há também um som ao mudar de canal, e uma despedida curta se saíres do Mumcord enquanto estás na voz."
+            "body": "“Classic” tem os tons curtos e familiares, “Rich” traz sons mais cheios. Desde a 0.14.0, cada evento tem um som próprio, e podes ouvi-los em Definições → Notificações. Há também um som para a mudança de canal e uma despedida curta se saíres do Mumcord enquanto estás em voz."
+          },
+          {
+            "id": "sound-packs",
+            "title": "Pacotes de sons e os teus próprios sons",
+            "body": "Escolhe os teus sons de notificação como um cartão: os temas integrados Rich e Classic ou os pacotes Retro Arcade, Calm, Lo-fi e, desde a 0.14.1, Heeey. Podes importar mais pacotes como ficheiros .mcsounds e substituir sons individuais por um ficheiro teu. Nenhum som fica mais alto do que os integrados."
           },
           {
             "id": "start-screen",
@@ -2016,6 +2031,16 @@
             "title": "Definições rápidas na roda dentada",
             "body": "Clica na roda dentada e tens uma linha por definição, organizadas em Notificações, Partilha, Aparência e Conta. O que cada uma faz está atrás de um pequeno “?”. As funcionalidades beta, como o áudio posicional, têm um grupo próprio, recolhido ao início.",
             "alt": "Definições rápidas agrupadas em Notificações, Partilha, Aparência e Conta"
+          },
+          {
+            "id": "data-donation",
+            "title": "Ajuda a melhorar o Mumcord",
+            "body": "Uma doação de dados opcional com dois interruptores, ambos desligados até os ligares. Um comunica instalações e atualizações, o outro envia medições quando uma ligação termina. Nomes, endereços de servidores, chat, áudio e detalhes de plugins nunca são enviados, e “Mostrar o que é enviado” mostra-te cada valor."
+          },
+          {
+            "id": "sharing-settings",
+            "title": "Uma página para tudo o que partilhas",
+            "body": "A página Partilha nas Definições reúne o que o Mumcord partilha com outros e o que carrega de outros sites: o que estás a ouvir, o teu jogo, a sincronização do histórico, a partilha de ficheiros, as pré-visualizações de links e as imagens em tamanho total. As definições rápidas mostram os mesmos interruptores."
           },
           {
             "id": "settings-search",
@@ -3821,7 +3846,7 @@
     "outroBody": "O Mumcord e o cliente oficial falam o mesmo protocolo, por isso o teu servidor fica exatamente como está. O relay é opcional. Se a tua comunidade correr o mumpeer com o bot de relay, ganhas ainda ficheiros, mais espectadores e endereços IP escondidos.",
     "download": "Obter o Mumcord",
     "relay": "Configurar o mumpeer",
-    "asOf": "Atualizado para o Mumcord 0.14.0, Mumcord Mobile 0.2.0, mumpeer 0.5 e Mumble 1.5.",
+    "asOf": "Atualizado para o Mumcord 0.14.1, Mumcord Mobile 0.2.0, mumpeer 0.5 e Mumble 1.5.",
     "columns": [
       {
         "name": "Mumble",
@@ -4328,23 +4353,54 @@
   },
   "changelog": [
     {
+      "version": "0.14.1",
+      "teaser": "Um novo pacote de sons, nomes em chinês, japonês e coreano no overlay dentro do jogo e atualizações de segurança.",
+      "summary": "A 0.14.1 é uma versão pequena. O overlay dentro do jogo mostra nomes em chinês, japonês e coreano, há um quarto pacote de sons integrado e as atualizações de segurança corrigem vários problemas de D-Bus no Linux.",
+      "groups": [
+        {
+          "title": "Novo",
+          "items": [
+            "Um quarto pacote de sons integrado, Heeey: quando alguém entra no teu canal, um homem solta um longo “heeey”, uma de cinco gravações de cada vez. Todos os outros sons vêm do tema que escolheste.",
+            "Os pacotes de sons podem trazer várias gravações de um som, até dez, como `user_joined_1.wav` e `user_joined_2.wav`. O Mumcord toca uma delas ao acaso, para que um som que ouves muitas vezes não soe sempre igual."
+          ]
+        },
+        {
+          "title": "Corrigido",
+          "items": [
+            "Os nomes em chinês, japonês e coreano aparecem no overlay dentro do jogo em vez de quadrados vazios (#1180). Para os caracteres que o seu próprio tipo de letra não tem, o overlay usa agora um tipo de letra que já está no computador. Obrigado a @ehchhhhe pelo aviso."
+          ]
+        },
+        {
+          "title": "Segurança",
+          "items": [
+            "zbus 5.19.3 e 6.12.0 e zvariant 5.15.3 corrigem problemas de D-Bus (RUSTSEC-2026-0724, RUSTSEC-2026-0740, RUSTSEC-2026-0741) (#1189). No Linux, outro programa na mesma sessão podia ter cortado o ícone da bandeja, as notificações ou o push-to-talk, ou feito o Mumcord crashar. Não era possível ler nem alterar nada desta forma.",
+            "ammonia 4.2.9 corrige um erro na limpeza de ligações dentro de MathML e um crash com CSS muito aninhado (RUSTSEC-2026-0716, RUSTSEC-2026-0756) (#1189). O Mumcord não permite nenhuma destas tags e não filtra propriedades CSS individuais, por isso os utilizadores não foram afetados.",
+            "wasmtime 51.0.2 corrige três problemas na sandbox dos plugins (RUSTSEC-2026-0691, RUSTSEC-2026-0692, RUSTSEC-2026-0693) (#1189). O Mumcord não usa as partes afetadas, por isso os utilizadores não foram afetados.",
+            "minimatch, glob, parse5 e js-yaml foram atualizados (#1189). Só as ferramentas de compilação e teste do Mumcord usam estes pacotes; não fazem parte da aplicação."
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.14.0",
-      "teaser": "Uma sandbox para plugins do Mumble, uma doação de dados opcional, definições mais arrumadas com uma página própria para as notificações, um som próprio para cada notificação, e quatro funcionalidades deixam de ser beta.",
-      "summary": "A 0.14.0 é uma grande atualização. Há novidades como uma sandbox para plugins do Mumble de terceiros, uma doação de dados opcional e o visual do Mumcord para as páginas dos plugins. As definições ficam mais arrumadas, com páginas próprias para as notificações, a partilha, o microfone e o áudio, e cada notificação ganha o seu próprio som. As imagens em tamanho original, a supressão de ruído mais forte, o interruptor que mantém o som de outras apps fora do teu microfone e o modo de baixa latência deixam de ser beta. Além disso, há muitas correções no chat, no cabeçalho do canal, nas definições rápidas e nas sessões de visualização em grupo. Parte disto ainda está em desenvolvimento e aparece num grupo próprio mais abaixo.",
+      "teaser": "Uma sandbox para plugins do Mumble, pacotes de sons e um som próprio para cada notificação, uma doação de dados opcional, definições mais arrumadas, e quatro funcionalidades deixam de ser beta.",
+      "summary": "A 0.14.0 é uma grande atualização. Há novidades: uma sandbox para plugins do Mumble de terceiros, uma doação de dados opcional, pacotes de sons com três novos integrados e o visual do Mumcord para as páginas dos plugins. As definições são arrumadas, com páginas próprias para notificações, partilha, microfone e áudio, e cada notificação ganha o seu som. Imagens em tamanho total, a supressão de ruído mais forte, o interruptor que mantém o som de outras apps fora do teu microfone e o modo de baixa latência deixam de ser beta. Além disso, há muitas correções no chat, no cabeçalho do canal, na câmara, no atualizador e nas sessões de visualização em conjunto.",
       "groups": [
         {
           "title": "Novo",
           "items": [
             "Os plugins do Mumble podem correr numa sandbox (#981). Liga “Executar numa sandbox” nos detalhes de um plugin e ele deixa de poder usar a rede, iniciar outros programas ou alterar os teus ficheiros.",
             "“Ajudar a melhorar o Mumcord” é uma doação de dados opcional com dois interruptores, ambos desligados por defeito (#908). Nunca envia nomes, endereços de servidores, chat, áudio nem nada sobre plugins.",
-            "As páginas dos plugins podem ter o aspeto do Mumcord sem copiar o seu design (#691). Recebem o tema do Mumcord e podem usar o seu kit de UI para botões, interruptores, campos de texto e diálogos."
+            "As páginas dos plugins podem ter o aspeto do Mumcord sem copiar o seu design (#691). Recebem o tema do Mumcord e podem usar o seu kit de UI para botões, interruptores, campos de texto e diálogos.",
+            "Pacotes de sons e os teus próprios sons (#1113). Além de “Rich” e “Classic”, há três novos pacotes integrados: Retro Arcade, Calm e Lo-fi. Podes importar pacotes como ficheiros `.mcsounds` ou substituir sons individuais por um ficheiro teu. As novas instalações começam com Lo-fi.",
+            "Cada notificação tem agora um som próprio (#1116). As sessões de visualização em conjunto, as partilhas de ecrã, as câmaras e as pessoas a entrar ou a sair partilhavam antes os sons de entrar, sair e desligar."
           ]
         },
         {
           "title": "Melhorado",
           "items": [
             "As imagens em tamanho original já não são beta (#1068). “Oferecer as minhas imagens em tamanho original” e “Carregar imagens em tamanho original de outros” perderam o selo Beta. Funcionam e estão definidas como antes.",
-            "As definições rápidas têm um novo grupo recolhível “Partilha” acima de “Beta” (#1068). Tem as pré-visualizações de links, o que estás a ouvir, o teu jogo e os dois interruptores de imagens em tamanho original.",
+            "As definições rápidas têm um novo grupo “Partilha” acima de “Beta” (#1068). Contém as pré-visualizações de links, o que estás a ouvir, o teu jogo e os dois interruptores das imagens em tamanho total.",
             "A supressão de ruído mais forte, “Avançado (IA)”, e “Remover também o som de outras apps” deixam de ser beta (#1069). Ambas funcionam de forma fiável agora. Só o selo desaparece, as predefinições e o nível recomendado mantêm-se.",
             "A camada Vulkan, o hook OpenGL e o canal de jogo da sobreposição no jogo em Linux passam a estar numa crate de código aberto, ingame-overlay, que outros programas também podem usar (#456). Para ti nada muda.",
             "O projeto passa a ter uma governação escrita, um código de conduta, uma visão geral do que o Mumcord protege e um modelo de ameaças (#1079). A cobertura de testes é medida em cada pull request (#1078).",
@@ -4355,7 +4411,10 @@
             "A página de definições “Voice & Audio” agora está dividida em duas páginas, “Microphone” e “Audio” (#1117). Os cartões raramente usados esperam numa linha “Advanced” recolhida no fim de cada página.",
             "“Chat & Notifications” também passou a ser duas páginas (#1115). Em “Notifications” escolhes por evento entre desligado, notificação, som ou ambos, e as notificações têm um volume próprio.",
             "Uma nova página de definições “Sharing” reúne o que o Mumcord partilha com outros e o que carrega de outros sites (#1118). O grupo Sharing nas definições rápidas mostra os mesmos interruptores.",
-            "Os efeitos de fundo da câmara agora usam bgmatte 0.3.0 (#1138). O desfoque fica exatamente como antes. Obrigado a @chriexpe pelas contribuições para o bgmatte."
+            "Os efeitos de fundo da câmara usam menos CPU e mantêm cores precisas em câmaras que enviam BT.709 (#1141). Isto vem com o bgmatte 0.3.0 e 0.4.0 (#1138). Obrigado a @chriexpe pela ideia e pelas contribuições ao bgmatte.",
+            "O recorte do fundo da tua câmara mostra menos halos e menos atraso depois de uma pausa ou de uma mudança de formato da câmara (#1152). Obrigado a @chriexpe pela ideia.",
+            "Os grupos “Partilha” e “Beta” nas definições rápidas abrem ao lado como submenu (#1119). O menu mantém a altura e nada salta. Com o teclado, → abre um grupo e ← volta atrás.",
+            "Predefinições de notificações mais calmas (#1144). As tuas próprias ações e as pessoas que entram e saem começam em “Som” em vez de “Ambos” e já não mostram uma janela num perfil novo. Os perfis da 0.13 e anteriores mantêm as suas escolhas."
           ]
         },
         {
@@ -4376,7 +4435,12 @@
             "O cartão de perfil que aparece quando passas o rato por cima já não ultrapassa a margem da janela (#1112).",
             "As dicas de teclado que só servem para leitores de ecrã já não aparecem no ecrã por baixo do painel da qualidade de voz (#1106).",
             "A parte de cima do painel da qualidade de voz está mais arrumada (#1107): título e avaliação ficam numa linha, com servidor e ping por baixo.",
-            "Fechar o Mumcord poucos segundos depois do primeiro arranque ou de uma atualização já não provoca uma falha ao sair (#1125)."
+            "Fechar o Mumcord poucos segundos depois do primeiro arranque ou de uma atualização já não provoca uma falha ao sair (#1125).",
+            "Procurar atualizações enquanto uma atualização está a ser transferida já não bloqueia o atualizador (#1126). Antes, deixava de responder até reiniciares o Mumcord.",
+            "A tua câmara desliga-se assim que o servidor te expulsa ou bane ou que a ligação se perde (#1124). Antes, continuava ativa, com a luz da câmara acesa, até te ligares de novo.",
+            "As webcams USB que enviam MJPEG já não mostram contraste a mais (#1147). As partes escuras ficavam pretas e as claras brancas. A correção chega também a quem assiste em versões mais antigas do Mumcord.",
+            "Os sons de notificação já não desaparecem depois de o reprodutor de sons dos plugins parar inesperadamente (#1128).",
+            "Um segundo clique em “Adicionar reação” junto de uma mensagem volta a fechar a fila de reações rápidas (#1129)."
           ]
         },
         {
@@ -4385,19 +4449,6 @@
             "A app deixa de usar o paste 1.0.15, que já não tem manutenção (RUSTSEC-2024-0436) (#1075). Não se conhece nenhum problema de segurança e só corria ao compilar o Mumcord, por isso ninguém foi afetado.",
             "A sobreposição no jogo deixa de usar ttf-parser e owned_ttf_parser, que já não têm manutenção (RUSTSEC-2026-0192) (#1076). Agora lê o tipo de letra com o skrifa 0.50 e o texto fica igual.",
             "O semver 6.3.2 corrige a análise lenta de intervalos de versões manipulados (GHSA-rfgr-cjwv-66j6) (#1135). Só as ferramentas de compilação e teste do Mumcord usam este pacote, por isso os utilizadores não foram afetados."
-          ]
-        },
-        {
-          "title": "Ainda em desenvolvimento",
-          "items": [
-            "Os teus próprios pacotes de sons: um conjunto inteiro de sons de notificação teus, ou sons individuais substituídos (#1113).",
-            "Cada notificação deverá ganhar o seu próprio som (#1116). Hoje 21 eventos partilham 14 sons.",
-            "Os grupos nas definições rápidas deverão abrir para o lado como submenus, para o menu deixar de crescer e nada saltar (#1119).",
-            "A câmara deve desligar-se quando o servidor te expulsa (#1124). Hoje continua a funcionar.",
-            "O atualizador deve deixar de bloquear quando uma verificação de atualização corre durante uma transferência (#1126).",
-            "A mistura dos sons dos plugins na tua voz deve terminar de forma limpa quando a parte de som de um plugin pára (#1128).",
-            "Os efeitos da câmara deverão usar a codificação de cor da própria câmara (BT.709), para que as cores fiquem exatas (#1141).",
-            "As notificações deverão ganhar valores predefinidos mais discretos para as tuas próprias ações e para quem entra ou sai (#1144)."
           ]
         }
       ]

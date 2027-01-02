@@ -736,7 +736,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "notifications-per-kind",
             title: "Benachrichtigungen je Art",
-            body: "Für neue Nachrichten und jede Art von Aktivität stellst du einzeln Aus, In der App, System oder Beides ein. Das geht in den Einstellungen und schon bei der Einrichtung.",
+            body: "Für jedes Ereignis stellst du Aus, Benachrichtigung, Ton oder Beides ein, und ob dein System dich zusätzlich benachrichtigt, während Mumcord im Hintergrund ist. Seit 0.14.0 liegt das alles auf einer eigenen Seite „Benachrichtigungen“, mit eigener Lautstärke für die Töne.",
             shot: "settings-notifications-per-kind-dark",
             alt: "Benachrichtigungen je Art in den Einstellungen",
             since: "0.8.0",
@@ -844,7 +844,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "low-latency-dark",
             alt: "Audio-Einstellungen mit eingeschaltetem Modus für niedrige Latenz und der aufgeschlüsselten geschätzten Latenz",
             since: "0.5.0",
-            beta: true,
           },
           {
             id: "kanal-audio",
@@ -873,7 +872,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "recording",
             title: "Gespräche aufnehmen",
-            body: "Du nimmst den Kanal auf, in dem du gerade bist, und zwar nur auf deinem eigenen Computer. Entweder als eine Datei (Opus oder WAV) oder, für einen Podcast, eine Datei pro Person. Den Aufnahmeknopf findest du in der Sprachleiste und im Sprachmenü, oder du legst ein Tastenkürzel drauf.",
+            body: "Du nimmst den Kanal auf, in dem du gerade bist, und zwar nur auf deinem eigenen Computer. Entweder als eine Datei (Opus oder WAV) oder, für einen Podcast, eine Datei pro Person. Seit 0.14.0 startest du die Aufnahme im Apps-Menü im Chat deines Sprachkanals, oder du legst ein Tastenkürzel drauf.",
             shot: "recording-dialog-dark",
             alt: "Dialog „Gespräch aufnehmen“ mit Modus, Format und Ordner",
             since: "0.11.0",
@@ -1054,7 +1053,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "camera-effects-blur-strong-dark",
             alt: "Die Kameravorschau mit stark unscharfem Hintergrund",
             title: "Kamera-Hintergründe",
-            body: "Kein Hintergrund, unscharf (leicht oder stark), eins von 18 Bildern, die Mumcord mitbringt, oder dein eigenes. Berechnet wird das auf deinem Computer, und wechseln kannst du, ohne die Kamera auszuschalten.",
+            body: "Kein Hintergrund, unscharf (leicht oder stark), eins von 18 Bildern, die Mumcord mitbringt, oder dein eigenes. Berechnet wird das auf deinem Computer, und wechseln kannst du, ohne die Kamera auszuschalten. Seit 0.14.0 brauchen die Effekte weniger CPU und zeigen die Farben der Kamera richtig.",
             since: "0.7.0",
           },
           {
@@ -1187,6 +1186,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             beta: true,
           },
           {
+            id: "mumble-plugin-sandbox",
+            title: "Sandbox für Mumble-Plugins",
+            body: "Schalte in den Details eines Plugins „In einer Sandbox ausführen“ ein, dann kann es kein Netzwerk nutzen, keine Programme starten und deine Dateien nicht ändern. Unter Linux mit Landlock und unter macOS kann es deine Dateien auch nicht lesen. Die Sandbox ist aus, bis du sie einschaltest.",
+            since: "0.14.0",
+          },
+          {
             id: "umfrage",
             title: "Umfrage",
             body: "Eine Frage, 2 bis 10 Antworten, und die Ergebnisse wachsen live in der Chat-Karte und im Panel. Jede Person hat eine Stimme. Wer ohne Mumcord dabei ist, stimmt mit !poll 1, !poll 2 … im Chat ab.",
@@ -1282,6 +1287,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "Karte für einen Plugin-Link im Chat mit dem Knopf Installieren",
             since: "0.8.0",
           },
+          {
+            id: "plugin-ui-kit",
+            title: "Plugin-Seiten im Mumcord-Look",
+            body: "Jede Plugin-Seite bekommt Mumcords Theme und wechselt mit, wenn du es umstellst. Plugin-Autoren können außerdem Mumcords UI-Kit für Knöpfe, Schalter, Textfelder und Dialoge nutzen, statt das Design nachzubauen.",
+            since: "0.14.0",
+          },
         ],
       },
       {
@@ -1305,8 +1316,14 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "klangthemen",
             title: "Zwei Klangthemen",
-            body: "Standard ist „Klassisch“ mit den vertrauten kurzen Tönen. „Reich“ bringt neue, vollere Töne mit. Probehören kannst du unter Einstellungen → Töne. Außerdem gibt's einen eigenen Ton beim Kanalwechsel und einen kurzen Abschiedston, wenn du Mumcord mitten im Sprachkanal beendest.",
+            body: "„Klassisch“ hat die vertrauten kurzen Töne, „Reichhaltig“ bringt vollere Töne mit. Seit 0.14.0 hat jedes Ereignis seinen eigenen Ton, und Probehören kannst du unter Einstellungen → Benachrichtigungen. Außerdem gibt's einen eigenen Ton beim Kanalwechsel und einen kurzen Abschiedston, wenn du Mumcord mitten im Sprachkanal beendest.",
             since: "0.6.0",
+          },
+          {
+            id: "sound-packs",
+            title: "Soundpakete und eigene Töne",
+            body: "Deine Benachrichtigungstöne wählst du als Karte: die eingebauten Themen „Reichhaltig“ und „Klassisch“ oder die Pakete Retro Arcade, Calm, Lo-fi und, seit 0.14.1, Heeey. Weitere Pakete importierst du als .mcsounds-Datei, und einzelne Töne ersetzt du durch eine eigene Datei. Kein Ton wird lauter als die eingebauten.",
+            since: "0.14.0",
           },
           {
             id: "startbildschirm",
@@ -1340,6 +1357,18 @@ const source: Record<"de" | "en", FeaturesPage> = {
             body: "Ein Klick aufs Zahnrad, und du hast eine Zeile pro Einstellung, sortiert nach Benachrichtigungen, Teilen, Aussehen und Konto. Was eine Einstellung macht, steht hinter einem kleinen „?“. Beta-Funktionen wie Positional Audio haben eine eigene Gruppe, die erstmal eingeklappt ist.",
             shot: "quick-settings-dark",
             alt: "Schnelleinstellungen, gruppiert in Benachrichtigungen, Teilen, Aussehen und Konto",
+          },
+          {
+            id: "data-donation",
+            title: "Hilf mit, Mumcord zu verbessern",
+            body: "Eine freiwillige Datenspende mit zwei Schaltern, beide aus, bis du sie einschaltest. Der eine meldet Installationen und Updates, der andere sendet Messwerte, wenn eine Verbindung endet. Namen, Serveradressen, Chat, Ton und Angaben zu Plugins werden nie gesendet, und „Gesendete Daten anzeigen“ zeigt dir jeden Wert.",
+            since: "0.14.0",
+          },
+          {
+            id: "sharing-settings",
+            title: "Eine Seite für alles, was du teilst",
+            body: "Die Seite „Teilen“ in den Einstellungen sammelt, was Mumcord mit anderen teilt und was es von anderen Seiten lädt: was du hörst, dein Spiel, Verlaufsabgleich, Dateien teilen, Link-Vorschauen und Bilder in voller Größe. Die Schnelleinstellungen zeigen dieselben Schalter.",
+            since: "0.14.0",
           },
           {
             id: "einstellungssuche",
@@ -2128,7 +2157,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "notifications-per-kind",
             title: "Notifications per kind",
-            body: "For new messages and each kind of activity you pick Off, In-app, System or Both separately. You can do that in Settings, or already during setup.",
+            body: "For every event you pick Off, Notification, Sound or Both, and whether your system also notifies you while Mumcord is in the background. Since 0.14.0 all of that sits on a Notifications page of its own, with a separate volume for notification sounds.",
             shot: "settings-notifications-per-kind-dark",
             alt: "Notifications per kind in Settings",
             since: "0.8.0",
@@ -2236,7 +2265,6 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "low-latency-dark",
             alt: "Audio settings with low-latency mode on and the estimated latency broken down",
             since: "0.5.0",
-            beta: true,
           },
           {
             id: "channel-audio",
@@ -2265,7 +2293,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "recording",
             title: "Record calls",
-            body: "Record the channel you're in, only on your own computer. Either as one file (Opus or WAV) or, for a podcast, one file per person. The record button lives in the voice bar and the voice menu, or you put it on a hotkey.",
+            body: "Record the channel you're in, only on your own computer. Either as one file (Opus or WAV) or, for a podcast, one file per person. Since 0.14.0 you start it from the Apps menu in the chat of your voice channel, or you put it on a hotkey.",
             shot: "recording-dialog-dark",
             alt: "“Record this call” dialog with mode, format and folder",
             since: "0.11.0",
@@ -2446,7 +2474,7 @@ const source: Record<"de" | "en", FeaturesPage> = {
             shot: "camera-effects-blur-strong-dark",
             alt: "The camera preview with a strongly blurred background",
             title: "Camera backgrounds",
-            body: "No background, blur (light or strong), one of 18 images that come with Mumcord, or your own. It's all worked out on your computer, and you can switch without turning the camera off.",
+            body: "No background, blur (light or strong), one of 18 images that come with Mumcord, or your own. It's all worked out on your computer, and you can switch without turning the camera off. Since 0.14.0 the effects take less CPU and keep the camera's colours accurate.",
             since: "0.7.0",
           },
           {
@@ -2579,6 +2607,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             beta: true,
           },
           {
+            id: "mumble-plugin-sandbox",
+            title: "Sandbox for Mumble plugins",
+            body: "Switch on “Run in a sandbox” in a plugin's details and it can no longer open network connections, start other programs or change your files. On Linux with Landlock and on macOS it can't read your files either. It's off until you turn it on.",
+            since: "0.14.0",
+          },
+          {
             id: "poll",
             title: "Poll",
             body: "One question, 2 to 10 options, and the results fill in live in the chat card and the panel. One vote per person. Anyone without Mumcord votes with !poll 1, !poll 2 … in the chat.",
@@ -2674,6 +2708,12 @@ const source: Record<"de" | "en", FeaturesPage> = {
             alt: "Card for a plugin link in the chat with the Install button",
             since: "0.8.0",
           },
+          {
+            id: "plugin-ui-kit",
+            title: "Plugin pages in Mumcord's look",
+            body: "Every plugin page gets Mumcord's theme and changes along when you switch it. Plugin authors can also use Mumcord's UI kit for buttons, switches, text fields and dialogs instead of rebuilding the design.",
+            since: "0.14.0",
+          },
         ],
       },
       {
@@ -2697,8 +2737,14 @@ const source: Record<"de" | "en", FeaturesPage> = {
           {
             id: "sound-themes",
             title: "Two sound themes",
-            body: "“Classic” with the familiar short tones is the default. “Rich” brings new, fuller sounds. You can preview them in Settings → Sounds. There's also a sound for switching channels, and a short goodbye if you quit Mumcord while you're in voice.",
+            body: "“Classic” has the familiar short tones, “Rich” brings fuller sounds. Since 0.14.0 every event has a sound of its own, and you preview them in Settings → Notifications. There's also a sound for switching channels, and a short goodbye if you quit Mumcord while you're in voice.",
             since: "0.6.0",
+          },
+          {
+            id: "sound-packs",
+            title: "Sound packs and your own sounds",
+            body: "Pick your notification sounds as a card: the built-in themes Rich and Classic or the packs Retro Arcade, Calm, Lo-fi and, since 0.14.1, Heeey. You can import more packs as .mcsounds files and replace single sounds with a file of your own. No sound gets louder than the built-in ones.",
+            since: "0.14.0",
           },
           {
             id: "start-screen",
@@ -2732,6 +2778,18 @@ const source: Record<"de" | "en", FeaturesPage> = {
             body: "Click the gear and you get one row per setting, sorted into Notifications, Sharing, Appearance and Account. What each one does is behind a small “?”. Beta features like positional audio have their own group, collapsed to start with.",
             shot: "quick-settings-dark",
             alt: "Quick settings grouped into Notifications, Sharing, Appearance and Account",
+          },
+          {
+            id: "data-donation",
+            title: "Help improve Mumcord",
+            body: "An optional data donation with two switches, both off until you turn them on. One reports installs and updates, the other sends measurements when a connection ends. Names, server addresses, chat, audio and plugin details are never sent, and “Show what's sent” shows you every value.",
+            since: "0.14.0",
+          },
+          {
+            id: "sharing-settings",
+            title: "One page for everything you share",
+            body: "The Sharing page in Settings gathers what Mumcord shares with others and what it loads from other sites: what you're listening to, your game, history sync, file sharing, link previews and full-size images. The quick settings show the same switches.",
+            since: "0.14.0",
           },
           {
             id: "settings-search",
