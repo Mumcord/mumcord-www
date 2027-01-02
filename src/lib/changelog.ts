@@ -34,6 +34,26 @@ export interface ChangelogEntry {
 const source: Record<"de" | "en", ChangelogEntry[]> = {
   de: [
     {
+      version: "0.14.2",
+      teaser: "Die Frage nach einem geänderten Server-Zertifikat erscheint sofort, und fehlende Töne eines Soundpakets können aus jedem Paket kommen.",
+      summary: "0.14.2 ist ein kleines Update mit zwei Korrekturen: Die Frage nach einem geänderten Server-Zertifikat erscheint beim Start sofort, und fehlende Töne eines Soundpakets können aus jedem vollständigen Paket kommen.",
+      groups: [
+        {
+          title: "Behoben",
+          items: [
+            "Hat sich das Zertifikat eines Servers geändert, mit dem sich Mumcord beim Start verbindet, erscheint die Frage, ob du ihm vertraust, jetzt sofort (#1199). Bisher hing die Verbindung, bis du getrennt und neu verbunden hast. Fragen mehrere Server gleichzeitig, bekommst du jede Frage nacheinander.",
+            "Die Auswahl, woher die fehlenden Töne eines Soundpakets kommen, zeigt jetzt jedes vollständige Paket, eingebaut oder importiert, nicht nur „Reichhaltig“ und „Klassisch“ (#1199).",
+          ],
+        },
+        {
+          title: "Sicherheit",
+          items: [
+            "domutils 3.2.2 wird nicht mehr installiert (#1197). Präpariertes HTML konnte das Programm, das es liest, auslasten oder abstürzen lassen. Das Paket kam nur über Mumcords Testwerkzeuge herein und war nie Teil der App, Nutzer waren also nicht betroffen.",
+          ],
+        },
+      ],
+    },
+    {
       version: "0.14.1",
       teaser: "Ein neues Soundpaket, chinesische, japanische und koreanische Namen im In-Game-Overlay und Sicherheitsupdates.",
       summary: "0.14.1 ist ein kleines Update. Das In-Game-Overlay zeigt chinesische, japanische und koreanische Namen, es gibt ein viertes eingebautes Soundpaket, und Sicherheitsupdates beheben unter Linux mehrere Probleme mit D-Bus.",
@@ -1232,6 +1252,26 @@ const source: Record<"de" | "en", ChangelogEntry[]> = {
     },
   ],
   en: [
+    {
+      version: "0.14.2",
+      teaser: "The question about a changed server certificate appears right away, and a sound pack's missing sounds can come from any pack.",
+      summary: "0.14.2 is a small one with two fixes: the question about a changed server certificate appears right away at start, and a sound pack's missing sounds can come from any complete pack.",
+      groups: [
+        {
+          title: "Fixed",
+          items: [
+            "When the certificate of a server that Mumcord connects to at start has changed, the question whether you trust it now appears right away (#1199). Before, the connection hung until you disconnected and connected again. If several servers ask at once, you get every question, one after the other.",
+            "The choice where a sound pack's missing sounds come from now lists every complete pack, built in or imported, not only “Rich” and “Classic” (#1199).",
+          ],
+        },
+        {
+          title: "Security",
+          items: [
+            "domutils 3.2.2 is no longer installed (#1197). Crafted HTML could tie up or crash the program that reads it. The package only came in through Mumcord's test tools and was never part of the app, so users were not affected.",
+          ],
+        },
+      ],
+    },
     {
       version: "0.14.1",
       teaser: "A new sound pack, Chinese, Japanese and Korean names in the in-game overlay, and security updates.",
